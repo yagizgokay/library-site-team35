@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: library-site
+  datasource:
+    url: jdbc:h2:mem:library;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: validate   # schema is owned by Flyway migrations (src/main/resources/db/migration)
+    open-in-view: false
+  flyway:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+# Circulation policy values. Agree them with the client and record them in the SRS,
+# then cover the shipped values with a test.
+library:
+  loan-days: 14
+  hold-days: 3

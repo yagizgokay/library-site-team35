@@ -1,0 +1,37 @@
+# Kanban workflow and policies
+
+Status: **DRAFT v0.1** — agree at the first team meeting, then copy the policies into the Jira column descriptions. Record every change in the history table.
+
+## What a work item is
+One user-visible behaviour (a story with acceptance criteria) or one process deliverable (task), small enough to finish in about **two working days**. Larger items are split; the original goal is kept in the parent epic.
+
+Workflow starts when an item enters **Ready** (commitment point) and ends when it enters **Done** (delivery point).
+
+## Columns, WIP limits and exit policies
+
+| Column | WIP limit | An item may leave this column when… |
+|---|---|---|
+| Backlog | – | It has a user story / description, measurable acceptance criteria and a priority. |
+| Ready | 4 | Dependencies are resolved. Owner pulls from the **top**. |
+| In Progress | 3 (one per member) | TDD done (RED, GREEN, REFACTOR evidence for core rules); `./mvnw clean verify` green; PR opened. |
+| Review | 2 | A non-author member approved; all comments answered; CI green on the PR. |
+| Done | – | Merged to `main`, CI green on `main`, docs updated (see [Definition of Done](definition-of-done.md)). |
+
+## Policies
+- **Stop starting, start finishing:** if Review is full, help review before pulling new work.
+- **Blocked work:** set the Jira **Flag** and comment the reason + date. Blocked items still count against WIP.
+- **WIP breaches:** allowed only with a reason, logged in [wip-breaches.md](wip-breaches.md) and discussed at the next improvement meeting.
+- **Classes of service:** Expedite (critical defect, max 1 at a time, may exceed WIP), Fixed date (checkpoint deliverables), Standard.
+- **Improvement meeting:** weekly, notes in `docs/retrospectives/`.
+
+## Flow metrics (measured from Jira)
+- **Cycle time:** from the transition into **In Progress** to the transition into **Done**.
+- **Lead time:** from entering **Ready** to entering **Done**.
+- **Throughput:** items moved to Done per week.
+- **WIP** per column and **work item age** (time since entering In Progress) for unfinished items.
+Results: [flow-metrics.md](flow-metrics.md).
+
+## History
+| Date | Change | Reason |
+|---|---|---|
+| | v0.1 draft | |

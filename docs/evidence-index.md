@@ -1,0 +1,25 @@
+# Evidence index
+
+Final assessment revision: release tag `v?.?.?`, commit `<sha>`.
+
+| Evidence | Location |
+|---|---|
+| Repository | <GitHub URL> |
+| Kanban board | <Jira URL> (space LIB) |
+| Workflow, WIP limits, DoD | docs/kanban/ |
+| Flow metrics, bottlenecks, improvements | docs/kanban/flow-metrics.md, process-improvements.md |
+| Improvement meetings | docs/retrospectives/ |
+| SRS, stakeholders, change log | docs/requirements/srs.md, docs/stakeholders.md, docs/requirements/change-log.md |
+| Client sessions | docs/requirements/client-sessions/ |
+| UML | docs/uml/ |
+| Architecture decisions | docs/adr/ |
+| Risk register | docs/risk-register.md |
+| TDD evidence | docs/tdd-evidence.md, docs/evidence/tdd/, tags `tdd/*` |
+| Test reports and coverage | CI run artifacts, docs/evidence/coverage/ |
+| Fault injection | docs/evidence/ |
+| NFR measurements | docs/evidence/nfr/ |
+| CI history and failure diagnosis | GitHub Actions runs, docs/evidence/ci/ |
+| Deployment, rollback | docs/evidence/docker/, docs/setup-guide.md |
+| Reviews | Pull requests, docs/reviews/ |
+| Defect learning | docs/defect-log.md |
+| AI usage | docs/ai-usage.md |
