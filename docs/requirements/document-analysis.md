@@ -6,7 +6,7 @@
 | Technique | Document analysis (elicitation technique 2, complementary to the client interview LIB-19) |
 | Date | 2026-11-30 |
 | Analyst | İbrahim Yağız Gökay |
-| Status | Draft — candidates must be confirmed or rejected in client session 1 (LIB-19) |
+| Status | Updated after client session 1 (2026-12-01): see §6 |
 
 ## 1. Purpose
 
@@ -77,7 +77,24 @@ Status of every candidate: **Proposed** — to be confirmed, changed or rejected
 
 ## 6. Comparison with the client interview
 
-The interview (LIB-19) has not taken place yet, so no conflicts can be recorded. After the session, add a row for each finding where the client's answer differs from §3, with the decision and who made it.
+Client session 1 was held on 2026-12-01 ([record](client-sessions/session-1-2026-12-01.md)). The table compares each finding with the client's answer; "Agrees" rows confirm the candidate, the others record a difference and who decides.
+
+| Finding | Regulations say | Client said (session 1) | Result |
+|---|---|---|---|
+| F2 Who may borrow | Staff and students; outsiders read only (D2 Art. 3) | Same; four categories incl. administrative staff (S1-Q02) | Agrees — DA-02 confirmed |
+| F3 Identity at the desk | Identity shown for every loan (D2 Art. 5A) | Only librarians lend; preview shows the member before confirming (S1-Q04, Q13) | Agrees — DA-03 confirmed |
+| F4 Non-loanable material | Reference, periodicals, rare books not lent (D2 Art. 5B; D3) | Same in practice, but inclusion in this release is for the Board (S1-Q07) | **Open OQ-01** — assume all catalogued copies loanable |
+| F5 Limit by category | 5 / 10 / 10 by category (D2 Art. 5F); unlimited for D3 staff and students | Today 3 for everyone; client proposes 3 / 4 / 5 / 3, needs Board ratification (S1-Q09) | **Differs, open OQ-02** — 3 for all until ratified; then change request (LIB-48) |
+| F6 Loan period | 10 / 15 / 30 days (D2 Art. 5F) | 14 days for students and administrative staff, 30 for academic staff; closed day → next opening day (S1-Q10) | **Differs** — client's values adopted (library's own decision) |
+| F7 Two categories | Higher status applies (D2 Art. 5F) | Same (S1-Q02) | Agrees — DA-07 confirmed |
+| F8 Reservation eligibility | Only on loaned titles (D2 Art. 6a) | Only when no copy available and at least one not withdrawn; no duplicate (S1-Q14) | Agrees — DA-08 confirmed |
+| F9 Queue order | By request date (D2 Art. 6a) | By reservation time; ineligible members skipped but keep their place (S1-Q16, Q17) | Agrees, and fills ambiguity 4 |
+| F10 Hold window | 3 days after notification (D2 Art. 6c) | **2 calendar days (48 h)** from the moment the copy is set aside; valid at the deadline (S1-Q18) | **Differs** — client's value adopted; resolves ambiguities 1 and 2 |
+| F11 Reservation limit | Up to the borrowing limit (D2 Art. 6d) | Fixed maximum of 5 open reservations per member (S1-Q15) | **Differs** — client's value adopted; resolves ambiguity 3 |
+| F12 Notification | E-mail (D2 Art. 6b) | No e-mail in this release; "Ready for pickup" on My Library (S1-Q20) | Agrees with DA-12 |
+| F14 Overdue | Borrowing ban and daily fines (D2 Art. 5E, 8b) | Overdue members blocked (confirmed); category fines proposed by the team, client accepted (S1-Q11) | Blocking confirmed (DA-13); **fines open OQ-03 / OQ-04** (instructor scope approval) |
+| F15 Lost or damaged | Member replaces item (D2 Art. 8e–f) | Withdraw with mandatory reason (lost, damaged, outdated, other); only available copies (S1-Q23, Q24) | Agrees — DA-14 confirmed |
+| F16 Leaving the university | Clearance needed (D2 Art. 4) | Inactive members cannot borrow or reserve but can return (S1-Q12) | Agrees — DA-15 confirmed |
 
 ## 7. Questions for client session 1 (LIB-19)
 
