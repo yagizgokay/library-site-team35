@@ -92,7 +92,7 @@ Client session 1 was held on 2026-12-01 ([record](client-sessions/session-1-2026
 | F10 Hold window | 3 days after notification (D2 Art. 6c) | **2 calendar days (48 h)** from the moment the copy is set aside; valid at the deadline (S1-Q18) | **Differs** — client's value adopted; resolves ambiguities 1 and 2 |
 | F11 Reservation limit | Up to the borrowing limit (D2 Art. 6d) | Fixed maximum of 5 open reservations per member (S1-Q15) | **Differs** — client's value adopted; resolves ambiguity 3 |
 | F12 Notification | E-mail (D2 Art. 6b) | No e-mail in this release; "Ready for pickup" on My Library (S1-Q20) | Agrees with DA-12 |
-| F14 Overdue | Borrowing ban and daily fines (D2 Art. 5E, 8b) | Overdue members blocked (confirmed); category fines proposed by the team, client accepted (S1-Q11) | Blocking confirmed (DA-13); **fines open OQ-03 / OQ-04** (instructor scope approval) |
+| F14 Overdue | Borrowing ban and daily fines (D2 Art. 5E, 8b) | Overdue members blocked (confirmed); category fines proposed by the team, client accepted (S1-Q11) | Blocking confirmed (DA-13). Fines in scope **as a simulation** (team decision 2026-12-01): calculated on return and shown to member and librarian; payment made physically at the desk; librarian clears the fine. Tariff open (OQ-03), blocking threshold open (OQ-05) |
 | F15 Lost or damaged | Member replaces item (D2 Art. 8e–f) | Withdraw with mandatory reason (lost, damaged, outdated, other); only available copies (S1-Q23, Q24) | Agrees — DA-14 confirmed |
 | F16 Leaving the university | Clearance needed (D2 Art. 4) | Inactive members cannot borrow or reserve but can return (S1-Q12) | Agrees — DA-15 confirmed |
 
