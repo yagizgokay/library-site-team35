@@ -1,0 +1,48 @@
+[ERROR] Tests run: 2, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.143 s <<< FAILURE! -- in com.team35.library.domain.CopyTest
+[ERROR] com.team35.library.domain.CopyTest.newCopyKeepsItsItemAndBarcode -- Time elapsed: 0.114 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting actual:
+  null
+and:
+  com.team35.library.domain.Item@d8305c2
+to refer to the same object
+	at com.team35.library.domain.CopyTest.newCopyKeepsItsItemAndBarcode(CopyTest.java:22)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.domain.CopyTest.newCopyStartsAvailable -- Time elapsed: 0.009 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: AVAILABLE
+ but was: null
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at com.team35.library.domain.CopyTest.newCopyStartsAvailable(CopyTest.java:15)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] Failures: 
+[ERROR]   CopyTest.newCopyKeepsItsItemAndBarcode:22 
+Expecting actual:
+  null
+and:
+  com.team35.library.domain.Item@d8305c2
+to refer to the same object
+[ERROR]   CopyTest.newCopyStartsAvailable:15 
+expected: AVAILABLE
+ but was: null
+[ERROR] Tests run: 2, Failures: 2, Errors: 0, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project library-site: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /Users/yagizgokay/Desktop/SWEng Project Team35/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
