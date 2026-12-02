@@ -7,10 +7,12 @@ import com.team35.library.domain.Loan;
 import com.team35.library.domain.LoanPeriodPolicy;
 import com.team35.library.domain.LoanStatus;
 import com.team35.library.domain.Member;
+import com.team35.library.domain.MemberNotEligibleException;
 import com.team35.library.repo.CopyRepository;
 import com.team35.library.repo.LoanRepository;
 import com.team35.library.repo.MemberRepository;
 import java.time.Clock;
+import java.time.Instant;
 import java.time.LocalDate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -43,7 +45,11 @@ public class LoanService {
             throw new CopyNotAvailableException(CopyState.LOANED,
                     "This copy is on loan, due back on " + dueDateOfCurrentLoan(copy));
         }
-        return loans.save(copy.lendTo(member, clock.instant(), policy));
+        Instant now = clock.instant();
+        if (loans.existsByMemberAndStatusAndDueAtBefore(member, LoanStatus.ACTIVE, now)) {
+            throw new MemberNotEligibleException(member.getUsername(), "has an overdue loan");
+        }
+        return loans.save(copy.lendTo(member, now, policy));
     }
 
     private LocalDate dueDateOfCurrentLoan(Copy copy) {
