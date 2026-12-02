@@ -64,7 +64,7 @@ Status of every candidate: **Proposed** — to be confirmed, changed or rejected
 | DA-10 | A held copy not collected within the hold window shall pass to the next waiting member. | F10 | Window length and calendar vs working days — **Q3** |
 | DA-11 | A member's number of open reservations shall not exceed their borrowing limit. | F11 | Alternative to a fixed number |
 | DA-12 | A member shall see in the system when their reservation is ready. | F12 | In-app status instead of e-mail (e-mail deferred) |
-| DA-13 | A member with an overdue loan or unpaid fines above the threshold shall not be able to borrow or reserve. | F14 | Confirmed in S1-Q11. Fines are in scope as a simulation (team decision 2026-12-01, see §6); threshold OQ-05; whether fine days are calendar or opening days — **Q9** |
+| DA-13 | A member with an overdue loan or unpaid fines above the threshold shall not be able to borrow or reserve. | F14 | Confirmed in S1-Q11. Fines are in scope as a simulation (decided in client session 1, S1-Q11); threshold OQ-05; whether fine days are calendar or opening days — **Q9** |
 | DA-14 | A librarian shall be able to withdraw a lost or damaged copy, recording the reason. | F15 | Replacement purchase out of scope |
 | DA-15 | A member whose membership has ended shall not be able to borrow or reserve. | F16 | Maps to an "active" flag on the member |
 
@@ -95,7 +95,7 @@ Client session 1 was held on 2026-12-01 ([record](client-sessions/session-1-2026
 | F11 Reservation limit | Up to the borrowing limit (D2 Art. 6d) | Fixed maximum of 5 open reservations per member (S1-Q15) | **Differs** — client's value adopted; resolves ambiguity 3 |
 | F12 Notification | E-mail (D2 Art. 6b) | No e-mail in this release; "Ready for pickup" on My Library (S1-Q20) | Agrees with DA-12 |
 | F13 Renewals | Two renewals unless reserved (D2 Art. 7); up to three (D3) | Deferred: "Can wait: … renewals" (session wrap-up) | Deferred — not in this release |
-| F14 Overdue | Borrowing ban and daily fines (D2 Art. 5E, 8b) | Overdue members or members with unpaid fines above the threshold may not borrow or reserve; category fines proposed by the team, client accepted (S1-Q11) | Blocking confirmed (DA-13). Fines in scope **as a simulation** (team decision 2026-12-01): calculated on return and shown to member and librarian; payment made physically at the desk; librarian clears the fine. Tariff open (OQ-03), blocking threshold open (OQ-05), calendar vs opening days open (Q9) |
+| F14 Overdue | Borrowing ban and daily fines (D2 Art. 5E, 8b) | Overdue members or members with unpaid fines above the threshold may not borrow or reserve; category fines proposed by the team, client accepted (S1-Q11) | Blocking confirmed (DA-13). Fines in scope **as a simulation** (decided in client session 1, S1-Q11): calculated on return and shown to member and librarian; payment made physically at the desk; librarian clears the fine. Tariff open (OQ-03), blocking threshold open (OQ-05), calendar vs opening days open (Q9) |
 | F15 Lost or damaged | Member replaces item (D2 Art. 8e–f) | Withdraw with mandatory reason (lost, damaged, outdated, other); only available copies (S1-Q23, Q24) | Agrees — DA-14 confirmed |
 | F16 Leaving the university | Clearance needed (D2 Art. 4) | Inactive members cannot borrow or reserve but can return (S1-Q12) | Agrees — DA-15 confirmed |
 | F17 Recall | Library may recall before the due date (D2 Art. 5C, 7d) | Not discussed in session 1 | Not in scope for this release; no candidate |
