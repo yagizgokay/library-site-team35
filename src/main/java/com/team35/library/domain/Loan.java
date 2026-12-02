@@ -5,27 +5,37 @@ import java.time.Instant;
 /** A loan of one copy to one member. */
 public class Loan {
 
+    private final Copy copy;
+    private final Member member;
+    private final Instant loanedAt;
+    private final Instant dueAt;
+    private final LoanStatus status;
+
     Loan(Copy copy, Member member, Instant loanedAt, Instant dueAt) {
-        // stub: behaviour added test-first (LIB-29)
+        this.copy = copy;
+        this.member = member;
+        this.loanedAt = loanedAt;
+        this.dueAt = dueAt;
+        this.status = LoanStatus.ACTIVE;
     }
 
     public Copy getCopy() {
-        return null;
+        return copy;
     }
 
     public Member getMember() {
-        return null;
+        return member;
     }
 
     public Instant getLoanedAt() {
-        return null;
+        return loanedAt;
     }
 
     public Instant getDueAt() {
-        return null;
+        return dueAt;
     }
 
     public LoanStatus getStatus() {
-        return null;
+        return status;
     }
 }
