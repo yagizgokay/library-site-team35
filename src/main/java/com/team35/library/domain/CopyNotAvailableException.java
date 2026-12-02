@@ -10,6 +10,12 @@ public class CopyNotAvailableException extends RuntimeException {
         this.state = state;
     }
 
+    /** Same refusal with a message for the librarian, for example the due date of the current loan. */
+    public CopyNotAvailableException(CopyState state, String message) {
+        super(message);
+        this.state = state;
+    }
+
     public CopyState getState() {
         return state;
     }

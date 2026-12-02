@@ -1,13 +1,17 @@
 package com.team35.library.service;
 
 import com.team35.library.domain.Copy;
+import com.team35.library.domain.CopyNotAvailableException;
+import com.team35.library.domain.CopyState;
 import com.team35.library.domain.Loan;
 import com.team35.library.domain.LoanPeriodPolicy;
+import com.team35.library.domain.LoanStatus;
 import com.team35.library.domain.Member;
 import com.team35.library.repo.CopyRepository;
 import com.team35.library.repo.LoanRepository;
 import com.team35.library.repo.MemberRepository;
 import java.time.Clock;
+import java.time.LocalDate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -35,6 +39,16 @@ public class LoanService {
     public Loan lend(String barcode, String username) {
         Copy copy = copies.findWithItemByBarcode(barcode).orElseThrow();
         Member member = members.findByUsername(username).orElseThrow();
+        if (copy.getState() == CopyState.LOANED) {
+            throw new CopyNotAvailableException(CopyState.LOANED,
+                    "This copy is on loan, due back on " + dueDateOfCurrentLoan(copy));
+        }
         return loans.save(copy.lendTo(member, clock.instant(), policy));
+    }
+
+    private LocalDate dueDateOfCurrentLoan(Copy copy) {
+        return loans.findByCopyAndStatus(copy, LoanStatus.ACTIVE)
+                .map(loan -> LocalDate.ofInstant(loan.getDueAt(), clock.getZone()))
+                .orElseThrow();
     }
 }
