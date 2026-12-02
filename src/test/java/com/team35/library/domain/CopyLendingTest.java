@@ -55,4 +55,16 @@ class CopyLendingTest {
         assertThat(refused.getState()).isEqualTo(CopyState.LOANED);
         assertThat(copy.getState()).isEqualTo(CopyState.LOANED);
     }
+
+    @Test
+    void inactiveMemberCannotBorrowAndTheCopyStaysAvailable() {
+        member.deactivate();
+
+        MemberNotEligibleException refused = catchThrowableOfType(
+                () -> copy.lendTo(member, LOANED_AT, policy),
+                MemberNotEligibleException.class);
+
+        assertThat(refused).as("lending to an inactive member must be refused").isNotNull();
+        assertThat(copy.getState()).isEqualTo(CopyState.AVAILABLE);
+    }
 }
