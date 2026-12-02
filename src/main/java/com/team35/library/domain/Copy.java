@@ -64,6 +64,9 @@ public class Copy {
         if (state != CopyState.AVAILABLE) {
             throw new CopyNotAvailableException(barcode, state);
         }
+        if (!member.isActive()) {
+            throw new MemberNotEligibleException(member.getUsername(), "the account is inactive");
+        }
         this.state = CopyState.LOANED;
         return new Loan(this, member, loanedAt, policy.dueAt(member.getCategory(), loanedAt));
     }
