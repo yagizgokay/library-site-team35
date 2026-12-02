@@ -10,7 +10,13 @@ public class LoanPeriodPolicy {
     private final Map<MemberCategory, Integer> loanDaysByCategory;
 
     public LoanPeriodPolicy(Map<MemberCategory, Integer> loanDaysByCategory) {
-        this.loanDaysByCategory = Map.copyOf(loanDaysByCategory);
+        Map<MemberCategory, Integer> configured = loanDaysByCategory == null ? Map.of() : loanDaysByCategory;
+        for (MemberCategory category : MemberCategory.values()) {
+            if (!configured.containsKey(category)) {
+                throw new IllegalArgumentException("No loan period configured for " + category);
+            }
+        }
+        this.loanDaysByCategory = Map.copyOf(configured);
     }
 
     /** The configured loan period in days for this category. */
