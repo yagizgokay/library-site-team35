@@ -6,7 +6,7 @@
 | Technique | Document analysis (elicitation technique 2, complementary to the client interview LIB-19) |
 | Date | 2026-11-30 |
 | Analyst | İbrahim Yağız Gökay |
-| Status | Updated after client session 1 (2026-12-01): see §6 |
+| Status | Updated after client session 1 (2026-12-01, see §6) and after review (2026-12-02) |
 
 ## 1. Purpose
 
@@ -20,7 +20,7 @@ Before the first client session, collect circulation rules from real university 
 | D2 | [Ödünç Hizmetleri Yönergesi](https://kutuphane.marmara.edu.tr/dosya/kutuphane/belgeler/odunc_yonergesi.pdf) (Loan Services Directive) | Marmara University Libraries | Art. 11 refers to Senate decision 27 Feb 2007, no. 252-3 | 2026-11-30 |
 | D3 | [Circulation Policy](https://libraries.olemiss.edu/about/policies/circulation/) | University of Mississippi Libraries | No date shown on page | 2026-11-30 |
 
-D2 was read in full (13 articles). D3 is a short web page; it states loan periods, item limits and renewals but nothing about holds, overdue rules or lost items.
+D2 was read in full (13 articles). D3 is a short web page; it states loan periods, item limits and renewals but nothing about holds, overdue rules or lost items. The D3 figures in F4, F5, F6 and F13 were re-checked against the page text on 2026-12-02.
 
 ## 3. Findings
 
@@ -41,7 +41,7 @@ Article numbers refer to D2 unless another source is named. English wording is o
 | F11 | Reservation limit | Art. 6d: a member may reserve as many items as they may borrow | Not decided | DA-11 |
 | F12 | Notification | Art. 6b: the member is told by e-mail when the reserved item is returned or the reservation is cancelled | E-mail deferred | DA-12 |
 | F13 | Renewals | Art. 7a: two renewals if nobody has reserved the item; Art. 7b/7c: no renewal when the member has an overdue item or the item is reserved. D3: up to three renewals | Renewals deferred | (deferred) |
-| F14 | Overdue consequences | Art. 5E: members with overdue items or an active penalty may not borrow. Art. 8b: up to 10 days late → one day of borrowing ban per late day; beyond 10 days → 25 kuruş per item per day | Fines out of scope | DA-13 |
+| F14 | Overdue consequences | Art. 5E: members with overdue items or an active penalty may not borrow. Art. 8b: up to 10 days late → one day of borrowing ban per late day; beyond 10 days → 25 kuruş per item per day. Art. 5E: fines apply only to days the library is open — not on Sundays, national or religious holidays, or official holidays | Fines out of scope | DA-13 |
 | F15 | Lost or damaged items | Art. 8e/8f: the member replaces a lost item; damaged items are treated as lost; reporting period max 7 days | Withdraw a copy with a reason | DA-14 |
 | F16 | Leaving the university | Art. 4: staff leaving and graduating students must get a "no outstanding obligations" clearance from the library | Not considered | DA-15 |
 | F17 | Recall | Art. 5C/7d: the library may recall an item before its due date; it must be returned within 3 working days | Not considered | (deferred) |
@@ -64,7 +64,7 @@ Status of every candidate: **Proposed** — to be confirmed, changed or rejected
 | DA-10 | A held copy not collected within the hold window shall pass to the next waiting member. | F10 | Window length and calendar vs working days — **Q3** |
 | DA-11 | A member's number of open reservations shall not exceed their borrowing limit. | F11 | Alternative to a fixed number |
 | DA-12 | A member shall see in the system when their reservation is ready. | F12 | In-app status instead of e-mail (e-mail deferred) |
-| DA-13 | A member with an overdue loan shall not be able to borrow. | F14 | Fines stay out of scope; blocking is a separate decision — **Q6** |
+| DA-13 | A member with an overdue loan or unpaid fines above the threshold shall not be able to borrow or reserve. | F14 | Confirmed in S1-Q11. Fines are in scope as a simulation (team decision 2026-12-01, see §6); threshold OQ-05; whether fine days are calendar or opening days — **Q9** |
 | DA-14 | A librarian shall be able to withdraw a lost or damaged copy, recording the reason. | F15 | Replacement purchase out of scope |
 | DA-15 | A member whose membership has ended shall not be able to borrow or reserve. | F16 | Maps to an "active" flag on the member |
 
@@ -74,6 +74,7 @@ Status of every candidate: **Proposed** — to be confirmed, changed or rejected
 2. **When does the hold window start?** Art. 6c counts from "the date notified to the member", which depends on e-mail. Without e-mail (deferred), the start must be the moment the copy is set aside.
 3. **Does a reservation count toward the borrowing limit?** Art. 6d limits the number of reservations to the borrowing limit but does not say whether loans and reservations are counted together.
 4. **Skipping members at their limit.** Neither document says what happens when the first waiting member cannot borrow (limit reached or overdue). This must be decided by the client.
+5. **Fine days — calendar or opening days?** D2 Art. 5E counts fines only for days the library is open. The client's rule in S1-Q11 ("days overdue minus grace") does not say which days are counted. Raised as **Q9** for the next client session.
 
 ## 6. Comparison with the client interview
 
@@ -81,6 +82,7 @@ Client session 1 was held on 2026-12-01 ([record](client-sessions/session-1-2026
 
 | Finding | Regulations say | Client said (session 1) | Result |
 |---|---|---|---|
+| F1 Copies vs titles | Item records and individual copies with states (D1) | Title by ISBN, each copy by unique barcode with its own state (S1-Q06) | Agrees — DA-01 confirmed |
 | F2 Who may borrow | Staff and students; outsiders read only (D2 Art. 3) | Same; four categories incl. administrative staff (S1-Q02) | Agrees — DA-02 confirmed |
 | F3 Identity at the desk | Identity shown for every loan (D2 Art. 5A) | Only librarians lend; preview shows the member before confirming (S1-Q04, Q13) | Agrees — DA-03 confirmed |
 | F4 Non-loanable material | Reference, periodicals, rare books not lent (D2 Art. 5B; D3) | Same in practice, but inclusion in this release is for the Board (S1-Q07) | **Open OQ-01** — assume all catalogued copies loanable |
@@ -92,17 +94,25 @@ Client session 1 was held on 2026-12-01 ([record](client-sessions/session-1-2026
 | F10 Hold window | 3 days after notification (D2 Art. 6c) | **2 calendar days (48 h)** from the moment the copy is set aside; valid at the deadline (S1-Q18) | **Differs** — client's value adopted; resolves ambiguities 1 and 2 |
 | F11 Reservation limit | Up to the borrowing limit (D2 Art. 6d) | Fixed maximum of 5 open reservations per member (S1-Q15) | **Differs** — client's value adopted; resolves ambiguity 3 |
 | F12 Notification | E-mail (D2 Art. 6b) | No e-mail in this release; "Ready for pickup" on My Library (S1-Q20) | Agrees with DA-12 |
-| F14 Overdue | Borrowing ban and daily fines (D2 Art. 5E, 8b) | Overdue members blocked (confirmed); category fines proposed by the team, client accepted (S1-Q11) | Blocking confirmed (DA-13). Fines in scope **as a simulation** (team decision 2026-12-01): calculated on return and shown to member and librarian; payment made physically at the desk; librarian clears the fine. Tariff open (OQ-03), blocking threshold open (OQ-05) |
+| F13 Renewals | Two renewals unless reserved (D2 Art. 7); up to three (D3) | Deferred: "Can wait: … renewals" (session wrap-up) | Deferred — not in this release |
+| F14 Overdue | Borrowing ban and daily fines (D2 Art. 5E, 8b) | Overdue members or members with unpaid fines above the threshold may not borrow or reserve; category fines proposed by the team, client accepted (S1-Q11) | Blocking confirmed (DA-13). Fines in scope **as a simulation** (team decision 2026-12-01): calculated on return and shown to member and librarian; payment made physically at the desk; librarian clears the fine. Tariff open (OQ-03), blocking threshold open (OQ-05), calendar vs opening days open (Q9) |
 | F15 Lost or damaged | Member replaces item (D2 Art. 8e–f) | Withdraw with mandatory reason (lost, damaged, outdated, other); only available copies (S1-Q23, Q24) | Agrees — DA-14 confirmed |
 | F16 Leaving the university | Clearance needed (D2 Art. 4) | Inactive members cannot borrow or reserve but can return (S1-Q12) | Agrees — DA-15 confirmed |
+| F17 Recall | Library may recall before the due date (D2 Art. 5C, 7d) | Not discussed in session 1 | Not in scope for this release; no candidate |
 
 ## 7. Questions for client session 1 (LIB-19)
 
-- **Q1** Do all members have the same borrowing limit, or does it depend on category (student, graduate, academic staff)? What are the numbers?
-- **Q2** Is the loan period the same for everyone? How many days?
-- **Q3** How long is a returned copy held for the waiting member? Calendar or working days, and is the copy still held on the last day?
-- **Q4** Are there titles or copies that may never be borrowed (reference, reserve)? Should the system know about them?
-- **Q5** If the first waiting member is at their limit when a copy comes back, should the copy go to the next member? Does the skipped member keep their place?
-- **Q6** Should members with an overdue loan be blocked from borrowing? (Fines themselves are out of scope.)
-- **Q7** Can a member hold several reservations? Is there a maximum?
-- **Q8** Who may cancel a reservation — the member, the librarian, or both?
+Answer references point to the [session 1 record](client-sessions/session-1-2026-12-01.md).
+
+- **Q1** Do all members have the same borrowing limit, or does it depend on category (student, graduate, academic staff)? What are the numbers? — answered in S1-Q09.
+- **Q2** Is the loan period the same for everyone? How many days? — answered in S1-Q10.
+- **Q3** How long is a returned copy held for the waiting member? Calendar or working days, and is the copy still held on the last day? — answered in S1-Q18.
+- **Q4** Are there titles or copies that may never be borrowed (reference, reserve)? Should the system know about them? — answered in S1-Q07.
+- **Q5** If the first waiting member is at their limit when a copy comes back, should the copy go to the next member? Does the skipped member keep their place? — answered in S1-Q17.
+- **Q6** Should members with an overdue loan be blocked from borrowing? — answered in S1-Q11.
+- **Q7** Can a member hold several reservations? Is there a maximum? — answered in S1-Q15.
+- **Q8** Who may cancel a reservation — the member, the librarian, or both? — answered in S1-Q21.
+
+## 8. Question for the next client session
+
+- **Q9** Are fine days counted as calendar days or only as days the library is open (D2 Art. 5E excludes Sundays and public holidays)? Relates to OQ-03 and OQ-05.
