@@ -4,8 +4,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.time.Instant;
+import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Map;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 /** LIB-29: loan period by member category (S1-Q10). */
@@ -16,7 +18,7 @@ class LoanPeriodPolicyTest {
             MemberCategory.UNDERGRADUATE, 14,
             MemberCategory.GRADUATE, 14,
             MemberCategory.ACADEMIC, 30,
-            MemberCategory.ADMINISTRATIVE, 14), ZoneId.of("Europe/Istanbul"));
+            MemberCategory.ADMINISTRATIVE, 14), ZoneId.of("Europe/Istanbul"), Set.of());
 
     // Monday 2026-12-07, 10:30 in Istanbul. Both due dates below fall on open weekdays.
     private static final Instant LOANED_AT = Instant.parse("2026-12-07T07:30:00Z");
@@ -40,7 +42,7 @@ class LoanPeriodPolicyTest {
                 MemberCategory.GRADUATE, 14,
                 MemberCategory.ADMINISTRATIVE, 14);
 
-        assertThatThrownBy(() -> new LoanPeriodPolicy(missingAcademic, ZoneId.of("Europe/Istanbul")))
+        assertThatThrownBy(() -> new LoanPeriodPolicy(missingAcademic, ZoneId.of("Europe/Istanbul"), Set.of()))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("ACADEMIC");
     }
@@ -52,5 +54,27 @@ class LoanPeriodPolicyTest {
 
         assertThat(policy.dueAt(MemberCategory.UNDERGRADUATE, loanedOnSunday))
                 .isEqualTo(Instant.parse("2026-12-21T07:30:00Z"));
+    }
+
+    // Made-up test holiday: Monday 2026-12-21 (not a real official holiday).
+    private final LoanPeriodPolicy policyWithHoliday = new LoanPeriodPolicy(Map.of(
+            MemberCategory.UNDERGRADUATE, 14,
+            MemberCategory.GRADUATE, 14,
+            MemberCategory.ACADEMIC, 30,
+            MemberCategory.ADMINISTRATIVE, 14), ZoneId.of("Europe/Istanbul"), Set.of(LocalDate.parse("2026-12-21")));
+
+    @Test
+    void dueDateOnAHolidayMovesToTheNextOpeningDay() {
+        assertThat(policyWithHoliday.dueAt(MemberCategory.UNDERGRADUATE, LOANED_AT))
+                .isEqualTo(Instant.parse("2026-12-22T07:30:00Z"));
+    }
+
+    @Test
+    void dueDateOnASundayBeforeAHolidayMovesPastBoth() {
+        // Due Sunday 2026-12-20; Monday 2026-12-21 is the holiday, so the next opening day is Tuesday.
+        Instant loanedOnSunday = Instant.parse("2026-12-06T07:30:00Z");
+
+        assertThat(policyWithHoliday.dueAt(MemberCategory.UNDERGRADUATE, loanedOnSunday))
+                .isEqualTo(Instant.parse("2026-12-22T07:30:00Z"));
     }
 }

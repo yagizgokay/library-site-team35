@@ -2,18 +2,24 @@ package com.team35.library.domain;
 
 import java.time.DayOfWeek;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.Map;
+import java.util.Set;
 
 /** Works out when a loan is due, from the loan period configured for each member category. */
 public class LoanPeriodPolicy {
 
     private final Map<MemberCategory, Integer> loanDaysByCategory;
     private final ZoneId zone;
+    private final Set<LocalDate> holidays;
 
-    /** @param zone the library's time zone, used to decide on which local day a loan falls due */
-    public LoanPeriodPolicy(Map<MemberCategory, Integer> loanDaysByCategory, ZoneId zone) {
+    /**
+     * @param zone     the library's time zone, used to decide on which local day a loan falls due
+     * @param holidays official holidays on which the library is closed
+     */
+    public LoanPeriodPolicy(Map<MemberCategory, Integer> loanDaysByCategory, ZoneId zone, Set<LocalDate> holidays) {
         Map<MemberCategory, Integer> configured = loanDaysByCategory == null ? Map.of() : loanDaysByCategory;
         for (MemberCategory category : MemberCategory.values()) {
             if (!configured.containsKey(category)) {
@@ -22,6 +28,7 @@ public class LoanPeriodPolicy {
         }
         this.loanDaysByCategory = Map.copyOf(configured);
         this.zone = zone;
+        this.holidays = holidays == null ? Set.of() : Set.copyOf(holidays);
     }
 
     /** The configured loan period in days for this category. */

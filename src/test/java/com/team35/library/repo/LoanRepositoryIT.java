@@ -14,6 +14,7 @@ import com.team35.library.domain.Role;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.util.Map;
+import java.util.Set;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,7 +33,7 @@ class LoanRepositoryIT {
             MemberCategory.UNDERGRADUATE, 14,
             MemberCategory.GRADUATE, 14,
             MemberCategory.ACADEMIC, 30,
-            MemberCategory.ADMINISTRATIVE, 14), ZoneId.of("Europe/Istanbul"));
+            MemberCategory.ADMINISTRATIVE, 14), ZoneId.of("Europe/Istanbul"), Set.of());
 
     @Autowired
     private ItemRepository items;
