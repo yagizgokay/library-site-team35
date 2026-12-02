@@ -27,10 +27,10 @@ Recommend; the member decides. Never assign or move an item before they confirm.
 
 1. **Identify the member**: match `git config user.name` / their Jira account. If unclear, ask.
 2. **Finish before starting**:
-   - Member already has an item In Progress → suggest continuing it (WIP: one item per member).
+   - Member already has an item In Progress → suggest continuing it (avoid more than two items per member).
    - Their own PR has review comments or a red CI → suggest fixing that first.
 3. **Review first**: items in **Review** whose author is not this member (oldest first). If Review is at its limit (2), recommend reviewing instead of starting new work.
-4. **Check WIP limits**: Ready 4, In Progress 3, Review 2. If a limit is reached, say so and suggest what unblocks the flow.
+4. **Check WIP limits**: Ready 4, In Progress 4, Review 2. If a limit is reached, say so and suggest what unblocks the flow.
 5. **Candidate pool**: **Ready** items in board order (top first). If Ready is empty, use **Backlog** items labelled with the current or an earlier week (`w<N>`), highest priority first, and suggest moving one to Ready.
 6. **Exclude** items that are flagged, assigned to someone else, or "is blocked by" an item that is not Done.
 7. **Rank** the rest by:
