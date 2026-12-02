@@ -1,8 +1,10 @@
 package com.team35.library.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.team35.library.domain.Copy;
+import com.team35.library.domain.CopyNotAvailableException;
 import com.team35.library.domain.CopyState;
 import com.team35.library.domain.Item;
 import com.team35.library.domain.Loan;
@@ -83,6 +85,20 @@ class LoanServiceIT {
         assertThat(stored.getMember().getUsername()).isEqualTo("ug.student1");
         assertThat(stored.getLoanedAt()).isEqualTo(NOW);
         assertThat(stored.getDueAt()).isEqualTo(Instant.parse("2026-12-21T07:30:00Z"));
+        assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
+                .isEqualTo(CopyState.LOANED);
+    }
+
+    @Test
+    void lendingALoanedCopyIsRefusedWithItsDueDateAndChangesNothing() {
+        members.save(new Member("ug.student2", "Second Student", MemberCategory.UNDERGRADUATE, Role.MEMBER));
+        service.lend("BC-0001", "ug.student1");
+
+        assertThatThrownBy(() -> service.lend("BC-0001", "ug.student2"))
+                .isInstanceOf(CopyNotAvailableException.class)
+                .hasMessage("This copy is on loan, due back on 2026-12-21");
+
+        assertThat(loans.count()).isEqualTo(1);
         assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
                 .isEqualTo(CopyState.LOANED);
     }
