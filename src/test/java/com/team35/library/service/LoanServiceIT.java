@@ -30,6 +30,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
+import org.springframework.jdbc.core.JdbcTemplate;
 
 /** LIB-29: lending through the service, with the real schema and a fixed clock. */
 @SpringBootTest
@@ -64,6 +65,9 @@ class LoanServiceIT {
 
     @Autowired
     private LoanPeriodPolicy policy;
+
+    @Autowired
+    private JdbcTemplate jdbc;
 
     @BeforeEach
     void seed() {
@@ -124,5 +128,20 @@ class LoanServiceIT {
         assertThat(loans.count()).isEqualTo(1);
         assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
                 .isEqualTo(CopyState.AVAILABLE);
+    }
+
+    @Test
+    void lendingAWithdrawnCopyIsRefusedAndChangesNothing() {
+        // There is no withdraw operation yet (LIB-40), so the copy is marked withdrawn directly in the database.
+        jdbc.update("UPDATE copies SET state = 'WITHDRAWN' WHERE barcode = 'BC-0001'");
+
+        assertThatThrownBy(() -> service.lend("BC-0001", "ug.student1"))
+                .isInstanceOf(CopyNotAvailableException.class)
+                .extracting(refused -> ((CopyNotAvailableException) refused).getState())
+                .isEqualTo(CopyState.WITHDRAWN);
+
+        assertThat(loans.count()).isZero();
+        assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
+                .isEqualTo(CopyState.WITHDRAWN);
     }
 }
