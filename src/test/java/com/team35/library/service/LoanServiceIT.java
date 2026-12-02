@@ -1,0 +1,89 @@
+package com.team35.library.service;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import com.team35.library.domain.Copy;
+import com.team35.library.domain.CopyState;
+import com.team35.library.domain.Item;
+import com.team35.library.domain.Loan;
+import com.team35.library.domain.LoanStatus;
+import com.team35.library.domain.Member;
+import com.team35.library.domain.MemberCategory;
+import com.team35.library.domain.Role;
+import com.team35.library.repo.CopyRepository;
+import com.team35.library.repo.ItemRepository;
+import com.team35.library.repo.LoanRepository;
+import com.team35.library.repo.MemberRepository;
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneId;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.context.TestConfiguration;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Primary;
+
+/** LIB-29: lending through the service, with the real schema and a fixed clock. */
+@SpringBootTest
+class LoanServiceIT {
+
+    // Monday 2026-12-07, 10:30 in Istanbul; an undergraduate loan is due Monday 2026-12-21.
+    private static final Instant NOW = Instant.parse("2026-12-07T07:30:00Z");
+
+    @TestConfiguration
+    static class FixedClock {
+        @Bean
+        @Primary
+        Clock fixedClock() {
+            return Clock.fixed(NOW, ZoneId.of("Europe/Istanbul"));
+        }
+    }
+
+    @Autowired
+    private LoanService service;
+
+    @Autowired
+    private ItemRepository items;
+
+    @Autowired
+    private CopyRepository copies;
+
+    @Autowired
+    private MemberRepository members;
+
+    @Autowired
+    private LoanRepository loans;
+
+    @BeforeEach
+    void seed() {
+        Item item = items.save(new Item("9780000000001", "Synthetic Title", "Test Author"));
+        copies.save(new Copy(item, "BC-0001"));
+        members.save(new Member("ug.student1", "Synthetic Student", MemberCategory.UNDERGRADUATE, Role.MEMBER));
+    }
+
+    @AfterEach
+    void cleanUp() {
+        loans.deleteAll();
+        copies.deleteAll();
+        items.deleteAll();
+        members.deleteAll();
+    }
+
+    @Test
+    void lendingStoresAnActiveLoanDatedByTheClockAndMarksTheCopyLoaned() {
+        Loan loan = service.lend("BC-0001", "ug.student1");
+
+        assertThat(loan).as("the service returns the new loan").isNotNull();
+        Loan stored = loans.findWithCopyAndMemberById(loan.getId()).orElseThrow();
+        assertThat(stored.getStatus()).isEqualTo(LoanStatus.ACTIVE);
+        assertThat(stored.getCopy().getBarcode()).isEqualTo("BC-0001");
+        assertThat(stored.getMember().getUsername()).isEqualTo("ug.student1");
+        assertThat(stored.getLoanedAt()).isEqualTo(NOW);
+        assertThat(stored.getDueAt()).isEqualTo(Instant.parse("2026-12-21T07:30:00Z"));
+        assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
+                .isEqualTo(CopyState.LOANED);
+    }
+}
