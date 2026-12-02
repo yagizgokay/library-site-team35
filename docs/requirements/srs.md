@@ -31,7 +31,7 @@ See [../stakeholders.md](../stakeholders.md).
 | Overdue | An active loan whose due date has passed (S1-Q11). The exact moment within the due day is open (OQ-07). |
 | Reservation | A member's request for an item when no copy is available. It waits in the item's queue, ordered by reservation time, until a copy is set aside for it (S1-Q14, S1-Q16). |
 | Hold | A returned copy set aside for the reservation at the head of the eligible queue. The member has the hold window to collect it (S1-Q18). |
-| Hold window | 3 days normally, 2 calendar days (48 h) in exam periods, counted from the moment the copy is set aside; the hold is still valid exactly at the deadline (S1-Q18). |
+| Hold window | 3 days normally, 2 calendar days (48 h) in exam periods, counted from the moment the copy is set aside (S1-Q18). In exam periods the hold is still valid exactly at the deadline; that the normal 3 days are calendar days under the same deadline rule is a working assumption (OQ-06). |
 | Hold shelf | The shelf behind the desk where a librarian places held copies (S1-Q16). |
 | Member category | UNDERGRADUATE, GRADUATE (master's and PhD), ACADEMIC (academic staff) or ADMINISTRATIVE (administrative staff). A person with two statuses counts in the higher category (S1-Q02). |
 | Opening day | A day the circulation desk is open: Monday–Saturday except official holidays (S1-Q35). |
@@ -45,9 +45,9 @@ See [../stakeholders.md](../stakeholders.md).
 | UR-02 | A librarian shall be able to record the return of a loaned copy; the system then passes the copy to the next eligible reservation or back to the shelf. | User / Functional | S1-Q16, S1-Q17, S1-Q22 | Must | Agreed | 0.2 |
 | UR-03 | A member shall be able to search the catalogue and see, for each item, the number of available copies out of the total and, when none is available, the earliest due date. | User / Functional | S1-Q08; DA-01 | Must | Agreed | 0.2 |
 | UR-04 | A member shall be able to reserve an item when no copy is available, see their own position in the queue and cancel their reservation. | User / Functional | S1-Q05, S1-Q14, S1-Q21; DA-08 | Must | Agreed | 0.2 |
-| UR-05 | A member shall be able to see their own loans with due dates, their reservations (with the pickup deadline when ready) and their fine balance. | User / Functional | S1-Q04, S1-Q18, S1-Q20; DA-12 | Must | Agreed | 0.2 |
+| UR-05 | A member shall be able to see their own loans with due dates and their reservations (with the pickup deadline when ready). | User / Functional | S1-Q04, S1-Q18, S1-Q20; DA-12 | Must | Agreed | 0.2 |
 | UR-06 | A librarian shall be able to withdraw an available copy, giving a reason. | User / Functional | S1-Q23, S1-Q24; DA-14 | Should | Agreed | 0.2 |
-| UR-07 | The system shall calculate a fine when an overdue copy is returned and show it to the member and the librarian; a librarian shall be able to clear the fine after payment at the desk. | User / Functional | S1-Q11 | Should | Agreed (tariff open, OQ-03) | 0.2 |
+| UR-07 | The system shall calculate a fine when an overdue copy is returned and show the member's fine balance to the member and the librarian; a librarian shall be able to clear the fine after payment at the desk. | User / Functional | S1-Q04, S1-Q11 | Should | Agreed (tariff open, OQ-03) | 0.2 |
 | UR-08 | Only librarians shall be able to lend, record returns, withdraw copies and clear fines; members shall see only their own data. | User / Functional | S1-Q03, S1-Q04, S1-Q05 | Must | Agreed | 0.2 |
 | UR-09 | The system shall apply the same rules at all desks when they act at the same time: a copy is never lent twice and a returned copy never goes to two members. | User / Functional | S1-Q26, S1-Q27, S1-Q28 | Must | Agreed | 0.2 |
 
@@ -72,7 +72,7 @@ Priority follows the client's ranking (S1-Q36): loans, returns and the reservati
 | **Reservations** | | | |
 | BR-12 | An item can be reserved only when no copy is AVAILABLE and at least one copy is not WITHDRAWN, and not by a member who already has it on loan or reserved. | S1-Q14; DA-08 | If a copy is on the shelf, the member borrows it at the desk |
 | BR-13 | A member may have at most **5** open reservations (waiting or ready). | S1-Q15 | Fixed ceiling instead of the regulation's link to the borrowing limit (DA-11) |
-| BR-14 | A hold lasts for the hold window: 3 days normally, 2 calendar days (48 h) in exam periods, counted from the moment the copy is set aside, still valid at the deadline. | S1-Q18 | Exam period dates open (OQ-06) |
+| BR-14 | A hold lasts for the hold window: 3 days normally, 2 calendar days (48 h) in exam periods, counted from the moment the copy is set aside. In exam periods the hold is still valid at the deadline. The normal 3 days are counted as calendar days with the same deadline rule (**working assumption, OQ-06**). | S1-Q18 | Exam period dates and the unit of the normal window open (OQ-06) |
 | BR-15 | A hold not collected by its deadline expires and its reservation is removed; the copy goes to the next eligible waiter or back to the shelf. The member must reserve again. | S1-Q19 | |
 | BR-16 | A member can cancel their own waiting or ready reservation; a librarian can cancel any. Cancelling a ready reservation releases the copy as in BR-15. | S1-Q21 | |
 | **Withdrawals** | | | |
