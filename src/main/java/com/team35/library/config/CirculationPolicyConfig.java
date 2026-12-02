@@ -5,8 +5,8 @@ import com.team35.library.domain.MemberCategory;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.util.List;
-import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
@@ -27,7 +27,7 @@ class CirculationPolicyConfig {
 
     @Bean
     LoanPeriodPolicy loanPeriodPolicy(LibraryProperties properties, Clock clock) {
-        List<LocalDate> holidays = properties.holidays() == null ? List.of() : properties.holidays();
-        return new LoanPeriodPolicy(properties.loanDays(), clock.getZone(), new HashSet<>(holidays));
+        Set<LocalDate> holidays = properties.holidays() == null ? Set.of() : Set.copyOf(properties.holidays());
+        return new LoanPeriodPolicy(properties.loanDays(), clock.getZone(), holidays);
     }
 }
