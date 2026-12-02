@@ -91,7 +91,7 @@ Client session 1 was held on 2026-12-01 ([record](client-sessions/session-1-2026
 | F7 Two categories | Higher status applies (D2 Art. 5F) | Same (S1-Q02) | Agrees — DA-07 confirmed |
 | F8 Reservation eligibility | Only on loaned titles (D2 Art. 6a) | Only when no copy available and at least one not withdrawn; no duplicate (S1-Q14) | Agrees — DA-08 confirmed |
 | F9 Queue order | By request date (D2 Art. 6a) | By reservation time; ineligible members skipped but keep their place (S1-Q16, Q17) | Agrees, and fills ambiguity 4 |
-| F10 Hold window | 3 days after notification (D2 Art. 6c) | **2 calendar days (48 h)** from the moment the copy is set aside; valid at the deadline (S1-Q18) | **Differs** — client's value adopted; resolves ambiguities 1 and 2 |
+| F10 Hold window | 3 days after notification (D2 Art. 6c) | Normally **3 days**; **2 calendar days (48 h)** in exam periods; counted from the moment the copy is set aside; valid at the deadline (S1-Q18, corrected 2026-12-02) | **Agrees** for normal periods; **differs** only in exam periods (shorter window). Resolves ambiguity 2; ambiguity 1 is resolved for the exam-period window, open for the normal window (OQ-06, together with who defines exam periods) |
 | F11 Reservation limit | Up to the borrowing limit (D2 Art. 6d) | Fixed maximum of 5 open reservations per member (S1-Q15) | **Differs** — client's value adopted; resolves ambiguity 3 |
 | F12 Notification | E-mail (D2 Art. 6b) | No e-mail in this release; "Ready for pickup" on My Library (S1-Q20) | Agrees with DA-12 |
 | F13 Renewals | Two renewals unless reserved (D2 Art. 7); up to three (D3) | Deferred: "Can wait: … renewals" (session wrap-up) | Deferred — not in this release |
