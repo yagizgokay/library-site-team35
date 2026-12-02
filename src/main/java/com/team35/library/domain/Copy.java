@@ -61,6 +61,9 @@ public class Copy {
 
     /** Lends this copy to the member; the due date comes from the loan period policy. */
     public Loan lendTo(Member member, Instant loanedAt, LoanPeriodPolicy policy) {
+        if (state != CopyState.AVAILABLE) {
+            throw new CopyNotAvailableException(barcode, state);
+        }
         this.state = CopyState.LOANED;
         return new Loan(this, member, loanedAt, policy.dueAt(member.getCategory(), loanedAt));
     }
