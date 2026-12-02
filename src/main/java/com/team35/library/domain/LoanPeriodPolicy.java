@@ -1,8 +1,9 @@
 package com.team35.library.domain;
 
-import java.time.Duration;
+import java.time.DayOfWeek;
 import java.time.Instant;
 import java.time.ZoneId;
+import java.time.ZonedDateTime;
 import java.util.Map;
 
 /** Works out when a loan is due, from the loan period configured for each member category. */
@@ -28,7 +29,12 @@ public class LoanPeriodPolicy {
         return loanDaysByCategory.get(category);
     }
 
+    /** Loan date plus the category's loan period; a due date on a Sunday moves to Monday (S1-Q35). */
     public Instant dueAt(MemberCategory category, Instant loanedAt) {
-        return loanedAt.plus(Duration.ofDays(loanDaysByCategory.get(category)));
+        ZonedDateTime due = loanedAt.atZone(zone).plusDays(loanDaysByCategory.get(category));
+        if (due.getDayOfWeek() == DayOfWeek.SUNDAY) {
+            due = due.plusDays(1);
+        }
+        return due.toInstant();
     }
 }
