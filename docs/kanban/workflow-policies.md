@@ -1,6 +1,6 @@
 # Kanban workflow and policies
 
-Status: **DRAFT v0.1** — agree at the first team meeting, then copy the policies into the Jira column descriptions. Record every change in the history table.
+Status: **v1.0** — agreed by all three members at the kickoff meeting on 2026-12-01 (LIB-12, [kickoff record](../meetings/2026-12-01-kickoff.md)). Copy the policies into the Jira column descriptions. Record every change in the history table.
 
 ## What a work item is
 One user-visible behaviour (a story with acceptance criteria) or one process deliverable (task), small enough to finish in about **two working days**. Larger items are split; the original goal is kept in the parent epic.
@@ -35,4 +35,5 @@ Results: [flow-metrics.md](flow-metrics.md).
 | Date | Change | Reason |
 |---|---|---|
 | | v0.1 draft | |
+| 2026-12-01 | v1.0 agreed at the kickoff meeting (LIB-12); no changes to the draft | Agreed by İbrahim Yağız Gökay, Emir Furkan Oymak, İsmet Özkan |
 | 2026-12-02 | In Progress WIP limit 3 → 4 | Three-person team: coordination items (kickoff, GitHub setup) held all three slots and blocked new work. Agreed by all three members. See PI-1 |
