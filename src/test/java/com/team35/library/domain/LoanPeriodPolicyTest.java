@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.time.Instant;
+import java.time.ZoneId;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 
@@ -15,7 +16,7 @@ class LoanPeriodPolicyTest {
             MemberCategory.UNDERGRADUATE, 14,
             MemberCategory.GRADUATE, 14,
             MemberCategory.ACADEMIC, 30,
-            MemberCategory.ADMINISTRATIVE, 14));
+            MemberCategory.ADMINISTRATIVE, 14), ZoneId.of("Europe/Istanbul"));
 
     // Monday 2026-12-07, 10:30 in Istanbul. Both due dates below fall on open weekdays.
     private static final Instant LOANED_AT = Instant.parse("2026-12-07T07:30:00Z");
@@ -39,8 +40,17 @@ class LoanPeriodPolicyTest {
                 MemberCategory.GRADUATE, 14,
                 MemberCategory.ADMINISTRATIVE, 14);
 
-        assertThatThrownBy(() -> new LoanPeriodPolicy(missingAcademic))
+        assertThatThrownBy(() -> new LoanPeriodPolicy(missingAcademic, ZoneId.of("Europe/Istanbul")))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("ACADEMIC");
+    }
+
+    @Test
+    void dueDateOnASundayMovesToMonday() {
+        // Sunday 2026-12-06, 10:30 in Istanbul: 14 days later is Sunday 2026-12-20, when the library is closed (S1-Q35).
+        Instant loanedOnSunday = Instant.parse("2026-12-06T07:30:00Z");
+
+        assertThat(policy.dueAt(MemberCategory.UNDERGRADUATE, loanedOnSunday))
+                .isEqualTo(Instant.parse("2026-12-21T07:30:00Z"));
     }
 }

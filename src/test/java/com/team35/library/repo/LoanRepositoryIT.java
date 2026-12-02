@@ -12,6 +12,7 @@ import com.team35.library.domain.Member;
 import com.team35.library.domain.MemberCategory;
 import com.team35.library.domain.Role;
 import java.time.Instant;
+import java.time.ZoneId;
 import java.util.Map;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -31,7 +32,7 @@ class LoanRepositoryIT {
             MemberCategory.UNDERGRADUATE, 14,
             MemberCategory.GRADUATE, 14,
             MemberCategory.ACADEMIC, 30,
-            MemberCategory.ADMINISTRATIVE, 14));
+            MemberCategory.ADMINISTRATIVE, 14), ZoneId.of("Europe/Istanbul"));
 
     @Autowired
     private ItemRepository items;

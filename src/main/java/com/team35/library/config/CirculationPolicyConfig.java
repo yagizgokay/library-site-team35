@@ -2,6 +2,7 @@ package com.team35.library.config;
 
 import com.team35.library.domain.LoanPeriodPolicy;
 import com.team35.library.domain.MemberCategory;
+import java.time.Clock;
 import java.util.Map;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -19,7 +20,7 @@ class CirculationPolicyConfig {
     }
 
     @Bean
-    LoanPeriodPolicy loanPeriodPolicy(LibraryProperties properties) {
-        return new LoanPeriodPolicy(properties.loanDays());
+    LoanPeriodPolicy loanPeriodPolicy(LibraryProperties properties, Clock clock) {
+        return new LoanPeriodPolicy(properties.loanDays(), clock.getZone());
     }
 }

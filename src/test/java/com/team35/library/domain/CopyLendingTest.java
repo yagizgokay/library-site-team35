@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowableOfType;
 
 import java.time.Instant;
+import java.time.ZoneId;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 
@@ -14,7 +15,7 @@ class CopyLendingTest {
             MemberCategory.UNDERGRADUATE, 14,
             MemberCategory.GRADUATE, 14,
             MemberCategory.ACADEMIC, 30,
-            MemberCategory.ADMINISTRATIVE, 14));
+            MemberCategory.ADMINISTRATIVE, 14), ZoneId.of("Europe/Istanbul"));
 
     // Monday 2026-12-07, 10:30 in Istanbul; an undergraduate loan is due Monday 2026-12-21.
     private static final Instant LOANED_AT = Instant.parse("2026-12-07T07:30:00Z");
