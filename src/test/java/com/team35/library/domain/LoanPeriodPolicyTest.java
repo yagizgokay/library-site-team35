@@ -1,6 +1,7 @@
 package com.team35.library.domain;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.time.Instant;
 import java.util.Map;
@@ -29,5 +30,17 @@ class LoanPeriodPolicyTest {
     void academicLoanIsDueThirtyDaysLater() {
         assertThat(policy.dueAt(MemberCategory.ACADEMIC, LOANED_AT))
                 .isEqualTo(Instant.parse("2027-01-06T07:30:00Z"));
+    }
+
+    @Test
+    void configurationWithoutAPeriodForEveryCategoryIsRejected() {
+        Map<MemberCategory, Integer> missingAcademic = Map.of(
+                MemberCategory.UNDERGRADUATE, 14,
+                MemberCategory.GRADUATE, 14,
+                MemberCategory.ADMINISTRATIVE, 14);
+
+        assertThatThrownBy(() -> new LoanPeriodPolicy(missingAcademic))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("ACADEMIC");
     }
 }

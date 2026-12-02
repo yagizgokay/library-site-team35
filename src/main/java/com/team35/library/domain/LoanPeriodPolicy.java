@@ -13,6 +13,11 @@ public class LoanPeriodPolicy {
         this.loanDaysByCategory = Map.copyOf(loanDaysByCategory);
     }
 
+    /** The configured loan period in days for this category. */
+    public Integer loanDaysFor(MemberCategory category) {
+        return loanDaysByCategory.get(category);
+    }
+
     public Instant dueAt(MemberCategory category, Instant loanedAt) {
         return loanedAt.plus(Duration.ofDays(loanDaysByCategory.get(category)));
     }
