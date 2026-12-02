@@ -1,12 +1,15 @@
 package com.team35.library.service;
 
+import com.team35.library.domain.Copy;
 import com.team35.library.domain.Loan;
 import com.team35.library.domain.LoanPeriodPolicy;
+import com.team35.library.domain.Member;
 import com.team35.library.repo.CopyRepository;
 import com.team35.library.repo.LoanRepository;
 import com.team35.library.repo.MemberRepository;
 import java.time.Clock;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /** Lends copies at the circulation desk (LIB-29). Time is read only from the injected Clock. */
 @Service
@@ -28,7 +31,10 @@ public class LoanService {
     }
 
     /** Lends the copy with this barcode to the member with this username. */
+    @Transactional
     public Loan lend(String barcode, String username) {
-        return null;
+        Copy copy = copies.findWithItemByBarcode(barcode).orElseThrow();
+        Member member = members.findByUsername(username).orElseThrow();
+        return loans.save(copy.lendTo(member, clock.instant(), policy));
     }
 }
