@@ -36,12 +36,19 @@ public class LoanPeriodPolicy {
         return loanDaysByCategory.get(category);
     }
 
-    /** Loan date plus the category's loan period; a due date on a Sunday moves to Monday (S1-Q35). */
+    /**
+     * Loan date plus the category's loan period; a due date on a closed day (Sunday or an
+     * official holiday, S1-Q35) moves to the next opening day.
+     */
     public Instant dueAt(MemberCategory category, Instant loanedAt) {
         ZonedDateTime due = loanedAt.atZone(zone).plusDays(loanDaysByCategory.get(category));
-        if (due.getDayOfWeek() == DayOfWeek.SUNDAY) {
+        while (isClosed(due.toLocalDate())) {
             due = due.plusDays(1);
         }
         return due.toInstant();
+    }
+
+    private boolean isClosed(LocalDate day) {
+        return day.getDayOfWeek() == DayOfWeek.SUNDAY || holidays.contains(day);
     }
 }

@@ -30,4 +30,7 @@ library:
     GRADUATE: 14
     ADMINISTRATIVE: 14
     ACADEMIC: 30
+  # Official holidays (yyyy-mm-dd) on which the library is closed (S1-Q35); a due date on one
+  # moves to the next opening day. Which days to list is still open, so the list starts empty.
+  holidays: []
   hold-days: 3
