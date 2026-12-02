@@ -8,8 +8,10 @@ import com.team35.library.domain.CopyNotAvailableException;
 import com.team35.library.domain.CopyState;
 import com.team35.library.domain.Item;
 import com.team35.library.domain.Loan;
+import com.team35.library.domain.LoanPeriodPolicy;
 import com.team35.library.domain.LoanStatus;
 import com.team35.library.domain.Member;
+import com.team35.library.domain.MemberNotEligibleException;
 import com.team35.library.domain.MemberCategory;
 import com.team35.library.domain.Role;
 import com.team35.library.repo.CopyRepository;
@@ -17,6 +19,7 @@ import com.team35.library.repo.ItemRepository;
 import com.team35.library.repo.LoanRepository;
 import com.team35.library.repo.MemberRepository;
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneId;
 import org.junit.jupiter.api.AfterEach;
@@ -58,6 +61,9 @@ class LoanServiceIT {
 
     @Autowired
     private LoanRepository loans;
+
+    @Autowired
+    private LoanPeriodPolicy policy;
 
     @BeforeEach
     void seed() {
@@ -101,5 +107,22 @@ class LoanServiceIT {
         assertThat(loans.count()).isEqualTo(1);
         assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
                 .isEqualTo(CopyState.LOANED);
+    }
+
+    @Test
+    void memberWithAnOverdueLoanCannotBorrowAndNothingChanges() {
+        // A second copy lent 20 days ago to the same undergraduate: due 6 days ago, still not returned.
+        Copy older = copies.save(new Copy(items.findAll().get(0), "BC-0002"));
+        Member member = members.findByUsername("ug.student1").orElseThrow();
+        loans.save(older.lendTo(member, NOW.minus(Duration.ofDays(20)), policy));
+        copies.save(older);
+
+        assertThatThrownBy(() -> service.lend("BC-0001", "ug.student1"))
+                .isInstanceOf(MemberNotEligibleException.class)
+                .hasMessage("Member ug.student1 cannot borrow: has an overdue loan");
+
+        assertThat(loans.count()).isEqualTo(1);
+        assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
+                .isEqualTo(CopyState.AVAILABLE);
     }
 }
