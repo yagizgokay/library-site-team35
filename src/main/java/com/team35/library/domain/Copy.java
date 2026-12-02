@@ -11,6 +11,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import java.time.Instant;
 
 /** A physical copy of an item, identified by its barcode. */
 @Entity
@@ -56,5 +57,11 @@ public class Copy {
 
     public CopyState getState() {
         return state;
+    }
+
+    /** Lends this copy to the member; the due date comes from the loan period policy. */
+    public Loan lendTo(Member member, Instant loanedAt, LoanPeriodPolicy policy) {
+        // stub: behaviour added test-first (LIB-29)
+        return new Loan(null, null, null, null);
     }
 }
