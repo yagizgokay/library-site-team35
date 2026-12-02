@@ -1,6 +1,7 @@
 package com.team35.library.domain;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.catchThrowableOfType;
 
 import java.time.Instant;
 import java.util.Map;
@@ -39,5 +40,19 @@ class CopyLendingTest {
         assertThat(loan.getMember()).isSameAs(member);
         assertThat(loan.getLoanedAt()).isEqualTo(LOANED_AT);
         assertThat(loan.getDueAt()).isEqualTo(Instant.parse("2026-12-21T07:30:00Z"));
+    }
+
+    @Test
+    void loanedCopyCannotBeLentAgainAndStaysWithItsFirstLoan() {
+        Member other = new Member("ug.student2", "Second Student", MemberCategory.UNDERGRADUATE, Role.MEMBER);
+        copy.lendTo(member, LOANED_AT, policy);
+
+        CopyNotAvailableException refused = catchThrowableOfType(
+                () -> copy.lendTo(other, LOANED_AT.plusSeconds(60), policy),
+                CopyNotAvailableException.class);
+
+        assertThat(refused).as("lending a LOANED copy must be refused").isNotNull();
+        assertThat(refused.getState()).isEqualTo(CopyState.LOANED);
+        assertThat(copy.getState()).isEqualTo(CopyState.LOANED);
     }
 }
