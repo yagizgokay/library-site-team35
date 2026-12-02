@@ -13,7 +13,7 @@ Workflow starts when an item enters **Ready** (commitment point) and ends when i
 |---|---|---|
 | Backlog | – | It has a user story / description, measurable acceptance criteria and a priority. |
 | Ready | 4 | Dependencies are resolved. Owner pulls from the **top**. |
-| In Progress | 3 (one per member) | TDD done (RED, GREEN, REFACTOR evidence for core rules); `./mvnw clean verify` green; PR opened. |
+| In Progress | 4 | TDD done (RED, GREEN, REFACTOR evidence for core rules); `./mvnw clean verify` green; PR opened. |
 | Review | 2 | A non-author member approved; all comments answered; CI green on the PR. |
 | Done | – | Merged to `main`, CI green on `main`, docs updated (see [Definition of Done](definition-of-done.md)). |
 
@@ -35,3 +35,4 @@ Results: [flow-metrics.md](flow-metrics.md).
 | Date | Change | Reason |
 |---|---|---|
 | | v0.1 draft | |
+| 2026-12-02 | In Progress WIP limit 3 → 4 | Three-person team: coordination items (kickoff, GitHub setup) held all three slots and blocked new work. Agreed by all three members. See PI-1 |
