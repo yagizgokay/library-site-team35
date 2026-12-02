@@ -1,0 +1,13 @@
+package com.team35.library.repo;
+
+import com.team35.library.domain.Copy;
+import java.util.Optional;
+import org.springframework.data.jpa.repository.EntityGraph;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface CopyRepository extends JpaRepository<Copy, Long> {
+
+    /** Loads the copy together with its item, so the item can be read outside a transaction. */
+    @EntityGraph(attributePaths = "item")
+    Optional<Copy> findWithItemByBarcode(String barcode);
+}
