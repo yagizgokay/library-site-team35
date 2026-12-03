@@ -34,4 +34,10 @@ public class ReservationService {
         Member member = members.findByUsername(username).orElseThrow();
         return reservations.save(new Reservation(item, member, clock.instant()));
     }
+
+    /** The reservation's place in its title's queue, counted from 1; the member never sees who is ahead (S1-Q05). */
+    @Transactional(readOnly = true)
+    public int queuePosition(Long reservationId) {
+        return 0; // RED stub (LIB-35 cycle 2)
+    }
 }

@@ -15,6 +15,7 @@ import com.team35.library.repo.LoanRepository;
 import com.team35.library.repo.MemberRepository;
 import com.team35.library.repo.ReservationRepository;
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneId;
 import org.junit.jupiter.api.AfterEach;
@@ -93,5 +94,19 @@ class ReservationServiceIT {
         assertThat(stored.getItem().getIsbn()).isEqualTo(ISBN);
         assertThat(stored.getMember().getUsername()).isEqualTo("ug.student1");
         assertThat(stored.getReservedAt()).isEqualTo(NOW);
+    }
+
+    @Test
+    void aReservationSeesItsPlaceInTheQueueOrderedByReservationTime() {
+        // Another member reserved the same title an hour earlier.
+        Member earlier = members.save(
+                new Member("ug.student2", "Second Student", MemberCategory.UNDERGRADUATE, Role.MEMBER));
+        Reservation first = reservations.save(
+                new Reservation(items.findByIsbn(ISBN).orElseThrow(), earlier, NOW.minus(Duration.ofHours(1))));
+
+        Reservation second = service.reserve(ISBN, "ug.student1");
+
+        assertThat(service.queuePosition(first.getId())).as("the earlier reservation is first").isEqualTo(1);
+        assertThat(service.queuePosition(second.getId())).as("the later reservation is second").isEqualTo(2);
     }
 }
