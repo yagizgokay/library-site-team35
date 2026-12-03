@@ -14,6 +14,7 @@ import com.team35.library.repo.LoanRepository;
 import com.team35.library.repo.MemberRepository;
 import com.team35.library.repo.ReservationRepository;
 import java.time.Clock;
+import java.time.Instant;
 import java.util.EnumSet;
 import java.util.Set;
 import org.springframework.stereotype.Service;
@@ -54,6 +55,10 @@ public class ReservationService {
         if (!member.isActive()) {
             throw new MemberNotEligibleException("Member " + member.getUsername() + " cannot reserve: the account is inactive");
         }
+        Instant now = clock.instant();
+        if (loans.existsByMemberAndStatusAndDueAtBefore(member, LoanStatus.ACTIVE, now)) {
+            throw new MemberNotEligibleException("Member " + member.getUsername() + " cannot reserve: has an overdue loan");
+        }
         if (copies.existsByItemAndState(item, CopyState.AVAILABLE)) {
             throw new ReservationNotAllowedException("A copy of this title is on the shelf; borrow it at the desk.");
         }
@@ -71,7 +76,7 @@ public class ReservationService {
             throw new ReservationNotAllowedException(
                     "You already have " + open + " open reservations (limit " + MAX_OPEN_RESERVATIONS + ").");
         }
-        return reservations.save(new Reservation(item, member, clock.instant()));
+        return reservations.save(new Reservation(item, member, now));
     }
 
     /** The reservation's place in its title's queue, counted from 1; the member never sees who is ahead (S1-Q05). */
