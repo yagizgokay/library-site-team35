@@ -141,4 +141,13 @@ class ReservationServiceIT {
 
         assertThat(reservations.count()).isZero();
     }
+
+    @Test
+    void aMemberWhoHasTheTitleOnLoanCannotReserveItAndNothingChanges() {
+        // ug.borrower already has the title's only copy on loan (see seed).
+        assertThatThrownBy(() -> service.reserve(ISBN, "ug.borrower"))
+                .isInstanceOf(ReservationNotAllowedException.class);
+
+        assertThat(reservations.count()).isZero();
+    }
 }
