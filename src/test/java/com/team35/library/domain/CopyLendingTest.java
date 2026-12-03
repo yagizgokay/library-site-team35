@@ -41,7 +41,7 @@ class CopyLendingTest {
         assertThat(loan.getCopy()).isSameAs(copy);
         assertThat(loan.getMember()).isSameAs(member);
         assertThat(loan.getLoanedAt()).isEqualTo(LOANED_AT);
-        assertThat(loan.getDueAt()).isEqualTo(Instant.parse("2026-12-21T07:30:00Z"));
+        assertThat(loan.getDueAt()).isEqualTo(Instant.parse("2026-12-21T20:59:59Z"));
     }
 
     @Test

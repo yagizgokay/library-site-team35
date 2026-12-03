@@ -23,16 +23,18 @@ class LoanPeriodPolicyTest {
     // Monday 2026-12-07, 10:30 in Istanbul. Both due dates below fall on open weekdays.
     private static final Instant LOANED_AT = Instant.parse("2026-12-07T07:30:00Z");
 
+    // A loan is due at the end of the due day: 23:59:59 in Istanbul is 20:59:59Z.
+
     @Test
     void undergraduateLoanIsDueFourteenDaysLater() {
         assertThat(policy.dueAt(MemberCategory.UNDERGRADUATE, LOANED_AT))
-                .isEqualTo(Instant.parse("2026-12-21T07:30:00Z"));
+                .isEqualTo(Instant.parse("2026-12-21T20:59:59Z"));
     }
 
     @Test
     void academicLoanIsDueThirtyDaysLater() {
         assertThat(policy.dueAt(MemberCategory.ACADEMIC, LOANED_AT))
-                .isEqualTo(Instant.parse("2027-01-06T07:30:00Z"));
+                .isEqualTo(Instant.parse("2027-01-06T20:59:59Z"));
     }
 
     @Test
@@ -53,7 +55,7 @@ class LoanPeriodPolicyTest {
         Instant loanedOnSunday = Instant.parse("2026-12-06T07:30:00Z");
 
         assertThat(policy.dueAt(MemberCategory.UNDERGRADUATE, loanedOnSunday))
-                .isEqualTo(Instant.parse("2026-12-21T07:30:00Z"));
+                .isEqualTo(Instant.parse("2026-12-21T20:59:59Z"));
     }
 
     // Made-up test holiday: Monday 2026-12-21 (not a real official holiday).
@@ -66,7 +68,7 @@ class LoanPeriodPolicyTest {
     @Test
     void dueDateOnAHolidayMovesToTheNextOpeningDay() {
         assertThat(policyWithHoliday.dueAt(MemberCategory.UNDERGRADUATE, LOANED_AT))
-                .isEqualTo(Instant.parse("2026-12-22T07:30:00Z"));
+                .isEqualTo(Instant.parse("2026-12-22T20:59:59Z"));
     }
 
     @Test
@@ -75,6 +77,6 @@ class LoanPeriodPolicyTest {
         Instant loanedOnSunday = Instant.parse("2026-12-06T07:30:00Z");
 
         assertThat(policyWithHoliday.dueAt(MemberCategory.UNDERGRADUATE, loanedOnSunday))
-                .isEqualTo(Instant.parse("2026-12-22T07:30:00Z"));
+                .isEqualTo(Instant.parse("2026-12-22T20:59:59Z"));
     }
 }

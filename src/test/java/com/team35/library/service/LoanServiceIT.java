@@ -1,6 +1,7 @@
 package com.team35.library.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.team35.library.domain.Copy;
@@ -94,7 +95,7 @@ class LoanServiceIT {
         assertThat(stored.getCopy().getBarcode()).isEqualTo("BC-0001");
         assertThat(stored.getMember().getUsername()).isEqualTo("ug.student1");
         assertThat(stored.getLoanedAt()).isEqualTo(NOW);
-        assertThat(stored.getDueAt()).isEqualTo(Instant.parse("2026-12-21T07:30:00Z"));
+        assertThat(stored.getDueAt()).isEqualTo(Instant.parse("2026-12-21T20:59:59Z"));
         assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
                 .isEqualTo(CopyState.LOANED);
     }
@@ -143,5 +144,19 @@ class LoanServiceIT {
         assertThat(loans.count()).isZero();
         assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
                 .isEqualTo(CopyState.WITHDRAWN);
+    }
+
+    @Test
+    void memberWhoseLoanIsDueTodayIsNotYetOverdue() {
+        // Lent 14 days ago at 08:30 in Istanbul, so due today; the clock reads 10:30 on the due day.
+        Copy older = copies.save(new Copy(items.findAll().get(0), "BC-0002"));
+        Member member = members.findByUsername("ug.student1").orElseThrow();
+        loans.save(older.lendTo(member, Instant.parse("2026-11-23T05:30:00Z"), policy));
+        copies.save(older);
+
+        assertThatCode(() -> service.lend("BC-0001", "ug.student1"))
+                .as("a loan due later today is not overdue yet")
+                .doesNotThrowAnyException();
+        assertThat(loans.count()).isEqualTo(2);
     }
 }

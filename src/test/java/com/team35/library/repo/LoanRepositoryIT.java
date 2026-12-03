@@ -70,7 +70,7 @@ class LoanRepositoryIT {
         assertThat(found.getCopy().getBarcode()).isEqualTo("BC-0001");
         assertThat(found.getMember().getUsername()).isEqualTo("ug.student1");
         assertThat(found.getLoanedAt()).isEqualTo(LOANED_AT);
-        assertThat(found.getDueAt()).isEqualTo(Instant.parse("2026-12-21T07:30:00Z"));
+        assertThat(found.getDueAt()).isEqualTo(Instant.parse("2026-12-21T20:59:59Z"));
         assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
                 .isEqualTo(CopyState.LOANED);
     }
