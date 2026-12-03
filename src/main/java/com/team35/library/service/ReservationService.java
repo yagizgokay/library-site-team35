@@ -4,6 +4,7 @@ import com.team35.library.domain.CopyState;
 import com.team35.library.domain.Item;
 import com.team35.library.domain.LoanStatus;
 import com.team35.library.domain.Member;
+import com.team35.library.domain.MemberNotEligibleException;
 import com.team35.library.domain.Reservation;
 import com.team35.library.domain.ReservationNotAllowedException;
 import com.team35.library.domain.ReservationStatus;
@@ -50,6 +51,9 @@ public class ReservationService {
     public Reservation reserve(String isbn, String username) {
         Item item = items.findByIsbn(isbn).orElseThrow();
         Member member = members.findByUsername(username).orElseThrow();
+        if (!member.isActive()) {
+            throw new MemberNotEligibleException("Member " + member.getUsername() + " cannot reserve: the account is inactive");
+        }
         if (copies.existsByItemAndState(item, CopyState.AVAILABLE)) {
             throw new ReservationNotAllowedException("A copy of this title is on the shelf; borrow it at the desk.");
         }
