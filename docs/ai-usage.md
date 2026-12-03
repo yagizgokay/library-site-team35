@@ -22,3 +22,4 @@ Course rule: record the purpose and important outputs adopted; verify results; n
 | 2026-12-02 | Emir Furkan Oymak | Claude | LIB-29 cycle 10: draft of the holiday rule test and code | 73f9832, 5358dd6 | RED/GREEN output and dates checked; full build passed | |
 | 2026-12-02 | Emir Furkan Oymak | Claude | LIB-29: draft of the withdrawn-copy test and PostgreSQL check | LIB-29 branch | Test shown to fail with the guard removed; all tests passed on PostgreSQL 16 | |
 | 2026-12-03 | Emir Furkan Oymak | Claude | LIB-29 cycle 11: draft of the end-of-day due time test and code | 0e9a122, cc0fd63 | RED/GREEN output checked; all tests passed on H2 and PostgreSQL 16 | |
+| 2026-12-03 | Emir Furkan Oymak | Claude | LIB-30: draft of the borrowing limit tests and code | LIB-30 branch commits | RED/GREEN output checked; off-by-one mutations caught; all tests passed on H2 and PostgreSQL 16 | |
