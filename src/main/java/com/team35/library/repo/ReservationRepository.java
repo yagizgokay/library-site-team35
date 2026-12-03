@@ -1,9 +1,11 @@
 package com.team35.library.repo;
 
 import com.team35.library.domain.Item;
+import com.team35.library.domain.Member;
 import com.team35.library.domain.Reservation;
 import com.team35.library.domain.ReservationStatus;
 import java.time.Instant;
+import java.util.Collection;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -16,4 +18,7 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
 
     /** How many reservations of this title in this status were made before the given moment, for the queue position. */
     long countByItemAndStatusAndReservedAtBefore(Item item, ReservationStatus status, Instant moment);
+
+    /** True if the member has a reservation of the item in one of these statuses, for example an open one (S1-Q14). */
+    boolean existsByMemberAndItemAndStatusIn(Member member, Item item, Collection<ReservationStatus> statuses);
 }

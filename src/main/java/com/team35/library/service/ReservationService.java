@@ -13,12 +13,17 @@ import com.team35.library.repo.LoanRepository;
 import com.team35.library.repo.MemberRepository;
 import com.team35.library.repo.ReservationRepository;
 import java.time.Clock;
+import java.util.EnumSet;
+import java.util.Set;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /** Reserves titles for members when no copy is on the shelf (LIB-35). Time is read only from the injected Clock. */
 @Service
 public class ReservationService {
+
+    /** Reservations that are still open: waiting in the queue or ready on the hold shelf (S1-Q15). */
+    private static final Set<ReservationStatus> OPEN = EnumSet.of(ReservationStatus.WAITING, ReservationStatus.READY);
 
     private final ItemRepository items;
     private final CopyRepository copies;
@@ -50,6 +55,9 @@ public class ReservationService {
         }
         if (loans.existsByMemberAndCopyItemAndStatus(member, item, LoanStatus.ACTIVE)) {
             throw new ReservationNotAllowedException("You already have this title on loan.");
+        }
+        if (reservations.existsByMemberAndItemAndStatusIn(member, item, OPEN)) {
+            throw new ReservationNotAllowedException("You have already reserved this title.");
         }
         return reservations.save(new Reservation(item, member, clock.instant()));
     }
