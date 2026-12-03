@@ -1,12 +1,14 @@
 package com.team35.library.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.team35.library.domain.Copy;
 import com.team35.library.domain.Item;
 import com.team35.library.domain.Member;
 import com.team35.library.domain.MemberCategory;
 import com.team35.library.domain.Reservation;
+import com.team35.library.domain.ReservationNotAllowedException;
 import com.team35.library.domain.ReservationStatus;
 import com.team35.library.domain.Role;
 import com.team35.library.repo.CopyRepository;
@@ -108,5 +110,17 @@ class ReservationServiceIT {
 
         assertThat(service.queuePosition(first.getId())).as("the earlier reservation is first").isEqualTo(1);
         assertThat(service.queuePosition(second.getId())).as("the later reservation is second").isEqualTo(2);
+    }
+
+    @Test
+    void aTitleWithACopyOnTheShelfCannotBeReservedAndNothingChanges() {
+        // A second copy of the title is AVAILABLE, so the member should borrow it at the desk instead.
+        copies.save(new Copy(items.findByIsbn(ISBN).orElseThrow(), "BC-0002"));
+
+        assertThatThrownBy(() -> service.reserve(ISBN, "ug.student1"))
+                .as("a title with an AVAILABLE copy must not be reservable")
+                .isInstanceOf(ReservationNotAllowedException.class);
+
+        assertThat(reservations.count()).isZero();
     }
 }
