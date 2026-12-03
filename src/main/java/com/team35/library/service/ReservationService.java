@@ -25,6 +25,9 @@ public class ReservationService {
     /** Reservations that are still open: waiting in the queue or ready on the hold shelf (S1-Q15). */
     private static final Set<ReservationStatus> OPEN = EnumSet.of(ReservationStatus.WAITING, ReservationStatus.READY);
 
+    /** Fixed ceiling of open reservations per member, whatever the category (S1-Q15, BR-13). */
+    static final int MAX_OPEN_RESERVATIONS = 5;
+
     private final ItemRepository items;
     private final CopyRepository copies;
     private final MemberRepository members;
@@ -58,6 +61,11 @@ public class ReservationService {
         }
         if (reservations.existsByMemberAndItemAndStatusIn(member, item, OPEN)) {
             throw new ReservationNotAllowedException("You have already reserved this title.");
+        }
+        long open = reservations.countByMemberAndStatusIn(member, OPEN);
+        if (open >= MAX_OPEN_RESERVATIONS) {
+            throw new ReservationNotAllowedException(
+                    "You already have " + open + " open reservations (limit " + MAX_OPEN_RESERVATIONS + ").");
         }
         return reservations.save(new Reservation(item, member, clock.instant()));
     }

@@ -21,4 +21,7 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
 
     /** True if the member has a reservation of the item in one of these statuses, for example an open one (S1-Q14). */
     boolean existsByMemberAndItemAndStatusIn(Member member, Item item, Collection<ReservationStatus> statuses);
+
+    /** How many reservations in these statuses the member has, for example open ones for the ceiling (S1-Q15). */
+    long countByMemberAndStatusIn(Member member, Collection<ReservationStatus> statuses);
 }
