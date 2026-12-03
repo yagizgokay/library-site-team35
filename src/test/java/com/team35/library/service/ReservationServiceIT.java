@@ -7,6 +7,7 @@ import com.team35.library.domain.Copy;
 import com.team35.library.domain.Item;
 import com.team35.library.domain.Member;
 import com.team35.library.domain.MemberCategory;
+import com.team35.library.domain.MemberNotEligibleException;
 import com.team35.library.domain.Reservation;
 import com.team35.library.domain.ReservationNotAllowedException;
 import com.team35.library.domain.ReservationStatus;
@@ -192,5 +193,17 @@ class ReservationServiceIT {
             jdbc.update("UPDATE copies SET state = 'LOANED' WHERE barcode = ?", "BC-02" + i + "0");
             reservations.save(new Reservation(other, member, NOW.minus(Duration.ofDays(i))));
         }
+    }
+
+    @Test
+    void anInactiveMemberCannotReserveAndNothingChanges() {
+        Member member = members.findByUsername("ug.student1").orElseThrow();
+        member.deactivate();
+        members.save(member);
+
+        assertThatThrownBy(() -> service.reserve(ISBN, "ug.student1"))
+                .isInstanceOf(MemberNotEligibleException.class);
+
+        assertThat(reservations.count()).isZero();
     }
 }
