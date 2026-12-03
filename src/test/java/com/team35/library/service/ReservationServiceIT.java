@@ -28,6 +28,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
+import org.springframework.jdbc.core.JdbcTemplate;
 
 /** LIB-35: reserving a title through the service, with the real schema and a fixed clock. */
 @SpringBootTest
@@ -66,6 +67,9 @@ class ReservationServiceIT {
 
     @Autowired
     private ReservationRepository reservations;
+
+    @Autowired
+    private JdbcTemplate jdbc;
 
     @BeforeEach
     void seed() {
@@ -119,6 +123,20 @@ class ReservationServiceIT {
 
         assertThatThrownBy(() -> service.reserve(ISBN, "ug.student1"))
                 .as("a title with an AVAILABLE copy must not be reservable")
+                .isInstanceOf(ReservationNotAllowedException.class);
+
+        assertThat(reservations.count()).isZero();
+    }
+
+    @Test
+    void aTitleWhoseCopiesAreAllWithdrawnCannotBeReservedAndNothingChanges() {
+        // A second title whose only copy is withdrawn. There is no withdraw operation yet (LIB-40),
+        // so the copy is marked withdrawn directly in the database.
+        Item withdrawnTitle = items.save(new Item("9780000000002", "Withdrawn Title", "Test Author"));
+        copies.save(new Copy(withdrawnTitle, "BC-0101"));
+        jdbc.update("UPDATE copies SET state = 'WITHDRAWN' WHERE barcode = 'BC-0101'");
+
+        assertThatThrownBy(() -> service.reserve("9780000000002", "ug.student1"))
                 .isInstanceOf(ReservationNotAllowedException.class);
 
         assertThat(reservations.count()).isZero();
