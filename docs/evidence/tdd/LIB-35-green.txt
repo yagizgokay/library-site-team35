@@ -1,0 +1,336 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< com.team35:library-site >-----------------------
+[INFO] Building Library Site 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ library-site ---
+[INFO] argLine set to "-javaagent:/Users/yagizgokay/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/Users/yagizgokay/Desktop/SWEng Project Team35/target/jacoco.exec"
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ library-site ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] Copying 5 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ library-site ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 28 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ library-site ---
+[INFO] skip non existing resourceDirectory /Users/yagizgokay/Desktop/SWEng Project Team35/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ library-site ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 10 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ library-site ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.team35.library.domain.CopyTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.075 s -- in com.team35.library.domain.CopyTest
+[INFO] Running com.team35.library.domain.LoanPeriodPolicyTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in com.team35.library.domain.LoanPeriodPolicyTest
+[INFO] Running com.team35.library.domain.CopyLendingTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in com.team35.library.domain.CopyLendingTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ library-site ---
+[INFO] Building jar: /Users/yagizgokay/Desktop/SWEng Project Team35/target/library-site-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.3.5:repackage (repackage) @ library-site ---
+[INFO] Replacing main artifact /Users/yagizgokay/Desktop/SWEng Project Team35/target/library-site-0.1.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /Users/yagizgokay/Desktop/SWEng Project Team35/target/library-site-0.1.0-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent-integration (prepare-agent-it) @ library-site ---
+[INFO] argLine set to "-javaagent:/Users/yagizgokay/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/Users/yagizgokay/Desktop/SWEng Project Team35/target/jacoco-it.exec"
+[INFO] 
+[INFO] --- failsafe:3.2.5:integration-test (default) @ library-site ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.team35.library.config.LoanPeriodPolicyConfigIT
+22:23:45.565 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.team35.library.config.LoanPeriodPolicyConfigIT]: LoanPeriodPolicyConfigIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+22:23:45.622 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.config.LoanPeriodPolicyConfigIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-03T22:23:45.894+03:00  INFO 19571 --- [library-site] [           main] c.t.l.config.LoanPeriodPolicyConfigIT    : Starting LoanPeriodPolicyConfigIT using Java 22.0.2 with PID 19571 (started by yagizgokay in /Users/yagizgokay/Desktop/SWEng Project Team35)
+2026-12-03T22:23:45.895+03:00  INFO 19571 --- [library-site] [           main] c.t.l.config.LoanPeriodPolicyConfigIT    : No active profile set, falling back to 1 default profile: "default"
+2026-12-03T22:23:46.345+03:00  INFO 19571 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-03T22:23:46.378+03:00  INFO 19571 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 25 ms. Found 5 JPA repository interfaces.
+2026-12-03T22:23:46.799+03:00  INFO 19571 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-03T22:23:46.963+03:00  INFO 19571 --- [library-site] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:library user=SA
+2026-12-03T22:23:46.964+03:00  INFO 19571 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-03T22:23:47.002+03:00  INFO 19571 --- [library-site] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:library (H2 2.2)
+2026-12-03T22:23:47.010+03:00  WARN 19571 --- [library-site] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-12-03T22:23:47.023+03:00  INFO 19571 --- [library-site] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-12-03T22:23:47.024+03:00  INFO 19571 --- [library-site] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 3 migrations (execution time 00:00.008s)
+2026-12-03T22:23:47.028+03:00  INFO 19571 --- [library-site] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-12-03T22:23:47.047+03:00  INFO 19571 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-12-03T22:23:47.050+03:00  INFO 19571 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - items copies members"
+2026-12-03T22:23:47.064+03:00  INFO 19571 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - loans"
+2026-12-03T22:23:47.072+03:00  INFO 19571 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - reservations"
+2026-12-03T22:23:47.079+03:00  INFO 19571 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 3 migrations to schema "PUBLIC", now at version v3 (execution time 00:00.015s)
+2026-12-03T22:23:47.133+03:00  INFO 19571 --- [library-site] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-03T22:23:47.168+03:00  INFO 19571 --- [library-site] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-03T22:23:47.187+03:00  INFO 19571 --- [library-site] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-03T22:23:47.368+03:00  INFO 19571 --- [library-site] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-03T22:23:47.980+03:00  INFO 19571 --- [library-site] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-03T22:23:47.992+03:00  INFO 19571 --- [library-site] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-03T22:23:48.775+03:00  INFO 19571 --- [library-site] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-03T22:23:48.816+03:00  INFO 19571 --- [library-site] [           main] c.t.l.config.LoanPeriodPolicyConfigIT    : Started LoanPeriodPolicyConfigIT in 3.122 seconds (process running for 3.745)
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/yagizgokay/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.19/byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.719 s -- in com.team35.library.config.LoanPeriodPolicyConfigIT
+[INFO] Running com.team35.library.ApplicationHealthIT
+2026-12-03T22:23:49.191+03:00  INFO 19571 --- [library-site] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.team35.library.ApplicationHealthIT]: ApplicationHealthIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-03T22:23:49.194+03:00  INFO 19571 --- [library-site] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.ApplicationHealthIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-03T22:23:49.208+03:00  INFO 19571 --- [library-site] [           main] com.team35.library.ApplicationHealthIT   : Starting ApplicationHealthIT using Java 22.0.2 with PID 19571 (started by yagizgokay in /Users/yagizgokay/Desktop/SWEng Project Team35)
+2026-12-03T22:23:49.208+03:00  INFO 19571 --- [library-site] [           main] com.team35.library.ApplicationHealthIT   : No active profile set, falling back to 1 default profile: "default"
+2026-12-03T22:23:49.293+03:00  INFO 19571 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-03T22:23:49.297+03:00  INFO 19571 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 4 ms. Found 5 JPA repository interfaces.
+2026-12-03T22:23:49.419+03:00  INFO 19571 --- [library-site] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-03T22:23:49.427+03:00  INFO 19571 --- [library-site] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-03T22:23:49.428+03:00  INFO 19571 --- [library-site] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-03T22:23:49.452+03:00  INFO 19571 --- [library-site] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-03T22:23:49.453+03:00  INFO 19571 --- [library-site] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 243 ms
+2026-12-03T22:23:49.530+03:00  INFO 19571 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-03T22:23:49.530+03:00  INFO 19571 --- [library-site] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:library user=SA
+2026-12-03T22:23:49.531+03:00  INFO 19571 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-03T22:23:49.531+03:00  INFO 19571 --- [library-site] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:library (H2 2.2)
+2026-12-03T22:23:49.532+03:00  WARN 19571 --- [library-site] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-12-03T22:23:49.534+03:00  INFO 19571 --- [library-site] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 3 migrations (execution time 00:00.001s)
+2026-12-03T22:23:49.536+03:00  INFO 19571 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": 3
+2026-12-03T22:23:49.536+03:00  INFO 19571 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Schema "PUBLIC" is up to date. No migration necessary.
+2026-12-03T22:23:49.547+03:00  INFO 19571 --- [library-site] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-03T22:23:49.548+03:00  INFO 19571 --- [library-site] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-03T22:23:49.551+03:00  INFO 19571 --- [library-site] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-03T22:23:49.596+03:00  INFO 19571 --- [library-site] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-03T22:23:49.598+03:00  INFO 19571 --- [library-site] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-03T22:23:49.771+03:00  INFO 19571 --- [library-site] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-03T22:23:49.807+03:00  INFO 19571 --- [library-site] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 52098 (http) with context path '/'
+2026-12-03T22:23:49.811+03:00  INFO 19571 --- [library-site] [           main] com.team35.library.ApplicationHealthIT   : Started ApplicationHealthIT in 0.614 seconds (process running for 4.74)
+2026-12-03T22:23:49.880+03:00  INFO 19571 --- [library-site] [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-03T22:23:49.880+03:00  INFO 19571 --- [library-site] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-03T22:23:49.880+03:00  INFO 19571 --- [library-site] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.730 s -- in com.team35.library.ApplicationHealthIT
+[INFO] Running com.team35.library.service.ReservationServiceIT
+2026-12-03T22:23:49.927+03:00  INFO 19571 --- [library-site] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.service.ReservationServiceIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-03T22:23:49.938+03:00  INFO 19571 --- [library-site] [           main] c.t.l.service.ReservationServiceIT       : Starting ReservationServiceIT using Java 22.0.2 with PID 19571 (started by yagizgokay in /Users/yagizgokay/Desktop/SWEng Project Team35)
+2026-12-03T22:23:49.938+03:00  INFO 19571 --- [library-site] [           main] c.t.l.service.ReservationServiceIT       : No active profile set, falling back to 1 default profile: "default"
+2026-12-03T22:23:50.008+03:00  INFO 19571 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-03T22:23:50.012+03:00  INFO 19571 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 3 ms. Found 5 JPA repository interfaces.
+2026-12-03T22:23:50.056+03:00  INFO 19571 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-03T22:23:50.056+03:00  INFO 19571 --- [library-site] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection conn20: url=jdbc:h2:mem:library user=SA
+2026-12-03T22:23:50.056+03:00  INFO 19571 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-12-03T22:23:50.057+03:00  INFO 19571 --- [library-site] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:library (H2 2.2)
+2026-12-03T22:23:50.058+03:00  WARN 19571 --- [library-site] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-12-03T22:23:50.060+03:00  INFO 19571 --- [library-site] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 3 migrations (execution time 00:00.001s)
+2026-12-03T22:23:50.061+03:00  INFO 19571 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": 3
+2026-12-03T22:23:50.061+03:00  INFO 19571 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Schema "PUBLIC" is up to date. No migration necessary.
+2026-12-03T22:23:50.070+03:00  INFO 19571 --- [library-site] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-03T22:23:50.071+03:00  INFO 19571 --- [library-site] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-03T22:23:50.075+03:00  INFO 19571 --- [library-site] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-03T22:23:50.122+03:00  INFO 19571 --- [library-site] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-03T22:23:50.123+03:00  INFO 19571 --- [library-site] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-03T22:23:50.311+03:00  INFO 19571 --- [library-site] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-03T22:23:50.322+03:00  INFO 19571 --- [library-site] [           main] c.t.l.service.ReservationServiceIT       : Started ReservationServiceIT in 0.392 seconds (process running for 5.251)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.573 s -- in com.team35.library.service.ReservationServiceIT
+[INFO] Running com.team35.library.service.LoanServiceIT
+2026-12-03T22:23:50.498+03:00  INFO 19571 --- [library-site] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.service.LoanServiceIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-03T22:23:50.507+03:00  INFO 19571 --- [library-site] [           main] c.team35.library.service.LoanServiceIT   : Starting LoanServiceIT using Java 22.0.2 with PID 19571 (started by yagizgokay in /Users/yagizgokay/Desktop/SWEng Project Team35)
+2026-12-03T22:23:50.507+03:00  INFO 19571 --- [library-site] [           main] c.team35.library.service.LoanServiceIT   : No active profile set, falling back to 1 default profile: "default"
+2026-12-03T22:23:50.574+03:00  INFO 19571 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-03T22:23:50.578+03:00  INFO 19571 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 3 ms. Found 5 JPA repository interfaces.
+2026-12-03T22:23:50.615+03:00  INFO 19571 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Starting...
+2026-12-03T22:23:50.615+03:00  INFO 19571 --- [library-site] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-4 - Added connection conn30: url=jdbc:h2:mem:library user=SA
+2026-12-03T22:23:50.615+03:00  INFO 19571 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Start completed.
+2026-12-03T22:23:50.616+03:00  INFO 19571 --- [library-site] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:library (H2 2.2)
+2026-12-03T22:23:50.617+03:00  WARN 19571 --- [library-site] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-12-03T22:23:50.618+03:00  INFO 19571 --- [library-site] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 3 migrations (execution time 00:00.001s)
+2026-12-03T22:23:50.620+03:00  INFO 19571 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": 3
+2026-12-03T22:23:50.620+03:00  INFO 19571 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Schema "PUBLIC" is up to date. No migration necessary.
+2026-12-03T22:23:50.628+03:00  INFO 19571 --- [library-site] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-03T22:23:50.628+03:00  INFO 19571 --- [library-site] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-03T22:23:50.631+03:00  INFO 19571 --- [library-site] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-03T22:23:50.668+03:00  INFO 19571 --- [library-site] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-03T22:23:50.669+03:00  INFO 19571 --- [library-site] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-03T22:23:50.841+03:00  INFO 19571 --- [library-site] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-03T22:23:50.851+03:00  INFO 19571 --- [library-site] [           main] c.team35.library.service.LoanServiceIT   : Started LoanServiceIT in 0.351 seconds (process running for 5.78)
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.632 s -- in com.team35.library.service.LoanServiceIT
+[INFO] Running com.team35.library.repo.CopyRepositoryIT
+2026-12-03T22:23:51.131+03:00  INFO 19571 --- [library-site] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.team35.library.repo.CopyRepositoryIT]: CopyRepositoryIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-03T22:23:51.139+03:00  INFO 19571 --- [library-site] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.repo.CopyRepositoryIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-03T22:23:51.148+03:00  INFO 19571 --- [library-site] [           main] c.team35.library.repo.CopyRepositoryIT   : Starting CopyRepositoryIT using Java 22.0.2 with PID 19571 (started by yagizgokay in /Users/yagizgokay/Desktop/SWEng Project Team35)
+2026-12-03T22:23:51.148+03:00  INFO 19571 --- [library-site] [           main] c.team35.library.repo.CopyRepositoryIT   : No active profile set, falling back to 1 default profile: "default"
+2026-12-03T22:23:51.169+03:00  INFO 19571 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-03T22:23:51.172+03:00  INFO 19571 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 2 ms. Found 5 JPA repository interfaces.
+2026-12-03T22:23:51.176+03:00  INFO 19571 --- [library-site] [           main] beddedDataSourceBeanFactoryPostProcessor : Replacing 'dataSource' DataSource bean with embedded version
+2026-12-03T22:23:51.194+03:00  INFO 19571 --- [library-site] [           main] o.s.j.d.e.EmbeddedDatabaseFactory        : Starting embedded database: url='jdbc:h2:mem:02e10479-d5eb-4a8a-89a7-166713ff12e0;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=false', username='sa'
+2026-12-03T22:23:51.201+03:00  INFO 19571 --- [library-site] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:02e10479-d5eb-4a8a-89a7-166713ff12e0 (H2 2.2)
+2026-12-03T22:23:51.201+03:00  WARN 19571 --- [library-site] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-12-03T22:23:51.202+03:00  INFO 19571 --- [library-site] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-12-03T22:23:51.202+03:00  INFO 19571 --- [library-site] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 3 migrations (execution time 00:00.000s)
+2026-12-03T22:23:51.203+03:00  INFO 19571 --- [library-site] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-12-03T22:23:51.205+03:00  INFO 19571 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-12-03T22:23:51.206+03:00  INFO 19571 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - items copies members"
+2026-12-03T22:23:51.210+03:00  INFO 19571 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - loans"
+2026-12-03T22:23:51.214+03:00  INFO 19571 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - reservations"
+2026-12-03T22:23:51.217+03:00  INFO 19571 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 3 migrations to schema "PUBLIC", now at version v3 (execution time 00:00.005s)
+2026-12-03T22:23:51.222+03:00  INFO 19571 --- [library-site] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-03T22:23:51.222+03:00  INFO 19571 --- [library-site] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-03T22:23:51.225+03:00  INFO 19571 --- [library-site] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-03T22:23:51.261+03:00  INFO 19571 --- [library-site] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-03T22:23:51.262+03:00  INFO 19571 --- [library-site] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-03T22:23:51.281+03:00  INFO 19571 --- [library-site] [           main] c.team35.library.repo.CopyRepositoryIT   : Started CopyRepositoryIT in 0.141 seconds (process running for 6.21)
+Hibernate: insert into items (author,isbn,title,id) values (?,?,?,default)
+Hibernate: insert into items (author,isbn,title,id) values (?,?,?,default)
+2026-12-03T22:23:51.287+03:00  WARN 19571 --- [library-site] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 23505, SQLState: 23505
+2026-12-03T22:23:51.287+03:00 ERROR 19571 --- [library-site] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Unique index or primary key violation: "PUBLIC.UK_ITEMS_ISBN_INDEX_4 ON PUBLIC.ITEMS(ISBN NULLS FIRST) VALUES ( /* 1 */ '9780000000001' )"; SQL statement:
+insert into items (author,isbn,title,id) values (?,?,?,default) [23505-224]
+Hibernate: select count(*) from items i1_0
+Hibernate: select c1_0.id,c1_0.barcode,c1_0.item_id,c1_0.state from copies c1_0
+Hibernate: select i1_0.id,i1_0.author,i1_0.isbn,i1_0.title from items i1_0
+Hibernate: delete from items where id=?
+Hibernate: insert into items (author,isbn,title,id) values (?,?,?,default)
+Hibernate: insert into copies (barcode,item_id,state,id) values (?,?,?,default)
+Hibernate: insert into copies (barcode,item_id,state,id) values (?,?,?,default)
+2026-12-03T22:23:51.299+03:00  WARN 19571 --- [library-site] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 23505, SQLState: 23505
+2026-12-03T22:23:51.299+03:00 ERROR 19571 --- [library-site] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Unique index or primary key violation: "PUBLIC.UK_COPIES_BARCODE_INDEX_7 ON PUBLIC.COPIES(BARCODE NULLS FIRST) VALUES ( /* 1 */ 'BC-0001' )"; SQL statement:
+insert into copies (barcode,item_id,state,id) values (?,?,?,default) [23505-224]
+Hibernate: select count(*) from copies c1_0
+Hibernate: select c1_0.id,c1_0.barcode,c1_0.item_id,c1_0.state from copies c1_0
+Hibernate: delete from copies where id=?
+Hibernate: select i1_0.id,i1_0.author,i1_0.isbn,i1_0.title from items i1_0
+Hibernate: delete from items where id=?
+Hibernate: insert into items (author,isbn,title,id) values (?,?,?,default)
+Hibernate: insert into copies (barcode,item_id,state,id) values (?,?,?,default)
+Hibernate: select c1_0.id,c1_0.barcode,c1_0.item_id,i1_0.id,i1_0.author,i1_0.isbn,i1_0.title,c1_0.state from copies c1_0 join items i1_0 on i1_0.id=c1_0.item_id where c1_0.barcode=?
+Hibernate: select c1_0.id,c1_0.barcode,c1_0.item_id,c1_0.state from copies c1_0
+Hibernate: delete from copies where id=?
+Hibernate: select i1_0.id,i1_0.author,i1_0.isbn,i1_0.title from items i1_0
+Hibernate: delete from items where id=?
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.182 s -- in com.team35.library.repo.CopyRepositoryIT
+[INFO] Running com.team35.library.repo.MemberRepositoryIT
+2026-12-03T22:23:51.313+03:00  INFO 19571 --- [library-site] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.team35.library.repo.MemberRepositoryIT]: MemberRepositoryIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-03T22:23:51.317+03:00  INFO 19571 --- [library-site] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.repo.MemberRepositoryIT
+Hibernate: insert into members (active,category,full_name,role,username,id) values (?,?,?,?,?,default)
+Hibernate: insert into members (active,category,full_name,role,username,id) values (?,?,?,?,?,default)
+2026-12-03T22:23:51.322+03:00  WARN 19571 --- [library-site] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 23505, SQLState: 23505
+2026-12-03T22:23:51.322+03:00 ERROR 19571 --- [library-site] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : Unique index or primary key violation: "PUBLIC.UK_MEMBERS_USERNAME_INDEX_6 ON PUBLIC.MEMBERS(USERNAME NULLS FIRST) VALUES ( /* 1 */ 'librarian1' )"; SQL statement:
+insert into members (active,category,full_name,role,username,id) values (?,?,?,?,?,default) [23505-224]
+Hibernate: select count(*) from members m1_0
+Hibernate: select m1_0.id,m1_0.active,m1_0.category,m1_0.full_name,m1_0.role,m1_0.username from members m1_0
+Hibernate: delete from members where id=?
+Hibernate: insert into members (active,category,full_name,role,username,id) values (?,?,?,?,?,default)
+Hibernate: select m1_0.id,m1_0.active,m1_0.category,m1_0.full_name,m1_0.role,m1_0.username from members m1_0 where m1_0.username=?
+Hibernate: select m1_0.id,m1_0.active,m1_0.category,m1_0.full_name,m1_0.role,m1_0.username from members m1_0
+Hibernate: delete from members where id=?
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in com.team35.library.repo.MemberRepositoryIT
+[INFO] Running com.team35.library.repo.LoanRepositoryIT
+2026-12-03T22:23:51.335+03:00  INFO 19571 --- [library-site] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.team35.library.repo.LoanRepositoryIT]: LoanRepositoryIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-03T22:23:51.337+03:00  INFO 19571 --- [library-site] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.repo.LoanRepositoryIT
+Hibernate: insert into items (author,isbn,title,id) values (?,?,?,default)
+Hibernate: insert into copies (barcode,item_id,state,id) values (?,?,?,default)
+Hibernate: insert into members (active,category,full_name,role,username,id) values (?,?,?,?,?,default)
+Hibernate: insert into loans (copy_id,due_at,loaned_at,member_id,status,id) values (?,?,?,?,?,default)
+Hibernate: select c1_0.id,c1_0.barcode,c1_0.item_id,c1_0.state from copies c1_0 where c1_0.id=?
+Hibernate: update copies set barcode=?,item_id=?,state=? where id=?
+Hibernate: select l1_0.id,l1_0.copy_id,c1_0.id,c1_0.barcode,c1_0.item_id,c1_0.state,l1_0.due_at,l1_0.loaned_at,l1_0.member_id,m1_0.id,m1_0.active,m1_0.category,m1_0.full_name,m1_0.role,m1_0.username,l1_0.status from loans l1_0 join copies c1_0 on c1_0.id=l1_0.copy_id join members m1_0 on m1_0.id=l1_0.member_id where l1_0.id=?
+Hibernate: select c1_0.id,c1_0.barcode,c1_0.item_id,i1_0.id,i1_0.author,i1_0.isbn,i1_0.title,c1_0.state from copies c1_0 join items i1_0 on i1_0.id=c1_0.item_id where c1_0.barcode=?
+Hibernate: select l1_0.id,l1_0.copy_id,l1_0.due_at,l1_0.loaned_at,l1_0.member_id,l1_0.status from loans l1_0
+Hibernate: delete from loans where id=?
+Hibernate: select c1_0.id,c1_0.barcode,c1_0.item_id,c1_0.state from copies c1_0
+Hibernate: delete from copies where id=?
+Hibernate: select i1_0.id,i1_0.author,i1_0.isbn,i1_0.title from items i1_0
+Hibernate: delete from items where id=?
+Hibernate: select m1_0.id,m1_0.active,m1_0.category,m1_0.full_name,m1_0.role,m1_0.username from members m1_0
+Hibernate: delete from members where id=?
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in com.team35.library.repo.LoanRepositoryIT
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.12:merge (merge) @ library-site ---
+[INFO] Loading execution data file /Users/yagizgokay/Desktop/SWEng Project Team35/target/jacoco.exec
+[INFO] Loading execution data file /Users/yagizgokay/Desktop/SWEng Project Team35/target/jacoco-it.exec
+[INFO] Loading execution data file /Users/yagizgokay/Desktop/SWEng Project Team35/target/jacoco-merged.exec
+[INFO] Writing merged execution data to /Users/yagizgokay/Desktop/SWEng Project Team35/target/jacoco-merged.exec
+[INFO] 
+[INFO] --- failsafe:3.2.5:verify (default) @ library-site ---
+[INFO] 
+[INFO] --- jacoco:0.8.12:report (report) @ library-site ---
+[INFO] Loading execution data file /Users/yagizgokay/Desktop/SWEng Project Team35/target/jacoco-merged.exec
+[INFO] Analyzed bundle 'Library Site' with 19 classes
+[INFO] 
+[INFO] --- jacoco:0.8.12:check (check-core) @ library-site ---
+[INFO] Loading execution data file /Users/yagizgokay/Desktop/SWEng Project Team35/target/jacoco-merged.exec
+[INFO] Analyzed bundle 'library-site' with 16 classes
+[INFO] All coverage checks have been met.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  9.254 s
+[INFO] Finished at: 2026-12-03T22:23:51+03:00
+[INFO] ------------------------------------------------------------------------
