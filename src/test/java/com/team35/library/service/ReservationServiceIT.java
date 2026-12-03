@@ -150,4 +150,14 @@ class ReservationServiceIT {
 
         assertThat(reservations.count()).isZero();
     }
+
+    @Test
+    void aMemberWhoAlreadyReservedTheTitleCannotReserveItAgainAndNothingChanges() {
+        service.reserve(ISBN, "ug.student1");
+
+        assertThatThrownBy(() -> service.reserve(ISBN, "ug.student1"))
+                .isInstanceOf(ReservationNotAllowedException.class);
+
+        assertThat(reservations.count()).isEqualTo(1);
+    }
 }
