@@ -159,4 +159,38 @@ class LoanServiceIT {
                 .doesNotThrowAnyException();
         assertThat(loans.count()).isEqualTo(2);
     }
+
+    /** Gives ug.student1 this many ACTIVE loans on other copies, lent now and not yet due. */
+    private void giveActiveLoans(int count) {
+        Item item = items.findAll().get(0);
+        Member member = members.findByUsername("ug.student1").orElseThrow();
+        for (int i = 1; i <= count; i++) {
+            Copy other = copies.save(new Copy(item, "BC-01" + i));
+            loans.save(other.lendTo(member, NOW, policy));
+            copies.save(other);
+        }
+    }
+
+    @Test
+    void memberBelowTheLimitCanBorrow() {
+        giveActiveLoans(2);
+
+        assertThatCode(() -> service.lend("BC-0001", "ug.student1"))
+                .as("2 active loans is below the limit of 3")
+                .doesNotThrowAnyException();
+        assertThat(loans.count()).isEqualTo(3);
+    }
+
+    @Test
+    void memberAtTheLimitIsRefusedAndNothingChanges() {
+        giveActiveLoans(3);
+
+        assertThatThrownBy(() -> service.lend("BC-0001", "ug.student1"))
+                .isInstanceOf(MemberNotEligibleException.class)
+                .hasMessage("ug.student1 already has 3 items on loan (limit 3)");
+
+        assertThat(loans.count()).isEqualTo(3);
+        assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
+                .isEqualTo(CopyState.AVAILABLE);
+    }
 }
