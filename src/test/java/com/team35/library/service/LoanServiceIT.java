@@ -1,0 +1,162 @@
+package com.team35.library.service;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatCode;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+import com.team35.library.domain.Copy;
+import com.team35.library.domain.CopyNotAvailableException;
+import com.team35.library.domain.CopyState;
+import com.team35.library.domain.Item;
+import com.team35.library.domain.Loan;
+import com.team35.library.domain.LoanPeriodPolicy;
+import com.team35.library.domain.LoanStatus;
+import com.team35.library.domain.Member;
+import com.team35.library.domain.MemberNotEligibleException;
+import com.team35.library.domain.MemberCategory;
+import com.team35.library.domain.Role;
+import com.team35.library.repo.CopyRepository;
+import com.team35.library.repo.ItemRepository;
+import com.team35.library.repo.LoanRepository;
+import com.team35.library.repo.MemberRepository;
+import java.time.Clock;
+import java.time.Duration;
+import java.time.Instant;
+import java.time.ZoneId;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.context.TestConfiguration;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Primary;
+import org.springframework.jdbc.core.JdbcTemplate;
+
+/** LIB-29: lending through the service, with the real schema and a fixed clock. */
+@SpringBootTest
+class LoanServiceIT {
+
+    // Monday 2026-12-07, 10:30 in Istanbul; an undergraduate loan is due Monday 2026-12-21.
+    private static final Instant NOW = Instant.parse("2026-12-07T07:30:00Z");
+
+    @TestConfiguration
+    static class FixedClock {
+        @Bean
+        @Primary
+        Clock fixedClock() {
+            return Clock.fixed(NOW, ZoneId.of("Europe/Istanbul"));
+        }
+    }
+
+    @Autowired
+    private LoanService service;
+
+    @Autowired
+    private ItemRepository items;
+
+    @Autowired
+    private CopyRepository copies;
+
+    @Autowired
+    private MemberRepository members;
+
+    @Autowired
+    private LoanRepository loans;
+
+    @Autowired
+    private LoanPeriodPolicy policy;
+
+    @Autowired
+    private JdbcTemplate jdbc;
+
+    @BeforeEach
+    void seed() {
+        Item item = items.save(new Item("9780000000001", "Synthetic Title", "Test Author"));
+        copies.save(new Copy(item, "BC-0001"));
+        members.save(new Member("ug.student1", "Synthetic Student", MemberCategory.UNDERGRADUATE, Role.MEMBER));
+    }
+
+    @AfterEach
+    void cleanUp() {
+        loans.deleteAll();
+        copies.deleteAll();
+        items.deleteAll();
+        members.deleteAll();
+    }
+
+    @Test
+    void lendingStoresAnActiveLoanDatedByTheClockAndMarksTheCopyLoaned() {
+        Loan loan = service.lend("BC-0001", "ug.student1");
+
+        assertThat(loan).as("the service returns the new loan").isNotNull();
+        Loan stored = loans.findWithCopyAndMemberById(loan.getId()).orElseThrow();
+        assertThat(stored.getStatus()).isEqualTo(LoanStatus.ACTIVE);
+        assertThat(stored.getCopy().getBarcode()).isEqualTo("BC-0001");
+        assertThat(stored.getMember().getUsername()).isEqualTo("ug.student1");
+        assertThat(stored.getLoanedAt()).isEqualTo(NOW);
+        assertThat(stored.getDueAt()).isEqualTo(Instant.parse("2026-12-21T20:59:59Z"));
+        assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
+                .isEqualTo(CopyState.LOANED);
+    }
+
+    @Test
+    void lendingALoanedCopyIsRefusedWithItsDueDateAndChangesNothing() {
+        members.save(new Member("ug.student2", "Second Student", MemberCategory.UNDERGRADUATE, Role.MEMBER));
+        service.lend("BC-0001", "ug.student1");
+
+        assertThatThrownBy(() -> service.lend("BC-0001", "ug.student2"))
+                .isInstanceOf(CopyNotAvailableException.class)
+                .hasMessage("This copy is on loan, due back on 2026-12-21");
+
+        assertThat(loans.count()).isEqualTo(1);
+        assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
+                .isEqualTo(CopyState.LOANED);
+    }
+
+    @Test
+    void memberWithAnOverdueLoanCannotBorrowAndNothingChanges() {
+        // A second copy lent 20 days ago to the same undergraduate: due 6 days ago, still not returned.
+        Copy older = copies.save(new Copy(items.findAll().get(0), "BC-0002"));
+        Member member = members.findByUsername("ug.student1").orElseThrow();
+        loans.save(older.lendTo(member, NOW.minus(Duration.ofDays(20)), policy));
+        copies.save(older);
+
+        assertThatThrownBy(() -> service.lend("BC-0001", "ug.student1"))
+                .isInstanceOf(MemberNotEligibleException.class)
+                .hasMessage("Member ug.student1 cannot borrow: has an overdue loan");
+
+        assertThat(loans.count()).isEqualTo(1);
+        assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
+                .isEqualTo(CopyState.AVAILABLE);
+    }
+
+    @Test
+    void lendingAWithdrawnCopyIsRefusedAndChangesNothing() {
+        // There is no withdraw operation yet (LIB-40), so the copy is marked withdrawn directly in the database.
+        jdbc.update("UPDATE copies SET state = 'WITHDRAWN' WHERE barcode = 'BC-0001'");
+
+        assertThatThrownBy(() -> service.lend("BC-0001", "ug.student1"))
+                .isInstanceOf(CopyNotAvailableException.class)
+                .extracting(refused -> ((CopyNotAvailableException) refused).getState())
+                .isEqualTo(CopyState.WITHDRAWN);
+
+        assertThat(loans.count()).isZero();
+        assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
+                .isEqualTo(CopyState.WITHDRAWN);
+    }
+
+    @Test
+    void memberWhoseLoanIsDueTodayIsNotYetOverdue() {
+        // Lent 14 days ago at 08:30 in Istanbul, so due today; the clock reads 10:30 on the due day.
+        Copy older = copies.save(new Copy(items.findAll().get(0), "BC-0002"));
+        Member member = members.findByUsername("ug.student1").orElseThrow();
+        loans.save(older.lendTo(member, Instant.parse("2026-11-23T05:30:00Z"), policy));
+        copies.save(older);
+
+        assertThatCode(() -> service.lend("BC-0001", "ug.student1"))
+                .as("a loan due later today is not overdue yet")
+                .doesNotThrowAnyException();
+        assertThat(loans.count()).isEqualTo(2);
+    }
+}
