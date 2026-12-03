@@ -6,4 +6,9 @@ public class MemberNotEligibleException extends RuntimeException {
     public MemberNotEligibleException(String username, String reason) {
         super("Member " + username + " cannot borrow: " + reason);
     }
+
+    /** Same refusal with a message for the librarian, for example the borrowing limit (S1-Q29). */
+    public MemberNotEligibleException(String message) {
+        super(message);
+    }
 }
