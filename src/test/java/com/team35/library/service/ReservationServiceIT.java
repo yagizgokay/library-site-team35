@@ -1,0 +1,97 @@
+package com.team35.library.service;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import com.team35.library.domain.Copy;
+import com.team35.library.domain.Item;
+import com.team35.library.domain.Member;
+import com.team35.library.domain.MemberCategory;
+import com.team35.library.domain.Reservation;
+import com.team35.library.domain.ReservationStatus;
+import com.team35.library.domain.Role;
+import com.team35.library.repo.CopyRepository;
+import com.team35.library.repo.ItemRepository;
+import com.team35.library.repo.LoanRepository;
+import com.team35.library.repo.MemberRepository;
+import com.team35.library.repo.ReservationRepository;
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneId;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.context.TestConfiguration;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Primary;
+
+/** LIB-35: reserving a title through the service, with the real schema and a fixed clock. */
+@SpringBootTest
+class ReservationServiceIT {
+
+    // Monday 2026-12-07, 10:30 in Istanbul.
+    private static final Instant NOW = Instant.parse("2026-12-07T07:30:00Z");
+    private static final String ISBN = "9780000000001";
+
+    @TestConfiguration
+    static class FixedClock {
+        @Bean
+        @Primary
+        Clock fixedClock() {
+            return Clock.fixed(NOW, ZoneId.of("Europe/Istanbul"));
+        }
+    }
+
+    @Autowired
+    private ReservationService service;
+
+    @Autowired
+    private LoanService loanService;
+
+    @Autowired
+    private ItemRepository items;
+
+    @Autowired
+    private CopyRepository copies;
+
+    @Autowired
+    private MemberRepository members;
+
+    @Autowired
+    private LoanRepository loans;
+
+    @Autowired
+    private ReservationRepository reservations;
+
+    @BeforeEach
+    void seed() {
+        // The title's only copy is on loan to another member, so no copy is on the shelf.
+        Item item = items.save(new Item(ISBN, "Synthetic Title", "Test Author"));
+        copies.save(new Copy(item, "BC-0001"));
+        members.save(new Member("ug.borrower", "Synthetic Borrower", MemberCategory.UNDERGRADUATE, Role.MEMBER));
+        members.save(new Member("ug.student1", "Synthetic Student", MemberCategory.UNDERGRADUATE, Role.MEMBER));
+        loanService.lend("BC-0001", "ug.borrower");
+    }
+
+    @AfterEach
+    void cleanUp() {
+        reservations.deleteAll();
+        loans.deleteAll();
+        copies.deleteAll();
+        items.deleteAll();
+        members.deleteAll();
+    }
+
+    @Test
+    void reservingATitleWithNoCopyOnTheShelfStoresAWaitingReservationDatedByTheClock() {
+        Reservation reservation = service.reserve(ISBN, "ug.student1");
+
+        assertThat(reservation).as("the service returns the new reservation").isNotNull();
+        Reservation stored = reservations.findWithItemAndMemberById(reservation.getId()).orElseThrow();
+        assertThat(stored.getStatus()).isEqualTo(ReservationStatus.WAITING);
+        assertThat(stored.getItem().getIsbn()).isEqualTo(ISBN);
+        assertThat(stored.getMember().getUsername()).isEqualTo("ug.student1");
+        assertThat(stored.getReservedAt()).isEqualTo(NOW);
+    }
+}
