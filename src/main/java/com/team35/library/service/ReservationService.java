@@ -1,14 +1,37 @@
 package com.team35.library.service;
 
+import com.team35.library.domain.Item;
+import com.team35.library.domain.Member;
 import com.team35.library.domain.Reservation;
+import com.team35.library.repo.ItemRepository;
+import com.team35.library.repo.MemberRepository;
+import com.team35.library.repo.ReservationRepository;
+import java.time.Clock;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /** Reserves titles for members when no copy is on the shelf (LIB-35). Time is read only from the injected Clock. */
 @Service
 public class ReservationService {
 
+    private final ItemRepository items;
+    private final MemberRepository members;
+    private final ReservationRepository reservations;
+    private final Clock clock;
+
+    public ReservationService(ItemRepository items, MemberRepository members,
+            ReservationRepository reservations, Clock clock) {
+        this.items = items;
+        this.members = members;
+        this.reservations = reservations;
+        this.clock = clock;
+    }
+
     /** Reserves the title with this ISBN for the member with this username. */
+    @Transactional
     public Reservation reserve(String isbn, String username) {
-        return null; // RED stub (LIB-35 cycle 1)
+        Item item = items.findByIsbn(isbn).orElseThrow();
+        Member member = members.findByUsername(username).orElseThrow();
+        return reservations.save(new Reservation(item, member, clock.instant()));
     }
 }
