@@ -1,9 +1,12 @@
 package com.team35.library.service;
 
+import com.team35.library.domain.CopyState;
 import com.team35.library.domain.Item;
 import com.team35.library.domain.Member;
 import com.team35.library.domain.Reservation;
+import com.team35.library.domain.ReservationNotAllowedException;
 import com.team35.library.domain.ReservationStatus;
+import com.team35.library.repo.CopyRepository;
 import com.team35.library.repo.ItemRepository;
 import com.team35.library.repo.MemberRepository;
 import com.team35.library.repo.ReservationRepository;
@@ -16,13 +19,15 @@ import org.springframework.transaction.annotation.Transactional;
 public class ReservationService {
 
     private final ItemRepository items;
+    private final CopyRepository copies;
     private final MemberRepository members;
     private final ReservationRepository reservations;
     private final Clock clock;
 
-    public ReservationService(ItemRepository items, MemberRepository members,
+    public ReservationService(ItemRepository items, CopyRepository copies, MemberRepository members,
             ReservationRepository reservations, Clock clock) {
         this.items = items;
+        this.copies = copies;
         this.members = members;
         this.reservations = reservations;
         this.clock = clock;
@@ -33,6 +38,9 @@ public class ReservationService {
     public Reservation reserve(String isbn, String username) {
         Item item = items.findByIsbn(isbn).orElseThrow();
         Member member = members.findByUsername(username).orElseThrow();
+        if (copies.existsByItemAndState(item, CopyState.AVAILABLE)) {
+            throw new ReservationNotAllowedException("A copy of this title is on the shelf; borrow it at the desk.");
+        }
         return reservations.save(new Reservation(item, member, clock.instant()));
     }
 
