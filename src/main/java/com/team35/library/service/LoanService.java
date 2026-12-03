@@ -1,5 +1,6 @@
 package com.team35.library.service;
 
+import com.team35.library.domain.BorrowingLimitPolicy;
 import com.team35.library.domain.Copy;
 import com.team35.library.domain.CopyNotAvailableException;
 import com.team35.library.domain.CopyState;
@@ -25,14 +26,16 @@ public class LoanService {
     private final MemberRepository members;
     private final LoanRepository loans;
     private final LoanPeriodPolicy policy;
+    private final BorrowingLimitPolicy limits;
     private final Clock clock;
 
     public LoanService(CopyRepository copies, MemberRepository members, LoanRepository loans,
-            LoanPeriodPolicy policy, Clock clock) {
+            LoanPeriodPolicy policy, BorrowingLimitPolicy limits, Clock clock) {
         this.copies = copies;
         this.members = members;
         this.loans = loans;
         this.policy = policy;
+        this.limits = limits;
         this.clock = clock;
     }
 
@@ -48,6 +51,12 @@ public class LoanService {
         Instant now = clock.instant();
         if (loans.existsByMemberAndStatusAndDueAtBefore(member, LoanStatus.ACTIVE, now)) {
             throw new MemberNotEligibleException(member.getUsername(), "has an overdue loan");
+        }
+        long active = loans.countByMemberAndStatus(member, LoanStatus.ACTIVE);
+        int limit = limits.limitFor(member);
+        if (active >= limit) {
+            throw new MemberNotEligibleException(
+                    member.getUsername() + " already has " + active + " items on loan (limit " + limit + ")");
         }
         return loans.save(copy.lendTo(member, now, policy));
     }
