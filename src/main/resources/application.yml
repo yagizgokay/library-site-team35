@@ -25,5 +25,14 @@ management:
 # Circulation policy values. Agree them with the client and record them in the SRS,
 # then cover the shipped values with a test.
 library:
-  loan-days: 14
+  loan-days:            # S1-Q10: loan period in calendar days per member category
+    UNDERGRADUATE: 14
+    GRADUATE: 14
+    ADMINISTRATIVE: 14
+    ACADEMIC: 30
+  # Official holidays (yyyy-mm-dd) on which the library is closed (S1-Q35); a due date on one
+  # moves to the next opening day. Which days to list is still open, so the list starts empty.
+  holidays: []
+  # S1-Q09: active loans per member, the same for everyone until the Board ratifies category limits (OQ-02, LIB-48).
+  borrowing-limit: 3
   hold-days: 3
