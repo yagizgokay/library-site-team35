@@ -1,6 +1,6 @@
 # Software Requirements Specification — Library Site
 
-Version: 0.2 (first baseline, 2026-12-02) · Owner: İsmet Özkan (requirements coordination) · Change history: §15 · Changes after the baseline: [change-log.md](change-log.md)
+Version: 0.2.1 (first baseline 0.2 of 2026-12-02) · Owner: İsmet Özkan (requirements coordination) · Change history: §15 · Changes after the baseline: [change-log.md](change-log.md)
 
 > Educational SRS adapted from Sommerville Ch. 4 / ISO/IEC/IEEE 29148 principles. Requirements evolve iteratively; update this file, do not copy it.
 
@@ -28,7 +28,7 @@ See [../stakeholders.md](../stakeholders.md).
 | Item | A title in the catalogue, identified by its ISBN. It has one or more copies (S1-Q06). |
 | Copy | One physical exemplar of an item, identified by a unique barcode. Each copy has its own state: AVAILABLE, LOANED, RESERVED (on the hold shelf) or WITHDRAWN (S1-Q06). |
 | Loan | The lending of one copy to one member by a librarian, with a loan date and a due date. A loan is ACTIVE until the copy is returned. |
-| Overdue | An active loan whose due date has passed (S1-Q11). The exact moment within the due day is open (OQ-07). |
+| Overdue | An active loan whose due date has passed (S1-Q11). Working assumption (OQ-07): the loan is due at the end of its due day, 23:59:59 library time (Europe/Istanbul), so it becomes overdue only after the due day has ended. |
 | Reservation | A member's request for an item when no copy is available. It waits in the item's queue, ordered by reservation time, until a copy is set aside for it (S1-Q14, S1-Q16). |
 | Hold | A returned copy set aside for the reservation at the head of the eligible queue. The member has the hold window to collect it (S1-Q18). |
 | Hold window | 3 days normally, 2 calendar days (48 h) in exam periods, counted from the moment the copy is set aside (S1-Q18). In exam periods the hold is still valid exactly at the deadline; that the normal 3 days are calendar days under the same deadline rule is a working assumption (OQ-06). |
@@ -121,7 +121,7 @@ Links to `docs/uml/`, `docs/adr/`. Assumptions and open questions:
 | ID | Assumption / open question | Raised | Status |
 |---|---|---|---|
 | OQ-01 … OQ-06 | Library-use-only items, category limits, fine tariff, blocking threshold, exam periods: see the [session 1 record](client-sessions/session-1-2026-12-01.md) §11 | 2026-12-01 | Open (OQ-04 resolved in S1-Q11) |
-| OQ-07 | At what moment on the due day does a loan become overdue: at the time of day it was lent, or at the end of the due day? Affects BR-05 and BR-11 | 2026-12-02, PR #8 review | Open; ask in client session 2 (LIB-56) |
+| OQ-07 | At what moment on the due day does a loan become overdue: at the time of day it was lent, or at the end of the due day? Affects BR-05 and BR-11 | 2026-12-02, PR #8 review | Working assumption: due at the end of the due day, 23:59:59 Europe/Istanbul, so a member is not overdue on the due day itself; implemented in LIB-29 (PR #8). Confirm with the client in session 2 (LIB-56) |
 | Q9 | Are fine days counted as calendar days or opening days? | Document analysis §5 | Open |
 
 **Ambiguous or conflicting statements and their resolution**
@@ -147,3 +147,4 @@ Links to `docs/uml/`, `docs/adr/`. Assumptions and open questions:
 |---|---|---|---|
 | 0.1 | 2026-11-30 | İbrahim Yağız Gökay | Initial skeleton |
 | 0.2 | 2026-12-02 | İsmet Özkan | First baseline (LIB-21): scope, glossary, UR-01–UR-09, BR-01–BR-20, open questions and resolved ambiguities from client session 1 and the document analysis |
+| 0.2.1 | 2026-12-03 | İsmet Özkan | OQ-07 recorded as a working assumption (end of the due day, implemented in PR #8) in §3 and §12; no requirement or business rule changed, so no change request |
