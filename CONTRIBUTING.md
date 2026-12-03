@@ -1,6 +1,6 @@
 # Working agreement
 
-Status: **DRAFT v0.1** — to be agreed at the first team meeting. Record the agreement date and later changes in the history at the bottom.
+Status: **v1.0** — agreed by all three members at the kickoff meeting on 2026-12-01 (LIB-12, [kickoff record](docs/meetings/2026-12-01-kickoff.md)). Record later changes in the history at the bottom.
 
 ## 1. Identity
 
@@ -43,3 +43,4 @@ No credentials or real personal data in the repository. Synthetic seed data only
 | Date | Change | Agreed by |
 |---|---|---|
 | | v0.1 draft created | |
+| 2026-12-01 | v1.0 agreed at the kickoff meeting (LIB-12); no changes to the draft | İbrahim Yağız Gökay, Emir Furkan Oymak, İsmet Özkan |
