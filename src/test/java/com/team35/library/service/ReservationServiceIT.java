@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.team35.library.domain.Copy;
 import com.team35.library.domain.Item;
+import com.team35.library.domain.LoanPeriodPolicy;
 import com.team35.library.domain.Member;
 import com.team35.library.domain.MemberCategory;
 import com.team35.library.domain.MemberNotEligibleException;
@@ -71,6 +72,9 @@ class ReservationServiceIT {
 
     @Autowired
     private JdbcTemplate jdbc;
+
+    @Autowired
+    private LoanPeriodPolicy policy;
 
     @BeforeEach
     void seed() {
@@ -200,6 +204,20 @@ class ReservationServiceIT {
         Member member = members.findByUsername("ug.student1").orElseThrow();
         member.deactivate();
         members.save(member);
+
+        assertThatThrownBy(() -> service.reserve(ISBN, "ug.student1"))
+                .isInstanceOf(MemberNotEligibleException.class);
+
+        assertThat(reservations.count()).isZero();
+    }
+
+    @Test
+    void aMemberWithAnOverdueLoanCannotReserveAndNothingChanges() {
+        // A copy of another title lent 20 days ago to the same undergraduate: due 6 days ago, still not returned.
+        Copy older = copies.save(new Copy(items.save(new Item("9780000000003", "Older Title", "Test Author")), "BC-0301"));
+        Member member = members.findByUsername("ug.student1").orElseThrow();
+        loans.save(older.lendTo(member, NOW.minus(Duration.ofDays(20)), policy));
+        copies.save(older);
 
         assertThatThrownBy(() -> service.reserve(ISBN, "ug.student1"))
                 .isInstanceOf(MemberNotEligibleException.class);
