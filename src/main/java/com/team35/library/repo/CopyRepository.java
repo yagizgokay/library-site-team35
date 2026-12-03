@@ -15,4 +15,7 @@ public interface CopyRepository extends JpaRepository<Copy, Long> {
 
     /** True if the item has at least one copy in this state, for example AVAILABLE on the shelf (S1-Q14). */
     boolean existsByItemAndState(Item item, CopyState state);
+
+    /** True if the item has at least one copy that is not in this state, for example not WITHDRAWN (S1-Q14). */
+    boolean existsByItemAndStateNot(Item item, CopyState state);
 }

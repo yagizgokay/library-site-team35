@@ -41,6 +41,9 @@ public class ReservationService {
         if (copies.existsByItemAndState(item, CopyState.AVAILABLE)) {
             throw new ReservationNotAllowedException("A copy of this title is on the shelf; borrow it at the desk.");
         }
+        if (!copies.existsByItemAndStateNot(item, CopyState.WITHDRAWN)) {
+            throw new ReservationNotAllowedException("All copies of this title are withdrawn; it cannot be reserved.");
+        }
         return reservations.save(new Reservation(item, member, clock.instant()));
     }
 
