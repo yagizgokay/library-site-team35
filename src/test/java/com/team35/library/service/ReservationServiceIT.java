@@ -160,4 +160,37 @@ class ReservationServiceIT {
 
         assertThat(reservations.count()).isEqualTo(1);
     }
+
+    @Test
+    void aMemberWithFiveOpenReservationsCannotReserveAndNothingChanges() {
+        // Five open reservations of other titles: four waiting and one ready on the hold shelf.
+        Member member = members.findByUsername("ug.student1").orElseThrow();
+        reserveOtherTitles(member, 5);
+        jdbc.update("UPDATE reservations SET status = 'READY' WHERE id = (SELECT MIN(id) FROM reservations)");
+
+        assertThatThrownBy(() -> service.reserve(ISBN, "ug.student1"))
+                .isInstanceOf(ReservationNotAllowedException.class);
+
+        assertThat(reservations.count()).isEqualTo(5);
+    }
+
+    @Test
+    void aMemberWithFourOpenReservationsCanStillReserve() {
+        Member member = members.findByUsername("ug.student1").orElseThrow();
+        reserveOtherTitles(member, 4);
+
+        service.reserve(ISBN, "ug.student1");
+
+        assertThat(reservations.count()).isEqualTo(5);
+    }
+
+    /** Saves a waiting reservation of {@code count} other titles for the member; each title's copy is on loan. */
+    private void reserveOtherTitles(Member member, int count) {
+        for (int i = 1; i <= count; i++) {
+            Item other = items.save(new Item("97800000001" + i + "0", "Other Title " + i, "Test Author"));
+            copies.save(new Copy(other, "BC-02" + i + "0"));
+            jdbc.update("UPDATE copies SET state = 'LOANED' WHERE barcode = ?", "BC-02" + i + "0");
+            reservations.save(new Reservation(other, member, NOW.minus(Duration.ofDays(i))));
+        }
+    }
 }
