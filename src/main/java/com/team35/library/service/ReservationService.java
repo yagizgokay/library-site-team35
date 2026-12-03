@@ -3,6 +3,7 @@ package com.team35.library.service;
 import com.team35.library.domain.Item;
 import com.team35.library.domain.Member;
 import com.team35.library.domain.Reservation;
+import com.team35.library.domain.ReservationStatus;
 import com.team35.library.repo.ItemRepository;
 import com.team35.library.repo.MemberRepository;
 import com.team35.library.repo.ReservationRepository;
@@ -38,6 +39,9 @@ public class ReservationService {
     /** The reservation's place in its title's queue, counted from 1; the member never sees who is ahead (S1-Q05). */
     @Transactional(readOnly = true)
     public int queuePosition(Long reservationId) {
-        return 0; // RED stub (LIB-35 cycle 2)
+        Reservation reservation = reservations.findWithItemAndMemberById(reservationId).orElseThrow();
+        long ahead = reservations.countByItemAndStatusAndReservedAtBefore(
+                reservation.getItem(), ReservationStatus.WAITING, reservation.getReservedAt());
+        return (int) ahead + 1;
     }
 }
