@@ -70,4 +70,9 @@ public class Member {
     public boolean isActive() {
         return active;
     }
+
+    /** Marks the account inactive, for example after the member left or graduated (S1-Q12). */
+    public void deactivate() {
+        this.active = false;
+    }
 }
