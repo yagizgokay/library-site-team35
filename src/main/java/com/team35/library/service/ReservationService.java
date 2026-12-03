@@ -2,12 +2,14 @@ package com.team35.library.service;
 
 import com.team35.library.domain.CopyState;
 import com.team35.library.domain.Item;
+import com.team35.library.domain.LoanStatus;
 import com.team35.library.domain.Member;
 import com.team35.library.domain.Reservation;
 import com.team35.library.domain.ReservationNotAllowedException;
 import com.team35.library.domain.ReservationStatus;
 import com.team35.library.repo.CopyRepository;
 import com.team35.library.repo.ItemRepository;
+import com.team35.library.repo.LoanRepository;
 import com.team35.library.repo.MemberRepository;
 import com.team35.library.repo.ReservationRepository;
 import java.time.Clock;
@@ -21,14 +23,16 @@ public class ReservationService {
     private final ItemRepository items;
     private final CopyRepository copies;
     private final MemberRepository members;
+    private final LoanRepository loans;
     private final ReservationRepository reservations;
     private final Clock clock;
 
     public ReservationService(ItemRepository items, CopyRepository copies, MemberRepository members,
-            ReservationRepository reservations, Clock clock) {
+            LoanRepository loans, ReservationRepository reservations, Clock clock) {
         this.items = items;
         this.copies = copies;
         this.members = members;
+        this.loans = loans;
         this.reservations = reservations;
         this.clock = clock;
     }
@@ -43,6 +47,9 @@ public class ReservationService {
         }
         if (!copies.existsByItemAndStateNot(item, CopyState.WITHDRAWN)) {
             throw new ReservationNotAllowedException("All copies of this title are withdrawn; it cannot be reserved.");
+        }
+        if (loans.existsByMemberAndCopyItemAndStatus(member, item, LoanStatus.ACTIVE)) {
+            throw new ReservationNotAllowedException("You already have this title on loan.");
         }
         return reservations.save(new Reservation(item, member, clock.instant()));
     }
