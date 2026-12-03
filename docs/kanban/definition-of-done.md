@@ -1,6 +1,6 @@
 # Definition of Done
 
-Status: **DRAFT v0.1** — must be agreed **before the first increment**. Record every change below.
+Status: **v1.0** — agreed by all three members at the kickoff meeting on 2026-12-01 (LIB-12, [kickoff record](../meetings/2026-12-01-kickoff.md)). Record every change below.
 
 A work item is **Done** only when:
 - [ ] Acceptance criteria are met and covered by automated tests.
@@ -16,3 +16,4 @@ A work item is **Done** only when:
 | Date | Change | Reason |
 |---|---|---|
 | | v0.1 draft | |
+| 2026-12-01 | v1.0 agreed at the kickoff meeting (LIB-12); no changes to the draft | Agreed by İbrahim Yağız Gökay, Emir Furkan Oymak, İsmet Özkan |
