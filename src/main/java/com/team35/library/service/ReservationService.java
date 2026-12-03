@@ -1,0 +1,90 @@
+package com.team35.library.service;
+
+import com.team35.library.domain.CopyState;
+import com.team35.library.domain.Item;
+import com.team35.library.domain.LoanStatus;
+import com.team35.library.domain.Member;
+import com.team35.library.domain.MemberNotEligibleException;
+import com.team35.library.domain.Reservation;
+import com.team35.library.domain.ReservationNotAllowedException;
+import com.team35.library.domain.ReservationStatus;
+import com.team35.library.repo.CopyRepository;
+import com.team35.library.repo.ItemRepository;
+import com.team35.library.repo.LoanRepository;
+import com.team35.library.repo.MemberRepository;
+import com.team35.library.repo.ReservationRepository;
+import java.time.Clock;
+import java.time.Instant;
+import java.util.EnumSet;
+import java.util.Set;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+/** Reserves titles for members when no copy is on the shelf (LIB-35). Time is read only from the injected Clock. */
+@Service
+public class ReservationService {
+
+    /** Reservations that are still open: waiting in the queue or ready on the hold shelf (S1-Q15). */
+    private static final Set<ReservationStatus> OPEN = EnumSet.of(ReservationStatus.WAITING, ReservationStatus.READY);
+
+    /** Fixed ceiling of open reservations per member, whatever the category (S1-Q15, BR-13). */
+    static final int MAX_OPEN_RESERVATIONS = 5;
+
+    private final ItemRepository items;
+    private final CopyRepository copies;
+    private final MemberRepository members;
+    private final LoanRepository loans;
+    private final ReservationRepository reservations;
+    private final Clock clock;
+
+    public ReservationService(ItemRepository items, CopyRepository copies, MemberRepository members,
+            LoanRepository loans, ReservationRepository reservations, Clock clock) {
+        this.items = items;
+        this.copies = copies;
+        this.members = members;
+        this.loans = loans;
+        this.reservations = reservations;
+        this.clock = clock;
+    }
+
+    /** Reserves the title with this ISBN for the member with this username. */
+    @Transactional
+    public Reservation reserve(String isbn, String username) {
+        Item item = items.findByIsbn(isbn).orElseThrow();
+        Member member = members.findByUsername(username).orElseThrow();
+        if (!member.isActive()) {
+            throw new MemberNotEligibleException("Member " + member.getUsername() + " cannot reserve: the account is inactive");
+        }
+        Instant now = clock.instant();
+        if (loans.existsByMemberAndStatusAndDueAtBefore(member, LoanStatus.ACTIVE, now)) {
+            throw new MemberNotEligibleException("Member " + member.getUsername() + " cannot reserve: has an overdue loan");
+        }
+        if (copies.existsByItemAndState(item, CopyState.AVAILABLE)) {
+            throw new ReservationNotAllowedException("A copy of this title is on the shelf; borrow it at the desk.");
+        }
+        if (!copies.existsByItemAndStateNot(item, CopyState.WITHDRAWN)) {
+            throw new ReservationNotAllowedException("All copies of this title are withdrawn; it cannot be reserved.");
+        }
+        if (loans.existsByMemberAndCopyItemAndStatus(member, item, LoanStatus.ACTIVE)) {
+            throw new ReservationNotAllowedException("You already have this title on loan.");
+        }
+        if (reservations.existsByMemberAndItemAndStatusIn(member, item, OPEN)) {
+            throw new ReservationNotAllowedException("You have already reserved this title.");
+        }
+        long open = reservations.countByMemberAndStatusIn(member, OPEN);
+        if (open >= MAX_OPEN_RESERVATIONS) {
+            throw new ReservationNotAllowedException(
+                    "You already have " + open + " open reservations (limit " + MAX_OPEN_RESERVATIONS + ").");
+        }
+        return reservations.save(new Reservation(item, member, now));
+    }
+
+    /** The reservation's place in its title's queue, counted from 1; the member never sees who is ahead (S1-Q05). */
+    @Transactional(readOnly = true)
+    public int queuePosition(Long reservationId) {
+        Reservation reservation = reservations.findWithItemAndMemberById(reservationId).orElseThrow();
+        long ahead = reservations.countByItemAndStatusAndReservedAtBefore(
+                reservation.getItem(), ReservationStatus.WAITING, reservation.getReservedAt());
+        return (int) ahead + 1;
+    }
+}

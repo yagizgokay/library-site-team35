@@ -1,6 +1,7 @@
 package com.team35.library.repo;
 
 import com.team35.library.domain.Copy;
+import com.team35.library.domain.Item;
 import com.team35.library.domain.Loan;
 import com.team35.library.domain.LoanStatus;
 import com.team35.library.domain.Member;
@@ -23,4 +24,7 @@ public interface LoanRepository extends JpaRepository<Loan, Long> {
 
     /** How many loans in this status the member has, for example ACTIVE loans for the borrowing limit. */
     long countByMemberAndStatus(Member member, LoanStatus status);
+
+    /** True if the member has a loan in this status of any copy of the item (S1-Q14). */
+    boolean existsByMemberAndCopyItemAndStatus(Member member, Item item, LoanStatus status);
 }
