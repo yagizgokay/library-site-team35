@@ -1,9 +1,13 @@
 package com.team35.library.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatCode;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.team35.library.domain.Copy;
+import com.team35.library.domain.CopyNotAvailableException;
 import com.team35.library.domain.CopyState;
+import com.team35.library.domain.LoanStatus;
 import com.team35.library.domain.Item;
 import com.team35.library.domain.LoanPeriodPolicy;
 import com.team35.library.domain.Member;
@@ -216,5 +220,32 @@ class ReturnAllocationIT {
 
         assertThat(reload(first).getStatus()).isEqualTo(ReservationStatus.READY);
         assertThat(reload(second).getStatus()).isEqualTo(ReservationStatus.WAITING);
+    }
+
+    @Test
+    void theMemberWhoseReservationHoldsTheCopyCanBorrowItAndTheReservationIsFulfilled() {
+        Reservation first = waiting("first.waiter", 48);
+        loanService.returnCopy("BC-0001");
+
+        assertThatCode(() -> loanService.lend("BC-0001", "first.waiter"))
+                .as("the member whose reservation holds the copy may borrow it")
+                .doesNotThrowAnyException();
+
+        assertThat(loans.findByCopyAndStatus(copies.findWithItemByBarcode("BC-0001").orElseThrow(), LoanStatus.ACTIVE))
+                .isPresent();
+        assertThat(reload(first).getStatus()).isEqualTo(ReservationStatus.FULFILLED);
+        assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState()).isEqualTo(CopyState.LOANED);
+    }
+
+    @Test
+    void aReservedCopyCannotBeLentToAnotherMemberAndNothingChanges() {
+        Reservation first = waiting("first.waiter", 48);
+        loanService.returnCopy("BC-0001");
+
+        assertThatThrownBy(() -> loanService.lend("BC-0001", "second.waiter"))
+                .isInstanceOf(CopyNotAvailableException.class);
+
+        assertThat(reload(first).getStatus()).isEqualTo(ReservationStatus.READY);
+        assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState()).isEqualTo(CopyState.RESERVED);
     }
 }
