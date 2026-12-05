@@ -163,4 +163,58 @@ class ReturnAllocationIT {
         assertThat(reload(second).getStatus()).isEqualTo(ReservationStatus.READY);
         assertThat(reload(first).getStatus()).isEqualTo(ReservationStatus.WAITING);
     }
+
+    @Test
+    void withNoEligibleWaiterTheCopyGoesBackToTheShelf() {
+        Reservation first = waiting("first.waiter", 48);
+        Member inactive = members.findByUsername("first.waiter").orElseThrow();
+        inactive.deactivate();
+        members.save(inactive);
+
+        loanService.returnCopy("BC-0001");
+
+        assertThat(reload(first).getStatus()).isEqualTo(ReservationStatus.WAITING);
+        assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState()).isEqualTo(CopyState.AVAILABLE);
+    }
+
+    @Test
+    void twoCopiesReturnedAtTheSameTimeGoToTwoDifferentWaiters() {
+        // Both returns are recorded at the same clock instant (S1-Q28, BR-10).
+        lendCopy("BC-0002", "borrower");
+        Reservation first = waiting("first.waiter", 48);
+        Reservation second = waiting("second.waiter", 24);
+
+        loanService.returnCopy("BC-0001");
+        loanService.returnCopy("BC-0002");
+
+        assertThat(reload(first).getStatus()).isEqualTo(ReservationStatus.READY);
+        assertThat(reload(second).getStatus()).isEqualTo(ReservationStatus.READY);
+        assertThat(reservations.findWithItemAndMemberById(first.getId()).orElseThrow().getCopy().getId())
+                .isNotEqualTo(reservations.findWithItemAndMemberById(second.getId()).orElseThrow().getCopy().getId());
+    }
+
+    @Test
+    void withOneEligibleWaiterTheSecondReturnedCopyGoesBackToTheShelf() {
+        lendCopy("BC-0002", "borrower");
+        Reservation first = waiting("first.waiter", 48);
+
+        loanService.returnCopy("BC-0001");
+        loanService.returnCopy("BC-0002");
+
+        assertThat(reload(first).getStatus()).isEqualTo(ReservationStatus.READY);
+        assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState()).isEqualTo(CopyState.RESERVED);
+        assertThat(copies.findWithItemByBarcode("BC-0002").orElseThrow().getState()).isEqualTo(CopyState.AVAILABLE);
+    }
+
+    @Test
+    void reservationsMadeAtTheSameMomentAreServedInTheOrderTheyWereStored() {
+        // Equal reservation times share a queue position; allocation breaks the tie by id (BR-10).
+        Reservation first = waiting("first.waiter", 24);
+        Reservation second = waiting("second.waiter", 24);
+
+        loanService.returnCopy("BC-0001");
+
+        assertThat(reload(first).getStatus()).isEqualTo(ReservationStatus.READY);
+        assertThat(reload(second).getStatus()).isEqualTo(ReservationStatus.WAITING);
+    }
 }
