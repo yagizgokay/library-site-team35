@@ -25,4 +25,30 @@ class HoldWindowPolicyTest {
 
         assertThat(policy.holdUntil(setAside)).isEqualTo(Instant.parse("2026-12-10T07:30:00Z"));
     }
+
+    @Test
+    void insideAnExamPeriodTheHoldLasts48Hours() {
+        // Set aside Wednesday 2027-01-06, 10:30 in Istanbul.
+        Instant setAside = Instant.parse("2027-01-06T07:30:00Z");
+
+        assertThat(policy.holdUntil(setAside)).isEqualTo(Instant.parse("2027-01-08T07:30:00Z"));
+    }
+
+    @Test
+    void theFirstAndLastDaysOfTheExamPeriodAreInside() {
+        // First day, 00:10 in Istanbul (still 2027-01-03 in UTC), and last day, 23:50 in Istanbul.
+        Instant firstDay = Instant.parse("2027-01-03T21:10:00Z");
+        Instant lastDay = Instant.parse("2027-01-15T20:50:00Z");
+
+        assertThat(policy.holdUntil(firstDay)).isEqualTo(firstDay.plus(Duration.ofHours(48)));
+        assertThat(policy.holdUntil(lastDay)).isEqualTo(lastDay.plus(Duration.ofHours(48)));
+    }
+
+    @Test
+    void theDayAfterTheExamPeriodIsOutside() {
+        // Saturday 2027-01-16, 00:10 in Istanbul (still 2027-01-15 in UTC).
+        Instant dayAfter = Instant.parse("2027-01-15T21:10:00Z");
+
+        assertThat(policy.holdUntil(dayAfter)).isEqualTo(dayAfter.plus(Duration.ofDays(3)));
+    }
 }
