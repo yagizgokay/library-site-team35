@@ -3,6 +3,7 @@ package com.team35.library.service;
 import com.team35.library.domain.BorrowingLimitPolicy;
 import com.team35.library.domain.Copy;
 import com.team35.library.domain.CopyNotAvailableException;
+import com.team35.library.domain.CopyNotOnLoanException;
 import com.team35.library.domain.CopyState;
 import com.team35.library.domain.Loan;
 import com.team35.library.domain.LoanPeriodPolicy;
@@ -18,7 +19,7 @@ import java.time.LocalDate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Lends copies at the circulation desk (LIB-29). Time is read only from the injected Clock. */
+/** Lends and takes back copies at the circulation desk (LIB-29, LIB-33). Time is read only from the injected Clock. */
 @Service
 public class LoanService {
 
@@ -59,6 +60,18 @@ public class LoanService {
                     member.getUsername() + " already has " + active + " items on loan (limit " + limit + ")");
         }
         return loans.save(copy.lendTo(member, now, policy));
+    }
+
+    /** Records the return of the copy with this barcode (LIB-33, BR-08). */
+    @Transactional
+    public Loan returnCopy(String barcode) {
+        Copy copy = copies.findWithItemByBarcode(barcode).orElseThrow();
+        if (copy.getState() != CopyState.LOANED) {
+            throw new CopyNotOnLoanException(copy.getState());
+        }
+        Loan loan = loans.findByCopyAndStatus(copy, LoanStatus.ACTIVE).orElseThrow();
+        loan.returnCopy(clock.instant());
+        return loan;
     }
 
     private LocalDate dueDateOfCurrentLoan(Copy copy) {
