@@ -6,6 +6,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.team35.library.domain.Copy;
 import com.team35.library.domain.CopyNotAvailableException;
+import com.team35.library.domain.CopyNotOnLoanException;
 import com.team35.library.domain.CopyState;
 import com.team35.library.domain.Item;
 import com.team35.library.domain.Loan;
@@ -33,7 +34,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
 import org.springframework.jdbc.core.JdbcTemplate;
 
-/** LIB-29: lending through the service, with the real schema and a fixed clock. */
+/** LIB-29, LIB-33: lending and returning through the service, with the real schema and a fixed clock. */
 @SpringBootTest
 class LoanServiceIT {
 
@@ -192,5 +193,60 @@ class LoanServiceIT {
         assertThat(loans.count()).isEqualTo(3);
         assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
                 .isEqualTo(CopyState.AVAILABLE);
+    }
+
+    @Test
+    void returningALoanedCopyClosesTheLoanAtTheClockTimeAndTheCopyIsAvailable() {
+        // Lent three days ago; the clock reads Monday 2026-12-07, 10:30 in Istanbul.
+        Copy copy = copies.findWithItemByBarcode("BC-0001").orElseThrow();
+        Member member = members.findByUsername("ug.student1").orElseThrow();
+        Loan lent = loans.save(copy.lendTo(member, NOW.minus(Duration.ofDays(3)), policy));
+        copies.save(copy);
+
+        Loan returned = service.returnCopy("BC-0001");
+
+        assertThat(returned).as("the service returns the closed loan").isNotNull();
+        Loan stored = loans.findWithCopyAndMemberById(lent.getId()).orElseThrow();
+        assertThat(stored.getStatus()).isEqualTo(LoanStatus.RETURNED);
+        assertThat(stored.getReturnedAt()).isEqualTo(NOW);
+        assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
+                .isEqualTo(CopyState.AVAILABLE);
+    }
+
+    @Test
+    void returningACopyThatIsNotOnLoanIsRefusedAndChangesNothing() {
+        assertThatThrownBy(() -> service.returnCopy("BC-0001"))
+                .isInstanceOf(CopyNotOnLoanException.class)
+                .hasMessage("This copy is not on loan and cannot be returned");
+
+        assertThat(loans.count()).isZero();
+        assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
+                .isEqualTo(CopyState.AVAILABLE);
+    }
+
+    @Test
+    void aReturnedLoanNoLongerCountsTowardsTheBorrowingLimit() {
+        // LIB-30 criterion that needed returns (PR #11 review): 3 loans, one of them returned, may borrow again.
+        giveActiveLoans(3);
+        service.returnCopy("BC-011");
+
+        assertThatCode(() -> service.lend("BC-0001", "ug.student1"))
+                .as("2 active loans and 1 returned loan is below the limit of 3")
+                .doesNotThrowAnyException();
+        assertThat(loans.count()).isEqualTo(4);
+    }
+
+    @Test
+    void returningAWithdrawnCopyIsRefusedAndChangesNothing() {
+        // There is no withdraw operation yet (LIB-40), so the copy is marked withdrawn directly in the database.
+        jdbc.update("UPDATE copies SET state = 'WITHDRAWN' WHERE barcode = 'BC-0001'");
+
+        assertThatThrownBy(() -> service.returnCopy("BC-0001"))
+                .isInstanceOf(CopyNotOnLoanException.class)
+                .hasMessage("This copy is not on loan and cannot be returned");
+
+        assertThat(loans.count()).isZero();
+        assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
+                .isEqualTo(CopyState.WITHDRAWN);
     }
 }
