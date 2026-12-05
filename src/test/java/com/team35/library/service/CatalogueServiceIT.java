@@ -91,4 +91,47 @@ class CatalogueServiceIT {
         assertThat(title.total()).as("total copies").isEqualTo(3);
         assertThat(title.reservable()).as("a copy is on the shelf, so no reservation").isFalse();
     }
+
+    @Test
+    void aTitleWhoseCopiesAreLoanedOrWithdrawnShowsNoneAvailableAndOffersReservation() {
+        Item item = items.save(new Item("9780000000002", "Synthetic Busy Title", "Test Author"));
+        copies.save(new Copy(item, "BC-0101"));
+        copies.save(new Copy(item, "BC-0102"));
+        loanService.lend("BC-0101", "ug.borrower");
+        jdbc.update("UPDATE copies SET state = 'WITHDRAWN' WHERE barcode = 'BC-0102'");
+
+        TitleAvailability title = service.search("Synthetic Busy Title").titles().get(0);
+
+        assertThat(title.available()).as("available copies").isZero();
+        assertThat(title.total()).as("the withdrawn copy is not counted").isEqualTo(1);
+        assertThat(title.reservable()).as("a copy is on loan, so the title can be reserved").isTrue();
+    }
+
+    @Test
+    void aTitleWhoseCopiesAreAllWithdrawnShowsNoneAvailableAndCannotBeReserved() {
+        Item item = items.save(new Item("9780000000003", "Synthetic Withdrawn Title", "Test Author"));
+        copies.save(new Copy(item, "BC-0201"));
+        copies.save(new Copy(item, "BC-0202"));
+        jdbc.update("UPDATE copies SET state = 'WITHDRAWN' WHERE barcode IN ('BC-0201', 'BC-0202')");
+
+        TitleAvailability title = service.search("Synthetic Withdrawn Title").titles().get(0);
+
+        assertThat(title.available()).as("withdrawn copies are never available").isZero();
+        assertThat(title.total()).as("total copies").isZero();
+        assertThat(title.reservable()).as("all copies are withdrawn").isFalse();
+    }
+
+    @Test
+    void aWithdrawnCopyIsNeverCountedAsAvailable() {
+        Item item = items.save(new Item("9780000000004", "Synthetic Shelf Title", "Test Author"));
+        copies.save(new Copy(item, "BC-0301"));
+        copies.save(new Copy(item, "BC-0302"));
+        jdbc.update("UPDATE copies SET state = 'WITHDRAWN' WHERE barcode = 'BC-0302'");
+
+        TitleAvailability title = service.search("Synthetic Shelf Title").titles().get(0);
+
+        assertThat(title.available()).as("only the copy on the shelf is available").isEqualTo(1);
+        assertThat(title.total()).as("total copies").isEqualTo(1);
+        assertThat(title.reservable()).as("a copy is on the shelf").isFalse();
+    }
 }
