@@ -22,7 +22,7 @@ import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Runs against the Flyway schema (V1 + V2, ddl-auto=validate). */
+/** Runs against the Flyway schema (V1, V2 and V4, ddl-auto=validate). */
 @DataJpaTest
 @Transactional(propagation = Propagation.NOT_SUPPORTED)
 class LoanRepositoryIT {
@@ -73,5 +73,25 @@ class LoanRepositoryIT {
         assertThat(found.getDueAt()).isEqualTo(Instant.parse("2026-12-21T20:59:59Z"));
         assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
                 .isEqualTo(CopyState.LOANED);
+    }
+
+    @Test
+    void returnedLoanIsStoredWithItsMomentOfReturnAndTheCopyIsAvailable() {
+        Item item = items.save(new Item("9780000000001", "Synthetic Title", "Test Author"));
+        Copy copy = copies.save(new Copy(item, "BC-0001"));
+        Member member = members.save(
+                new Member("ug.student1", "Synthetic Student", MemberCategory.UNDERGRADUATE, Role.MEMBER));
+        Loan loan = loans.save(copy.lendTo(member, LOANED_AT, policy));
+        Instant returnedAt = Instant.parse("2026-12-10T12:00:00Z");
+
+        loan.returnCopy(returnedAt);
+        loans.save(loan);
+        copies.save(copy);
+
+        Loan found = loans.findWithCopyAndMemberById(loan.getId()).orElseThrow();
+        assertThat(found.getStatus()).isEqualTo(LoanStatus.RETURNED);
+        assertThat(found.getReturnedAt()).isEqualTo(returnedAt);
+        assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
+                .isEqualTo(CopyState.AVAILABLE);
     }
 }
