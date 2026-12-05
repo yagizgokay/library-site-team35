@@ -89,7 +89,8 @@ public class ReservationService {
 
     /**
      * Offers a copy that has just come back to the title's queue (LIB-34, BR-09): the first waiting
-     * reservation whose member could borrow it gets it on the hold shelf. Skipped reservations stay
+     * reservation whose member could borrow it, and does not already have the title on loan (S1-Q14),
+     * gets it on the hold shelf. Skipped reservations stay
      * WAITING with their original reservation time, so they keep their place. Runs inside the caller's
      * transaction.
      */
@@ -97,7 +98,8 @@ public class ReservationService {
     public void allocate(Copy returned) {
         reservations.findByItemAndStatusOrderByReservedAtAscIdAsc(returned.getItem(), ReservationStatus.WAITING)
                 .stream()
-                .filter(waiting -> canBorrowNow(waiting.getMember()))
+                .filter(waiting -> canBorrowNow(waiting.getMember())
+                        && !loans.existsByMemberAndCopyItemAndStatus(waiting.getMember(), returned.getItem(), LoanStatus.ACTIVE))
                 .findFirst()
                 .ifPresent(first -> first.setAside(returned, holdWindow.holdUntil(clock.instant())));
     }
