@@ -118,4 +118,19 @@ class ReturnAllocationIT {
         assertThat(reload(second).getStatus()).isEqualTo(ReservationStatus.WAITING);
         assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState()).isEqualTo(CopyState.RESERVED);
     }
+
+    @Test
+    void aWaiterAtTheBorrowingLimitIsSkippedAndKeepsTheirPlace() {
+        Reservation first = waiting("first.waiter", 48);
+        Reservation second = waiting("second.waiter", 24);
+        lendCopy("BC-0101", "first.waiter");
+        lendCopy("BC-0102", "first.waiter");
+        lendCopy("BC-0103", "first.waiter");
+
+        loanService.returnCopy("BC-0001");
+
+        assertThat(reload(second).getStatus()).isEqualTo(ReservationStatus.READY);
+        assertThat(reload(first).getStatus()).isEqualTo(ReservationStatus.WAITING);
+        assertThat(reservationService.queuePosition(first.getId())).isEqualTo(1);
+    }
 }
