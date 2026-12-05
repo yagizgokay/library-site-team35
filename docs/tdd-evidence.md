@@ -24,3 +24,31 @@
 | LIB-35 (cycle 7) | S1-Q15 (BR-13): a member with 5 open reservations (WAITING + READY) cannot reserve; 4 is still allowed | İbrahim Yağız Gökay | `ReservationServiceIT.aMemberWithFiveOpenReservationsCannotReserveAndNothingChanges`, `ReservationServiceIT.aMemberWithFourOpenReservationsCanStillReserve` | `tdd/LIB-35-c7-red`, [LIB-35-c7-red.txt](evidence/tdd/LIB-35-c7-red.txt) | No stub needed: the service saved a sixth reservation; the limit test failed on its assertion (`Expecting code to raise a throwable`). The boundary test (4 open) passed from the start; it guards against an off-by-one in GREEN | `tdd/LIB-35-c7-green`, [LIB-35-c7-green.txt](evidence/tdd/LIB-35-c7-green.txt) | No refactoring needed. Both tests shown to fail when the check is changed to `>` or `>= limit - 1`. The ceiling is a fixed constant, not configuration (BR-13 is not in the BR-20 list) |
 | LIB-35 (cycle 8) | S1-Q12 (BR-06): an inactive member cannot reserve; nothing changes | İbrahim Yağız Gökay | `ReservationServiceIT.anInactiveMemberCannotReserveAndNothingChanges` | `tdd/LIB-35-c8-red`, [LIB-35-c8-red.txt](evidence/tdd/LIB-35-c8-red.txt) | No stub needed: `MemberNotEligibleException` already existed (LIB-29); the service saved the reservation and the test failed on its assertion (`Expecting code to raise a throwable`) | `tdd/LIB-35-c8-green`, [LIB-35-c8-green.txt](evidence/tdd/LIB-35-c8-green.txt) | No refactoring needed (one guard) |
 | LIB-35 (cycle 9) | S1-Q11 (BR-05): a member with an overdue loan cannot reserve; nothing changes | İbrahim Yağız Gökay | `ReservationServiceIT.aMemberWithAnOverdueLoanCannotReserveAndNothingChanges` | `tdd/LIB-35-c9-red`, [LIB-35-c9-red.txt](evidence/tdd/LIB-35-c9-red.txt) | No stub needed: the service saved the reservation; the test failed on its assertion (`Expecting code to raise a throwable`), not on compile or environment errors | `tdd/LIB-35-c9-green`, [LIB-35-c9-green.txt](evidence/tdd/LIB-35-c9-green.txt) | No refactoring needed. Unpaid fines also block (BR-05) but fines do not exist yet (LIB-33 onwards). Whole suite also run on PostgreSQL 16 (V3 applied, all 25 tests passed) |
+
+## Representative cycles
+
+The full log is the table above. These cycles show the typical kinds of RED: a stub that compiles but does nothing, a rule missing from an existing service, and a limit with its boundary.
+
+| Cycle | Owner | What it shows |
+|---|---|---|
+| LIB-26 | İbrahim Yağız Gökay | First cycle: a domain stub returning `null`, failing on assertions |
+| LIB-29 | Emir Furkan Oymak | A policy stub (`dueAt` returns `null`); the loan period per category |
+| LIB-30 | Emir Furkan Oymak | A limit rule with a boundary test (2 loans allowed, 3 refused); off-by-one mutations caught |
+| LIB-35 | İbrahim Yağız Gökay | A service stub returning `null`; the reservation dated by the injected clock |
+| LIB-35 (cycle 7) | İbrahim Yağız Gökay | The reservation ceiling with its boundary (4 allowed, 5 refused) |
+| LIB-33 | İsmet Özkan | Return of a loan: domain stub doing nothing (row added with PR #16) |
+
+## Reproduction check
+
+Every `tdd/*` tag named in the table above was checked to exist on GitHub (44 tags, 2026-12-05). The representative cycles were re-run from their tags in a clean worktree on 2026-12-05 (`./mvnw -o test -Dtest=<class>`):
+
+| Cycle | Test class | RED tag result | GREEN tag result |
+|---|---|---|---|
+| LIB-26 | `CopyTest` | `tdd/LIB-26-red` (93a263c): 2 run, 2 failures, 0 errors | `tdd/LIB-26-green` (9defc95): 2 run, 0 failures |
+| LIB-29 | `LoanPeriodPolicyTest` | `tdd/LIB-29-red` (1284b5e): 2 run, 2 failures, 0 errors | `tdd/LIB-29-green` (812544c): 2 run, 0 failures |
+| LIB-30 | `LoanServiceIT` | `tdd/LIB-30-red` (d3a3f79): 7 run, 1 failure, 0 errors | `tdd/LIB-30-green` (f2f1774): 7 run, 0 failures |
+| LIB-35 | `ReservationServiceIT` | `tdd/LIB-35-red` (1c97c3f): 1 run, 1 failure, 0 errors | `tdd/LIB-35-green` (6e444c0): 1 run, 0 failures |
+| LIB-35 (cycle 7) | `ReservationServiceIT` | `tdd/LIB-35-c7-red` (f2e4794): 8 run, 1 failure, 0 errors | `tdd/LIB-35-c7-green` (d477538): 8 run, 0 failures |
+| LIB-33 | `CopyReturnTest` | `tdd/LIB-33-red` (4de68ad): 2 run, 2 failures, 0 errors | `tdd/LIB-33-green` (cc2573d): 2 run, 0 failures |
+
+Coverage of the core scope: [evidence/coverage/core-coverage.md](evidence/coverage/core-coverage.md).
