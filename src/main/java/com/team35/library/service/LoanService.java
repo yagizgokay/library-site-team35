@@ -28,15 +28,17 @@ public class LoanService {
     private final LoanRepository loans;
     private final LoanPeriodPolicy policy;
     private final BorrowingLimitPolicy limits;
+    private final ReservationService reservations;
     private final Clock clock;
 
     public LoanService(CopyRepository copies, MemberRepository members, LoanRepository loans,
-            LoanPeriodPolicy policy, BorrowingLimitPolicy limits, Clock clock) {
+            LoanPeriodPolicy policy, BorrowingLimitPolicy limits, ReservationService reservations, Clock clock) {
         this.copies = copies;
         this.members = members;
         this.loans = loans;
         this.policy = policy;
         this.limits = limits;
+        this.reservations = reservations;
         this.clock = clock;
     }
 
@@ -71,6 +73,7 @@ public class LoanService {
         }
         Loan loan = loans.findByCopyAndStatus(copy, LoanStatus.ACTIVE).orElseThrow();
         loan.returnCopy(clock.instant());
+        reservations.allocate(copy);
         return loan;
     }
 

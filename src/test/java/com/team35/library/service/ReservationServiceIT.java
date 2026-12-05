@@ -171,7 +171,11 @@ class ReservationServiceIT {
         // Five open reservations of other titles: four waiting and one ready on the hold shelf.
         Member member = members.findByUsername("ug.student1").orElseThrow();
         reserveOtherTitles(member, 5);
-        jdbc.update("UPDATE reservations SET status = 'READY' WHERE id = (SELECT MIN(id) FROM reservations)");
+        // A READY reservation holds a copy of its title until a deadline (V6, LIB-34).
+        jdbc.update("UPDATE reservations SET status = 'READY',"
+                + " copy_id = (SELECT MIN(c.id) FROM copies c WHERE c.item_id = reservations.item_id),"
+                + " hold_until = ? WHERE id = (SELECT MIN(id) FROM reservations)",
+                java.sql.Timestamp.from(NOW.plus(Duration.ofDays(3))));
 
         assertThatThrownBy(() -> service.reserve(ISBN, "ug.student1"))
                 .isInstanceOf(ReservationNotAllowedException.class);

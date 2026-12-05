@@ -6,6 +6,7 @@ import com.team35.library.domain.Reservation;
 import com.team35.library.domain.ReservationStatus;
 import java.time.Instant;
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -24,4 +25,8 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
 
     /** How many reservations in these statuses the member has, for example open ones for the ceiling (S1-Q15). */
     long countByMemberAndStatusIn(Member member, Collection<ReservationStatus> statuses);
+
+    /** The title's reservations in this status in queue order: reservation time, then id for equal times (BR-09, BR-10). */
+    @EntityGraph(attributePaths = {"member"})
+    List<Reservation> findByItemAndStatusOrderByReservedAtAscIdAsc(Item item, ReservationStatus status);
 }

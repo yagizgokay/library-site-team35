@@ -1,6 +1,8 @@
 package com.team35.library.service;
 
+import com.team35.library.domain.Copy;
 import com.team35.library.domain.CopyState;
+import com.team35.library.domain.HoldWindowPolicy;
 import com.team35.library.domain.Item;
 import com.team35.library.domain.LoanStatus;
 import com.team35.library.domain.Member;
@@ -20,7 +22,7 @@ import java.util.Set;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Reserves titles for members when no copy is on the shelf (LIB-35). Time is read only from the injected Clock. */
+/** Reserves titles when no copy is on the shelf (LIB-35) and offers returned copies to the queue (LIB-34). Time is read only from the injected Clock. */
 @Service
 public class ReservationService {
 
@@ -35,15 +37,17 @@ public class ReservationService {
     private final MemberRepository members;
     private final LoanRepository loans;
     private final ReservationRepository reservations;
+    private final HoldWindowPolicy holdWindow;
     private final Clock clock;
 
     public ReservationService(ItemRepository items, CopyRepository copies, MemberRepository members,
-            LoanRepository loans, ReservationRepository reservations, Clock clock) {
+            LoanRepository loans, ReservationRepository reservations, HoldWindowPolicy holdWindow, Clock clock) {
         this.items = items;
         this.copies = copies;
         this.members = members;
         this.loans = loans;
         this.reservations = reservations;
+        this.holdWindow = holdWindow;
         this.clock = clock;
     }
 
@@ -77,6 +81,18 @@ public class ReservationService {
                     "You already have " + open + " open reservations (limit " + MAX_OPEN_RESERVATIONS + ").");
         }
         return reservations.save(new Reservation(item, member, now));
+    }
+
+    /**
+     * Offers a copy that has just come back to the title's queue (LIB-34, BR-09): the first waiting
+     * reservation gets it on the hold shelf. Runs inside the caller's transaction.
+     */
+    @Transactional
+    public void allocate(Copy returned) {
+        reservations.findByItemAndStatusOrderByReservedAtAscIdAsc(returned.getItem(), ReservationStatus.WAITING)
+                .stream()
+                .findFirst()
+                .ifPresent(first -> first.setAside(returned, holdWindow.holdUntil(clock.instant())));
     }
 
     /** The reservation's place in its title's queue, counted from 1; the member never sees who is ahead (S1-Q05). */
