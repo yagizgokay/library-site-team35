@@ -133,4 +133,34 @@ class ReturnAllocationIT {
         assertThat(reload(first).getStatus()).isEqualTo(ReservationStatus.WAITING);
         assertThat(reservationService.queuePosition(first.getId())).isEqualTo(1);
     }
+
+    @Test
+    void anInactiveWaiterIsSkipped() {
+        Reservation first = waiting("first.waiter", 48);
+        Reservation second = waiting("second.waiter", 24);
+        Member inactive = members.findByUsername("first.waiter").orElseThrow();
+        inactive.deactivate();
+        members.save(inactive);
+
+        loanService.returnCopy("BC-0001");
+
+        assertThat(reload(second).getStatus()).isEqualTo(ReservationStatus.READY);
+        assertThat(reload(first).getStatus()).isEqualTo(ReservationStatus.WAITING);
+    }
+
+    @Test
+    void aWaiterBlockedByAnOverdueLoanIsSkipped() {
+        Reservation first = waiting("first.waiter", 48);
+        Reservation second = waiting("second.waiter", 24);
+        // Lent 20 days ago to the undergraduate: due 6 days ago, still not returned (BR-05).
+        Copy overdue = copies.save(new Copy(item, "BC-0201"));
+        loans.save(overdue.lendTo(members.findByUsername("first.waiter").orElseThrow(),
+                NOW.minus(Duration.ofDays(20)), policy));
+        copies.save(overdue);
+
+        loanService.returnCopy("BC-0001");
+
+        assertThat(reload(second).getStatus()).isEqualTo(ReservationStatus.READY);
+        assertThat(reload(first).getStatus()).isEqualTo(ReservationStatus.WAITING);
+    }
 }
