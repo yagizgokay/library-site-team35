@@ -85,6 +85,9 @@ public class Loan {
 
     /** Records the return of the copy at the given moment (BR-08). */
     public void returnCopy(Instant at) {
+        if (status != LoanStatus.ACTIVE) {
+            throw new CopyNotOnLoanException(copy.getState());
+        }
         this.status = LoanStatus.RETURNED;
         this.returnedAt = at;
         copy.markReturned();
