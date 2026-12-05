@@ -51,7 +51,7 @@ The full log is the table above. These cycles show the typical kinds of RED: a s
 
 ## Reproduction check
 
-Every `tdd/*` tag named in the table above was checked to exist on GitHub (60 tags, 2026-12-05, after LIB-27 and LIB-33 were merged). The representative cycles were re-run from their tags in a clean worktree on 2026-12-05 (`./mvnw -o test -Dtest=<class>`):
+Every `tdd/*` tag named in the table above was checked to exist on GitHub (66 tags, 2026-12-05, after LIB-27, LIB-33 and LIB-38 were merged). The representative cycles were re-run from their tags in a clean worktree on 2026-12-05 (`./mvnw -o test -Dtest=<class>`):
 
 | Cycle | Test class | RED tag result | GREEN tag result |
 |---|---|---|---|

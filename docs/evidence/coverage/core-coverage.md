@@ -1,13 +1,13 @@
 # Core coverage report
 
-Measured on `main` at commit `e92bc84` (2026-12-05, after LIB-27 and LIB-33 were merged) with `./mvnw clean verify` (H2, unit and integration tests merged by JaCoCo 0.8.12). CI produces the same report on every run as the `target/site/jacoco/` artifact.
+Measured on `main` at commit `6ad0b82` (2026-12-05, after LIB-27, LIB-33 and LIB-38 were merged) with `./mvnw clean verify` (H2, unit and integration tests merged by JaCoCo 0.8.12). CI produces the same report on every run as the `target/site/jacoco/` artifact.
 
 ## Scope and exclusions
 
 | In scope (core business rules) | Excluded, and why |
 |---|---|
 | `com.team35.library.domain` (entities, policies, refusal exceptions) | `repo`: Spring Data interfaces with no own code; covered indirectly by the repository and service ITs |
-| `com.team35.library.service` (use cases: lend, return, reserve, catalogue search) | `config`, `web`, `LibrarySiteApplication`: wiring and pages, checked by ITs (`LoanPeriodPolicyConfigIT`, `ApplicationHealthIT`) but not gated |
+| `com.team35.library.service` (use cases: lend, return, reserve, catalogue search) | `config`, `security`, `web`, `LibrarySiteApplication`: wiring, sign-in and pages, checked by ITs (`LoanPeriodPolicyConfigIT`, `ApplicationHealthIT`, `SignInIT`) but not gated |
 
 The gate is the `check-core` execution in `pom.xml`: line coverage of `service/**` + `domain/**` must be at least 80 %; `./mvnw clean verify` fails below that.
 
@@ -15,10 +15,10 @@ The gate is the `check-core` execution in `pom.xml`: line coverage of `service/*
 
 | Scope | Line coverage | Branch coverage |
 |---|---|---|
-| domain | 97.8 % (135/138) | 90.0 % (18/20) |
+| domain | 97.9 % (138/141) | 90.0 % (18/20) |
 | service | 100.0 % (86/86) | 100.0 % (34/34) |
-| **Core (domain + service)** | **98.7 % (221/224)** | **96.3 % (52/54)** |
-| Whole application | 97.4 % (229/235) | 93.1 % (54/58) |
+| **Core (domain + service)** | **98.7 % (224/227)** | **96.3 % (52/54)** |
+| Whole application | 97.4 % (258/265) | 93.3 % (56/60) |
 
 Target ≥ 80 % line coverage on the core: met.
 
