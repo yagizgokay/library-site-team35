@@ -1,5 +1,35 @@
 # TDD evidence (min. one cycle per member, min. max(5, team size) cycles)
 
+## Representative cycles
+
+The full log is the table at the end of this file. These cycles show the typical kinds of RED: a stub that compiles but does nothing, a rule missing from an existing service, and a limit with its boundary.
+
+| Cycle | Owner | What it shows |
+|---|---|---|
+| LIB-26 | İbrahim Yağız Gökay | First cycle: a domain stub returning `null`, failing on assertions |
+| LIB-29 | Emir Furkan Oymak | A policy stub (`dueAt` returns `null`); the loan period per category |
+| LIB-30 | Emir Furkan Oymak | A limit rule with a boundary test (2 loans allowed, 3 refused); off-by-one mutations caught |
+| LIB-35 | İbrahim Yağız Gökay | A service stub returning `null`; the reservation dated by the injected clock |
+| LIB-35 (cycle 7) | İbrahim Yağız Gökay | The reservation ceiling with its boundary (4 allowed, 5 refused) |
+| LIB-33 | İsmet Özkan | Return of a loan: domain stub doing nothing |
+
+## Reproduction check
+
+Every `tdd/*` tag named in the full log was checked to exist on GitHub (66 tags, 2026-12-05, after LIB-27, LIB-33 and LIB-38 were merged). The representative cycles were re-run from their tags in a clean worktree on 2026-12-05 (`./mvnw -o test -Dtest=<class>`):
+
+| Cycle | Test class | RED tag result | GREEN tag result |
+|---|---|---|---|
+| LIB-26 | `CopyTest` | `tdd/LIB-26-red` (93a263c): 2 run, 2 failures, 0 errors | `tdd/LIB-26-green` (9defc95): 2 run, 0 failures |
+| LIB-29 | `LoanPeriodPolicyTest` | `tdd/LIB-29-red` (1284b5e): 2 run, 2 failures, 0 errors | `tdd/LIB-29-green` (812544c): 2 run, 0 failures |
+| LIB-30 | `LoanServiceIT` | `tdd/LIB-30-red` (d3a3f79): 7 run, 1 failure, 0 errors | `tdd/LIB-30-green` (f2f1774): 7 run, 0 failures |
+| LIB-35 | `ReservationServiceIT` | `tdd/LIB-35-red` (1c97c3f): 1 run, 1 failure, 0 errors | `tdd/LIB-35-green` (6e444c0): 1 run, 0 failures |
+| LIB-35 (cycle 7) | `ReservationServiceIT` | `tdd/LIB-35-c7-red` (f2e4794): 8 run, 1 failure, 0 errors | `tdd/LIB-35-c7-green` (d477538): 8 run, 0 failures |
+| LIB-33 | `CopyReturnTest` | `tdd/LIB-33-red` (4de68ad): 2 run, 2 failures, 0 errors | `tdd/LIB-33-green` (cc2573d): 2 run, 0 failures |
+
+Coverage of the core scope: [evidence/coverage/core-coverage.md](evidence/coverage/core-coverage.md).
+
+## Full log
+
 | Work item | Requirement | Owner | Test(s) | RED tag + output file | Why RED shows missing behaviour | GREEN tag + output file | REFACTOR commit / note |
 |---|---|---|---|---|---|---|---|
 | LIB-26 | DA-01 (SRS §3 glossary: Copy): each copy recorded separately, new copy starts AVAILABLE | İbrahim Yağız Gökay | `CopyTest.newCopyStartsAvailable`, `CopyTest.newCopyKeepsItsItemAndBarcode` | `tdd/LIB-26-red`, [LIB-26-red.txt](evidence/tdd/LIB-26-red.txt) | Stub `Copy` compiled but returned `null`; both tests failed on assertions (`expected: AVAILABLE`), not on compile or environment errors | `tdd/LIB-26-green`, [LIB-26-green.txt](evidence/tdd/LIB-26-green.txt) | No refactoring of the rule. JPA mapping, Flyway V1 and repository ITs added in a separate commit after GREEN |
@@ -35,31 +65,11 @@
 | LIB-38 | LIB-38 AC: anonymous users are redirected to sign-in for protected pages; the health check stays open | Emir Furkan Oymak | `SignInIT.anAnonymousUserIsRedirectedToSignInForProtectedPages`, `SignInIT.theHealthCheckStaysOpenForDeploymentChecks` | `tdd/LIB-38-red`, [LIB-38-red.txt](evidence/tdd/LIB-38-red.txt) | Stub pages (`/`, `/librarian/desk`) without Spring Security; the test failed on its assertion (`Range for response status value 200 expected:<REDIRECTION> but was:<SUCCESSFUL>`). The health test passed from the start; it guards deployment checks | `tdd/LIB-38-green`, [LIB-38-green.txt](evidence/tdd/LIB-38-green.txt) | No refactoring needed. Spring Security added with a custom `/login` page |
 | LIB-38 (cycle 2) | LIB-38 AC: members and librarians sign in with username and password, stored only as a BCrypt hash | Emir Furkan Oymak | `SignInIT.aMemberSignsInWithTheirPasswordAndGetsTheMemberRole`, `SignInIT.aLibrarianSignsInWithTheirPasswordAndGetsTheLibrarianRole`, `SignInIT.aWrongPasswordIsRefused`, `SignInIT.aPasswordStoredWithoutBcryptOrNoPasswordAtAllCannotSignIn` | `tdd/LIB-38-c2-red`, [LIB-38-c2-red.txt](evidence/tdd/LIB-38-c2-red.txt) | V5 `password_hash` column and `Member.setPasswordHash` added so the tests compile; accounts were not read from the members table, so both sign-in tests failed on their assertion (`Authentication should not be null`). The refusal tests passed from the start; they guard GREEN | `tdd/LIB-38-c2-green`, [LIB-38-c2-green.txt](evidence/tdd/LIB-38-c2-green.txt) | No refactoring needed. A NULL hash means the account cannot sign in. V5 skips V4, which LIB-33 uses |
 | LIB-38 (cycle 3) | UR-08, LIB-38 AC: only librarians open librarian pages; a member gets 403 | Emir Furkan Oymak | `SignInIT.aSignedInMemberOpeningTheLibrarianDeskGets403`, `SignInIT.aSignedInLibrarianCanOpenTheLibrarianDesk` | `tdd/LIB-38-c3-red`, [LIB-38-c3-red.txt](evidence/tdd/LIB-38-c3-red.txt) | No stub needed: any signed-in user could open `/librarian/desk`; the test failed on its assertion (`Status expected:<403> but was:<200>`) | `tdd/LIB-38-c3-green`, [LIB-38-c3-green.txt](evidence/tdd/LIB-38-c3-green.txt) | No refactoring needed. Both tests sign in through the real form and reuse the session. Whole suite also run on PostgreSQL 16 (V5 applied, all tests passed) |
-
-## Representative cycles
-
-The full log is the table above. These cycles show the typical kinds of RED: a stub that compiles but does nothing, a rule missing from an existing service, and a limit with its boundary.
-
-| Cycle | Owner | What it shows |
-|---|---|---|
-| LIB-26 | İbrahim Yağız Gökay | First cycle: a domain stub returning `null`, failing on assertions |
-| LIB-29 | Emir Furkan Oymak | A policy stub (`dueAt` returns `null`); the loan period per category |
-| LIB-30 | Emir Furkan Oymak | A limit rule with a boundary test (2 loans allowed, 3 refused); off-by-one mutations caught |
-| LIB-35 | İbrahim Yağız Gökay | A service stub returning `null`; the reservation dated by the injected clock |
-| LIB-35 (cycle 7) | İbrahim Yağız Gökay | The reservation ceiling with its boundary (4 allowed, 5 refused) |
-| LIB-33 | İsmet Özkan | Return of a loan: domain stub doing nothing |
-
-## Reproduction check
-
-Every `tdd/*` tag named in the table above was checked to exist on GitHub (66 tags, 2026-12-05, after LIB-27, LIB-33 and LIB-38 were merged). The representative cycles were re-run from their tags in a clean worktree on 2026-12-05 (`./mvnw -o test -Dtest=<class>`):
-
-| Cycle | Test class | RED tag result | GREEN tag result |
-|---|---|---|---|
-| LIB-26 | `CopyTest` | `tdd/LIB-26-red` (93a263c): 2 run, 2 failures, 0 errors | `tdd/LIB-26-green` (9defc95): 2 run, 0 failures |
-| LIB-29 | `LoanPeriodPolicyTest` | `tdd/LIB-29-red` (1284b5e): 2 run, 2 failures, 0 errors | `tdd/LIB-29-green` (812544c): 2 run, 0 failures |
-| LIB-30 | `LoanServiceIT` | `tdd/LIB-30-red` (d3a3f79): 7 run, 1 failure, 0 errors | `tdd/LIB-30-green` (f2f1774): 7 run, 0 failures |
-| LIB-35 | `ReservationServiceIT` | `tdd/LIB-35-red` (1c97c3f): 1 run, 1 failure, 0 errors | `tdd/LIB-35-green` (6e444c0): 1 run, 0 failures |
-| LIB-35 (cycle 7) | `ReservationServiceIT` | `tdd/LIB-35-c7-red` (f2e4794): 8 run, 1 failure, 0 errors | `tdd/LIB-35-c7-green` (d477538): 8 run, 0 failures |
-| LIB-33 | `CopyReturnTest` | `tdd/LIB-33-red` (4de68ad): 2 run, 2 failures, 0 errors | `tdd/LIB-33-green` (cc2573d): 2 run, 0 failures |
-
-Coverage of the core scope: [evidence/coverage/core-coverage.md](evidence/coverage/core-coverage.md).
+| LIB-34 | S1-Q18 (BR-14, BR-20): outside an exam period a hold lasts 3 days from the moment the copy is set aside | İsmet Özkan | `HoldWindowPolicyTest.outsideAnExamPeriodTheHoldLastsThreeDays` | `tdd/LIB-34-red`, [LIB-34-red.txt](evidence/tdd/LIB-34-red.txt) | Stub `HoldWindowPolicy.holdUntil` returned `null`; the test failed on its assertion (`expected: 2026-12-10T07:30:00Z`), not on compile or environment errors | `tdd/LIB-34-green`, [LIB-34-green.txt](evidence/tdd/LIB-34-green.txt) | No refactoring needed (one line). The normal 3 days as calendar days with the same deadline rule is the OQ-06 working assumption |
+| LIB-34 (cycle 2) | S1-Q18 (BR-14): inside a configured exam period a hold lasts 48 hours; the first and last days are inside | İsmet Özkan | `HoldWindowPolicyTest.insideAnExamPeriodTheHoldLasts48Hours`, `HoldWindowPolicyTest.theFirstAndLastDaysOfTheExamPeriodAreInside` | `tdd/LIB-34-c2-red`, [LIB-34-c2-red.txt](evidence/tdd/LIB-34-c2-red.txt) | No stub needed: the policy always added 3 days; both tests failed on assertions (`expected: 2027-01-08T07:30:00Z`), not on compile or environment errors. `theDayAfterTheExamPeriodIsOutside` passed from the start; it guards the end boundary | `tdd/LIB-34-c2-green`, [LIB-34-c2-green.txt](evidence/tdd/LIB-34-c2-green.txt) | No refactoring needed. The day is decided in the clock's zone (Europe/Istanbul). Persistence (Flyway V6) and configuration (`hold-days`, `exam-hold-hours`, `exam-periods`, `HoldWindowPolicyConfigIT`) added in a separate commit after cycle 3 (3faeb48) |
+| LIB-34 (cycle 3) | S1-Q16 (BR-09): a copy set aside for a reservation makes it READY with its deadline and the copy RESERVED | İsmet Özkan | `ReservationHoldTest.theReservationBecomesReadyAndHoldsTheCopyUntilTheDeadline`, `ReservationHoldTest.theCopyIsReservedOnTheHoldShelf` | `tdd/LIB-34-c3-red`, [LIB-34-c3-red.txt](evidence/tdd/LIB-34-c3-red.txt) | Stub `Reservation.setAside` compiled but did nothing; both tests failed on assertions (`expected: READY`, `expected: RESERVED`), not on compile or environment errors | `tdd/LIB-34-c3-green`, [LIB-34-c3-green.txt](evidence/tdd/LIB-34-c3-green.txt) | No refactoring needed |
+| LIB-34 (cycle 4) | LIB-34 AC 1 / S1-Q16 (BR-09, BR-14): on return the oldest waiter gets the copy for 3 days; the next waiter stays WAITING | İsmet Özkan | `ReturnAllocationIT.theOldestWaiterGetsTheReturnedCopyForThreeDays` | `tdd/LIB-34-c4-red`, [LIB-34-c4-red.txt](evidence/tdd/LIB-34-c4-red.txt) | No stub needed: the return put the copy back on the shelf; the test failed on its assertion (`expected: READY`), not on compile or environment errors | `tdd/LIB-34-c4-green`, [LIB-34-c4-green.txt](evidence/tdd/LIB-34-c4-green.txt) | No refactoring needed. The V6 hold check made the READY fixture in `ReservationServiceIT` (LIB-35, cycle 7) invalid; it now also sets the copy and deadline. The test's purpose is unchanged |
+| LIB-34 (cycle 5) | LIB-34 AC 3 / S1-Q17 (BR-09, BR-02): a waiter at the borrowing limit is skipped and keeps queue position 1 | İsmet Özkan | `ReturnAllocationIT.aWaiterAtTheBorrowingLimitIsSkippedAndKeepsTheirPlace` | `tdd/LIB-34-c5-red`, [LIB-34-c5-red.txt](evidence/tdd/LIB-34-c5-red.txt) | No stub needed: the first waiter got the copy; the test failed on its assertion (`expected: READY` for the second waiter), not on compile or environment errors | `tdd/LIB-34-c5-green`, [LIB-34-c5-green.txt](evidence/tdd/LIB-34-c5-green.txt) | No refactoring needed (one filter) |
+| LIB-34 (cycle 6) | S1-Q17 (BR-09, BR-05, BR-06): inactive waiters and waiters blocked by an overdue loan are skipped | İsmet Özkan | `ReturnAllocationIT.anInactiveWaiterIsSkipped`, `ReturnAllocationIT.aWaiterBlockedByAnOverdueLoanIsSkipped` | `tdd/LIB-34-c6-red`, [LIB-34-c6-red.txt](evidence/tdd/LIB-34-c6-red.txt) | No stub needed: the first waiter got the copy in both tests; they failed on assertions (`expected: READY`), not on compile or environment errors | `tdd/LIB-34-c6-green`, [LIB-34-c6-green.txt](evidence/tdd/LIB-34-c6-green.txt) | No refactoring needed. Also added, passed at once (not TDD cycles): no eligible waiter → AVAILABLE (AC 4), two copies returned at the same instant → two waiters, one waiter → second copy to the shelf (AC 5, S1-Q28), and equal reservation times served by id |
+| LIB-34 (cycle 7) | LIB-34 AC 6: only the member whose READY reservation holds the copy can borrow it; the loan fulfils the reservation | İsmet Özkan | `ReturnAllocationIT.theMemberWhoseReservationHoldsTheCopyCanBorrowItAndTheReservationIsFulfilled` | `tdd/LIB-34-c7-red`, [LIB-34-c7-red.txt](evidence/tdd/LIB-34-c7-red.txt) | No stub needed: lending refused every RESERVED copy; the test failed on its assertion (`Expecting code not to raise a throwable`), not on compile or environment errors. A first version without `assertThatCode` ended in an error, so it was rewritten before the RED commit | `tdd/LIB-34-c7-green`, [LIB-34-c7-green.txt](evidence/tdd/LIB-34-c7-green.txt) | No refactoring needed. `aReservedCopyCannotBeLentToAnotherMemberAndNothingChanges` passed from the start (the existing guard). Guards for an invalid exam period and collecting a WAITING reservation were written without a failing test first; their tests were added afterwards (f64c303). Whole suite also run on PostgreSQL 16 after merging main (V1 to V6 applied, all 84 tests passed) |
+| LIB-34 (cycle 8) | S1-Q14 (BR-12), DT-01 R5, PR #20 review: a waiter who already has the title on loan is skipped and keeps their place | İsmet Özkan | `ReturnAllocationIT.aWaiterWhoAlreadyHasTheTitleOnLoanIsSkipped` | `tdd/LIB-34-c8-red`, [LIB-34-c8-red.txt](evidence/tdd/LIB-34-c8-red.txt) | No stub needed: the first waiter got a second copy of a title they already had on loan; the test failed on its assertion (`expected: READY` for the second waiter), not on compile or environment errors | `tdd/LIB-34-c8-green`, [LIB-34-c8-green.txt](evidence/tdd/LIB-34-c8-green.txt) | No refactoring needed (one condition). Also added (passed at once, not a TDD cycle): `anInactiveHolderIsRefusedAndTheHoldStaysOnTheShelf`; it fails when `@Transactional` is removed from `LoanService.lend`, so it guards the rollback |

@@ -37,6 +37,14 @@ public class Reservation {
     @Column(nullable = false, length = 16)
     private ReservationStatus status;
 
+    /** The copy set aside on the hold shelf for this reservation, once it is READY. */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "copy_id")
+    private Copy copy;
+
+    @Column(name = "hold_until")
+    private Instant holdUntil;
+
     protected Reservation() {
         // for JPA
     }
@@ -66,5 +74,31 @@ public class Reservation {
 
     public ReservationStatus getStatus() {
         return status;
+    }
+
+    public Copy getCopy() {
+        return copy;
+    }
+
+    public Instant getHoldUntil() {
+        return holdUntil;
+    }
+
+    /** Sets the returned copy aside for this reservation until the given deadline (BR-09, BR-14). */
+    public void setAside(Copy returned, Instant until) {
+        this.status = ReservationStatus.READY;
+        this.copy = returned;
+        this.holdUntil = until;
+        returned.markReserved();
+    }
+
+    /** The member collects the copy held for them: the reservation is fulfilled and the copy is lent (LIB-34). */
+    public Loan collect(Instant at, LoanPeriodPolicy policy) {
+        if (status != ReservationStatus.READY) {
+            throw new IllegalStateException("Only a READY reservation can be collected");
+        }
+        this.status = ReservationStatus.FULFILLED;
+        copy.releaseHold();
+        return copy.lendTo(member, at, policy);
     }
 }

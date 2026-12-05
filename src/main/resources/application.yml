@@ -35,4 +35,9 @@ library:
   holidays: []
   # S1-Q09: active loans per member, the same for everyone until the Board ratifies category limits (OQ-02, LIB-48).
   borrowing-limit: 3
+  # S1-Q18: hold window, 3 days normally and 48 hours when the copy is set aside in an exam period.
   hold-days: 3
+  exam-hold-hours: 48
+  # Exam periods as date ranges, both days included, e.g. - { from: 2027-01-04, to: 2027-01-15 }.
+  # Who sets the dates is still open (OQ-06), so the list starts empty.
+  exam-periods: []

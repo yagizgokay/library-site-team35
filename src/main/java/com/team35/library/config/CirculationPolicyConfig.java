@@ -1,10 +1,13 @@
 package com.team35.library.config;
 
 import com.team35.library.domain.BorrowingLimitPolicy;
+import com.team35.library.domain.ExamPeriod;
+import com.team35.library.domain.HoldWindowPolicy;
 import com.team35.library.domain.LoanPeriodPolicy;
 import com.team35.library.domain.MemberCategory;
 import com.team35.library.domain.SameLimitForEveryMember;
 import java.time.Clock;
+import java.time.Duration;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
@@ -21,11 +24,12 @@ class CirculationPolicyConfig {
 
     /**
      * The {@code library.*} values: loan period in days per member category (S1-Q10) and the
-     * official holidays on which the library is closed (S1-Q35) and the borrowing limit (S1-Q09).
+     * official holidays on which the library is closed (S1-Q35), the borrowing limit (S1-Q09) and
+     * the hold window with the exam periods (S1-Q18).
      */
     @ConfigurationProperties(prefix = "library")
     record LibraryProperties(Map<MemberCategory, Integer> loanDays, List<LocalDate> holidays,
-            Integer borrowingLimit) {
+            Integer borrowingLimit, Integer holdDays, Integer examHoldHours, List<ExamPeriod> examPeriods) {
     }
 
     @Bean
@@ -40,5 +44,15 @@ class CirculationPolicyConfig {
             throw new IllegalStateException("library.borrowing-limit is not configured");
         }
         return new SameLimitForEveryMember(properties.borrowingLimit());
+    }
+
+    @Bean
+    HoldWindowPolicy holdWindowPolicy(LibraryProperties properties, Clock clock) {
+        if (properties.holdDays() == null || properties.examHoldHours() == null) {
+            throw new IllegalStateException("library.hold-days and library.exam-hold-hours must be configured");
+        }
+        List<ExamPeriod> examPeriods = properties.examPeriods() == null ? List.of() : properties.examPeriods();
+        return new HoldWindowPolicy(Duration.ofDays(properties.holdDays()),
+                Duration.ofHours(properties.examHoldHours()), examPeriods, clock.getZone());
     }
 }

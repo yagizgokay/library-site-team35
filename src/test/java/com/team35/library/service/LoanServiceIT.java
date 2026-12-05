@@ -243,7 +243,9 @@ class LoanServiceIT {
 
         assertThatThrownBy(() -> service.returnCopy("BC-0001"))
                 .isInstanceOf(CopyNotOnLoanException.class)
-                .hasMessage("This copy is not on loan and cannot be returned");
+                .hasMessage("This copy is not on loan and cannot be returned")
+                .extracting(refused -> ((CopyNotOnLoanException) refused).getState())
+                .isEqualTo(CopyState.WITHDRAWN);
 
         assertThat(loans.count()).isZero();
         assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())

@@ -1,6 +1,6 @@
 # Software Requirements Specification — Library Site
 
-Version: 0.2.1 (first baseline 0.2 of 2026-12-02) · Owner: İsmet Özkan (requirements coordination) · Change history: §15 · Changes after the baseline: [change-log.md](change-log.md)
+Version: 0.2.3 (first baseline 0.2 of 2026-12-02) · Owner: İsmet Özkan (requirements coordination) · Change history: §15 · Changes after the baseline: [change-log.md](change-log.md)
 
 > Educational SRS adapted from Sommerville Ch. 4 / ISO/IEC/IEEE 29148 principles. Requirements evolve iteratively; update this file, do not copy it.
 
@@ -113,6 +113,26 @@ For each: ID, statement ("The system shall …"), classification (user/system ×
 
 ## 10. Decision table (min. 1)
 
+### DT-01 — Who gets a returned copy (BR-09, BR-10, BR-14; LIB-34)
+Applied to the title's WAITING reservations in queue order (reservation time, then the order they were stored for equal times), one waiter at a time, until one gets the copy. `–` = does not matter.
+
+| Conditions | R1 | R2 | R3 | R4 | R5 | R6 | R7 |
+|---|---|---|---|---|---|---|---|
+| A waiting reservation is left to check | N | Y | Y | Y | Y | Y | Y |
+| Its member is active (BR-06) | – | N | Y | Y | Y | Y | Y |
+| Its member has no overdue loan or unpaid fine (BR-05) | – | – | N | Y | Y | Y | Y |
+| Its member is below the borrowing limit (BR-02) | – | – | – | N | Y | Y | Y |
+| Its member does not already have the title on loan (BR-12) | – | – | – | – | N | Y | Y |
+| The copy is set aside on a day inside an exam period | – | – | – | – | – | N | Y |
+| **Actions** | | | | | | | |
+| Reservation becomes READY, copy becomes RESERVED | | | | | | X | X |
+| Hold until = set-aside moment + 3 days | | | | | | X | |
+| Hold until = set-aside moment + 48 hours | | | | | | | X |
+| Skip: stays WAITING with its place; check the next waiter | | X | X | X | X | | |
+| Copy becomes AVAILABLE | X | | | | | | |
+
+A READY reservation no longer waits, so a second copy returned at the same moment goes to the next eligible waiter (BR-10). Only the member whose READY reservation holds the copy can borrow it; that loan fulfils the reservation. Unpaid fines are not implemented yet (LIB-61 to LIB-64). R5 (title already on loan) is not named in BR-09; it follows BR-12, which refuses a reservation by a member who has the title on loan (PR #20 review). **Working assumption:** such a waiter is skipped and keeps their place rather than losing the reservation; confirm with the client in session 2 (LIB-56). Tests: `ReturnAllocationIT`, `HoldWindowPolicyTest`.
+
 ## 11. Scenarios (min. 3) and acceptance criteria
 Initial conditions · normal flow · exceptions · concurrent activities · final state.
 
@@ -148,3 +168,5 @@ Links to `docs/uml/`, `docs/adr/`. Assumptions and open questions:
 | 0.1 | 2026-11-30 | İbrahim Yağız Gökay | Initial skeleton |
 | 0.2 | 2026-12-02 | İsmet Özkan | First baseline (LIB-21): scope, glossary, UR-01–UR-09, BR-01–BR-20, open questions and resolved ambiguities from client session 1 and the document analysis |
 | 0.2.1 | 2026-12-03 | İsmet Özkan | OQ-07 recorded as a working assumption (end of the due day, implemented in PR #8) in §3 and §12; no requirement or business rule changed, so no change request |
+| 0.2.2 | 2026-12-06 | İsmet Özkan | §10 decision table DT-01 for allocating a returned copy (LIB-34), built from BR-02, BR-05, BR-06, BR-09, BR-10 and BR-14; no rule changed, so no change request |
+| 0.2.3 | 2026-12-06 | İsmet Özkan | DT-01: waiter who already has the title on loan is skipped (R5, follows BR-12; working assumption to confirm in LIB-56), from the PR #20 review; no rule changed, so no change request |
