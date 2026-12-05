@@ -33,6 +33,6 @@ public class CatalogueService {
         long available = copies.countByItemAndState(item, CopyState.AVAILABLE);
         long total = copies.countByItemAndStateNot(item, CopyState.WITHDRAWN);
         return new TitleAvailability(item.getIsbn(), item.getTitle(), item.getAuthor(), available, total,
-                null, false);
+                null, available == 0 && total > 0);
     }
 }
