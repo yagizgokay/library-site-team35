@@ -102,9 +102,11 @@ public class ReservationService {
                 .ifPresent(first -> first.setAside(returned, holdWindow.holdUntil(clock.instant())));
     }
 
-    /** True if the member could borrow one more copy now (S1-Q17). */
+    /** True if the member could borrow one more copy now: active, not blocked, below the limit (S1-Q17). */
     private boolean canBorrowNow(Member member) {
-        return loans.countByMemberAndStatus(member, LoanStatus.ACTIVE) < limits.limitFor(member);
+        return member.isActive()
+                && !loans.existsByMemberAndStatusAndDueAtBefore(member, LoanStatus.ACTIVE, clock.instant())
+                && loans.countByMemberAndStatus(member, LoanStatus.ACTIVE) < limits.limitFor(member);
     }
 
     /** The reservation's place in its title's queue, counted from 1; the member never sees who is ahead (S1-Q05). */
