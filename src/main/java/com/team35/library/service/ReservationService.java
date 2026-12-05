@@ -1,5 +1,6 @@
 package com.team35.library.service;
 
+import com.team35.library.domain.BorrowingLimitPolicy;
 import com.team35.library.domain.Copy;
 import com.team35.library.domain.CopyState;
 import com.team35.library.domain.HoldWindowPolicy;
@@ -38,16 +39,19 @@ public class ReservationService {
     private final LoanRepository loans;
     private final ReservationRepository reservations;
     private final HoldWindowPolicy holdWindow;
+    private final BorrowingLimitPolicy limits;
     private final Clock clock;
 
     public ReservationService(ItemRepository items, CopyRepository copies, MemberRepository members,
-            LoanRepository loans, ReservationRepository reservations, HoldWindowPolicy holdWindow, Clock clock) {
+            LoanRepository loans, ReservationRepository reservations, HoldWindowPolicy holdWindow,
+            BorrowingLimitPolicy limits, Clock clock) {
         this.items = items;
         this.copies = copies;
         this.members = members;
         this.loans = loans;
         this.reservations = reservations;
         this.holdWindow = holdWindow;
+        this.limits = limits;
         this.clock = clock;
     }
 
@@ -85,14 +89,22 @@ public class ReservationService {
 
     /**
      * Offers a copy that has just come back to the title's queue (LIB-34, BR-09): the first waiting
-     * reservation gets it on the hold shelf. Runs inside the caller's transaction.
+     * reservation whose member could borrow it gets it on the hold shelf. Skipped reservations stay
+     * WAITING with their original reservation time, so they keep their place. Runs inside the caller's
+     * transaction.
      */
     @Transactional
     public void allocate(Copy returned) {
         reservations.findByItemAndStatusOrderByReservedAtAscIdAsc(returned.getItem(), ReservationStatus.WAITING)
                 .stream()
+                .filter(waiting -> canBorrowNow(waiting.getMember()))
                 .findFirst()
                 .ifPresent(first -> first.setAside(returned, holdWindow.holdUntil(clock.instant())));
+    }
+
+    /** True if the member could borrow one more copy now (S1-Q17). */
+    private boolean canBorrowNow(Member member) {
+        return loans.countByMemberAndStatus(member, LoanStatus.ACTIVE) < limits.limitFor(member);
     }
 
     /** The reservation's place in its title's queue, counted from 1; the member never sees who is ahead (S1-Q05). */
