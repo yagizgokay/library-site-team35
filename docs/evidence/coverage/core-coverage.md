@@ -1,13 +1,13 @@
 # Core coverage report
 
-Measured on `main` at commit `0b7949c` (2026-12-05) with `./mvnw clean verify` (H2, unit and integration tests merged by JaCoCo 0.8.12). CI produces the same report on every run as the `target/site/jacoco/` artifact.
+Measured on `main` at commit `e92bc84` (2026-12-05, after LIB-27 and LIB-33 were merged) with `./mvnw clean verify` (H2, unit and integration tests merged by JaCoCo 0.8.12). CI produces the same report on every run as the `target/site/jacoco/` artifact.
 
 ## Scope and exclusions
 
 | In scope (core business rules) | Excluded, and why |
 |---|---|
 | `com.team35.library.domain` (entities, policies, refusal exceptions) | `repo`: Spring Data interfaces with no own code; covered indirectly by the repository and service ITs |
-| `com.team35.library.service` (use cases: lend, reserve) | `config`, `web`, `LibrarySiteApplication`: wiring and pages, checked by ITs (`LoanPeriodPolicyConfigIT`, `ApplicationHealthIT`) but not gated |
+| `com.team35.library.service` (use cases: lend, return, reserve, catalogue search) | `config`, `web`, `LibrarySiteApplication`: wiring and pages, checked by ITs (`LoanPeriodPolicyConfigIT`, `ApplicationHealthIT`) but not gated |
 
 The gate is the `check-core` execution in `pom.xml`: line coverage of `service/**` + `domain/**` must be at least 80 %; `./mvnw clean verify` fails below that.
 
@@ -15,10 +15,10 @@ The gate is the `check-core` execution in `pom.xml`: line coverage of `service/*
 
 | Scope | Line coverage | Branch coverage |
 |---|---|---|
-| domain | 97.6 % (121/124) | 88.9 % (16/18) |
-| service | 100.0 % (57/57) | 100.0 % (20/20) |
-| **Core (domain + service)** | **98.3 % (178/181)** | **94.7 % (36/38)** |
-| Whole application | 96.9 % (186/192) | 90.5 % (38/42) |
+| domain | 97.8 % (135/138) | 90.0 % (18/20) |
+| service | 100.0 % (86/86) | 100.0 % (34/34) |
+| **Core (domain + service)** | **98.7 % (221/224)** | **96.3 % (52/54)** |
+| Whole application | 97.4 % (229/235) | 93.1 % (54/58) |
 
 Target ≥ 80 % line coverage on the core: met.
 
@@ -26,8 +26,9 @@ Target ≥ 80 % line coverage on the core: met.
 
 | Class, line | What | Why it is acceptable now |
 |---|---|---|
-| `Item.getId()`, `Item.getAuthor()` | Getters | No caller reads them yet; catalogue search (LIB-27, PR #17) reads the author |
+| `Item.getId()` | Getter | No caller reads the item id yet |
 | `Member.getFullName()` | Getter | No caller yet; shown on the desk page (LIB-39) |
+| `CopyNotOnLoanException.getState()` | Getter | No caller yet; the desk page (LIB-39) can use it to explain the refusal |
 | `LoanPeriodPolicy` constructor, 2 branches | `null` loan-period map and `null` holiday list | Defensive defaults; Spring always passes both values. A `null` map is still rejected by the "every category" check |
 
 ## Updating

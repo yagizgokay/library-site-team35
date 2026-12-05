@@ -44,11 +44,11 @@ The full log is the table above. These cycles show the typical kinds of RED: a s
 | LIB-30 | Emir Furkan Oymak | A limit rule with a boundary test (2 loans allowed, 3 refused); off-by-one mutations caught |
 | LIB-35 | İbrahim Yağız Gökay | A service stub returning `null`; the reservation dated by the injected clock |
 | LIB-35 (cycle 7) | İbrahim Yağız Gökay | The reservation ceiling with its boundary (4 allowed, 5 refused) |
-| LIB-33 | İsmet Özkan | Return of a loan: domain stub doing nothing (row added with PR #16) |
+| LIB-33 | İsmet Özkan | Return of a loan: domain stub doing nothing |
 
 ## Reproduction check
 
-Every `tdd/*` tag named in the table above was checked to exist on GitHub (44 tags, 2026-12-05). The representative cycles were re-run from their tags in a clean worktree on 2026-12-05 (`./mvnw -o test -Dtest=<class>`):
+Every `tdd/*` tag named in the table above was checked to exist on GitHub (60 tags, 2026-12-05, after LIB-27 and LIB-33 were merged). The representative cycles were re-run from their tags in a clean worktree on 2026-12-05 (`./mvnw -o test -Dtest=<class>`):
 
 | Cycle | Test class | RED tag result | GREEN tag result |
 |---|---|---|---|
