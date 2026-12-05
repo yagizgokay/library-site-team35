@@ -5,6 +5,7 @@ import com.team35.library.domain.Item;
 import com.team35.library.repo.CopyRepository;
 import com.team35.library.repo.ItemRepository;
 import java.util.List;
+import java.util.Locale;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,9 +24,16 @@ public class CatalogueService {
     /** Finds titles whose title, author or ISBN contains the query. */
     @Transactional(readOnly = true)
     public CatalogueSearch search(String query) {
-        List<TitleAvailability> titles = items.findByTitleContainingIgnoreCaseOrderByTitleAsc(query).stream()
+        String text = query == null ? "" : query.strip();
+        if (text.isEmpty()) {
+            return new CatalogueSearch(List.of(), "Enter a title, author or ISBN to search.");
+        }
+        List<TitleAvailability> titles = items.search(text.toLowerCase(Locale.ROOT)).stream()
                 .map(this::availability)
                 .toList();
+        if (titles.isEmpty()) {
+            return new CatalogueSearch(titles, "No titles match \"" + text + "\".");
+        }
         return new CatalogueSearch(titles, null);
     }
 
