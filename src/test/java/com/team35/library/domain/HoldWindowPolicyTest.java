@@ -1,6 +1,7 @@
 package com.team35.library.domain;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -50,5 +51,15 @@ class HoldWindowPolicyTest {
         Instant dayAfter = Instant.parse("2027-01-15T21:10:00Z");
 
         assertThat(policy.holdUntil(dayAfter)).isEqualTo(dayAfter.plus(Duration.ofDays(3)));
+    }
+
+    @Test
+    void anExamPeriodMustEndOnOrAfterItsStart() {
+        assertThatThrownBy(() -> new ExamPeriod(LocalDate.of(2027, 1, 15), LocalDate.of(2027, 1, 4)))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> new ExamPeriod(null, LocalDate.of(2027, 1, 4)))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> new ExamPeriod(LocalDate.of(2027, 1, 4), null))
+                .isInstanceOf(IllegalArgumentException.class);
     }
 }

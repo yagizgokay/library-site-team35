@@ -1,6 +1,7 @@
 package com.team35.library.domain;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.time.Instant;
 import org.junit.jupiter.api.Test;
@@ -31,5 +32,17 @@ class ReservationHoldTest {
         reservation.setAside(copy, HOLD_UNTIL);
 
         assertThat(copy.getState()).isEqualTo(CopyState.RESERVED);
+    }
+
+    @Test
+    void aWaitingReservationCannotBeCollected() {
+        LoanPeriodPolicy policy = new LoanPeriodPolicy(java.util.Map.of(
+                MemberCategory.UNDERGRADUATE, 14, MemberCategory.GRADUATE, 14,
+                MemberCategory.ACADEMIC, 30, MemberCategory.ADMINISTRATIVE, 14),
+                java.time.ZoneId.of("Europe/Istanbul"), java.util.Set.of());
+
+        assertThatThrownBy(() -> reservation.collect(HOLD_UNTIL, policy))
+                .isInstanceOf(IllegalStateException.class);
+        assertThat(reservation.getStatus()).isEqualTo(ReservationStatus.WAITING);
     }
 }
