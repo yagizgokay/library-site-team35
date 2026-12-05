@@ -169,4 +169,31 @@ class CatalogueServiceIT {
         assertThat(result.titles()).as("no matching titles").isEmpty();
         assertThat(result.message()).isEqualTo("No titles match \"no such book\".");
     }
+
+    @Test
+    void whenNoCopyIsAvailableTheEarliestDueDateIsShown() {
+        members.save(new Member("ac.borrower", "Synthetic Academic", MemberCategory.ACADEMIC, Role.MEMBER));
+        Item item = items.save(new Item("9780000000008", "Synthetic Due Title", "Test Author"));
+        copies.save(new Copy(item, "BC-0701"));
+        copies.save(new Copy(item, "BC-0702"));
+        Instant academicDue = loanService.lend("BC-0701", "ac.borrower").getDueAt();
+        Instant undergraduateDue = loanService.lend("BC-0702", "ug.borrower").getDueAt();
+
+        TitleAvailability title = service.search("Synthetic Due Title").titles().get(0);
+
+        assertThat(undergraduateDue).as("test setup: 14-day loan is due before the 30-day loan").isBefore(academicDue);
+        assertThat(title.earliestDueAt()).as("earliest due date of the loaned copies").isEqualTo(undergraduateDue);
+    }
+
+    @Test
+    void whenACopyIsAvailableNoDueDateIsShown() {
+        Item item = items.save(new Item("9780000000009", "Synthetic Half Title", "Test Author"));
+        copies.save(new Copy(item, "BC-0801"));
+        copies.save(new Copy(item, "BC-0802"));
+        loanService.lend("BC-0801", "ug.borrower");
+
+        TitleAvailability title = service.search("Synthetic Half Title").titles().get(0);
+
+        assertThat(title.earliestDueAt()).as("a copy is on the shelf").isNull();
+    }
 }
