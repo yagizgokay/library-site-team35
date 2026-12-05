@@ -134,4 +134,39 @@ class CatalogueServiceIT {
         assertThat(title.total()).as("total copies").isEqualTo(1);
         assertThat(title.reservable()).as("a copy is on the shelf").isFalse();
     }
+
+    @Test
+    void aMemberCanSearchByAuthorOrIsbnIgnoringCase() {
+        Item item = items.save(new Item("9780000000005", "Synthetic Search Title", "Ada Testwriter"));
+        copies.save(new Copy(item, "BC-0401"));
+
+        assertThat(service.search("ada testWRITER").titles()).as("search by author, ignoring case")
+                .extracting(TitleAvailability::isbn).containsExactly("9780000000005");
+        assertThat(service.search("0000000005").titles()).as("search by part of the ISBN")
+                .extracting(TitleAvailability::isbn).containsExactly("9780000000005");
+        assertThat(service.search("synthetic search").message()).as("no message when titles are found").isNull();
+    }
+
+    @Test
+    void anEmptySearchShowsAMessageInsteadOfAnError() {
+        Item item = items.save(new Item("9780000000006", "Synthetic Title", "Test Author"));
+        copies.save(new Copy(item, "BC-0501"));
+
+        for (String empty : new String[] {null, "", "   "}) {
+            CatalogueSearch result = service.search(empty);
+            assertThat(result.titles()).as("no titles for an empty search").isEmpty();
+            assertThat(result.message()).isEqualTo("Enter a title, author or ISBN to search.");
+        }
+    }
+
+    @Test
+    void aSearchWithNoMatchShowsAMessageInsteadOfAnError() {
+        Item item = items.save(new Item("9780000000007", "Synthetic Title", "Test Author"));
+        copies.save(new Copy(item, "BC-0601"));
+
+        CatalogueSearch result = service.search("  no such book ");
+
+        assertThat(result.titles()).as("no matching titles").isEmpty();
+        assertThat(result.message()).isEqualTo("No titles match \"no such book\".");
+    }
 }
