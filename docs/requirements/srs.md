@@ -1,6 +1,6 @@
 # Software Requirements Specification — Library Site
 
-Version: 0.2.3 (first baseline 0.2 of 2026-12-02) · Owner: İsmet Özkan (requirements coordination) · Change history: §15 · Changes after the baseline: [change-log.md](change-log.md)
+Version: 0.3 (first baseline 0.2 of 2026-12-02) · Owner: İsmet Özkan (requirements coordination) · Change history: §15 · Changes after the baseline: [change-log.md](change-log.md)
 
 > Educational SRS adapted from Sommerville Ch. 4 / ISO/IEC/IEEE 29148 principles. Requirements evolve iteratively; update this file, do not copy it.
 
@@ -11,7 +11,7 @@ Requirements for a web system for the circulation desk of a university library (
 Sources: client session 1 ([record](client-sessions/session-1-2026-12-01.md), answers cited as S1-Qxx) and the [document analysis](document-analysis.md) (DA-xx). The client is simulated; see [stakeholders](../stakeholders.md).
 
 ### 1.2 Product scope (problem, intended outcome)
-Circulation rules are applied by hand today: unavailable copies are promised, reservation queues are unfair and two desks can act on the same copy at once. The system enforces the rules for loans, returns, reservations and withdrawals, gives librarians the reason for every refusal and shows members real availability and their queue position.
+Circulation rules are applied by hand today: unavailable copies are promised, reservation queues are unfair and two desks can act on the same copy at once. The system enforces the rules for loans, returns, reservations and withdrawals, gives librarians the reason for every refusal and shows members real availability and their queue position. It also calculates a simulated fine when an overdue copy is returned and lets a librarian clear the fine after payment at the desk (UR-07).
 
 ### 1.3 Out of scope / deferred features
 - Fine payment processing: fines are calculated and shown; payment happens at the desk and the librarian clears the fine (S1-Q11).
@@ -28,10 +28,10 @@ See [../stakeholders.md](../stakeholders.md).
 | Item | A title in the catalogue, identified by its ISBN. It has one or more copies (S1-Q06). |
 | Copy | One physical exemplar of an item, identified by a unique barcode. Each copy has its own state: AVAILABLE, LOANED, RESERVED (on the hold shelf) or WITHDRAWN (S1-Q06). |
 | Loan | The lending of one copy to one member by a librarian, with a loan date and a due date. A loan is ACTIVE until the copy is returned. |
-| Overdue | An active loan whose due date has passed (S1-Q11). Working assumption (OQ-07): the loan is due at the end of its due day, 23:59:59 library time (Europe/Istanbul), so it becomes overdue only after the due day has ended. |
+| Overdue | An active loan whose due date has passed (S1-Q11). Working assumption (OQ-07): the loan is due at the end of its due day, 23:59:59 library time (Europe/Istanbul), so it is overdue from 00:00:00 of the following day. There is no moment between the two. |
 | Reservation | A member's request for an item when no copy is available. It waits in the item's queue, ordered by reservation time, until a copy is set aside for it (S1-Q14, S1-Q16). |
 | Hold | A returned copy set aside for the reservation at the head of the eligible queue. The member has the hold window to collect it (S1-Q18). |
-| Hold window | 3 days normally, 2 calendar days (48 h) in exam periods, counted from the moment the copy is set aside (S1-Q18). In exam periods the hold is still valid exactly at the deadline; that the normal 3 days are calendar days under the same deadline rule is a working assumption (OQ-06). |
+| Hold window | 3 days normally, 2 calendar days (48 h) in exam periods, counted from the moment the copy is set aside (S1-Q18). In exam periods the hold is still valid exactly at the deadline; that the normal 3 days are 72 hours from the set-aside moment under the same deadline rule is a working assumption (OQ-06). |
 | Hold shelf | The shelf behind the desk where a librarian places held copies (S1-Q16). |
 | Member category | UNDERGRADUATE, GRADUATE (master's and PhD), ACADEMIC (academic staff) or ADMINISTRATIVE (administrative staff). A person with two statuses counts in the higher category (S1-Q02). |
 | Opening day | A day the circulation desk is open: Monday–Saturday except official holidays (S1-Q35). |
@@ -45,7 +45,7 @@ See [../stakeholders.md](../stakeholders.md).
 | UR-02 | A librarian shall be able to record the return of a loaned copy; the system then passes the copy to the next eligible reservation or back to the shelf. | User / Functional | S1-Q16, S1-Q17, S1-Q22 | Must | Agreed | 0.2 |
 | UR-03 | A member shall be able to search the catalogue and see, for each item, the number of available copies out of the total and, when none is available, the earliest due date. | User / Functional | S1-Q08; DA-01 | Must | Agreed | 0.2 |
 | UR-04 | A member shall be able to reserve an item when no copy is available, see their own position in the queue and cancel their reservation. | User / Functional | S1-Q05, S1-Q14, S1-Q21; DA-08 | Must | Agreed | 0.2 |
-| UR-05 | A member shall be able to see their own loans with due dates and their reservations (with the pickup deadline when ready). | User / Functional | S1-Q04, S1-Q18, S1-Q20; DA-12 | Must | Agreed | 0.2 |
+| UR-05 | A member shall be able to see their own loans with due dates and their reservations (with the pickup deadline when ready). Their fine balance is covered by UR-07. | User / Functional | S1-Q04, S1-Q18, S1-Q20; DA-12 | Must | Agreed | 0.2 |
 | UR-06 | A librarian shall be able to withdraw an available copy, giving a reason. | User / Functional | S1-Q23, S1-Q24; DA-14 | Should | Agreed | 0.2 |
 | UR-07 | The system shall calculate a fine when an overdue copy is returned and show the member's fine balance to the member and the librarian; a librarian shall be able to clear the fine after payment at the desk. | User / Functional | S1-Q04, S1-Q11 | Should | Agreed (tariff open, OQ-03) | 0.2 |
 | UR-08 | Only librarians shall be able to lend, record returns, withdraw copies and clear fines; members shall see only their own data. | User / Functional | S1-Q03, S1-Q04, S1-Q05 | Must | Agreed | 0.2 |
@@ -61,28 +61,30 @@ Priority follows the client's ranking (S1-Q36): loans, returns and the reservati
 | BR-02 | A member may have at most **3** active loans, whatever their category. | S1-Q09, OQ-02 | Category limits (3 / 4 / 5 / 3) wait for Board ratification; change request LIB-48 |
 | BR-03 | The loan period is 14 calendar days for UNDERGRADUATE, GRADUATE and ADMINISTRATIVE members and 30 for ACADEMIC members. | S1-Q10 | Library's own values; they differ from the regulation (DA, F6) |
 | BR-04 | A due date that falls on a closed day (Sunday or an official holiday) moves to the next opening day. | S1-Q10, S1-Q35 | |
-| BR-05 | A member with an overdue loan or an unpaid fine cannot borrow or reserve until the copy is returned and the fine cleared. | S1-Q11; DA-13 | Blocking threshold open (OQ-05); assumption: any unpaid fine blocks |
+| BR-05 | A member with an overdue loan, or with unpaid fines above the configured blocking threshold, cannot borrow or reserve until the copy is returned and the fines are cleared. Returning an overdue copy lifts the overdue block, but the fine calculated on that return (BR-11) blocks at once until a librarian clears it. | S1-Q11; DA-13 | Threshold is a working assumption: 0 TL, so any unpaid fine blocks (OQ-05) |
 | BR-06 | An inactive member (left or graduated) cannot borrow or reserve, but can return copies and settle fines. | S1-Q12; DA-15 | |
 | BR-07 | A person with two statuses is treated in the higher category. | S1-Q02; DA-07 | |
 | **Returns** | | | |
 | BR-08 | Only a LOANED copy can be returned. Otherwise the return is refused with "This copy is not on loan and cannot be returned." and nothing changes. | S1-Q22 | |
-| BR-09 | A returned copy goes to the earliest waiting reservation by reservation time whose member is eligible; members at their limit, inactive or blocked are skipped and keep their place. With no eligible waiter the copy becomes AVAILABLE. | S1-Q16, S1-Q17; DA-09 | Fair queue (client priority 2) |
+| BR-09 | A returned copy goes to the earliest waiting reservation by reservation time whose member is eligible; members at their limit, inactive or blocked are skipped and keep their place. A member who already has the title on loan is skipped too (**working assumption**, DT-01 R5; confirm in LIB-56). With no eligible waiter the copy becomes AVAILABLE. | S1-Q16, S1-Q17; DA-09 | Fair queue (client priority 2) |
 | BR-10 | When two copies of an item are returned at the same time, each goes to a different eligible waiter; one reservation never receives two copies. | S1-Q28 | |
-| BR-11 | On return of an overdue copy the fine = (days overdue − grace period) × daily rate of the member's category, capped per item. | S1-Q11 | Tariff open (OQ-03); calendar or opening days open (DA ambiguity 5) |
+| BR-11 | On return of an overdue copy the fine = (days overdue − grace period) × daily rate of the member's category, capped per item. | S1-Q11 | Working-assumption tariff (OQ-03), in configuration: UNDERGRADUATE 10 TL/day after 24 h, max 200 TL; GRADUATE and ADMINISTRATIVE 5 TL/day after 48 h, max 150 TL; ACADEMIC 2 TL/day after 5 days, max 100 TL per item. Calendar or opening days (Q9) and the rounding of part days (OQ-10) are open |
 | **Reservations** | | | |
-| BR-12 | An item can be reserved only when no copy is AVAILABLE and at least one copy is not WITHDRAWN, and not by a member who already has it on loan or reserved. | S1-Q14; DA-08 | If a copy is on the shelf, the member borrows it at the desk |
+| BR-12 | An item can be reserved only when no copy is AVAILABLE and at least one copy is not WITHDRAWN, and not by a member who already has it on loan or has a waiting or ready reservation for it. | S1-Q14; DA-08 | If a copy is on the shelf, the member borrows it at the desk |
 | BR-13 | A member may have at most **5** open reservations (waiting or ready). | S1-Q15 | Fixed ceiling instead of the regulation's link to the borrowing limit (DA-11) |
-| BR-14 | A hold lasts for the hold window: 3 days normally, 2 calendar days (48 h) in exam periods, counted from the moment the copy is set aside. In exam periods the hold is still valid at the deadline. The normal 3 days are counted as calendar days with the same deadline rule (**working assumption, OQ-06**). | S1-Q18 | Exam period dates and the unit of the normal window open (OQ-06) |
+| BR-14 | A hold lasts for the hold window: 3 days normally, 2 calendar days (48 h) in exam periods, counted from the moment the copy is set aside. In exam periods the hold is still valid at the deadline. The normal 3 days are 72 hours from the set-aside moment, with the same deadline rule (**working assumption, OQ-06**). | S1-Q18 | Exam period dates and the unit of the normal window open (OQ-06) |
 | BR-15 | A hold not collected by its deadline expires and its reservation is removed; the copy goes to the next eligible waiter or back to the shelf. The member must reserve again. | S1-Q19 | |
 | BR-16 | A member can cancel their own waiting or ready reservation; a librarian can cancel any. Cancelling a ready reservation releases the copy as in BR-15. | S1-Q21 | |
 | **Withdrawals** | | | |
-| BR-17 | Only an AVAILABLE copy can be withdrawn, with a mandatory reason: lost, damaged, outdated or other. | S1-Q23, S1-Q24 | Inventory audits need the reason |
-| BR-18 | When the last non-withdrawn copy of an item is withdrawn, all its waiting reservations are cancelled with the reason "title withdrawn". | S1-Q25 | |
+| BR-17 | Only an AVAILABLE copy can be withdrawn, with a mandatory reason: lost, damaged, outdated or other. | S1-Q23, S1-Q24 | Inventory audits need the reason. DA-14 names only lost and damaged; outdated and other come from S1-Q23 |
+| BR-18 | When the last non-withdrawn copy of an item is withdrawn, all its waiting reservations are cancelled with the reason "title withdrawn". | S1-Q25 | A held (RESERVED) copy cannot be withdrawn (BR-17); its ready reservation must first be cancelled (BR-16) |
 | **General** | | | |
 | BR-19 | A member never sees who holds a copy or who is ahead in the queue. | S1-Q05 | Privacy (KVKK) |
-| BR-20 | Borrowing limits, loan periods, the hold window, exam periods, fine rates, grace periods and caps are configuration values, not fixed in the program. | S1-Q37 | The Board changes them regularly |
+| BR-20 | Borrowing limits, loan periods, the hold window, exam periods, official holidays, fine rates, grace periods, caps and the unpaid-fine blocking threshold are configuration values, not fixed in the program. | S1-Q37; S1-Q11, S1-Q35 | The Board changes them regularly. The ceiling of 5 open reservations (BR-13) is fixed on purpose. Who maintains the holiday list is open (OQ-11) |
 
 ## 6. System requirements (min. 12)
+To be written in SRS v1 (LIB-22).
+
 For each: ID, statement ("The system shall …"), classification (user/system × functional/non-functional), source, rationale, priority, dependencies, status, version, verification method, exceptions/boundaries/error outcomes.
 
 | ID | Statement | Class | Source | Rationale | Priority | Depends on | Status | Ver. | Verification |
@@ -90,14 +92,20 @@ For each: ID, statement ("The system shall …"), classification (user/system ×
 | SR-01 | | System / Functional | | | | | Proposed | 0.1 | Unit test |
 
 ## 7. Non-functional requirements (min. 4, measurable)
+To be written in SRS v1 (LIB-22), from S1-Q31–Q35.
+
 | ID | Requirement | Measure | Threshold | Conditions (workload, data, environment / participants, tasks) | Verification |
 |---|---|---|---|---|---|
 | NFR-01 | | | | | |
 
 ## 8. Organizational / development requirements
+To be written in SRS v1 (LIB-22).
+
 (e.g. every change reviewed by a non-author; CI must pass before merge)
 
 ## 9. Form-based specifications (min. 2)
+To be written in SRS v1 (LIB-55).
+
 ### 9.1 <Function>
 | Field | Description |
 |---|---|
@@ -134,6 +142,8 @@ Applied to the title's WAITING reservations in queue order (reservation time, th
 A READY reservation no longer waits, so a second copy returned at the same moment goes to the next eligible waiter (BR-10). Only the member whose READY reservation holds the copy can borrow it; that loan fulfils the reservation. Unpaid fines are not implemented yet (LIB-61 to LIB-64). R5 (title already on loan) is not named in BR-09; it follows BR-12, which refuses a reservation by a member who has the title on loan (PR #20 review). **Working assumption:** such a waiter is skipped and keeps their place rather than losing the reservation; confirm with the client in session 2 (LIB-56). Tests: `ReturnAllocationIT`, `HoldWindowPolicyTest`.
 
 ## 11. Scenarios (min. 3) and acceptance criteria
+To be written in SRS v1 (LIB-55).
+
 Initial conditions · normal flow · exceptions · concurrent activities · final state.
 
 ## 12. Interfaces, models and assumptions
@@ -142,7 +152,14 @@ Links to `docs/uml/`, `docs/adr/`. Assumptions and open questions:
 |---|---|---|---|
 | OQ-01 … OQ-06 | Library-use-only items, category limits, fine tariff, blocking threshold, exam periods: see the [session 1 record](client-sessions/session-1-2026-12-01.md) §11 | 2026-12-01 | Open (OQ-04 resolved in S1-Q11) |
 | OQ-07 | At what moment on the due day does a loan become overdue: at the time of day it was lent, or at the end of the due day? Affects BR-05 and BR-11 | 2026-12-02, PR #8 review | Working assumption: due at the end of the due day, 23:59:59 Europe/Istanbul, so a member is not overdue on the due day itself; implemented in LIB-29 (PR #8). Confirm with the client in session 2 (LIB-56) |
-| Q9 | Are fine days counted as calendar days or opening days? | Document analysis §5 | Open |
+| Q9 | Are fine days counted as calendar days or opening days? | Document analysis §5 and §8 | Open; ask in LIB-56 |
+| OQ-08 | What is the rank order of the four member categories for a person with two statuses (BR-07)? | 2026-12-06, review V-04 | Open; ask in LIB-56 |
+| OQ-09 | Exact refusal message when a librarian tries to lend a WITHDRAWN copy (S1-Q29) | 2026-12-06, review V-09 | Open; ask in LIB-56 |
+| OQ-10 | How are part days counted for fines: does one hour past the due moment or the grace period count as a full day? (with Q9) | 2026-12-06, review V-14 | Open; ask in LIB-56; affects LIB-61 |
+| OQ-11 | Who maintains the list of official holidays (BR-04, BR-20)? | 2026-12-06, review V-10 | Open; ask in LIB-56 |
+| OQ-12 | Exact refusal messages when a reservation is refused under BR-12 (S1-Q29) | 2026-12-06, review V-15 | Open; ask in LIB-56 |
+| OQ-13 | When a held copy is released or passed to another member, how is the librarian told to move or relabel it on the hold shelf? New need, not in session 1 | 2026-12-06, review V-17 | Open; ask in LIB-56 |
+| SH-01, SH-02 | Independent reviewer; University IT hosting and the 99.5 % availability: see [stakeholders](../stakeholders.md) §4 | 2026-11-30 | SH-01 answered (review below, §14); SH-02 open, ask in LIB-56 |
 
 **Ambiguous or conflicting statements and their resolution**
 
@@ -155,12 +172,38 @@ Links to `docs/uml/`, `docs/adr/`. Assumptions and open questions:
 | AM-05 | "Serve reservations in order" | Regulations say nothing about a first waiter who cannot borrow | Skip ineligible members; they keep their place (BR-09) | DA ambiguity 4; S1-Q17 |
 
 ## 13. Traceability matrix
+To be filled in LIB-25.
+
 | UR | SR / BR | Tests | Release | Status |
 |---|---|---|---|---|
 
 ## 14. Validation record
-| ID | Issue (validity / consistency / completeness / realism / verifiability / comprehensibility) | Raised by | Decision |
+Review of SRS v0.2.3 on 2026-12-06 by Darya Leven, an agreed role-player from outside the team (see [stakeholders](../stakeholders.md) §3), with the course's validation categories. Accepted items are applied in v0.3; questions for the client go to session 2 (LIB-56).
+
+| ID | Issue (validity / consistency / completeness / realism / verifiability / comprehensibility / traceability) | Raised by | Decision |
 |---|---|---|---|
+| V-01 | Completeness — §1.2 omits fine calculation and desk clearance | Darya Leven | Accepted: added to §1.2 |
+| V-02 | Consistency — §3 Overdue: 23:59:59 leaves a boundary second | Darya Leven | Accepted: reworded as overdue from 00:00:00 of the following day. No rule change; the code already works this way |
+| V-03 | Comprehensibility — §3 Hold window, BR-14: "3 days" can mean 72 h or the end of the third day | Darya Leven | Accepted: 72 h from the set-aside moment, still a working assumption (OQ-06) |
+| V-04 | Completeness — BR-07: rank order of categories not defined | Darya Leven | Ask the client: OQ-08 (LIB-56) |
+| V-05 | Traceability — UR-01, BR-01: add S1-Q04 and DA-03 | Darya Leven | Rejected: UR-01 already cites S1-Q04 and DA-03; librarian-only lending is UR-08 (S1-Q04) |
+| V-06 | Consistency — UR-05 omits the fine balance (S1-Q04) | Darya Leven | Accepted: UR-05 points to UR-07 |
+| V-07 | Traceability — BR-17: outdated and other are not in DA-14 | Darya Leven | Accepted: noted in the BR-17 rationale |
+| V-08 | Verifiability — UR-07, BR-11: tariff values only in the session record | Darya Leven | Accepted: OQ-03 tariff added to BR-11 as a working assumption |
+| V-09 | Completeness — BR-01: no refusal message for a WITHDRAWN copy | Darya Leven | Ask the client: OQ-09 (S1-Q29, LIB-56) |
+| V-10 | Completeness — BR-04: official holidays not configurable; no owner | Darya Leven | Accepted: holidays added to BR-20. Owner: ask the client, OQ-11 (LIB-56) |
+| V-11 | Consistency — BR-05 ignores the blocking threshold (S1-Q11, OQ-05) | Darya Leven | Accepted: BR-05 reworded with the configured threshold (0 TL, OQ-05) |
+| V-12 | Consistency — BR-05, BR-11: is a member blocked by the fine created on return? | Darya Leven | Accepted: BR-05 states that the overdue block lifts and the fine block applies until the fine is cleared |
+| V-13 | Consistency — BR-09 vs DT-01 R5 (title already on loan) | Darya Leven | Accepted: added to BR-09 as a working assumption (LIB-56) |
+| V-14 | Verifiability, completeness — BR-11: rounding of part days | Darya Leven | Ask the client: OQ-10, with Q9 (LIB-56); affects LIB-61 |
+| V-15 | Consistency — BR-12: does "reserved" cover READY; no refusal message | Darya Leven | Accepted: covers WAITING and READY. Message: ask the client, OQ-12 (LIB-56) |
+| V-16 | Completeness — BR-14, BR-15: how hold expiry is triggered | Darya Leven | Deferred: a design and system requirement, for LIB-22 and LIB-37 |
+| V-17 | Completeness — BR-15, BR-16: flagging a released copy on the hold shelf | Darya Leven | Ask the client: new need, OQ-13 (LIB-56) |
+| V-18 | Completeness — BR-18: interplay with a held copy | Darya Leven | Accepted: BR-18 rationale points to BR-17 and BR-16 |
+| V-19 | Completeness — BR-20 omits the threshold, max reservations and holidays | Darya Leven | Partly accepted: threshold and holidays added. Rejected for max reservations: BR-13 is fixed on purpose (S1-Q15) |
+| V-20 | Completeness — §6–§9, §11, §13, §14 are empty templates | Darya Leven | Accepted: each section names its work item (LIB-22, LIB-55, LIB-25); §14 is this record |
+| V-21 | Consistency — §12 does not reference SH-01, SH-02 | Darya Leven | Accepted: added to §12 |
+| V-22 | Traceability — Q9 cited only as document analysis §5 | Darya Leven | Accepted: cited as §5 and §8 |
 
 ## 15. Change history
 | Version | Date | Author | Change |
@@ -170,3 +213,4 @@ Links to `docs/uml/`, `docs/adr/`. Assumptions and open questions:
 | 0.2.1 | 2026-12-03 | İsmet Özkan | OQ-07 recorded as a working assumption (end of the due day, implemented in PR #8) in §3 and §12; no requirement or business rule changed, so no change request |
 | 0.2.2 | 2026-12-06 | İsmet Özkan | §10 decision table DT-01 for allocating a returned copy (LIB-34), built from BR-02, BR-05, BR-06, BR-09, BR-10 and BR-14; no rule changed, so no change request |
 | 0.2.3 | 2026-12-06 | İsmet Özkan | DT-01: waiter who already has the title on loan is skipped (R5, follows BR-12; working assumption to confirm in LIB-56), from the PR #20 review; no rule changed, so no change request |
+| 0.3 | 2026-12-06 | İsmet Özkan | Independent review (LIB-24): §14 validation record V-01–V-22; wording of BR-05, BR-09, BR-11, BR-12, BR-17, BR-18, BR-20 and UR-05 clarified (change request CR-01); §1.2, §3 Overdue and Hold window clarified; OQ-08–OQ-13 and SH-01/SH-02 added to §12; empty sections name their work item |
