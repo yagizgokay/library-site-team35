@@ -22,6 +22,8 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/login", "/actuator/health/**", "/actuator/info").permitAll()
+                        // UR-08: only librarians lend, record returns, withdraw copies and clear fines.
+                        .requestMatchers("/librarian/**").hasRole("LIBRARIAN")
                         .anyRequest().authenticated())
                 .formLogin(form -> form.loginPage("/login").permitAll())
                 .logout(logout -> logout.logoutSuccessUrl("/login?logout"));
