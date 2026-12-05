@@ -33,7 +33,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
 import org.springframework.jdbc.core.JdbcTemplate;
 
-/** LIB-29: lending through the service, with the real schema and a fixed clock. */
+/** LIB-29, LIB-33: lending and returning through the service, with the real schema and a fixed clock. */
 @SpringBootTest
 class LoanServiceIT {
 
@@ -190,6 +190,24 @@ class LoanServiceIT {
                 .hasMessage("ug.student1 already has 3 items on loan (limit 3)");
 
         assertThat(loans.count()).isEqualTo(3);
+        assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
+                .isEqualTo(CopyState.AVAILABLE);
+    }
+
+    @Test
+    void returningALoanedCopyClosesTheLoanAtTheClockTimeAndTheCopyIsAvailable() {
+        // Lent three days ago; the clock reads Monday 2026-12-07, 10:30 in Istanbul.
+        Copy copy = copies.findWithItemByBarcode("BC-0001").orElseThrow();
+        Member member = members.findByUsername("ug.student1").orElseThrow();
+        Loan lent = loans.save(copy.lendTo(member, NOW.minus(Duration.ofDays(3)), policy));
+        copies.save(copy);
+
+        Loan returned = service.returnCopy("BC-0001");
+
+        assertThat(returned).as("the service returns the closed loan").isNotNull();
+        Loan stored = loans.findWithCopyAndMemberById(lent.getId()).orElseThrow();
+        assertThat(stored.getStatus()).isEqualTo(LoanStatus.RETURNED);
+        assertThat(stored.getReturnedAt()).isEqualTo(NOW);
         assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
                 .isEqualTo(CopyState.AVAILABLE);
     }

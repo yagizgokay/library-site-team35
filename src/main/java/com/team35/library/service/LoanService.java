@@ -18,7 +18,7 @@ import java.time.LocalDate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Lends copies at the circulation desk (LIB-29). Time is read only from the injected Clock. */
+/** Lends and takes back copies at the circulation desk (LIB-29, LIB-33). Time is read only from the injected Clock. */
 @Service
 public class LoanService {
 
@@ -59,6 +59,12 @@ public class LoanService {
                     member.getUsername() + " already has " + active + " items on loan (limit " + limit + ")");
         }
         return loans.save(copy.lendTo(member, now, policy));
+    }
+
+    /** Records the return of the copy with this barcode (LIB-33, BR-08). */
+    @Transactional
+    public Loan returnCopy(String barcode) {
+        return null; // RED stub
     }
 
     private LocalDate dueDateOfCurrentLoan(Copy copy) {
