@@ -22,7 +22,7 @@ import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Runs against the Flyway schema (V1, V2 and V4, ddl-auto=validate). */
+/** Runs against the Flyway schema (V1 to V4, ddl-auto=validate). */
 @DataJpaTest
 @Transactional(propagation = Propagation.NOT_SUPPORTED)
 class LoanRepositoryIT {

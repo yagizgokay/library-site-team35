@@ -235,4 +235,18 @@ class LoanServiceIT {
                 .doesNotThrowAnyException();
         assertThat(loans.count()).isEqualTo(4);
     }
+
+    @Test
+    void returningAWithdrawnCopyIsRefusedAndChangesNothing() {
+        // There is no withdraw operation yet (LIB-40), so the copy is marked withdrawn directly in the database.
+        jdbc.update("UPDATE copies SET state = 'WITHDRAWN' WHERE barcode = 'BC-0001'");
+
+        assertThatThrownBy(() -> service.returnCopy("BC-0001"))
+                .isInstanceOf(CopyNotOnLoanException.class)
+                .hasMessage("This copy is not on loan and cannot be returned");
+
+        assertThat(loans.count()).isZero();
+        assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
+                .isEqualTo(CopyState.WITHDRAWN);
+    }
 }
