@@ -70,4 +70,9 @@ public class Copy {
         this.state = CopyState.LOANED;
         return new Loan(this, member, loanedAt, policy.dueAt(member.getCategory(), loanedAt));
     }
+
+    /** The copy is back on the shelf after its loan was returned. */
+    void markReturned() {
+        this.state = CopyState.AVAILABLE;
+    }
 }

@@ -40,6 +40,9 @@ public class Loan {
     @Column(nullable = false, length = 16)
     private LoanStatus status;
 
+    @Column(name = "returned_at")
+    private Instant returnedAt;
+
     protected Loan() {
         // for JPA
     }
@@ -74,5 +77,19 @@ public class Loan {
 
     public LoanStatus getStatus() {
         return status;
+    }
+
+    public Instant getReturnedAt() {
+        return returnedAt;
+    }
+
+    /** Records the return of the copy at the given moment (BR-08). */
+    public void returnCopy(Instant at) {
+        if (status != LoanStatus.ACTIVE) {
+            throw new CopyNotOnLoanException(copy.getState());
+        }
+        this.status = LoanStatus.RETURNED;
+        this.returnedAt = at;
+        copy.markReturned();
     }
 }
