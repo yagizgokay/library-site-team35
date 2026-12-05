@@ -6,7 +6,7 @@ public class CopyNotOnLoanException extends RuntimeException {
     private final CopyState state;
 
     public CopyNotOnLoanException(CopyState state) {
-        super("RED stub");
+        super("This copy is not on loan and cannot be returned");
         this.state = state;
     }
 
