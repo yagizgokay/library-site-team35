@@ -3,10 +3,15 @@ package com.team35.library.web;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestBuilders.formLogin;
 import static org.springframework.security.test.web.servlet.response.SecurityMockMvcResultMatchers.authenticated;
 import static org.springframework.security.test.web.servlet.response.SecurityMockMvcResultMatchers.unauthenticated;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrlPattern;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import static org.hamcrest.Matchers.containsString;
 
 import com.team35.library.domain.Member;
 import com.team35.library.domain.MemberCategory;
@@ -113,7 +118,17 @@ class SignInIT {
         MockHttpSession session = signIn("lib.desk", LIBRARIAN_PASSWORD);
 
         mvc.perform(get("/librarian/desk").session(session)).andExpect(status().isOk());
-        mvc.perform(get("/").session(session)).andExpect(status().isOk());
+        mvc.perform(get("/").session(session))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Signed in as <strong>lib.desk</strong>")));
+    }
+
+    @Test
+    void afterSigningOutTheProtectedPagesNeedSignInAgain() throws Exception {
+        MockHttpSession session = signIn("ug.member", MEMBER_PASSWORD);
+
+        mvc.perform(post("/logout").session(session).with(csrf())).andExpect(redirectedUrl("/login?logout"));
+        mvc.perform(get("/").session(session)).andExpect(status().is3xxRedirection());
     }
 
     /** Signs in through the real form and returns the session, as a browser would keep it. */

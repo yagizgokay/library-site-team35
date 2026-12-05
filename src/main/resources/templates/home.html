@@ -6,6 +6,9 @@
 </head>
 <body>
 <h1>Library Site</h1>
-<p>Welcome.</p>
+<p>Signed in as <strong th:text="${username}">username</strong>.</p>
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Sign out</button>
+</form>
 </body>
 </html>
