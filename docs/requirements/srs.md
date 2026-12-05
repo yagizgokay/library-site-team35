@@ -1,6 +1,6 @@
 # Software Requirements Specification — Library Site
 
-Version: 0.3 (first baseline 0.2 of 2026-12-02) · Owner: İsmet Özkan (requirements coordination) · Change history: §15 · Changes after the baseline: [change-log.md](change-log.md)
+Version: 0.4 (first baseline 0.2 of 2026-12-02) · Owner: İsmet Özkan (requirements coordination) · Change history: §15 · Changes after the baseline: [change-log.md](change-log.md)
 
 > Educational SRS adapted from Sommerville Ch. 4 / ISO/IEC/IEEE 29148 principles. Requirements evolve iteratively; update this file, do not copy it.
 
@@ -104,20 +104,33 @@ To be written in SRS v1 (LIB-22).
 (e.g. every change reviewed by a non-author; CI must pass before merge)
 
 ## 9. Form-based specifications (min. 2)
-To be written in SRS v1 (LIB-55).
+Rule-rich desk operations. Every check is made again at the moment of confirmation, and a refused operation changes nothing. Messages are given in English (S1-Q30). Items marked **team assumption** are not client decisions.
 
-### 9.1 <Function>
+### 9.1 FS-01 — Lend a copy
 | Field | Description |
 |---|---|
-| Function | |
-| Description | |
-| Inputs | |
-| Source | |
-| Pre-conditions | |
-| Action | |
-| Outputs | |
-| Post-conditions | |
-| Error outcomes | |
+| Function | Lend a copy (UR-01) |
+| Description | A librarian lends one copy to one member in two steps: a preview, then a confirmation with Enter (S1-Q13, S1-Q33). |
+| Inputs | Copy barcode; member username; the librarian's confirmation. |
+| Source | A signed-in librarian at a desk (UR-08). Time comes from the system clock, Europe/Istanbul. |
+| Pre-conditions | The user is signed in as a librarian. The barcode and the username exist (**team assumption:** an unknown barcode or username is refused and nothing changes). |
+| Action | 1. Show the preview: member's full name and category, active loans against the limit, fine balance, title, barcode, copy state and the calculated due date (S1-Q13). 2. On confirmation, check the rules again and, if they all hold, create the loan. Due date = lending day + 14 days (UNDERGRADUATE, GRADUATE, ADMINISTRATIVE) or + 30 days (ACADEMIC) (BR-03), moved to the next opening day if it is a Sunday or an official holiday (BR-04); due at 23:59:59 of that day (OQ-07). |
+| Outputs | A confirmation with the title, barcode and due date. |
+| Post-conditions | One new ACTIVE loan for this copy and member. The copy is LOANED. The member has one more active loan. If the copy was on the hold shelf for this member, their READY reservation is FULFILLED (§10). |
+| Error outcomes | Each refusal leaves copy, member, loans and reservations unchanged. <br>• Copy LOANED: "This copy is on loan, due back on <date>." (BR-01) <br>• Copy RESERVED for another member: "This copy is held for another member until <date>." (BR-01) <br>• Copy WITHDRAWN: refused; wording open (OQ-09) <br>• Member inactive: refused (BR-06) <br>• Member has an overdue loan or unpaid fines above the threshold: "<member> cannot borrow: <n> overdue item(s) and <amount> TL unpaid fines." (BR-05, S1-Q29) <br>• Member at the limit: "<member> already has <n> items on loan (limit <k>)." (BR-02, S1-Q29) <br>• Another desk lent the same copy between preview and confirmation: "Copy was just lent by another desk." (UR-09, S1-Q26) <br>• The member borrows at two desks with one free slot: only one loan succeeds; the other desk gets the limit message (UR-09, S1-Q27) |
+
+### 9.2 FS-02 — Record the return of a copy
+| Field | Description |
+|---|---|
+| Function | Record a return (UR-02) |
+| Description | A librarian records that a loaned copy has come back. The system closes the loan, calculates a fine if it was overdue and decides where the copy goes next. |
+| Inputs | Copy barcode. |
+| Source | A signed-in librarian at a desk (UR-08). Time comes from the system clock. |
+| Pre-conditions | The user is signed in as a librarian. The copy is LOANED. The member may be inactive: inactive members can still return (BR-06). |
+| Action | 1. Close the active loan with the return time. 2. If the loan was overdue, calculate the fine (BR-11) and record it as unpaid. 3. Allocate the copy with decision table DT-01 (§10): the earliest eligible WAITING reservation gets it, with a hold until set-aside time + hold window (BR-09, BR-14); otherwise the copy becomes AVAILABLE. |
+| Outputs | A confirmation with the title and barcode; the fine amount if one was calculated; where the copy goes next (hold shelf or open shelf), so the librarian can place it. |
+| Post-conditions | The loan is RETURNED with its return time. The member's overdue block for this loan is lifted; a new unpaid fine blocks until cleared (BR-05). The copy is RESERVED with one READY reservation, or AVAILABLE. Skipped waiters keep their place (BR-09). |
+| Error outcomes | • Copy not LOANED (AVAILABLE, RESERVED or WITHDRAWN): "This copy is not on loan and cannot be returned." and nothing changes (BR-08, S1-Q22) <br>• The same copy returned at two desks at once: one return succeeds; the other desk gets the BR-08 message (**team assumption**, follows UR-09) <br>• Two copies of the title returned at once: each goes to a different eligible waiter; with one eligible waiter the second copy becomes AVAILABLE (BR-10, S1-Q28) |
 
 ## 10. Decision table (min. 1)
 
@@ -142,9 +155,40 @@ Applied to the title's WAITING reservations in queue order (reservation time, th
 A READY reservation no longer waits, so a second copy returned at the same moment goes to the next eligible waiter (BR-10). Only the member whose READY reservation holds the copy can borrow it; that loan fulfils the reservation. Unpaid fines are not implemented yet (LIB-61 to LIB-64). R5 (title already on loan) is not named in BR-09; it follows BR-12, which refuses a reservation by a member who has the title on loan (PR #20 review). **Working assumption:** such a waiter is skipped and keeps their place rather than losing the reservation; confirm with the client in session 2 (LIB-56). Tests: `ReturnAllocationIT`, `HoldWindowPolicyTest`.
 
 ## 11. Scenarios (min. 3) and acceptance criteria
-To be written in SRS v1 (LIB-55).
+Synthetic data only. Dates are in Europe/Istanbul; none of the days used is an official holiday and none is in an exam period. Borrowing limit 3 for every member (BR-02).
 
-Initial conditions · normal flow · exceptions · concurrent activities · final state.
+### SC-01 — Lend a copy while another desk tries to lend it too (FS-01)
+| Part | Description |
+|---|---|
+| Initial conditions | Title *Software Engineering* has copy C1 (AVAILABLE). Member M1 (UNDERGRADUATE, active) has 2 active loans, none overdue, no unpaid fine. Member M2 (GRADUATE, active) has no loans. Librarians at desks D1 and D2. Time: Tuesday 2026-12-08, 10:00. |
+| Normal flow | 1. At D1 the librarian enters C1 and M1. 2. The preview shows M1's name, UNDERGRADUATE, loans 2 of 3, fine balance 0 TL, the title, C1, AVAILABLE and the due date Tuesday 2026-12-22. 3. The librarian presses Enter. 4. The system confirms the loan. |
+| Exceptions | • If M1 already had 3 active loans, step 3 is refused with "M1 already has 3 items on loan (limit 3)." <br>• If M1 had an overdue loan, step 3 is refused with the BR-05 message. <br>• If C1 were on the hold shelf for another member until 2026-12-10, it is refused with "This copy is held for another member until <date>." |
+| Concurrent activities | While D1 is at step 2, the librarian at D2 enters C1 and M2 and sees a preview too. D1 confirms first. When D2 confirms, it gets "Copy was just lent by another desk." |
+| Final state | C1 is LOANED to M1, due 2026-12-22 at 23:59:59. M1 has 3 active loans. M2 has none. Exactly one loan exists for C1. |
+
+**Acceptance criteria:** exactly one ACTIVE loan for C1, owned by M1 with the due date above; D2's attempt is refused with the S1-Q26 message and creates nothing; in each exception case nothing changes.
+
+### SC-02 — Two copies of a reserved title come back at the same time (FS-02, DT-01)
+| Part | Description |
+|---|---|
+| Initial conditions | Title *Database Systems* has copies C2 (LOANED to M1) and C3 (LOANED to M2), both due after today. WAITING reservations in queue order: M3 (2026-12-01), M4 (2026-12-02), M5 (2026-12-03). M3 is active with no overdue loan or unpaid fine but has 3 active loans (at the limit). M4 (GRADUATE) and M5 are active, below the limit, with no overdue loan or unpaid fine and do not have the title on loan. Time: Tuesday 2026-12-08, 11:00. |
+| Normal flow | 1. At D1 the librarian returns C2; at D2 another librarian returns C3 at the same moment. 2. For each return the loan is closed; neither was overdue, so no fine. 3. M3 is skipped (at the limit) and keeps first place. 4. One copy goes to M4 and the other to M5, each READY with a hold until Friday 2026-12-11, 11:00 (72 h, BR-14). 5. Each desk is told that its copy goes to the hold shelf. |
+| Exceptions | • If M5 had an overdue loan, M5 is skipped as well and the second copy becomes AVAILABLE (S1-Q28). <br>• If a librarian scans C2 again after it was returned, it is refused with "This copy is not on loan and cannot be returned." |
+| Concurrent activities | The two returns run at the same time. M4 never receives both copies (BR-10). |
+| Final state | Loans for C2 and C3 are RETURNED. C2 and C3 are RESERVED. M4 and M5 each have one READY reservation with a hold until 2026-12-11 11:00. M3 is still WAITING, first in the queue. |
+
+**Acceptance criteria:** M4 and M5 each hold exactly one of the two copies; M3 keeps place 1; no reservation holds two copies; with M5 ineligible, one copy is AVAILABLE.
+
+### SC-03 — A hold is collected, another runs out (FS-01, BR-14, BR-15)
+| Part | Description |
+|---|---|
+| Initial conditions | The final state of SC-02. On 2026-12-09, M3 returns one loan and now has 2 active loans. Member M6 has no reservation for the title. |
+| Normal flow | 1. Thursday 2026-12-10, 15:00: M4 comes to the desk. The librarian enters C2 and M4 and confirms. 2. A loan is created for M4, due Thursday 2026-12-24, and M4's reservation is FULFILLED. |
+| Exceptions | • 2026-12-10: M6 asks for C3 at the desk. Lending C3 to M6 is refused with "This copy is held for another member until <date>." <br>• M5 does not come. After Friday 2026-12-11, 11:00 the hold has expired: M5's reservation is removed and M5 must reserve again (BR-15). C3 goes to the next eligible waiter, M3, with a new hold of 72 h from that moment. At 11:00 exactly the hold is still valid (BR-14). How expiry is triggered is not yet specified (V-16; LIB-22, LIB-37). |
+| Concurrent activities | None beyond SC-01 and SC-02. |
+| Final state | C2 is LOANED to M4. M4's reservation is FULFILLED, M5's removed. C3 is RESERVED for M3 (READY). M6 has nothing. |
+
+**Acceptance criteria:** only the member with the READY reservation can borrow the held copy; the loan fulfils that reservation; an uncollected hold is removed after its deadline (not at it), and the copy goes to the next eligible waiter.
 
 ## 12. Interfaces, models and assumptions
 Links to `docs/uml/`, `docs/adr/`. Assumptions and open questions:
@@ -214,3 +258,4 @@ Review of SRS v0.2.3 on 2026-12-06 by Darya Leven, an agreed role-player from ou
 | 0.2.2 | 2026-12-06 | İsmet Özkan | §10 decision table DT-01 for allocating a returned copy (LIB-34), built from BR-02, BR-05, BR-06, BR-09, BR-10 and BR-14; no rule changed, so no change request |
 | 0.2.3 | 2026-12-06 | İsmet Özkan | DT-01: waiter who already has the title on loan is skipped (R5, follows BR-12; working assumption to confirm in LIB-56), from the PR #20 review; no rule changed, so no change request |
 | 0.3 | 2026-12-06 | İsmet Özkan | Independent review (LIB-24): §14 validation record V-01–V-22; wording of BR-05, BR-09, BR-11, BR-12, BR-14, BR-17, BR-18, BR-20 and UR-05 clarified (change request CR-01); §1.2, §3 Overdue and Hold window clarified; OQ-08–OQ-13 and SH-01/SH-02 added to §12; empty sections name their work item |
+| 0.4 | 2026-12-06 | İsmet Özkan | SRS v1 part 2 (LIB-55): §9 form-based specifications FS-01 (lend) and FS-02 (return), §11 scenarios SC-01–SC-03; §10 DT-01 already covers the decision table. No requirement or business rule changed, so no change request |
