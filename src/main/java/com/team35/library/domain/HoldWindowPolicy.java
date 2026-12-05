@@ -2,6 +2,7 @@ package com.team35.library.domain;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.List;
 
@@ -26,6 +27,8 @@ public class HoldWindowPolicy {
 
     /** The deadline of a hold that starts at the given moment. */
     public Instant holdUntil(Instant setAsideAt) {
-        return setAsideAt.plus(normal);
+        LocalDate day = LocalDate.ofInstant(setAsideAt, zone);
+        boolean inExams = examPeriods.stream().anyMatch(period -> period.contains(day));
+        return setAsideAt.plus(inExams ? examPeriod : normal);
     }
 }
