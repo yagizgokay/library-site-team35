@@ -28,7 +28,7 @@ See [../stakeholders.md](../stakeholders.md).
 | Item | A title in the catalogue, identified by its ISBN. It has one or more copies (S1-Q06). |
 | Copy | One physical exemplar of an item, identified by a unique barcode. Each copy has its own state: AVAILABLE, LOANED, RESERVED (on the hold shelf) or WITHDRAWN (S1-Q06). |
 | Loan | The lending of one copy to one member by a librarian, with a loan date and a due date. A loan is ACTIVE until the copy is returned. |
-| Overdue | An active loan whose due date has passed (S1-Q11). Working assumption (OQ-07): the loan is due at the end of its due day, 23:59:59 library time (Europe/Istanbul), so it is overdue from 00:00:00 of the following day. There is no moment between the two. |
+| Overdue | An active loan whose due date has passed (S1-Q11). Working assumption (OQ-07): the loan is due at the end of its due day, 23:59:59 library time (Europe/Istanbul), so it is overdue at any moment after 23:59:59.000, which in whole seconds is from 00:00:00 of the following day. |
 | Reservation | A member's request for an item when no copy is available. It waits in the item's queue, ordered by reservation time, until a copy is set aside for it (S1-Q14, S1-Q16). |
 | Hold | A returned copy set aside for the reservation at the head of the eligible queue. The member has the hold window to collect it (S1-Q18). |
 | Hold window | 3 days normally, 2 calendar days (48 h) in exam periods, counted from the moment the copy is set aside (S1-Q18). In exam periods the hold is still valid exactly at the deadline; that the normal 3 days are 72 hours from the set-aside moment under the same deadline rule is a working assumption (OQ-06). |
@@ -178,12 +178,12 @@ To be filled in LIB-25.
 |---|---|---|---|---|
 
 ## 14. Validation record
-Review of SRS v0.2.3 on 2026-12-06 by Darya Leven, an agreed role-player from outside the team (see [stakeholders](../stakeholders.md) §3), with the course's validation categories. Accepted items are applied in v0.3; questions for the client go to session 2 (LIB-56).
+Review of SRS v0.2.3 on 2026-12-06 by Darya Leven, an agreed role-player from outside the team, with the course's validation categories. The findings as received and how the review was done: [review record](../reviews/LIB-24-srs-review.md). Accepted items are applied in v0.3; questions for the client go to session 2 (LIB-56).
 
 | ID | Issue (validity / consistency / completeness / realism / verifiability / comprehensibility / traceability) | Raised by | Decision |
 |---|---|---|---|
 | V-01 | Completeness — §1.2 omits fine calculation and desk clearance | Darya Leven | Accepted: added to §1.2 |
-| V-02 | Consistency — §3 Overdue: 23:59:59 leaves a boundary second | Darya Leven | Accepted: reworded as overdue from 00:00:00 of the following day. No rule change; the code already works this way |
+| V-02 | Consistency — §3 Overdue: 23:59:59 leaves a boundary second | Darya Leven | Accepted: reworded as overdue at any moment after 23:59:59.000 (from 00:00:00 in whole seconds). No rule change; the code stores the due moment as 23:59:59.000 and treats anything later as overdue |
 | V-03 | Comprehensibility — §3 Hold window, BR-14: "3 days" can mean 72 h or the end of the third day | Darya Leven | Accepted: 72 h from the set-aside moment, still a working assumption (OQ-06) |
 | V-04 | Completeness — BR-07: rank order of categories not defined | Darya Leven | Ask the client: OQ-08 (LIB-56) |
 | V-05 | Traceability — UR-01, BR-01: add S1-Q04 and DA-03 | Darya Leven | Rejected: UR-01 already cites S1-Q04 and DA-03; librarian-only lending is UR-08 (S1-Q04) |
@@ -213,4 +213,4 @@ Review of SRS v0.2.3 on 2026-12-06 by Darya Leven, an agreed role-player from ou
 | 0.2.1 | 2026-12-03 | İsmet Özkan | OQ-07 recorded as a working assumption (end of the due day, implemented in PR #8) in §3 and §12; no requirement or business rule changed, so no change request |
 | 0.2.2 | 2026-12-06 | İsmet Özkan | §10 decision table DT-01 for allocating a returned copy (LIB-34), built from BR-02, BR-05, BR-06, BR-09, BR-10 and BR-14; no rule changed, so no change request |
 | 0.2.3 | 2026-12-06 | İsmet Özkan | DT-01: waiter who already has the title on loan is skipped (R5, follows BR-12; working assumption to confirm in LIB-56), from the PR #20 review; no rule changed, so no change request |
-| 0.3 | 2026-12-06 | İsmet Özkan | Independent review (LIB-24): §14 validation record V-01–V-22; wording of BR-05, BR-09, BR-11, BR-12, BR-17, BR-18, BR-20 and UR-05 clarified (change request CR-01); §1.2, §3 Overdue and Hold window clarified; OQ-08–OQ-13 and SH-01/SH-02 added to §12; empty sections name their work item |
+| 0.3 | 2026-12-06 | İsmet Özkan | Independent review (LIB-24): §14 validation record V-01–V-22; wording of BR-05, BR-09, BR-11, BR-12, BR-14, BR-17, BR-18, BR-20 and UR-05 clarified (change request CR-01); §1.2, §3 Overdue and Hold window clarified; OQ-08–OQ-13 and SH-01/SH-02 added to §12; empty sections name their work item |
