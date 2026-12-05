@@ -1,6 +1,7 @@
 package com.team35.library.domain;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.catchThrowableOfType;
 
 import java.time.Instant;
 import java.time.ZoneId;
@@ -42,6 +43,21 @@ class CopyReturnTest {
 
         loan.returnCopy(RETURNED_AT);
 
+        assertThat(copy.getState()).isEqualTo(CopyState.AVAILABLE);
+    }
+
+    @Test
+    void aLoanThatIsAlreadyReturnedCannotBeReturnedAgainAndKeepsItsMomentOfReturn() {
+        Loan loan = copy.lendTo(member, LOANED_AT, policy);
+        loan.returnCopy(RETURNED_AT);
+
+        CopyNotOnLoanException refused = catchThrowableOfType(
+                () -> loan.returnCopy(RETURNED_AT.plusSeconds(3600)),
+                CopyNotOnLoanException.class);
+
+        assertThat(refused).as("returning an already returned loan must be refused").isNotNull();
+        assertThat(loan.getStatus()).isEqualTo(LoanStatus.RETURNED);
+        assertThat(loan.getReturnedAt()).isEqualTo(RETURNED_AT);
         assertThat(copy.getState()).isEqualTo(CopyState.AVAILABLE);
     }
 }
