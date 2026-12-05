@@ -15,7 +15,7 @@ Final assessment revision: release tag `v?.?.?`, commit `<sha>`.
 | Architecture decisions | docs/adr/ |
 | Risk register | docs/risk-register.md |
 | TDD evidence | docs/tdd-evidence.md, docs/evidence/tdd/, tags `tdd/*` |
-| Test reports and coverage | CI run artifacts, docs/evidence/coverage/ |
+| Test reports and coverage | CI run artifacts, docs/evidence/coverage/core-coverage.md |
 | Fault injection | docs/evidence/ |
 | NFR measurements | docs/evidence/nfr/ |
 | CI history and failure diagnosis | GitHub Actions runs, docs/evidence/ci/ |
