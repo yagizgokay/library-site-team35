@@ -80,4 +80,9 @@ public class Copy {
     void markReserved() {
         this.state = CopyState.RESERVED;
     }
+
+    /** The copy leaves the hold shelf, for example when its reservation is collected. */
+    void releaseHold() {
+        this.state = CopyState.AVAILABLE;
+    }
 }

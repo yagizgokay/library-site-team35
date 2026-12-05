@@ -91,4 +91,14 @@ public class Reservation {
         this.holdUntil = until;
         returned.markReserved();
     }
+
+    /** The member collects the copy held for them: the reservation is fulfilled and the copy is lent (LIB-34). */
+    public Loan collect(Instant at, LoanPeriodPolicy policy) {
+        if (status != ReservationStatus.READY) {
+            throw new IllegalStateException("Only a READY reservation can be collected");
+        }
+        this.status = ReservationStatus.FULFILLED;
+        copy.releaseHold();
+        return copy.lendTo(member, at, policy);
+    }
 }

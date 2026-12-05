@@ -1,5 +1,6 @@
 package com.team35.library.repo;
 
+import com.team35.library.domain.Copy;
 import com.team35.library.domain.Item;
 import com.team35.library.domain.Member;
 import com.team35.library.domain.Reservation;
@@ -29,4 +30,8 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
     /** The title's reservations in this status in queue order: reservation time, then id for equal times (BR-09, BR-10). */
     @EntityGraph(attributePaths = {"member"})
     List<Reservation> findByItemAndStatusOrderByReservedAtAscIdAsc(Item item, ReservationStatus status);
+
+    /** The reservation that holds this copy in the given status, for example READY on the hold shelf. */
+    @EntityGraph(attributePaths = {"member"})
+    Optional<Reservation> findByCopyAndStatus(Copy copy, ReservationStatus status);
 }

@@ -10,12 +10,16 @@ import com.team35.library.domain.LoanPeriodPolicy;
 import com.team35.library.domain.LoanStatus;
 import com.team35.library.domain.Member;
 import com.team35.library.domain.MemberNotEligibleException;
+import com.team35.library.domain.Reservation;
+import com.team35.library.domain.ReservationStatus;
 import com.team35.library.repo.CopyRepository;
 import com.team35.library.repo.LoanRepository;
 import com.team35.library.repo.MemberRepository;
+import com.team35.library.repo.ReservationRepository;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.util.Optional;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -29,16 +33,19 @@ public class LoanService {
     private final LoanPeriodPolicy policy;
     private final BorrowingLimitPolicy limits;
     private final ReservationService reservations;
+    private final ReservationRepository holds;
     private final Clock clock;
 
     public LoanService(CopyRepository copies, MemberRepository members, LoanRepository loans,
-            LoanPeriodPolicy policy, BorrowingLimitPolicy limits, ReservationService reservations, Clock clock) {
+            LoanPeriodPolicy policy, BorrowingLimitPolicy limits, ReservationService reservations,
+            ReservationRepository holds, Clock clock) {
         this.copies = copies;
         this.members = members;
         this.loans = loans;
         this.policy = policy;
         this.limits = limits;
         this.reservations = reservations;
+        this.holds = holds;
         this.clock = clock;
     }
 
@@ -51,6 +58,14 @@ public class LoanService {
             throw new CopyNotAvailableException(CopyState.LOANED,
                     "This copy is on loan, due back on " + dueDateOfCurrentLoan(copy));
         }
+        Optional<Reservation> hold = Optional.empty();
+        if (copy.getState() == CopyState.RESERVED) {
+            hold = holds.findByCopyAndStatus(copy, ReservationStatus.READY)
+                    .filter(ready -> ready.getMember().getId().equals(member.getId()));
+            if (hold.isEmpty()) {
+                throw new CopyNotAvailableException(copy.getBarcode(), CopyState.RESERVED);
+            }
+        }
         Instant now = clock.instant();
         if (loans.existsByMemberAndStatusAndDueAtBefore(member, LoanStatus.ACTIVE, now)) {
             throw new MemberNotEligibleException(member.getUsername(), "has an overdue loan");
@@ -61,7 +76,8 @@ public class LoanService {
             throw new MemberNotEligibleException(
                     member.getUsername() + " already has " + active + " items on loan (limit " + limit + ")");
         }
-        return loans.save(copy.lendTo(member, now, policy));
+        Loan loan = hold.isPresent() ? hold.get().collect(now, policy) : copy.lendTo(member, now, policy);
+        return loans.save(loan);
     }
 
     /** Records the return of the copy with this barcode (LIB-33, BR-08). */
