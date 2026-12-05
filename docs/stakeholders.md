@@ -31,13 +31,17 @@ Out of scope: external visitors may read inside the library but cannot borrow (S
 
 ## 3. Independent requirement reviewer
 
-**Darya Leven**, an agreed role-player from outside the team (SH-01, answered 2026-12-06). The reviewer is not a member of Team 35 and did not write any of the requirements, so the review is independent of the authors. SRS v0.2.3 was reviewed on 2026-12-06 with the course's validation categories; the findings and the team's decisions are recorded in SRS §14 (LIB-24).
+**Darya Leven**, an agreed role-player from outside the team (SH-01). The reviewer is not a member of Team 35 and did not write any of the requirements, so the review is independent of the authors.
+
+- **Decision:** the team agreed on 2026-12-06 to use this role-player as the independent reviewer. The proposal (LIB-11) had asked the instructor whether another team or the instructor should review; an agreed role-player is one of the reviewers that LIB-24 allows, so the team no longer waits for that answer.
+- **Consent:** Darya Leven agreed on 2026-12-06 to be named in this repository as the reviewer (confirmed to İsmet Özkan).
+- The review itself and its findings are recorded by LIB-24.
 
 ## 4. Open questions
 
 | ID | Question | Owner | Working assumption until answered |
 |---|---|---|---|
-| SH-01 | Who is the independent requirement reviewer: the instructor, another team or an agreed role-player? | Team | **Answered 2026-12-06:** Darya Leven, agreed role-player outside the team (§3) |
+| SH-01 | Who is the independent requirement reviewer: the instructor, another team or an agreed role-player? | Team | **Answered 2026-12-06 (team decision):** Darya Leven, agreed role-player outside the team (§3) |
 | SH-02 | Who represents University IT, and does it have requirements on hosting, backups or the 99.5 % availability? | Team and client | Ask in client session 2 (LIB-56); until then the team's Docker Compose test environment is the only deployment target |
 
 Board decisions still open from session 1 (OQ-01 to OQ-06) are listed in the [session 1 record](requirements/client-sessions/session-1-2026-12-01.md) §11 and are not repeated here.
