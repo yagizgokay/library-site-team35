@@ -26,6 +26,6 @@ public class HoldWindowPolicy {
 
     /** The deadline of a hold that starts at the given moment. */
     public Instant holdUntil(Instant setAsideAt) {
-        return null; // RED stub
+        return setAsideAt.plus(normal);
     }
 }
