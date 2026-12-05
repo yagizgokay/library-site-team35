@@ -18,6 +18,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.mock.web.MockHttpSession;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -97,5 +98,28 @@ class SignInIT {
                 .andExpect(unauthenticated());
         mvc.perform(formLogin("/login").user("ug.nopass").password(""))
                 .andExpect(unauthenticated());
+    }
+
+    @Test
+    void aSignedInMemberOpeningTheLibrarianDeskGets403() throws Exception {
+        MockHttpSession session = signIn("ug.member", MEMBER_PASSWORD);
+
+        mvc.perform(get("/librarian/desk").session(session)).andExpect(status().isForbidden());
+        mvc.perform(get("/").session(session)).andExpect(status().isOk());
+    }
+
+    @Test
+    void aSignedInLibrarianCanOpenTheLibrarianDesk() throws Exception {
+        MockHttpSession session = signIn("lib.desk", LIBRARIAN_PASSWORD);
+
+        mvc.perform(get("/librarian/desk").session(session)).andExpect(status().isOk());
+        mvc.perform(get("/").session(session)).andExpect(status().isOk());
+    }
+
+    /** Signs in through the real form and returns the session, as a browser would keep it. */
+    private MockHttpSession signIn(String username, String password) throws Exception {
+        return (MockHttpSession) mvc.perform(formLogin("/login").user(username).password(password))
+                .andExpect(authenticated())
+                .andReturn().getRequest().getSession(false);
     }
 }
