@@ -1,13 +1,24 @@
 package com.team35.library.web;
 
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestBuilders.formLogin;
+import static org.springframework.security.test.web.servlet.response.SecurityMockMvcResultMatchers.authenticated;
+import static org.springframework.security.test.web.servlet.response.SecurityMockMvcResultMatchers.unauthenticated;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrlPattern;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.team35.library.domain.Member;
+import com.team35.library.domain.MemberCategory;
+import com.team35.library.domain.Role;
+import com.team35.library.repo.MemberRepository;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.test.web.servlet.MockMvc;
 
 /** LIB-38: sign-in and role-based access, through the real security filter chain and schema. */
@@ -15,8 +26,35 @@ import org.springframework.test.web.servlet.MockMvc;
 @AutoConfigureMockMvc
 class SignInIT {
 
+    // Synthetic test passwords, not used anywhere else.
+    private static final String MEMBER_PASSWORD = "member-test-pass";
+    private static final String LIBRARIAN_PASSWORD = "librarian-test-pass";
+
     @Autowired
     private MockMvc mvc;
+
+    @Autowired
+    private MemberRepository members;
+
+    @BeforeEach
+    void seed() {
+        BCryptPasswordEncoder bcrypt = new BCryptPasswordEncoder();
+        Member member = new Member("ug.member", "Synthetic Member", MemberCategory.UNDERGRADUATE, Role.MEMBER);
+        member.setPasswordHash(bcrypt.encode(MEMBER_PASSWORD));
+        members.save(member);
+        Member librarian = new Member("lib.desk", "Synthetic Librarian", MemberCategory.ADMINISTRATIVE, Role.LIBRARIAN);
+        librarian.setPasswordHash(bcrypt.encode(LIBRARIAN_PASSWORD));
+        members.save(librarian);
+        Member plain = new Member("ug.plain", "Synthetic Plain", MemberCategory.UNDERGRADUATE, Role.MEMBER);
+        plain.setPasswordHash(MEMBER_PASSWORD);
+        members.save(plain);
+        members.save(new Member("ug.nopass", "Synthetic No Password", MemberCategory.UNDERGRADUATE, Role.MEMBER));
+    }
+
+    @AfterEach
+    void cleanUp() {
+        members.deleteAll();
+    }
 
     @Test
     void anAnonymousUserIsRedirectedToSignInForProtectedPages() throws Exception {
@@ -31,5 +69,33 @@ class SignInIT {
     @Test
     void theHealthCheckStaysOpenForDeploymentChecks() throws Exception {
         mvc.perform(get("/actuator/health")).andExpect(status().isOk());
+    }
+
+    @Test
+    void aMemberSignsInWithTheirPasswordAndGetsTheMemberRole() throws Exception {
+        mvc.perform(formLogin("/login").user("ug.member").password(MEMBER_PASSWORD))
+                .andExpect(authenticated().withUsername("ug.member").withRoles("MEMBER"))
+                .andExpect(redirectedUrl("/"));
+    }
+
+    @Test
+    void aLibrarianSignsInWithTheirPasswordAndGetsTheLibrarianRole() throws Exception {
+        mvc.perform(formLogin("/login").user("lib.desk").password(LIBRARIAN_PASSWORD))
+                .andExpect(authenticated().withUsername("lib.desk").withRoles("LIBRARIAN"));
+    }
+
+    @Test
+    void aWrongPasswordIsRefused() throws Exception {
+        mvc.perform(formLogin("/login").user("ug.member").password("wrong-pass"))
+                .andExpect(unauthenticated())
+                .andExpect(redirectedUrl("/login?error"));
+    }
+
+    @Test
+    void aPasswordStoredWithoutBcryptOrNoPasswordAtAllCannotSignIn() throws Exception {
+        mvc.perform(formLogin("/login").user("ug.plain").password(MEMBER_PASSWORD))
+                .andExpect(unauthenticated());
+        mvc.perform(formLogin("/login").user("ug.nopass").password(""))
+                .andExpect(unauthenticated());
     }
 }
