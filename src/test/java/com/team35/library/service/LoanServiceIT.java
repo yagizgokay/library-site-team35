@@ -6,6 +6,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.team35.library.domain.Copy;
 import com.team35.library.domain.CopyNotAvailableException;
+import com.team35.library.domain.CopyNotOnLoanException;
 import com.team35.library.domain.CopyState;
 import com.team35.library.domain.Item;
 import com.team35.library.domain.Loan;
@@ -208,6 +209,17 @@ class LoanServiceIT {
         Loan stored = loans.findWithCopyAndMemberById(lent.getId()).orElseThrow();
         assertThat(stored.getStatus()).isEqualTo(LoanStatus.RETURNED);
         assertThat(stored.getReturnedAt()).isEqualTo(NOW);
+        assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
+                .isEqualTo(CopyState.AVAILABLE);
+    }
+
+    @Test
+    void returningACopyThatIsNotOnLoanIsRefusedAndChangesNothing() {
+        assertThatThrownBy(() -> service.returnCopy("BC-0001"))
+                .isInstanceOf(CopyNotOnLoanException.class)
+                .hasMessage("This copy is not on loan and cannot be returned");
+
+        assertThat(loans.count()).isZero();
         assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
                 .isEqualTo(CopyState.AVAILABLE);
     }
