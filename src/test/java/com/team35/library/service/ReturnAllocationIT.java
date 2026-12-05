@@ -8,6 +8,7 @@ import com.team35.library.domain.Copy;
 import com.team35.library.domain.CopyNotAvailableException;
 import com.team35.library.domain.CopyState;
 import com.team35.library.domain.LoanStatus;
+import com.team35.library.domain.MemberNotEligibleException;
 import com.team35.library.domain.Item;
 import com.team35.library.domain.LoanPeriodPolicy;
 import com.team35.library.domain.Member;
@@ -260,5 +261,23 @@ class ReturnAllocationIT {
 
         assertThat(reload(second).getStatus()).isEqualTo(ReservationStatus.READY);
         assertThat(reload(first).getStatus()).isEqualTo(ReservationStatus.WAITING);
+    }
+
+    @Test
+    void anInactiveHolderIsRefusedAndTheHoldStaysOnTheShelf() {
+        // PR #20 review: collect changes the reservation and copy before lendTo refuses; the transaction must undo it.
+        Reservation first = waiting("first.waiter", 48);
+        loanService.returnCopy("BC-0001");
+        Member holder = members.findByUsername("first.waiter").orElseThrow();
+        holder.deactivate();
+        members.save(holder);
+
+        assertThatThrownBy(() -> loanService.lend("BC-0001", "first.waiter"))
+                .isInstanceOf(MemberNotEligibleException.class);
+
+        assertThat(reload(first).getStatus()).isEqualTo(ReservationStatus.READY);
+        assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState()).isEqualTo(CopyState.RESERVED);
+        assertThat(loans.findByCopyAndStatus(copies.findWithItemByBarcode("BC-0001").orElseThrow(), LoanStatus.ACTIVE))
+                .isEmpty();
     }
 }
