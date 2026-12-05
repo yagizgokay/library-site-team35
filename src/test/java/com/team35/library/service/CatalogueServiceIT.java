@@ -1,0 +1,94 @@
+package com.team35.library.service;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import com.team35.library.domain.Copy;
+import com.team35.library.domain.Item;
+import com.team35.library.domain.Member;
+import com.team35.library.domain.MemberCategory;
+import com.team35.library.domain.Role;
+import com.team35.library.repo.CopyRepository;
+import com.team35.library.repo.ItemRepository;
+import com.team35.library.repo.LoanRepository;
+import com.team35.library.repo.MemberRepository;
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneId;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.context.TestConfiguration;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Primary;
+import org.springframework.jdbc.core.JdbcTemplate;
+
+/** LIB-27: searching the catalogue and seeing availability per title, with the real schema and a fixed clock. */
+@SpringBootTest
+class CatalogueServiceIT {
+
+    // Monday 2026-12-07, 10:30 in Istanbul.
+    private static final Instant NOW = Instant.parse("2026-12-07T07:30:00Z");
+
+    @TestConfiguration
+    static class FixedClock {
+        @Bean
+        @Primary
+        Clock fixedClock() {
+            return Clock.fixed(NOW, ZoneId.of("Europe/Istanbul"));
+        }
+    }
+
+    @Autowired
+    private CatalogueService service;
+
+    @Autowired
+    private LoanService loanService;
+
+    @Autowired
+    private ItemRepository items;
+
+    @Autowired
+    private CopyRepository copies;
+
+    @Autowired
+    private MemberRepository members;
+
+    @Autowired
+    private LoanRepository loans;
+
+    @Autowired
+    private JdbcTemplate jdbc;
+
+    @BeforeEach
+    void seed() {
+        members.save(new Member("ug.borrower", "Synthetic Borrower", MemberCategory.UNDERGRADUATE, Role.MEMBER));
+    }
+
+    @AfterEach
+    void cleanUp() {
+        loans.deleteAll();
+        copies.deleteAll();
+        items.deleteAll();
+        members.deleteAll();
+    }
+
+    @Test
+    void aTitleWithTwoAvailableCopiesAndOneLoanedShowsTwoAvailableOutOfThree() {
+        Item item = items.save(new Item("9780000000001", "Synthetic Title", "Test Author"));
+        copies.save(new Copy(item, "BC-0001"));
+        copies.save(new Copy(item, "BC-0002"));
+        copies.save(new Copy(item, "BC-0003"));
+        loanService.lend("BC-0003", "ug.borrower");
+
+        CatalogueSearch result = service.search("Synthetic Title");
+
+        assertThat(result.titles()).as("one matching title").hasSize(1);
+        TitleAvailability title = result.titles().get(0);
+        assertThat(title.isbn()).isEqualTo("9780000000001");
+        assertThat(title.available()).as("available copies").isEqualTo(2);
+        assertThat(title.total()).as("total copies").isEqualTo(3);
+        assertThat(title.reservable()).as("a copy is on the shelf, so no reservation").isFalse();
+    }
+}

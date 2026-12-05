@@ -1,0 +1,97 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< com.team35:library-site >-----------------------
+[INFO] Building Library Site 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ library-site ---
+[INFO] argLine set to "-javaagent:/Users/yagizgokay/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/Users/yagizgokay/Desktop/Emir Furkan SWE Library Project/library-site-team35/target/jacoco.exec"
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ library-site ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] Copying 5 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ library-site ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ library-site ---
+[INFO] skip non existing resourceDirectory /Users/yagizgokay/Desktop/Emir Furkan SWE Library Project/library-site-team35/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ library-site ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ library-site ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.team35.library.service.CatalogueServiceIT
+14:53:22.250 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.service.CatalogueServiceIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-05T14:53:22.544+03:00  INFO 40759 --- [library-site] [           main] c.t.library.service.CatalogueServiceIT   : Starting CatalogueServiceIT using Java 22.0.2 with PID 40759 (started by yagizgokay in /Users/yagizgokay/Desktop/Emir Furkan SWE Library Project/library-site-team35)
+2026-12-05T14:53:22.545+03:00  INFO 40759 --- [library-site] [           main] c.t.library.service.CatalogueServiceIT   : No active profile set, falling back to 1 default profile: "default"
+2026-12-05T14:53:23.023+03:00  INFO 40759 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-05T14:53:23.059+03:00  INFO 40759 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 28 ms. Found 5 JPA repository interfaces.
+2026-12-05T14:53:23.478+03:00  INFO 40759 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-05T14:53:23.653+03:00  INFO 40759 --- [library-site] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:library user=SA
+2026-12-05T14:53:23.654+03:00  INFO 40759 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-05T14:53:23.690+03:00  INFO 40759 --- [library-site] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:library (H2 2.2)
+2026-12-05T14:53:23.698+03:00  WARN 40759 --- [library-site] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-12-05T14:53:23.710+03:00  INFO 40759 --- [library-site] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-12-05T14:53:23.712+03:00  INFO 40759 --- [library-site] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 3 migrations (execution time 00:00.008s)
+2026-12-05T14:53:23.717+03:00  INFO 40759 --- [library-site] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-12-05T14:53:23.737+03:00  INFO 40759 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-12-05T14:53:23.741+03:00  INFO 40759 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - items copies members"
+2026-12-05T14:53:23.756+03:00  INFO 40759 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - loans"
+2026-12-05T14:53:23.763+03:00  INFO 40759 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - reservations"
+2026-12-05T14:53:23.770+03:00  INFO 40759 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 3 migrations to schema "PUBLIC", now at version v3 (execution time 00:00.015s)
+2026-12-05T14:53:23.823+03:00  INFO 40759 --- [library-site] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-05T14:53:23.858+03:00  INFO 40759 --- [library-site] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-05T14:53:23.875+03:00  INFO 40759 --- [library-site] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-05T14:53:24.046+03:00  INFO 40759 --- [library-site] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-05T14:53:24.644+03:00  INFO 40759 --- [library-site] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-05T14:53:24.657+03:00  INFO 40759 --- [library-site] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-05T14:53:25.406+03:00  INFO 40759 --- [library-site] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-05T14:53:25.450+03:00  INFO 40759 --- [library-site] [           main] c.t.library.service.CatalogueServiceIT   : Started CatalogueServiceIT in 3.118 seconds (process running for 3.77)
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 3.905 s <<< FAILURE! -- in com.team35.library.service.CatalogueServiceIT
+[ERROR] com.team35.library.service.CatalogueServiceIT.aTitleWithTwoAvailableCopiesAndOneLoanedShowsTwoAvailableOutOfThree -- Time elapsed: 0.465 s <<< FAILURE!
+java.lang.AssertionError: 
+[one matching title] 
+Expected size: 1 but was: 0 in:
+[]
+	at com.team35.library.service.CatalogueServiceIT.aTitleWithTwoAvailableCopiesAndOneLoanedShowsTwoAvailableOutOfThree(CatalogueServiceIT.java:87)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   CatalogueServiceIT.aTitleWithTwoAvailableCopiesAndOneLoanedShowsTwoAvailableOutOfThree:87 [one matching title] 
+Expected size: 1 but was: 0 in:
+[]
+[INFO] 
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[ERROR] There are test failures.
+
+Please refer to /Users/yagizgokay/Desktop/Emir Furkan SWE Library Project/library-site-team35/target/surefire-reports for the individual test results.
+Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.078 s
+[INFO] Finished at: 2026-12-05T14:53:26+03:00
+[INFO] ------------------------------------------------------------------------
