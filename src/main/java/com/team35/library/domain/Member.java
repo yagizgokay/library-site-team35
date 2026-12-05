@@ -35,6 +35,10 @@ public class Member {
     @Column(nullable = false)
     private boolean active;
 
+    /** BCrypt hash of the password; null means the account cannot sign in (LIB-38). */
+    @Column(name = "password_hash", length = 100)
+    private String passwordHash;
+
     protected Member() {
         // for JPA
     }
@@ -74,5 +78,14 @@ public class Member {
     /** Marks the account inactive, for example after the member left or graduated (S1-Q12). */
     public void deactivate() {
         this.active = false;
+    }
+
+    public String getPasswordHash() {
+        return passwordHash;
+    }
+
+    /** Stores an already hashed password; the plain password is never stored. */
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
     }
 }
