@@ -13,7 +13,9 @@ import com.team35.library.repo.LoanRepository;
 import com.team35.library.repo.MemberRepository;
 import java.time.Clock;
 import java.time.Instant;
+import java.lang.reflect.RecordComponent;
 import java.time.ZoneId;
+import java.util.Arrays;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -195,5 +197,12 @@ class CatalogueServiceIT {
         TitleAvailability title = service.search("Synthetic Half Title").titles().get(0);
 
         assertThat(title.earliestDueAt()).as("a copy is on the shelf").isNull();
+    }
+
+    @Test
+    void searchResultsNeverCarryWhoHoldsACopy() {
+        // S1-Q05 (BR-19): the result type has no member data, so no page can show the holder by mistake.
+        assertThat(Arrays.stream(TitleAvailability.class.getRecordComponents()).map(RecordComponent::getName))
+                .containsExactly("isbn", "title", "author", "available", "total", "earliestDueAt", "reservable");
     }
 }
