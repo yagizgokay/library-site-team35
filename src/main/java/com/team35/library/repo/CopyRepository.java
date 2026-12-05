@@ -18,4 +18,10 @@ public interface CopyRepository extends JpaRepository<Copy, Long> {
 
     /** True if the item has at least one copy that is not in this state, for example not WITHDRAWN (S1-Q14). */
     boolean existsByItemAndStateNot(Item item, CopyState state);
+
+    /** How many copies of the item are in this state, for example AVAILABLE for the search result (S1-Q08). */
+    long countByItemAndState(Item item, CopyState state);
+
+    /** How many copies of the item are not in this state, for example not WITHDRAWN for the total (S1-Q08). */
+    long countByItemAndStateNot(Item item, CopyState state);
 }

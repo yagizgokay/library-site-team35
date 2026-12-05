@@ -27,4 +27,7 @@ public interface LoanRepository extends JpaRepository<Loan, Long> {
 
     /** True if the member has a loan in this status of any copy of the item (S1-Q14). */
     boolean existsByMemberAndCopyItemAndStatus(Member member, Item item, LoanStatus status);
+
+    /** The loan in this status of any copy of the item that is due first, for the search result (S1-Q08). */
+    Optional<Loan> findFirstByCopyItemAndStatusOrderByDueAtAsc(Item item, LoanStatus status);
 }
