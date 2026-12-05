@@ -75,4 +75,14 @@ public class Copy {
     void markReturned() {
         this.state = CopyState.AVAILABLE;
     }
+
+    /** The copy is on the hold shelf for a reservation (BR-09). */
+    void markReserved() {
+        this.state = CopyState.RESERVED;
+    }
+
+    /** The copy leaves the hold shelf, for example when its reservation is collected. */
+    void releaseHold() {
+        this.state = CopyState.AVAILABLE;
+    }
 }
