@@ -1,5 +1,35 @@
 # TDD evidence (min. one cycle per member, min. max(5, team size) cycles)
 
+## Representative cycles
+
+The full log is the table at the end of this file. These cycles show the typical kinds of RED: a stub that compiles but does nothing, a rule missing from an existing service, and a limit with its boundary.
+
+| Cycle | Owner | What it shows |
+|---|---|---|
+| LIB-26 | İbrahim Yağız Gökay | First cycle: a domain stub returning `null`, failing on assertions |
+| LIB-29 | Emir Furkan Oymak | A policy stub (`dueAt` returns `null`); the loan period per category |
+| LIB-30 | Emir Furkan Oymak | A limit rule with a boundary test (2 loans allowed, 3 refused); off-by-one mutations caught |
+| LIB-35 | İbrahim Yağız Gökay | A service stub returning `null`; the reservation dated by the injected clock |
+| LIB-35 (cycle 7) | İbrahim Yağız Gökay | The reservation ceiling with its boundary (4 allowed, 5 refused) |
+| LIB-33 | İsmet Özkan | Return of a loan: domain stub doing nothing |
+
+## Reproduction check
+
+Every `tdd/*` tag named in the full log was checked to exist on GitHub (82 tags, 2026-12-06, after LIB-27, LIB-33, LIB-38 and LIB-34 were merged). The representative cycles were re-run from their tags in a clean worktree on 2026-12-05 (`./mvnw -o test -Dtest=<class>`):
+
+| Cycle | Test class | RED tag result | GREEN tag result |
+|---|---|---|---|
+| LIB-26 | `CopyTest` | `tdd/LIB-26-red` (93a263c): 2 run, 2 failures, 0 errors | `tdd/LIB-26-green` (9defc95): 2 run, 0 failures |
+| LIB-29 | `LoanPeriodPolicyTest` | `tdd/LIB-29-red` (1284b5e): 2 run, 2 failures, 0 errors | `tdd/LIB-29-green` (812544c): 2 run, 0 failures |
+| LIB-30 | `LoanServiceIT` | `tdd/LIB-30-red` (d3a3f79): 7 run, 1 failure, 0 errors | `tdd/LIB-30-green` (f2f1774): 7 run, 0 failures |
+| LIB-35 | `ReservationServiceIT` | `tdd/LIB-35-red` (1c97c3f): 1 run, 1 failure, 0 errors | `tdd/LIB-35-green` (6e444c0): 1 run, 0 failures |
+| LIB-35 (cycle 7) | `ReservationServiceIT` | `tdd/LIB-35-c7-red` (f2e4794): 8 run, 1 failure, 0 errors | `tdd/LIB-35-c7-green` (d477538): 8 run, 0 failures |
+| LIB-33 | `CopyReturnTest` | `tdd/LIB-33-red` (4de68ad): 2 run, 2 failures, 0 errors | `tdd/LIB-33-green` (cc2573d): 2 run, 0 failures |
+
+Coverage of the core scope: [evidence/coverage/core-coverage.md](evidence/coverage/core-coverage.md).
+
+## Full log
+
 | Work item | Requirement | Owner | Test(s) | RED tag + output file | Why RED shows missing behaviour | GREEN tag + output file | REFACTOR commit / note |
 |---|---|---|---|---|---|---|---|
 | LIB-26 | DA-01 (SRS §3 glossary: Copy): each copy recorded separately, new copy starts AVAILABLE | İbrahim Yağız Gökay | `CopyTest.newCopyStartsAvailable`, `CopyTest.newCopyKeepsItsItemAndBarcode` | `tdd/LIB-26-red`, [LIB-26-red.txt](evidence/tdd/LIB-26-red.txt) | Stub `Copy` compiled but returned `null`; both tests failed on assertions (`expected: AVAILABLE`), not on compile or environment errors | `tdd/LIB-26-green`, [LIB-26-green.txt](evidence/tdd/LIB-26-green.txt) | No refactoring of the rule. JPA mapping, Flyway V1 and repository ITs added in a separate commit after GREEN |
