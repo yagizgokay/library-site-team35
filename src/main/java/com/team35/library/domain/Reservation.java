@@ -86,6 +86,9 @@ public class Reservation {
 
     /** Sets the returned copy aside for this reservation until the given deadline (BR-09, BR-14). */
     public void setAside(Copy returned, Instant until) {
-        // RED stub: not implemented yet
+        this.status = ReservationStatus.READY;
+        this.copy = returned;
+        this.holdUntil = until;
+        returned.markReserved();
     }
 }
