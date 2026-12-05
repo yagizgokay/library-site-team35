@@ -223,4 +223,16 @@ class LoanServiceIT {
         assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
                 .isEqualTo(CopyState.AVAILABLE);
     }
+
+    @Test
+    void aReturnedLoanNoLongerCountsTowardsTheBorrowingLimit() {
+        // LIB-30 criterion that needed returns (PR #11 review): 3 loans, one of them returned, may borrow again.
+        giveActiveLoans(3);
+        service.returnCopy("BC-011");
+
+        assertThatCode(() -> service.lend("BC-0001", "ug.student1"))
+                .as("2 active loans and 1 returned loan is below the limit of 3")
+                .doesNotThrowAnyException();
+        assertThat(loans.count()).isEqualTo(4);
+    }
 }
