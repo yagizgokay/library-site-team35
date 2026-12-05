@@ -64,7 +64,10 @@ public class LoanService {
     /** Records the return of the copy with this barcode (LIB-33, BR-08). */
     @Transactional
     public Loan returnCopy(String barcode) {
-        return null; // RED stub
+        Copy copy = copies.findWithItemByBarcode(barcode).orElseThrow();
+        Loan loan = loans.findByCopyAndStatus(copy, LoanStatus.ACTIVE).orElseThrow();
+        loan.returnCopy(clock.instant());
+        return loan;
     }
 
     private LocalDate dueDateOfCurrentLoan(Copy copy) {
