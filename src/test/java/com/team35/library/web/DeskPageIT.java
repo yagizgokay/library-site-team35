@@ -139,6 +139,25 @@ class DeskPageIT {
     }
 
     @Test
+    void aPreviewThatWouldBeRefusedShowsTheReasonWithoutAConfirmButtonAndKeepsTheInputSelected() throws Exception {
+        lentDaysAgo("BC-3911", 3);
+
+        mvc.perform(post("/librarian/desk/lend/preview").with(csrf())
+                        .param("barcode", "BC-3911").param("username", "desk.student"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(allOf(
+                        containsString("This copy is on loan, due back on 2026-12-18."),
+                        containsString("Synthetic Desk Title"),
+                        not(containsString("Confirm loan")),
+                        not(containsString("Due date if lent now")),
+                        containsString("action=\"/librarian/desk/lend/preview\""),
+                        containsString("value=\"BC-3911\""),
+                        containsString("focused.select()"))));
+
+        assertThat(loans.count()).isEqualTo(1);
+    }
+
+    @Test
     void confirmingTheLoanLendsTheCopyAndShowsTheDueDate() throws Exception {
         mvc.perform(post("/librarian/desk/lend").with(csrf())
                         .param("barcode", "BC-3910").param("username", "desk.student"))
@@ -207,7 +226,10 @@ class DeskPageIT {
     void returningACopyThatIsNotOnLoanShowsTheReasonAndChangesNothing() throws Exception {
         mvc.perform(post("/librarian/desk/return").with(csrf()).param("barcode", "BC-3910"))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("This copy is not on loan and cannot be returned.")));
+                .andExpect(content().string(allOf(
+                        containsString("This copy is not on loan and cannot be returned."),
+                        containsString("value=\"BC-3910\""),
+                        containsString("focused.select()"))));
 
         assertThat(copies.findWithItemByBarcode("BC-3910").orElseThrow().getState()).isEqualTo(CopyState.AVAILABLE);
     }
