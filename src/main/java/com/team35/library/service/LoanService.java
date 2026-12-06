@@ -66,8 +66,9 @@ public class LoanService {
     /** Lends the copy with this barcode to the member with this username. */
     @Transactional
     public Loan lend(String barcode, String username) {
-        Copy copy = copies.findWithItemByBarcode(barcode).orElseThrow();
-        Member member = members.findByUsername(username).orElseThrow();
+        Copy copy = copyWithBarcode(barcode);
+        Member member = members.findByUsername(username)
+                .orElseThrow(() -> new UnknownRecordException("No member with username " + username + "."));
         // LIB-31 (ADR-001): lock the member row, then the copy row, and read them again, so a second desk lending
         // the same copy or to the same member waits for the first one's commit. Always member first: no deadlock.
         CopyState seenBeforeLock = copy.getState();
@@ -78,25 +79,29 @@ public class LoanService {
         }
         if (copy.getState() == CopyState.LOANED) {
             throw new CopyNotAvailableException(CopyState.LOANED,
-                    "This copy is on loan, due back on " + dueDateOfCurrentLoan(copy));
+                    "This copy is on loan, due back on " + dueDateOfCurrentLoan(copy) + ".");
         }
         Optional<Reservation> hold = Optional.empty();
         if (copy.getState() == CopyState.RESERVED) {
             hold = holds.findByCopyAndStatus(copy, ReservationStatus.READY)
                     .filter(ready -> ready.getMember().getId().equals(member.getId()));
             if (hold.isEmpty()) {
-                throw new CopyNotAvailableException(copy.getBarcode(), CopyState.RESERVED);
+                throw new CopyNotAvailableException(CopyState.RESERVED,
+                        "This copy is held for another member until " + holdDateOf(copy) + ".");
             }
         }
         Instant now = clock.instant();
-        if (loans.existsByMemberAndStatusAndDueAtBefore(member, LoanStatus.ACTIVE, now)) {
-            throw new MemberNotEligibleException(member.getUsername(), "has an overdue loan");
+        long overdue = loans.countByMemberAndStatusAndDueAtBefore(member, LoanStatus.ACTIVE, now);
+        if (overdue > 0) {
+            // S1-Q29; the unpaid-fine part of the message comes with the fine block (LIB-64).
+            throw new MemberNotEligibleException(
+                    member.getUsername() + " cannot borrow: " + overdue + " overdue item(s).");
         }
         long active = loans.countByMemberAndStatus(member, LoanStatus.ACTIVE);
         int limit = limits.limitFor(member);
         if (active >= limit) {
             throw new MemberNotEligibleException(
-                    member.getUsername() + " already has " + active + " items on loan (limit " + limit + ")");
+                    member.getUsername() + " already has " + active + " items on loan (limit " + limit + ").");
         }
         Loan loan = hold.isPresent() ? hold.get().collect(now, policy) : copy.lendTo(member, now, policy);
         return loans.save(loan);
@@ -105,7 +110,7 @@ public class LoanService {
     /** Records the return of the copy with this barcode (LIB-33, BR-08) and an UNPAID fine if it was late (LIB-61, BR-11). */
     @Transactional
     public Loan returnCopy(String barcode) {
-        Copy copy = copies.findWithItemByBarcode(barcode).orElseThrow();
+        Copy copy = copyWithBarcode(barcode);
         if (copy.getState() != CopyState.LOANED) {
             throw new CopyNotOnLoanException(copy.getState());
         }
@@ -118,6 +123,17 @@ public class LoanService {
         }
         reservations.allocate(copy);
         return loan;
+    }
+
+    private Copy copyWithBarcode(String barcode) {
+        return copies.findWithItemByBarcode(barcode)
+                .orElseThrow(() -> new UnknownRecordException("No copy with barcode " + barcode + "."));
+    }
+
+    private LocalDate holdDateOf(Copy copy) {
+        return holds.findByCopyAndStatus(copy, ReservationStatus.READY)
+                .map(ready -> LocalDate.ofInstant(ready.getHoldUntil(), clock.getZone()))
+                .orElseThrow();
     }
 
     private LocalDate dueDateOfCurrentLoan(Copy copy) {
