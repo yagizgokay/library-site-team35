@@ -19,6 +19,9 @@ import com.team35.library.repo.FineRepository;
 import com.team35.library.repo.LoanRepository;
 import com.team35.library.repo.MemberRepository;
 import com.team35.library.repo.ReservationRepository;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.LockModeType;
+import jakarta.persistence.PersistenceContext;
 import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Instant;
@@ -42,6 +45,9 @@ public class LoanService {
     private final FineRepository fines;
     private final Clock clock;
 
+    @PersistenceContext
+    private EntityManager entityManager;
+
     public LoanService(CopyRepository copies, MemberRepository members, LoanRepository loans,
             LoanPeriodPolicy policy, BorrowingLimitPolicy limits, ReservationService reservations,
             ReservationRepository holds, FinePolicy finePolicy, FineRepository fines, Clock clock) {
@@ -62,6 +68,14 @@ public class LoanService {
     public Loan lend(String barcode, String username) {
         Copy copy = copies.findWithItemByBarcode(barcode).orElseThrow();
         Member member = members.findByUsername(username).orElseThrow();
+        // LIB-31 (ADR-001): lock the member row, then the copy row, and read them again, so a second desk lending
+        // the same copy or to the same member waits for the first one's commit. Always member first: no deadlock.
+        CopyState seenBeforeLock = copy.getState();
+        entityManager.refresh(member, LockModeType.PESSIMISTIC_WRITE);
+        entityManager.refresh(copy, LockModeType.PESSIMISTIC_WRITE);
+        if (seenBeforeLock == CopyState.AVAILABLE && copy.getState() == CopyState.LOANED) {
+            throw new CopyNotAvailableException(CopyState.LOANED, "Copy was just lent by another desk.");
+        }
         if (copy.getState() == CopyState.LOANED) {
             throw new CopyNotAvailableException(CopyState.LOANED,
                     "This copy is on loan, due back on " + dueDateOfCurrentLoan(copy));
