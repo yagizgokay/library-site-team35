@@ -68,8 +68,10 @@ public class LoanService {
     public Loan lend(String barcode, String username) {
         Copy copy = copies.findWithItemByBarcode(barcode).orElseThrow();
         Member member = members.findByUsername(username).orElseThrow();
-        // LIB-31 (ADR-001): lock the copy row and read it again, so a second desk waits for the first one's commit.
+        // LIB-31 (ADR-001): lock the member row, then the copy row, and read them again, so a second desk lending
+        // the same copy or to the same member waits for the first one's commit. Always member first: no deadlock.
         CopyState seenBeforeLock = copy.getState();
+        entityManager.refresh(member, LockModeType.PESSIMISTIC_WRITE);
         entityManager.refresh(copy, LockModeType.PESSIMISTIC_WRITE);
         if (seenBeforeLock == CopyState.AVAILABLE && copy.getState() == CopyState.LOANED) {
             throw new CopyNotAvailableException(CopyState.LOANED, "Copy was just lent by another desk.");
