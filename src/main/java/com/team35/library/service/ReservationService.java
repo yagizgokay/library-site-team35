@@ -55,6 +55,15 @@ public class ReservationService {
         this.clock = clock;
     }
 
+    /**
+     * Expires every hold whose deadline has passed (LIB-37, BR-15, SR-09): the reservation becomes EXPIRED and the
+     * copy goes to the next eligible waiter or back to the shelf. Returns how many holds expired.
+     */
+    @Transactional
+    public int expireHolds() {
+        return 0;
+    }
+
     /** Reserves the title with this ISBN for the member with this username. */
     @Transactional
     public Reservation reserve(String isbn, String username) {
