@@ -1,0 +1,6 @@
+# Activated with the "seed" profile (docker-compose.yml: SPRING_PROFILES_ACTIVE=postgres,seed).
+# Loads synthetic members, titles and copies into an empty database on startup (LIB-28).
+# The seeded accounts' password comes from the SEED_PASSWORD environment variable; it is never committed.
+library:
+  seed:
+    password: ${SEED_PASSWORD:}

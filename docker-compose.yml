@@ -23,10 +23,14 @@ services:
       db:
         condition: service_healthy
     environment:
-      SPRING_PROFILES_ACTIVE: postgres
+      # "seed" loads synthetic members, titles and copies into an empty database (LIB-28).
+      SPRING_PROFILES_ACTIVE: postgres,seed
       DB_URL: jdbc:postgresql://db:5432/library
       DB_USER: library
       DB_PASSWORD: library
+      # Password of the seeded accounts, taken from your shell or a local .env file (never committed).
+      # Without it the seeded accounts exist but cannot sign in.
+      SEED_PASSWORD: ${SEED_PASSWORD:-}
     ports:
       - "8080:8080"
 
