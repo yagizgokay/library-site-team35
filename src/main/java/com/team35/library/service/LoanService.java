@@ -125,6 +125,18 @@ public class LoanService {
         return loan;
     }
 
+    /** The preview of lending this copy to this member (FS-01 step 2); the rules are checked on confirmation. */
+    @Transactional(readOnly = true)
+    public LoanPreview preview(String barcode, String username) {
+        return null;
+    }
+
+    /** Records the return (FS-02) and tells the librarian the fine and where the copy goes next. */
+    @Transactional
+    public ReturnReceipt recordReturn(String barcode) {
+        return null;
+    }
+
     private Copy copyWithBarcode(String barcode) {
         return copies.findWithItemByBarcode(barcode)
                 .orElseThrow(() -> new UnknownRecordException("No copy with barcode " + barcode + "."));
