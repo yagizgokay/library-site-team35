@@ -108,7 +108,7 @@ class LoanServiceIT {
 
         assertThatThrownBy(() -> service.lend("BC-0001", "ug.student2"))
                 .isInstanceOf(CopyNotAvailableException.class)
-                .hasMessage("This copy is on loan, due back on 2026-12-21");
+                .hasMessage("This copy is on loan, due back on 2026-12-21.");
 
         assertThat(loans.count()).isEqualTo(1);
         assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
@@ -125,7 +125,7 @@ class LoanServiceIT {
 
         assertThatThrownBy(() -> service.lend("BC-0001", "ug.student1"))
                 .isInstanceOf(MemberNotEligibleException.class)
-                .hasMessage("Member ug.student1 cannot borrow: has an overdue loan");
+                .hasMessage("ug.student1 cannot borrow: 1 overdue item(s).");
 
         assertThat(loans.count()).isEqualTo(1);
         assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
@@ -188,7 +188,7 @@ class LoanServiceIT {
 
         assertThatThrownBy(() -> service.lend("BC-0001", "ug.student1"))
                 .isInstanceOf(MemberNotEligibleException.class)
-                .hasMessage("ug.student1 already has 3 items on loan (limit 3)");
+                .hasMessage("ug.student1 already has 3 items on loan (limit 3).");
 
         assertThat(loans.count()).isEqualTo(3);
         assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
@@ -217,7 +217,7 @@ class LoanServiceIT {
     void returningACopyThatIsNotOnLoanIsRefusedAndChangesNothing() {
         assertThatThrownBy(() -> service.returnCopy("BC-0001"))
                 .isInstanceOf(CopyNotOnLoanException.class)
-                .hasMessage("This copy is not on loan and cannot be returned");
+                .hasMessage("This copy is not on loan and cannot be returned.");
 
         assertThat(loans.count()).isZero();
         assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
@@ -243,12 +243,40 @@ class LoanServiceIT {
 
         assertThatThrownBy(() -> service.returnCopy("BC-0001"))
                 .isInstanceOf(CopyNotOnLoanException.class)
-                .hasMessage("This copy is not on loan and cannot be returned")
+                .hasMessage("This copy is not on loan and cannot be returned.")
                 .extracting(refused -> ((CopyNotOnLoanException) refused).getState())
                 .isEqualTo(CopyState.WITHDRAWN);
 
         assertThat(loans.count()).isZero();
         assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
                 .isEqualTo(CopyState.WITHDRAWN);
+    }
+
+    @Test
+    void lendingAnUnknownBarcodeIsRefusedWithAPlainMessageAndChangesNothing() {
+        // FS-01 team assumption: an unknown barcode or username is refused and nothing changes.
+        assertThatThrownBy(() -> service.lend("BC-9999", "ug.student1"))
+                .isInstanceOf(UnknownRecordException.class)
+                .hasMessage("No copy with barcode BC-9999.");
+
+        assertThat(loans.count()).isZero();
+    }
+
+    @Test
+    void lendingToAnUnknownUsernameIsRefusedWithAPlainMessageAndChangesNothing() {
+        assertThatThrownBy(() -> service.lend("BC-0001", "no.such.member"))
+                .isInstanceOf(UnknownRecordException.class)
+                .hasMessage("No member with username no.such.member.");
+
+        assertThat(loans.count()).isZero();
+        assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
+                .isEqualTo(CopyState.AVAILABLE);
+    }
+
+    @Test
+    void returningAnUnknownBarcodeIsRefusedWithAPlainMessage() {
+        assertThatThrownBy(() -> service.returnCopy("BC-9999"))
+                .isInstanceOf(UnknownRecordException.class)
+                .hasMessage("No copy with barcode BC-9999.");
     }
 }
