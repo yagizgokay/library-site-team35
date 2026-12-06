@@ -136,5 +136,6 @@ classDiagram
 
 Notes
 - `Copy`, `Loan` and `Reservation` change state only through their own methods; the services (`LoanService`, `ReservationService`) load and save them and read time from the injected `Clock`.
+- `Item "1" -- "0..*" Copy` follows the schema: V1 does not stop an item from being stored before its first copy. The SRS glossary says an item has one or more copies (S1-Q06); the schema does not enforce that minimum.
 - The multiplicity "0..*" on `Reservation → Copy` is over time: at any moment a copy is held by at most one READY reservation (BR-10).
 - The member's unpaid-fine block (BR-05) and the category limits of LIB-48 are not in the code yet.
