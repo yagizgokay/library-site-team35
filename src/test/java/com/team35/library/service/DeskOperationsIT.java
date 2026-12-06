@@ -114,8 +114,30 @@ class DeskOperationsIT {
                 .withComparatorForType(BigDecimal::compareTo, BigDecimal.class)
                 .isEqualTo(new LoanPreview("Synthetic Student", MemberCategory.UNDERGRADUATE, 1, 3,
                         new BigDecimal("30"), "Synthetic Desk Title", "BC-3901", CopyState.AVAILABLE,
-                        LocalDate.of(2026, 12, 21)));
+                        LocalDate.of(2026, 12, 21), null));
         assertThat(loans.count()).isEqualTo(loansBefore);
+        assertThat(copies.findWithItemByBarcode("BC-3901").orElseThrow().getState()).isEqualTo(CopyState.AVAILABLE);
+    }
+
+    @Test
+    void thePreviewOfACopyOnLoanGivesTheRefusalBeforeConfirmationAndChangesNothing() {
+        Member other = members.save(new Member("other.student", "Other Student", MemberCategory.UNDERGRADUATE, Role.MEMBER));
+        loanService.lend("BC-3901", other.getUsername());
+
+        LoanPreview preview = loanService.preview("BC-3901", "desk.student");
+
+        assertThat(preview).as("the preview is still shown").isNotNull();
+        assertThat(preview.refusal()).isEqualTo("This copy is on loan, due back on 2026-12-21.");
+        assertThat(loans.count()).isEqualTo(1);
+    }
+
+    @Test
+    void thePreviewForAMemberWithAnOverdueLoanGivesTheRefusalBeforeConfirmation() {
+        lentDaysAgo("BC-3906", 20);
+
+        LoanPreview preview = loanService.preview("BC-3901", "desk.student");
+
+        assertThat(preview.refusal()).isEqualTo("desk.student cannot borrow: 1 overdue item(s).");
         assertThat(copies.findWithItemByBarcode("BC-3901").orElseThrow().getState()).isEqualTo(CopyState.AVAILABLE);
     }
 

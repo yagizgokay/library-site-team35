@@ -134,7 +134,7 @@ public class LoanService {
         return new LoanPreview(member.getFullName(), member.getCategory(),
                 loans.countByMemberAndStatus(member, LoanStatus.ACTIVE), limits.limitFor(member),
                 fines.totalAmount(member, FineStatus.UNPAID), copy.getItem().getTitle(), copy.getBarcode(),
-                copy.getState(), LocalDate.ofInstant(dueAt, clock.getZone()));
+                copy.getState(), LocalDate.ofInstant(dueAt, clock.getZone()), null);
     }
 
     /** Records the return (FS-02) and tells the librarian the fine and where the copy goes next. */
