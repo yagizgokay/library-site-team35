@@ -129,4 +129,23 @@ class ConcurrentLoanIT {
         assertThat(desk2).hasMessage("Copy was just lent by another desk.");
         assertThat(copies.findById(copy.getId()).orElseThrow().getState()).isEqualTo(CopyState.LOANED);
     }
+
+    @RepeatedTest(5)
+    void twoDesksLendingToAMemberWithOneFreeSlotGiveAtMostOneLoan() throws Exception {
+        // Borrowing limit 3 (S1-Q09): the member already has 2 loans, so one slot is free.
+        copies.save(new Copy(item, "BC-0321"));
+        copies.save(new Copy(item, "BC-0322"));
+        copies.save(new Copy(item, "BC-0323"));
+        copies.save(new Copy(item, "BC-0324"));
+        loanService.lend("BC-0321", "first.member");
+        loanService.lend("BC-0322", "first.member");
+
+        RuntimeException desk2 = lendAtTheSameMoment("BC-0323", "first.member", "BC-0324", "first.member");
+
+        assertThat(loans.findAll()).as("ACTIVE loans of the member")
+                .filteredOn(loan -> loan.getStatus() == LoanStatus.ACTIVE).hasSize(3);
+        assertThat(desk2).as("desk 2 must be refused").isNotNull();
+        assertThat(desk2).hasMessage("first.member already has 3 items on loan (limit 3)");
+        assertThat(copies.findWithItemByBarcode("BC-0324").orElseThrow().getState()).isEqualTo(CopyState.AVAILABLE);
+    }
 }
