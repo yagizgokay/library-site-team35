@@ -1,6 +1,6 @@
 # ADR-001: Pessimistic row locks on member and copy when lending
 
-- Date: 2026-12-06 · Status: proposed (accepted when the LIB-31 pull request is approved)
+- Date: 2026-12-06 · Status: accepted (PR #29, reviewed by Emir Furkan Oymak)
 - Related requirements: UR-09, SR-15, BR-01, BR-02; S1-Q26, S1-Q27; risk R-02; LIB-31
 
 ## Context
@@ -14,9 +14,15 @@ The desk that loses must be told "Copy was just lent by another desk." (S1-Q26) 
 
 ## Decision
 In `LoanService.lend`, inside its transaction:
-1. Load the copy and the member as before, and keep the copy state seen at that moment (what the desk's preview showed).
+1. Load the copy and the member as before, and keep the copy state read at that moment, in the same transaction, a few milliseconds before the lock. This is not the desk's preview, which is a separate request.
 2. Lock the **member** row, then the **copy** row, with `SELECT … FOR UPDATE` (`EntityManager.refresh(…, PESSIMISTIC_WRITE)`), which also reads both again.
 3. If the copy was AVAILABLE before the lock and is LOANED after it, refuse with "Copy was just lent by another desk."; otherwise run the existing checks on the fresh state (the borrowing-limit count now sees the other desk's committed loan).
+
+Which message the losing desk sees depends on when the other desk commits:
+- during the losing desk's own lend transaction (between its first read and its lock): "Copy was just lent by another desk." (S1-Q26);
+- earlier, between the losing desk's preview and its confirmation: "This copy is on loan, due back on <date>." (BR-01), because the copy is already LOANED when its lend transaction starts.
+
+In both cases the copy is lent only once and nothing changes for the losing desk. Showing the S1-Q26 message in the second case as well would need the state shown in the preview to be sent with the confirmation; that belongs to the desk page (LIB-39).
 
 A second desk that lends the same copy or to the same member waits until the first desk commits or rolls back. Every lend takes the locks in the same order (member, then copy), so two lends cannot deadlock each other.
 
@@ -30,3 +36,4 @@ A second desk that lends the same copy or to the same member waits until the fir
 - Two lends of the same copy or to the same member are serialized. At two to four desks (S1-Q31) the wait is the length of one lend transaction.
 - Two extra `SELECT … FOR UPDATE` statements per loan.
 - Only lending is covered. Returns and reservations have similar check-then-save gaps (same copy returned at two desks; duplicate or sixth reservation, see the LIB-31 Jira comments); they need their own work item.
+- That work item must keep one lock order across lending and returning. A return updates the copy and then inserts a fine that references the member row (a key-share lock), while a lend locks the member and then the copy; a return and a lend of the same copy to the same member at two desks could therefore deadlock. It is unlikely, and PostgreSQL would abort one of the two transactions (PR #29 review).
