@@ -7,6 +7,7 @@ import com.team35.library.domain.CopyNotOnLoanException;
 import com.team35.library.domain.CopyState;
 import com.team35.library.domain.Fine;
 import com.team35.library.domain.FinePolicy;
+import com.team35.library.domain.FineStatus;
 import com.team35.library.domain.Loan;
 import com.team35.library.domain.LoanPeriodPolicy;
 import com.team35.library.domain.LoanStatus;
@@ -67,8 +68,7 @@ public class LoanService {
     @Transactional
     public Loan lend(String barcode, String username) {
         Copy copy = copyWithBarcode(barcode);
-        Member member = members.findByUsername(username)
-                .orElseThrow(() -> new UnknownRecordException("No member with username " + username + "."));
+        Member member = memberWithUsername(username);
         // LIB-31 (ADR-001): lock the member row, then the copy row, and read them again, so a second desk lending
         // the same copy or to the same member waits for the first one's commit. Always member first: no deadlock.
         CopyState seenBeforeLock = copy.getState();
@@ -128,18 +128,35 @@ public class LoanService {
     /** The preview of lending this copy to this member (FS-01 step 2); the rules are checked on confirmation. */
     @Transactional(readOnly = true)
     public LoanPreview preview(String barcode, String username) {
-        return null;
+        Copy copy = copyWithBarcode(barcode);
+        Member member = memberWithUsername(username);
+        Instant dueAt = policy.dueAt(member.getCategory(), clock.instant());
+        return new LoanPreview(member.getFullName(), member.getCategory(),
+                loans.countByMemberAndStatus(member, LoanStatus.ACTIVE), limits.limitFor(member),
+                fines.totalAmount(member, FineStatus.UNPAID), copy.getItem().getTitle(), copy.getBarcode(),
+                copy.getState(), LocalDate.ofInstant(dueAt, clock.getZone()));
     }
 
     /** Records the return (FS-02) and tells the librarian the fine and where the copy goes next. */
     @Transactional
     public ReturnReceipt recordReturn(String barcode) {
-        return null;
+        Loan loan = returnCopy(barcode);
+        Copy copy = loan.getCopy();
+        BigDecimal fine = fines.findByLoan(loan).map(Fine::getAmount).orElse(BigDecimal.ZERO);
+        Optional<Reservation> hold = holds.findByCopyAndStatus(copy, ReservationStatus.READY);
+        return new ReturnReceipt(copy.getItem().getTitle(), copy.getBarcode(), fine,
+                hold.map(ready -> ready.getMember().getFullName()).orElse(null),
+                hold.map(ready -> LocalDate.ofInstant(ready.getHoldUntil(), clock.getZone())).orElse(null));
     }
 
     private Copy copyWithBarcode(String barcode) {
         return copies.findWithItemByBarcode(barcode)
                 .orElseThrow(() -> new UnknownRecordException("No copy with barcode " + barcode + "."));
+    }
+
+    private Member memberWithUsername(String username) {
+        return members.findByUsername(username)
+                .orElseThrow(() -> new UnknownRecordException("No member with username " + username + "."));
     }
 
     private LocalDate holdDateOf(Copy copy) {
