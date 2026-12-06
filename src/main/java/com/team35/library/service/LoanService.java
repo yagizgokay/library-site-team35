@@ -77,32 +77,8 @@ public class LoanService {
         if (seenBeforeLock == CopyState.AVAILABLE && copy.getState() == CopyState.LOANED) {
             throw new CopyNotAvailableException(CopyState.LOANED, "Copy was just lent by another desk.");
         }
-        if (copy.getState() == CopyState.LOANED) {
-            throw new CopyNotAvailableException(CopyState.LOANED,
-                    "This copy is on loan, due back on " + dueDateOfCurrentLoan(copy) + ".");
-        }
-        Optional<Reservation> hold = Optional.empty();
-        if (copy.getState() == CopyState.RESERVED) {
-            hold = holds.findByCopyAndStatus(copy, ReservationStatus.READY)
-                    .filter(ready -> ready.getMember().getId().equals(member.getId()));
-            if (hold.isEmpty()) {
-                throw new CopyNotAvailableException(CopyState.RESERVED,
-                        "This copy is held for another member until " + holdDateOf(copy) + ".");
-            }
-        }
         Instant now = clock.instant();
-        long overdue = loans.countByMemberAndStatusAndDueAtBefore(member, LoanStatus.ACTIVE, now);
-        if (overdue > 0) {
-            // S1-Q29; the unpaid-fine part of the message comes with the fine block (LIB-64).
-            throw new MemberNotEligibleException(
-                    member.getUsername() + " cannot borrow: " + overdue + " overdue item(s).");
-        }
-        long active = loans.countByMemberAndStatus(member, LoanStatus.ACTIVE);
-        int limit = limits.limitFor(member);
-        if (active >= limit) {
-            throw new MemberNotEligibleException(
-                    member.getUsername() + " already has " + active + " items on loan (limit " + limit + ").");
-        }
+        Optional<Reservation> hold = checkCanLend(copy, member, now);
         Loan loan = hold.isPresent() ? hold.get().collect(now, policy) : copy.lendTo(member, now, policy);
         return loans.save(loan);
     }
@@ -125,16 +101,26 @@ public class LoanService {
         return loan;
     }
 
-    /** The preview of lending this copy to this member (FS-01 step 2); the rules are checked on confirmation. */
+    /**
+     * The preview of lending this copy to this member (FS-01 step 2), with the reason the loan would be refused now,
+     * if any. The rules are checked again on confirmation.
+     */
     @Transactional(readOnly = true)
     public LoanPreview preview(String barcode, String username) {
         Copy copy = copyWithBarcode(barcode);
         Member member = memberWithUsername(username);
-        Instant dueAt = policy.dueAt(member.getCategory(), clock.instant());
+        Instant now = clock.instant();
+        String refusal = null;
+        try {
+            checkCanLend(copy, member, now);
+        } catch (CopyNotAvailableException | MemberNotEligibleException refused) {
+            refusal = refused.getMessage();
+        }
+        Instant dueAt = policy.dueAt(member.getCategory(), now);
         return new LoanPreview(member.getFullName(), member.getCategory(),
                 loans.countByMemberAndStatus(member, LoanStatus.ACTIVE), limits.limitFor(member),
                 fines.totalAmount(member, FineStatus.UNPAID), copy.getItem().getTitle(), copy.getBarcode(),
-                copy.getState(), LocalDate.ofInstant(dueAt, clock.getZone()), null);
+                copy.getState(), LocalDate.ofInstant(dueAt, clock.getZone()), refusal);
     }
 
     /** Records the return (FS-02) and tells the librarian the fine and where the copy goes next. */
@@ -147,6 +133,46 @@ public class LoanService {
         return new ReturnReceipt(copy.getItem().getTitle(), copy.getBarcode(), fine,
                 hold.map(ready -> ready.getMember().getFullName()).orElse(null),
                 hold.map(ready -> LocalDate.ofInstant(ready.getHoldUntil(), clock.getZone())).orElse(null));
+    }
+
+    /**
+     * Checks the lending rules in the order the desk reports them (S1-Q29) and returns the member's READY hold on this
+     * copy, if any. Throws the refusal; changes nothing. Shared by {@link #lend} and {@link #preview}.
+     */
+    private Optional<Reservation> checkCanLend(Copy copy, Member member, Instant now) {
+        if (copy.getState() == CopyState.LOANED) {
+            throw new CopyNotAvailableException(CopyState.LOANED,
+                    "This copy is on loan, due back on " + dueDateOfCurrentLoan(copy) + ".");
+        }
+        Optional<Reservation> hold = Optional.empty();
+        if (copy.getState() == CopyState.RESERVED) {
+            hold = holds.findByCopyAndStatus(copy, ReservationStatus.READY)
+                    .filter(ready -> ready.getMember().getId().equals(member.getId()));
+            if (hold.isEmpty()) {
+                throw new CopyNotAvailableException(CopyState.RESERVED,
+                        "This copy is held for another member until " + holdDateOf(copy) + ".");
+            }
+        }
+        long overdue = loans.countByMemberAndStatusAndDueAtBefore(member, LoanStatus.ACTIVE, now);
+        if (overdue > 0) {
+            // S1-Q29; the unpaid-fine part of the message comes with the fine block (LIB-64).
+            throw new MemberNotEligibleException(
+                    member.getUsername() + " cannot borrow: " + overdue + " overdue item(s).");
+        }
+        long active = loans.countByMemberAndStatus(member, LoanStatus.ACTIVE);
+        int limit = limits.limitFor(member);
+        if (active >= limit) {
+            throw new MemberNotEligibleException(
+                    member.getUsername() + " already has " + active + " items on loan (limit " + limit + ").");
+        }
+        // The same checks Copy.lendTo makes (BR-01, BR-06), so the preview can report them too.
+        if (hold.isEmpty() && copy.getState() != CopyState.AVAILABLE) {
+            throw new CopyNotAvailableException(copy.getBarcode(), copy.getState());
+        }
+        if (!member.isActive()) {
+            throw new MemberNotEligibleException(member.getUsername(), "the account is inactive");
+        }
+        return hold;
     }
 
     private Copy copyWithBarcode(String barcode) {
