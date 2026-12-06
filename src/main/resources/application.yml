@@ -41,3 +41,10 @@ library:
   # Exam periods as date ranges, both days included, e.g. - { from: 2027-01-04, to: 2027-01-15 }.
   # Who sets the dates is still open (OQ-06), so the list starts empty.
   exam-periods: []
+  # S1-Q11: simulated fine on an overdue return = (days late - grace days) x daily rate, capped per item (TL).
+  # Working-assumption tariff pending Board approval (OQ-03); 24 h grace = 1 day, 48 h = 2 days.
+  fines:
+    UNDERGRADUATE: { daily-rate: 10, grace-days: 1, cap: 200 }
+    GRADUATE: { daily-rate: 5, grace-days: 2, cap: 150 }
+    ADMINISTRATIVE: { daily-rate: 5, grace-days: 2, cap: 150 }
+    ACADEMIC: { daily-rate: 2, grace-days: 5, cap: 100 }
