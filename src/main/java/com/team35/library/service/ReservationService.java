@@ -61,7 +61,12 @@ public class ReservationService {
      */
     @Transactional
     public int expireHolds() {
-        return 0;
+        int expired = 0;
+        for (Reservation hold : reservations.findByStatusAndHoldUntilBefore(ReservationStatus.READY, clock.instant())) {
+            allocate(hold.expire());
+            expired++;
+        }
+        return expired;
     }
 
     /** Reserves the title with this ISBN for the member with this username. */
