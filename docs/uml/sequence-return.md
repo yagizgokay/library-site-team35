@@ -44,7 +44,7 @@ sequenceDiagram
             Note over RS: copy C2 stays AVAILABLE (open shelf)
         end
         deactivate RS
-        LS-->>L: returned; fine amount if any;<br/>hold shelf or open shelf
+        LS-->>L: returned, fine amount if any,<br/>hold shelf or open shelf
     end
     deactivate LS
 ```
