@@ -2,6 +2,7 @@ package com.team35.library.config;
 
 import com.team35.library.domain.BorrowingLimitPolicy;
 import com.team35.library.domain.ExamPeriod;
+import com.team35.library.domain.FinePolicy;
 import com.team35.library.domain.HoldWindowPolicy;
 import com.team35.library.domain.LoanPeriodPolicy;
 import com.team35.library.domain.MemberCategory;
@@ -25,11 +26,12 @@ class CirculationPolicyConfig {
     /**
      * The {@code library.*} values: loan period in days per member category (S1-Q10) and the
      * official holidays on which the library is closed (S1-Q35), the borrowing limit (S1-Q09) and
-     * the hold window with the exam periods (S1-Q18).
+     * the hold window with the exam periods (S1-Q18) and the fine tariff per member category (S1-Q11).
      */
     @ConfigurationProperties(prefix = "library")
     record LibraryProperties(Map<MemberCategory, Integer> loanDays, List<LocalDate> holidays,
-            Integer borrowingLimit, Integer holdDays, Integer examHoldHours, List<ExamPeriod> examPeriods) {
+            Integer borrowingLimit, Integer holdDays, Integer examHoldHours, List<ExamPeriod> examPeriods,
+            Map<MemberCategory, FinePolicy.Tariff> fines) {
     }
 
     @Bean
@@ -54,5 +56,10 @@ class CirculationPolicyConfig {
         List<ExamPeriod> examPeriods = properties.examPeriods() == null ? List.of() : properties.examPeriods();
         return new HoldWindowPolicy(Duration.ofDays(properties.holdDays()),
                 Duration.ofHours(properties.examHoldHours()), examPeriods, clock.getZone());
+    }
+
+    @Bean
+    FinePolicy finePolicy(LibraryProperties properties, Clock clock) {
+        return new FinePolicy(properties.fines() == null ? Map.of() : properties.fines(), clock.getZone());
     }
 }

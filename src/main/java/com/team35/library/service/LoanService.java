@@ -5,6 +5,8 @@ import com.team35.library.domain.Copy;
 import com.team35.library.domain.CopyNotAvailableException;
 import com.team35.library.domain.CopyNotOnLoanException;
 import com.team35.library.domain.CopyState;
+import com.team35.library.domain.Fine;
+import com.team35.library.domain.FinePolicy;
 import com.team35.library.domain.Loan;
 import com.team35.library.domain.LoanPeriodPolicy;
 import com.team35.library.domain.LoanStatus;
@@ -13,9 +15,11 @@ import com.team35.library.domain.MemberNotEligibleException;
 import com.team35.library.domain.Reservation;
 import com.team35.library.domain.ReservationStatus;
 import com.team35.library.repo.CopyRepository;
+import com.team35.library.repo.FineRepository;
 import com.team35.library.repo.LoanRepository;
 import com.team35.library.repo.MemberRepository;
 import com.team35.library.repo.ReservationRepository;
+import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -23,7 +27,7 @@ import java.util.Optional;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Lends and takes back copies at the circulation desk (LIB-29, LIB-33). Time is read only from the injected Clock. */
+/** Lends and takes back copies at the circulation desk (LIB-29, LIB-33) and fines late returns (LIB-61). Time is read only from the injected Clock. */
 @Service
 public class LoanService {
 
@@ -34,11 +38,13 @@ public class LoanService {
     private final BorrowingLimitPolicy limits;
     private final ReservationService reservations;
     private final ReservationRepository holds;
+    private final FinePolicy finePolicy;
+    private final FineRepository fines;
     private final Clock clock;
 
     public LoanService(CopyRepository copies, MemberRepository members, LoanRepository loans,
             LoanPeriodPolicy policy, BorrowingLimitPolicy limits, ReservationService reservations,
-            ReservationRepository holds, Clock clock) {
+            ReservationRepository holds, FinePolicy finePolicy, FineRepository fines, Clock clock) {
         this.copies = copies;
         this.members = members;
         this.loans = loans;
@@ -46,6 +52,8 @@ public class LoanService {
         this.limits = limits;
         this.reservations = reservations;
         this.holds = holds;
+        this.finePolicy = finePolicy;
+        this.fines = fines;
         this.clock = clock;
     }
 
@@ -80,7 +88,7 @@ public class LoanService {
         return loans.save(loan);
     }
 
-    /** Records the return of the copy with this barcode (LIB-33, BR-08). */
+    /** Records the return of the copy with this barcode (LIB-33, BR-08) and an UNPAID fine if it was late (LIB-61, BR-11). */
     @Transactional
     public Loan returnCopy(String barcode) {
         Copy copy = copies.findWithItemByBarcode(barcode).orElseThrow();
@@ -88,7 +96,12 @@ public class LoanService {
             throw new CopyNotOnLoanException(copy.getState());
         }
         Loan loan = loans.findByCopyAndStatus(copy, LoanStatus.ACTIVE).orElseThrow();
-        loan.returnCopy(clock.instant());
+        Instant now = clock.instant();
+        loan.returnCopy(now);
+        BigDecimal amount = finePolicy.fineFor(loan.getMember().getCategory(), loan.getDueAt(), now);
+        if (amount.signum() > 0) {
+            fines.save(new Fine(loan, amount, now));
+        }
         reservations.allocate(copy);
         return loan;
     }
