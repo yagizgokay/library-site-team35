@@ -22,6 +22,9 @@ public interface LoanRepository extends JpaRepository<Loan, Long> {
     /** True if the member has a loan in this status that was due before the given moment (S1-Q11). */
     boolean existsByMemberAndStatusAndDueAtBefore(Member member, LoanStatus status, Instant moment);
 
+    /** How many loans in this status the member has that were due before the given moment, for the refusal message (S1-Q29). */
+    long countByMemberAndStatusAndDueAtBefore(Member member, LoanStatus status, Instant moment);
+
     /** How many loans in this status the member has, for example ACTIVE loans for the borrowing limit. */
     long countByMemberAndStatus(Member member, LoanStatus status);
 

@@ -6,6 +6,79 @@
 </head>
 <body>
 <h1>Circulation desk</h1>
-<p>Lending, returns and withdrawals will be available here.</p>
+
+<section aria-labelledby="lend-heading">
+    <h2 id="lend-heading">Lend a copy</h2>
+
+    <p th:if="${lendError}" role="alert" th:text="${lendError}">Refusal reason</p>
+
+    <div th:if="${lent}" role="status">
+        <p th:text="${lent}">Lent title (barcode) to member.</p>
+        <p th:text="|Due back on ${dueDate}.|">Due back on date.</p>
+    </div>
+
+    <div th:if="${preview}">
+        <h3 th:text="${preview.refusal == null} ? 'Check before confirming' : 'This loan would be refused'">Check before confirming</h3>
+        <p th:if="${preview.refusal}" role="alert" th:text="${preview.refusal}">Refusal reason</p>
+        <dl>
+            <dt>Member</dt>
+            <dd th:text="|${preview.fullName} (${preview.category})|">Full name (category)</dd>
+            <dt>Items on loan</dt>
+            <dd th:text="|${preview.activeLoans} of ${preview.limit}|">0 of 3</dd>
+            <dt>Unpaid fines</dt>
+            <dd th:text="|${#numbers.formatDecimal(preview.unpaidFines, 1, 2, 'POINT')} TL|">0.00 TL</dd>
+            <dt>Title</dt>
+            <dd th:text="${preview.title}">Title</dd>
+            <dt>Copy</dt>
+            <dd th:text="|${preview.barcode} (${preview.copyState})|">Barcode (state)</dd>
+            <th:block th:if="${preview.refusal == null}">
+                <dt>Due date if lent now</dt>
+                <dd th:text="${preview.dueDate}">Due date</dd>
+            </th:block>
+        </dl>
+        <form th:if="${preview.refusal == null}" th:action="@{/librarian/desk/lend}" method="post">
+            <input type="hidden" name="barcode" th:value="${barcode}">
+            <input type="hidden" name="username" th:value="${username}">
+            <button type="submit" autofocus>Confirm loan</button>
+            <a th:href="@{/librarian/desk}">Cancel</a>
+        </form>
+    </div>
+
+    <form th:if="${preview == null or preview.refusal != null}" th:action="@{/librarian/desk/lend/preview}" method="post">
+        <label for="lend-barcode">Copy barcode</label>
+        <input id="lend-barcode" name="barcode" required th:value="${barcode}"
+               th:autofocus="${receipt == null and returnError == null}">
+        <label for="lend-username">Member username</label>
+        <input id="lend-username" name="username" required th:value="${username}">
+        <button type="submit">Preview</button>
+    </form>
+</section>
+
+<section aria-labelledby="return-heading">
+    <h2 id="return-heading">Record a return</h2>
+
+    <p th:if="${returnError}" role="alert" th:text="${returnError}">Refusal reason</p>
+
+    <div th:if="${receipt}" role="status">
+        <p th:text="|Returned ${receipt.title} (${receipt.barcode}).|">Returned title (barcode).</p>
+        <p th:if="${receipt.fine.signum() > 0}"
+           th:text="|Fine: ${#numbers.formatDecimal(receipt.fine, 1, 2, 'POINT')} TL, unpaid.|">Fine: 0.00 TL, unpaid.</p>
+        <p th:if="${receipt.heldFor}"
+           th:text="|Place the copy on the hold shelf for ${receipt.heldFor} until ${receipt.heldUntil}.|">Hold shelf</p>
+        <p th:unless="${receipt.heldFor}">Put the copy back on the open shelf.</p>
+    </div>
+
+    <form th:action="@{/librarian/desk/return}" method="post">
+        <label for="return-barcode">Copy barcode</label>
+        <input id="return-barcode" name="barcode" required th:value="${returnBarcode}"
+               th:autofocus="${receipt != null or returnError != null}">
+        <button type="submit">Record return</button>
+    </form>
+</section>
+<script>
+    // After a refusal the barcode stays in the focused field; select it so the next scan replaces it.
+    const focused = document.querySelector('input[autofocus]');
+    if (focused) { focused.focus(); focused.select(); }
+</script>
 </body>
 </html>
