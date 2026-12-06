@@ -13,5 +13,5 @@ Models of the Library Site (LIB-23), checked against SRS v0.5.3 and the code on 
 ## Notation
 - Sources are [Mermaid](https://mermaid.js.org/) blocks, which GitHub renders in place; edit the text, not a picture.
 - Mermaid has no use case diagram type. The use case diagram is drawn as a flowchart: actors are marked «actor», use cases are rounded boxes, the system boundary is the box around them, and dotted arrows are «include».
-- Elements that the SRS requires but the code does not have yet are marked **planned** with their work item (for example withdrawal, LIB-40). Everything not marked planned exists in the code.
+- Elements that the SRS requires but the code does not have yet are marked **planned** with their work item (for example withdrawal, LIB-40). Everything not marked planned exists in the code as domain classes and services. Lending, returns and reservations have no web page yet; the desk page for lending and returns is planned in LIB-39.
 - When a rule or class changes, update the model in the same pull request.
