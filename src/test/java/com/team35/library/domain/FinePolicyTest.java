@@ -1,6 +1,7 @@
 package com.team35.library.domain;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.team35.library.domain.FinePolicy.Tariff;
 import java.math.BigDecimal;
@@ -70,5 +71,15 @@ class FinePolicyTest {
 
         assertThat(policy.fineFor(MemberCategory.UNDERGRADUATE, DUE_AT, startOfTheSecondLateDay))
                 .isEqualByComparingTo("10");
+    }
+
+    @Test
+    void configurationWithoutATariffForEveryCategoryIsRejected() {
+        Map<MemberCategory, Tariff> missingAcademic = Map.of(
+                MemberCategory.UNDERGRADUATE, new Tariff(new BigDecimal("10"), 1, new BigDecimal("200")));
+
+        assertThatThrownBy(() -> new FinePolicy(missingAcademic, ZoneId.of("Europe/Istanbul")))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("No fine tariff configured for");
     }
 }

@@ -24,6 +24,11 @@ public class FinePolicy {
     private final ZoneId zone;
 
     public FinePolicy(Map<MemberCategory, Tariff> tariffs, ZoneId zone) {
+        for (MemberCategory category : MemberCategory.values()) {
+            if (!tariffs.containsKey(category)) {
+                throw new IllegalArgumentException("No fine tariff configured for " + category);
+            }
+        }
         this.tariffs = Map.copyOf(tariffs);
         this.zone = zone;
     }
