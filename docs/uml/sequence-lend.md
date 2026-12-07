@@ -1,6 +1,6 @@
 # Sequence diagram 1: two desks lend at the same moment
 
-FS-01 "Lend a copy" with the competing desk of SC-01 (UR-09, SR-15, S1-Q26, S1-Q27). Locking as decided in [ADR-001](../adr/ADR-001-pessimistic-locking-for-lending.md). Desk 1 lends copy C1 to member M1; desk 2 tries to lend the same copy to M2 while desk 1's transaction is still open. The desk page itself is planned in LIB-39.
+FS-01 "Lend a copy" with the competing desk of SC-01 (UR-09, SR-15, S1-Q26, S1-Q27). Locking as decided in [ADR-001](../adr/ADR-001-pessimistic-locking-for-lending.md). Desk 1 lends copy C1 to member M1; desk 2 tries to lend the same copy to M2 while desk 1's transaction is still open. The desk page for this flow is `/librarian/desk` (LIB-39).
 
 ```mermaid
 sequenceDiagram

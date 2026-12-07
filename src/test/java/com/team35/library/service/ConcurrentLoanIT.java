@@ -145,7 +145,7 @@ class ConcurrentLoanIT {
         assertThat(loans.findAll()).as("ACTIVE loans of the member")
                 .filteredOn(loan -> loan.getStatus() == LoanStatus.ACTIVE).hasSize(3);
         assertThat(desk2).as("desk 2 must be refused").isNotNull();
-        assertThat(desk2).hasMessage("first.member already has 3 items on loan (limit 3)");
+        assertThat(desk2).hasMessage("first.member already has 3 items on loan (limit 3).");
         assertThat(copies.findWithItemByBarcode("BC-0324").orElseThrow().getState()).isEqualTo(CopyState.AVAILABLE);
     }
 }

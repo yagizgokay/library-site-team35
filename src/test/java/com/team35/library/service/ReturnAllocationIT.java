@@ -243,8 +243,10 @@ class ReturnAllocationIT {
         Reservation first = waiting("first.waiter", 48);
         loanService.returnCopy("BC-0001");
 
+        // S1-Q29: held for three days from Monday 2026-12-07 10:30, so until Thursday 2026-12-10 (BR-14).
         assertThatThrownBy(() -> loanService.lend("BC-0001", "second.waiter"))
-                .isInstanceOf(CopyNotAvailableException.class);
+                .isInstanceOf(CopyNotAvailableException.class)
+                .hasMessage("This copy is held for another member until 2026-12-10.");
 
         assertThat(reload(first).getStatus()).isEqualTo(ReservationStatus.READY);
         assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState()).isEqualTo(CopyState.RESERVED);
