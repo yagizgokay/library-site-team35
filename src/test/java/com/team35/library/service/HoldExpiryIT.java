@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.team35.library.domain.Copy;
 import com.team35.library.domain.CopyState;
+import com.team35.library.domain.LoanStatus;
 import com.team35.library.domain.Item;
 import com.team35.library.domain.Member;
 import com.team35.library.domain.MemberCategory;
@@ -20,14 +21,21 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.util.EnumSet;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.RepeatedTest;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
+import org.springframework.transaction.support.TransactionTemplate;
 
 /** LIB-37: a hold not collected by its deadline expires; the copy goes to the next eligible waiter or the shelf (BR-14, BR-15, SR-09). */
 @SpringBootTest
@@ -47,6 +55,17 @@ class HoldExpiryIT {
 
     @Autowired
     private ReservationService reservationService;
+
+    @Autowired
+    private LoanService loanService;
+
+    @Autowired
+    private TransactionTemplate transactions;
+
+    /** How long the desk keeps its collect transaction open, at most, while the expiry job runs. */
+    private static final long DESK_HOLDS_MS = 300;
+
+    private final ExecutorService threads = Executors.newFixedThreadPool(2);
 
     @Autowired
     private ItemRepository items;
@@ -74,6 +93,7 @@ class HoldExpiryIT {
 
     @AfterEach
     void cleanUp() {
+        threads.shutdownNow();
         reservations.deleteAll();
         loans.deleteAll();
         copies.deleteAll();
@@ -141,6 +161,44 @@ class HoldExpiryIT {
         assertThat(nowReady.getStatus()).isEqualTo(ReservationStatus.READY);
         assertThat(nowReady.getHoldUntil()).isEqualTo(NOW.plus(Duration.ofDays(3)));
         assertThat(copies.findWithItemByBarcode("BC-3703").orElseThrow().getState()).isEqualTo(CopyState.RESERVED);
+    }
+
+    /**
+     * Review of PR #34: the holder collects a hold just past its deadline at the desk while the expiry job runs.
+     * The desk keeps its transaction open until the job is done, or for at most {@link #DESK_HOLDS_MS} ms; the latch
+     * makes the job start after the desk has collected but before it commits. The collected loan must win: the job
+     * must not write the copy back to the shelf over a committed loan (UR-09, S1-Q36).
+     */
+    @RepeatedTest(3)
+    void theExpiryJobDoesNotUndoAHoldCollectedAtTheSameMoment() throws Exception {
+        Reservation hold = readyUntil("BC-3705", "hold.member", NOW.minusSeconds(1));
+        CountDownLatch deskHasCollected = new CountDownLatch(1);
+        CountDownLatch jobIsDone = new CountDownLatch(1);
+
+        Future<?> desk = threads.submit(() -> transactions.executeWithoutResult(status -> {
+            loanService.lend("BC-3705", "hold.member");
+            deskHasCollected.countDown();
+            try {
+                jobIsDone.await(DESK_HOLDS_MS, TimeUnit.MILLISECONDS);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }));
+        Future<Integer> job = threads.submit(() -> {
+            deskHasCollected.await();
+            try {
+                return reservationService.expireHolds();
+            } finally {
+                jobIsDone.countDown();
+            }
+        });
+        desk.get(10, TimeUnit.SECONDS);
+        job.get(10, TimeUnit.SECONDS);
+
+        assertThat(loans.findAll()).as("ACTIVE loans of the copy")
+                .filteredOn(loan -> loan.getStatus() == LoanStatus.ACTIVE).hasSize(1);
+        assertThat(stateOf("BC-3705")).as("the copy is on loan, not on the shelf").isEqualTo(CopyState.LOANED);
+        assertThat(reload(hold).getStatus()).as("the hold was collected, not expired").isEqualTo(ReservationStatus.FULFILLED);
     }
 
     @Test
