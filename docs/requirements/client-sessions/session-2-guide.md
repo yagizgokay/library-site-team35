@@ -44,7 +44,7 @@ Signed in as `librarian1`, desk monitor size (1366×768 if possible). Give the c
 
 | ID | Task for the client | Observe | Link |
 |---|---|---|---|
-| S2-T01 | Lend an available copy to an eligible member. | Number of steps; is the preview enough to decide (S1-Q13)? Mouse or keyboard? | UR-01, NFR-04, LIB-39 |
+| S2-T01 | Lend an available copy to an eligible member (not `student2`, whose overdue loan blocks borrowing until S2-T05; for example `graduate1`). | Number of steps; is the preview enough to decide (S1-Q13)? Mouse or keyboard? | UR-01, NFR-04, LIB-39 |
 | S2-T02 | Try to lend a copy that is already on loan. | Is the refusal message clear? What else should it say (S1-Q29)? | BR-01, LIB-39 |
 | S2-T03 | Try to lend to a member who has reached the limit. | Same as S2-T02 | BR-02, LIB-30 |
 | S2-T04 | Record the return of a copy (on time). | Is the receipt clear about where the copy goes next? | UR-02, LIB-33 |
