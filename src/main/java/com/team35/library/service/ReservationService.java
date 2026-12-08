@@ -97,6 +97,10 @@ public class ReservationService {
     public Reservation reserve(String isbn, String username) {
         Item item = items.findByIsbn(isbn).orElseThrow();
         Member member = members.findByUsername(username).orElseThrow();
+        // LIB-66 (ADR-001): lock the member row and read it again before the checks, so a second reservation for the
+        // same member waits for the first one's commit and then counts it (BR-12 duplicate title, BR-13 limit of 5).
+        // Member first, as in lending and returning.
+        entityManager.refresh(member, LockModeType.PESSIMISTIC_WRITE);
         if (!member.isActive()) {
             throw new MemberNotEligibleException("Member " + member.getUsername() + " cannot reserve: the account is inactive");
         }
