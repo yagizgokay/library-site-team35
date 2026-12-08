@@ -41,6 +41,12 @@ library:
   # Exam periods as date ranges, both days included, e.g. - { from: 2027-01-04, to: 2027-01-15 }.
   # Who sets the dates is still open (OQ-06), so the list starts empty.
   exam-periods: []
+  # LIB-37 (SR-09): how often holds past their deadline are expired (ISO-8601 durations); a hold can outlive its
+  # deadline by at most one interval. The integration tests switch the job off and call the service directly.
+  hold-expiry:
+    enabled: true
+    interval: PT5M
+    initial-delay: PT1M
   # S1-Q11: simulated fine on an overdue return = (days late - grace days) x daily rate, capped per item (TL).
   # Working-assumption tariff pending Board approval (OQ-03); 24 h grace = 1 day, 48 h = 2 days.
   fines:

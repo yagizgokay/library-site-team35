@@ -35,6 +35,21 @@ class ReservationHoldTest {
     }
 
     @Test
+    void anExpiredHoldLeavesTheQueueAndTakesTheCopyOffTheHoldShelf() {
+        reservation.setAside(copy, HOLD_UNTIL);
+
+        assertThat(reservation.expire()).isSameAs(copy);
+        assertThat(reservation.getStatus()).isEqualTo(ReservationStatus.EXPIRED);
+        assertThat(copy.getState()).isEqualTo(CopyState.AVAILABLE);
+    }
+
+    @Test
+    void aWaitingReservationCannotExpire() {
+        assertThatThrownBy(reservation::expire).isInstanceOf(IllegalStateException.class);
+        assertThat(reservation.getStatus()).isEqualTo(ReservationStatus.WAITING);
+    }
+
+    @Test
     void aWaitingReservationCannotBeCollected() {
         LoanPeriodPolicy policy = new LoanPeriodPolicy(java.util.Map.of(
                 MemberCategory.UNDERGRADUATE, 14, MemberCategory.GRADUATE, 14,
