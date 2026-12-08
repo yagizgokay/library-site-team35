@@ -123,6 +123,10 @@ public class ReservationService {
      * gets it on the hold shelf. Skipped reservations stay
      * WAITING with their original reservation time, so they keep their place. Runs inside the caller's
      * transaction.
+     *
+     * <p>The chosen reservation is locked and read again before the copy is set aside (PR #42 review): if the member
+     * is cancelling it at this moment, the cancel commits first, the reservation is no longer WAITING, and the copy
+     * goes to the next eligible waiter or back to the shelf instead of to a cancelled reservation.
      */
     @Transactional
     public void allocate(Copy returned) {
@@ -130,8 +134,15 @@ public class ReservationService {
                 .stream()
                 .filter(waiting -> canBorrowNow(waiting.getMember())
                         && !loans.existsByMemberAndCopyItemAndStatus(waiting.getMember(), returned.getItem(), LoanStatus.ACTIVE))
+                .filter(this::stillWaitingAfterLock)
                 .findFirst()
                 .ifPresent(first -> first.setAside(returned, holdWindow.holdUntil(clock.instant())));
+    }
+
+    /** Locks the reservation row, reads it again and tells whether it is still WAITING. */
+    private boolean stillWaitingAfterLock(Reservation waiting) {
+        entityManager.refresh(waiting, LockModeType.PESSIMISTIC_WRITE);
+        return waiting.getStatus() == ReservationStatus.WAITING;
     }
 
     /** True if the member could borrow one more copy now: active, not blocked, below the limit (S1-Q17). */
