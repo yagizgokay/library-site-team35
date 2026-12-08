@@ -1,0 +1,9 @@
+warm-up 30 s (not counted), measured 180 s; 4 librarian sessions without pause, 40 member sessions with 1 s pause
+| Request | Count | Failed | Median ms | 95th pct ms | Max ms |
+|---|---|---|---|---|---|
+| lend confirm (NFR-01) | 80748 | 0 | 3 | 4 | 188 |
+| lend preview | 80745 | 0 | 2 | 4 | 140 |
+| member page / | 3563 | 0 | 3 | 11 | 187 |
+| member page /my/loans | 3560 | 0 | 5 | 15 | 192 |
+| return confirm (NFR-01) | 80745 | 0 | 3 | 4 | 198 |
+exit=0
