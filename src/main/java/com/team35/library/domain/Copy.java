@@ -33,6 +33,13 @@ public class Copy {
     @Column(nullable = false, length = 16)
     private CopyState state;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "withdrawal_reason", length = 16)
+    private WithdrawalReason withdrawalReason;
+
+    @Column(name = "withdrawn_at")
+    private Instant withdrawnAt;
+
     protected Copy() {
         // for JPA
     }
@@ -61,12 +68,12 @@ public class Copy {
 
     /** Why the copy was withdrawn, or {@code null} while it is in circulation (BR-17). */
     public WithdrawalReason getWithdrawalReason() {
-        return null; // LIB-40 RED stub
+        return withdrawalReason;
     }
 
     /** When the copy was withdrawn, or {@code null} while it is in circulation. */
     public Instant getWithdrawnAt() {
-        return null; // LIB-40 RED stub
+        return withdrawnAt;
     }
 
     /** Lends this copy to the member; the due date comes from the loan period policy. */
@@ -86,7 +93,22 @@ public class Copy {
      * Only an AVAILABLE copy can be withdrawn; anything else is refused and nothing changes.
      */
     public void withdraw(WithdrawalReason reason, Instant at) {
-        // LIB-40 RED stub: not implemented yet.
+        if (state == CopyState.LOANED) {
+            throw new WithdrawalNotAllowedException("This copy is on loan and cannot be withdrawn. Record its return first.");
+        }
+        if (state == CopyState.RESERVED) {
+            throw new WithdrawalNotAllowedException(
+                    "This copy is held for a reservation and cannot be withdrawn. Cancel the reservation first.");
+        }
+        if (state == CopyState.WITHDRAWN) {
+            throw new WithdrawalNotAllowedException("This copy is already withdrawn.");
+        }
+        if (reason == null) {
+            throw new WithdrawalNotAllowedException("Choose a reason: lost, damaged, outdated or other.");
+        }
+        this.state = CopyState.WITHDRAWN;
+        this.withdrawalReason = reason;
+        this.withdrawnAt = at;
     }
 
     /** The copy is back on the shelf after its loan was returned. */
