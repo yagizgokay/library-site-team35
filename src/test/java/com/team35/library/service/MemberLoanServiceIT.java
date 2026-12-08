@@ -115,4 +115,21 @@ class MemberLoanServiceIT {
                         tuple("Synthetic Database Systems", "MY-0002", LocalDate.of(2026, 12, 19)),
                         tuple("Synthetic Software Engineering", "MY-0001", LocalDate.of(2026, 12, 21)));
     }
+
+    @Test
+    void aLoanPastTheEndOfItsDueDayIsMarkedOverdueAndALoanDueTodayIsNot() {
+        // Lent Wednesday 2026-11-18, due at the end of Wednesday 2026-12-02: overdue now.
+        lend(software, "MY-0011", student, 20);
+        // Lent Tuesday 2026-11-24, due at the end of today, Tuesday 2026-12-08: not yet overdue (OQ-07).
+        lend(databases, "MY-0012", student, 14);
+        // Lent Monday 2026-12-07, due Monday 2026-12-21.
+        lend(software, "MY-0013", student, 1);
+
+        assertThat(memberLoans.currentLoansOf("my.student"))
+                .extracting(MemberLoan::barcode, MemberLoan::dueDate, MemberLoan::overdue)
+                .containsExactly(
+                        tuple("MY-0011", LocalDate.of(2026, 12, 2), true),
+                        tuple("MY-0012", LocalDate.of(2026, 12, 8), false),
+                        tuple("MY-0013", LocalDate.of(2026, 12, 21), false));
+    }
 }
