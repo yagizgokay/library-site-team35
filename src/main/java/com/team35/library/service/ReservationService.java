@@ -21,6 +21,7 @@ import jakarta.persistence.LockModeType;
 import jakarta.persistence.PersistenceContext;
 import java.time.Clock;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.EnumSet;
 import java.util.Set;
 import org.springframework.stereotype.Service;
@@ -145,18 +146,19 @@ public class ReservationService {
      * refused as if it did not exist, and nothing changes.
      */
     @Transactional
-    public void cancelOwn(Long reservationId, String username) {
+    public CancelledReservation cancelOwn(Long reservationId, String username) {
         Reservation reservation = reservations.findWithItemAndMemberById(reservationId)
                 .filter(found -> found.getMember().getUsername().equals(username))
                 .orElseThrow(() -> unknownReservation(reservationId));
-        cancel(reservation);
+        return cancel(reservation);
     }
 
     /** A librarian cancels any open reservation (LIB-36, BR-16, SR-11). */
     @Transactional
-    public void cancelAny(Long reservationId) {
-        Reservation reservation = reservations.findById(reservationId).orElseThrow(() -> unknownReservation(reservationId));
-        cancel(reservation);
+    public CancelledReservation cancelAny(Long reservationId) {
+        Reservation reservation = reservations.findWithItemAndMemberById(reservationId)
+                .orElseThrow(() -> unknownReservation(reservationId));
+        return cancel(reservation);
     }
 
     /**
@@ -164,15 +166,22 @@ public class ReservationService {
      * shelf (BR-16 via BR-15). A READY hold is handled as in {@link #expireHolds()}: the copy row is locked first and
      * the reservation read again, so a desk collecting the same hold at the same moment either wins or is refused.
      */
-    private void cancel(Reservation reservation) {
+    private CancelledReservation cancel(Reservation reservation) {
         if (reservation.getStatus() == ReservationStatus.READY) {
             entityManager.refresh(reservation.getCopy(), LockModeType.PESSIMISTIC_WRITE);
             entityManager.refresh(reservation);
         }
+        String title = reservation.getItem().getTitle();
+        String memberName = reservation.getMember().getFullName();
         Copy released = reservation.cancel();
-        if (released != null) {
-            allocate(released);
+        if (released == null) {
+            return new CancelledReservation(title, memberName, null, null, null);
         }
+        allocate(released);
+        return reservations.findByCopyAndStatus(released, ReservationStatus.READY)
+                .map(next -> new CancelledReservation(title, memberName, released.getBarcode(),
+                        next.getMember().getFullName(), LocalDate.ofInstant(next.getHoldUntil(), clock.getZone())))
+                .orElse(new CancelledReservation(title, memberName, released.getBarcode(), null, null));
     }
 
     private static UnknownRecordException unknownReservation(Long reservationId) {
