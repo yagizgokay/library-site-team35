@@ -37,3 +37,9 @@ A second desk that lends the same copy or to the same member waits until the fir
 - Two extra `SELECT … FOR UPDATE` statements per loan.
 - Only lending is covered. Returns and reservations have similar check-then-save gaps (same copy returned at two desks; duplicate or sixth reservation, see the LIB-31 Jira comments); they need their own work item.
 - That work item must keep one lock order across lending and returning. A return updates the copy and then inserts a fine that references the member row (a key-share lock), while a lend locks the member and then the copy; a return and a lend of the same copy to the same member at two desks could therefore deadlock. It is unlikely, and PostgreSQL would abort one of the two transactions (PR #29 review).
+
+## Extension to reservations (LIB-66 cycle 2, 2026-12-09)
+`ReservationService.reserve` locks the **member** row (`SELECT … FOR UPDATE`) and reads it again before its checks. A second reservation for the same member waits for the first one's commit and then counts it, so neither a duplicate open reservation of one title (BR-12) nor a sixth open reservation (BR-13) can slip through; the second request gets "You have already reserved this title." or "You already have 5 open reservations (limit 5)." Reservations by different members do not wait for each other.
+
+- Member first, as in lending and returning.
+- Before the change, `ConcurrentReservationIT` showed 6 open reservations and two open reservations of one title (`docs/evidence/tdd/LIB-66-c2-red.txt`). It passes repeatedly on H2 and PostgreSQL 16 (`docs/evidence/docker/LIB-66-c2-postgres-verify.txt`).
