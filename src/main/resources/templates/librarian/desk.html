@@ -47,7 +47,7 @@
     <form th:if="${preview == null or preview.refusal != null}" th:action="@{/librarian/desk/lend/preview}" method="post">
         <label for="lend-barcode">Copy barcode</label>
         <input id="lend-barcode" name="barcode" required th:value="${barcode}"
-               th:autofocus="${receipt == null and returnError == null}">
+               th:autofocus="${receipt == null and returnError == null and withdrawn == null and withdrawError == null}">
         <label for="lend-username">Member username</label>
         <input id="lend-username" name="username" required th:value="${username}">
         <button type="submit">Preview</button>
@@ -73,6 +73,32 @@
         <input id="return-barcode" name="barcode" required th:value="${returnBarcode}"
                th:autofocus="${receipt != null or returnError != null}">
         <button type="submit">Record return</button>
+    </form>
+</section>
+
+<section aria-labelledby="withdraw-heading">
+    <h2 id="withdraw-heading">Withdraw a copy</h2>
+
+    <p th:if="${withdrawError}" role="alert" th:text="${withdrawError}">Refusal reason</p>
+
+    <div th:if="${withdrawn}" role="status">
+        <p th:text="${withdrawn}">Withdrew title (barcode): reason.</p>
+        <p th:if="${withdrawnCancelled}" th:text="${withdrawnCancelled}">Cancelled reservations.</p>
+    </div>
+
+    <form th:action="@{/librarian/desk/withdraw}" method="post">
+        <label for="withdraw-barcode">Copy barcode</label>
+        <input id="withdraw-barcode" name="barcode" required th:value="${withdrawBarcode}"
+               th:autofocus="${withdrawn != null or withdrawError != null}">
+        <label for="withdraw-reason">Reason</label>
+        <select id="withdraw-reason" name="reason" required>
+            <option value="">Choose a reason</option>
+            <option value="LOST">Lost</option>
+            <option value="DAMAGED">Damaged</option>
+            <option value="OUTDATED">Outdated</option>
+            <option value="OTHER">Other</option>
+        </select>
+        <button type="submit">Withdraw</button>
     </form>
 </section>
 <script>
