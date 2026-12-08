@@ -92,6 +92,19 @@ public class Reservation {
         returned.markReserved();
     }
 
+    /**
+     * The hold deadline passed without the copy being collected (LIB-37, BR-15): the reservation leaves the queue as
+     * EXPIRED and its copy comes off the hold shelf. Returns the copy, to be passed on to the next waiter.
+     */
+    public Copy expire() {
+        if (status != ReservationStatus.READY) {
+            throw new IllegalStateException("Only a READY reservation can expire");
+        }
+        this.status = ReservationStatus.EXPIRED;
+        copy.releaseHold();
+        return copy;
+    }
+
     /** The member collects the copy held for them: the reservation is fulfilled and the copy is lent (LIB-34). */
     public Loan collect(Instant at, LoanPeriodPolicy policy) {
         if (status != ReservationStatus.READY) {
