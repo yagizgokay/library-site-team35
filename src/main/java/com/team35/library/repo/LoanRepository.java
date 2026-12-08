@@ -6,6 +6,7 @@ import com.team35.library.domain.Loan;
 import com.team35.library.domain.LoanStatus;
 import com.team35.library.domain.Member;
 import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -30,6 +31,10 @@ public interface LoanRepository extends JpaRepository<Loan, Long> {
 
     /** True if the member has a loan in this status of any copy of the item (S1-Q14). */
     boolean existsByMemberAndCopyItemAndStatus(Member member, Item item, LoanStatus status);
+
+    /** The member's loans in this status with their copies and titles, soonest due date first (LIB-32, UR-05). */
+    @EntityGraph(attributePaths = {"copy", "copy.item"})
+    List<Loan> findByMemberUsernameAndStatusOrderByDueAtAsc(String username, LoanStatus status);
 
     /** The loan in this status of any copy of the item that is due first, for the search result (S1-Q08). */
     Optional<Loan> findFirstByCopyItemAndStatusOrderByDueAtAsc(Item item, LoanStatus status);

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My loans</title>
+</head>
+<body>
+<h1>My loans</h1>
+
+<p th:if="${loans.isEmpty()}">You have no items on loan.</p>
+
+<table th:unless="${loans.isEmpty()}">
+    <caption>Items you have on loan, soonest due date first. An item is due at the end of its due date.</caption>
+    <thead>
+    <tr>
+        <th scope="col">Title</th>
+        <th scope="col">Barcode</th>
+        <th scope="col">Due date</th>
+        <th scope="col">Status</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="loan : ${loans}" th:attr="data-barcode=${loan.barcode},data-overdue=${loan.overdue}">
+        <td th:text="${loan.title}">Title</td>
+        <td th:text="${loan.barcode}">Barcode</td>
+        <td th:text="${loan.dueDate}">2026-12-21</td>
+        <td th:if="${loan.overdue}"><strong>Overdue</strong></td>
+        <td th:unless="${loan.overdue}">On loan</td>
+    </tr>
+    </tbody>
+</table>
+
+<p><a th:href="@{/}">Back to the start page</a></p>
+</body>
+</html>
