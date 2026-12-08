@@ -1,0 +1,26 @@
+# Second genuine CI failure: failing step log (Docker image job, from the build step to the end)
+# Source: https://github.com/yagizgokay/library-site-team35/actions/runs/48134695189 (commit 84f8886)
+
+2026-12-08T18:50:15.5490931Z #12 [build 3/7] COPY .mvn/ .mvn/
+2026-12-08T18:50:15.5491426Z #12 DONE 0.0s
+2026-12-08T18:50:15.5491560Z 
+2026-12-08T18:50:15.5491658Z #13 [build 4/7] COPY mvnw pom.xml ./
+2026-12-08T18:50:15.5491925Z #13 DONE 0.0s
+2026-12-08T18:50:15.5492113Z 
+2026-12-08T18:50:15.5492271Z #14 [build 5/7] RUN ./mvnw -B -q dependency:go-offline
+2026-12-08T18:50:15.6101679Z #14 0.211 wget: Failed to fetch https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.9/apache-maven-3.9.9-bin.tar.gz
+2026-12-08T18:50:15.6397660Z #14 ERROR: process "/bin/sh -c ./mvnw -B -q dependency:go-offline" did not complete successfully: exit code: 1
+2026-12-08T18:50:15.6398810Z ------
+2026-12-08T18:50:15.6399736Z  > [build 5/7] RUN ./mvnw -B -q dependency:go-offline:
+2026-12-08T18:50:15.6400851Z 0.211 wget: Failed to fetch https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.9/apache-maven-3.9.9-bin.tar.gz
+2026-12-08T18:50:15.6415592Z ------
+2026-12-08T18:50:15.6416340Z Dockerfile:8
+2026-12-08T18:50:15.6416752Z --------------------
+2026-12-08T18:50:15.6417169Z    6 |     COPY .mvn/ .mvn/
+2026-12-08T18:50:15.6417617Z    7 |     COPY mvnw pom.xml ./
+2026-12-08T18:50:15.6418085Z    8 | >>> RUN ./mvnw -B -q dependency:go-offline
+2026-12-08T18:50:15.6418649Z    9 |     COPY src/ src/
+2026-12-08T18:50:15.6419126Z   10 |     # Tests already ran in CI; the image is built from the same revision.
+2026-12-08T18:50:15.6419677Z --------------------
+2026-12-08T18:50:15.6420714Z ERROR: failed to build: failed to solve: process "/bin/sh -c ./mvnw -B -q dependency:go-offline" did not complete successfully: exit code: 1
+2026-12-08T18:50:15.6459362Z ##[error]Process completed with exit code 1.

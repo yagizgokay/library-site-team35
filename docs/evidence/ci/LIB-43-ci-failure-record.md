@@ -1,9 +1,10 @@
 # LIB-43: CI failures and their diagnosis
 
-This record covers two failed runs of the GitHub Actions pipeline (`.github/workflows/ci.yml`):
+This record covers three failed runs of the GitHub Actions pipeline (`.github/workflows/ci.yml`):
 
 1. A **genuine** failure, which nobody caused on purpose.
 2. A **controlled failure exercise**, run on a separate branch so that a failure in the tests themselves could be shown.
+3. A second **genuine** failure, on `main`, in the Docker image job (added on 2026-12-08).
 
 The genuine failure did not reach the tests, so it cannot show that test reports are published when tests fail. The controlled exercise covers that.
 
@@ -87,3 +88,32 @@ wget: Failed to fetch https://repo.maven.apache.org/maven2/org/apache/maven/apac
 After the fix (run 48124594958), both artifacts were published: `test-reports-d882143…` (579 682 bytes, now with the JaCoCo report) and `library-site-d882143…` (the jar). Docker image and Release were skipped there too, because they run only on `main` and on release tags.
 
 **Limitation.** On a feature branch, the Docker image and Release jobs are skipped by their branch and tag conditions anyway. The exercise therefore proves directly that the jar upload is blocked by the failure. The two jobs are blocked through `needs: build-and-test`, which can be read in `ci.yml` but was not triggered on `main` here: a broken commit is never pushed to `main`.
+
+## 3. Second genuine failure: the Maven download failed in the Docker image build
+
+| | |
+|---|---|
+| Run | [48134695189](https://github.com/yagizgokay/library-site-team35/actions/runs/48134695189), 2026-12-08 18:48 UTC, push to `main` |
+| Commit | `84f8886`, the merge of PR #46 (LIB-53 progress report and NFR evidence; documentation only) |
+| Failed step | Docker image job, "Build image tagged with the source revision" (`docker build`) |
+| Log | [LIB-43-genuine-failure-2.txt](LIB-43-genuine-failure-2.txt) (the build step from `COPY .mvn/` to the end) |
+
+**Symptom.** Build & Test succeeded (tests, coverage gate, both uploads). The Docker image job failed after about 20 seconds at line 8 of the `Dockerfile`:
+
+```
+#14 [build 5/7] RUN ./mvnw -B -q dependency:go-offline
+#14 0.211 wget: Failed to fetch https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.9/apache-maven-3.9.9-bin.tar.gz
+##[error]Process completed with exit code 1.
+```
+
+**Diagnosis.**
+- The image is built inside Docker, so the Maven Wrapper downloads Maven 3.9.9 again in the build stage; the copy on the runner is not used. That download failed, as in section 1.
+- The commit changed only documentation, and the same `Dockerfile` and wrapper settings built the image in the run before (`cbbcb44`, [run 48130362582](https://github.com/yagizgokay/library-site-team35/actions/runs/48130362582)) and in the run after.
+- The cause was therefore again a temporary network or Maven Central problem, not a defect in the project.
+
+**Corrective action.** No change was needed. The next push to `main`, `2a1558f` (merge of PR #47) eight minutes later, ran green, Docker image job included ([run 48136121006](https://github.com/yagizgokay/library-site-team35/actions/runs/48136121006)). The failed run was not re-run.
+
+**What ran after the failure:** Release was skipped (not a release tag). The application jar of `84f8886` had already been uploaded by Build & Test. No image was published: the Docker image job only builds an image on the runner.
+
+**What it shows.** This is the first failed run on `main`. It happened after Build & Test had passed, so the `needs: build-and-test` order worked as intended. It is also the second failure caused by downloading Maven, which makes the follow-up in section 1 (caching the Maven distribution, and here also in the Docker build) more relevant. It remains a team decision.
+
