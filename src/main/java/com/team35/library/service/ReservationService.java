@@ -140,6 +140,21 @@ public class ReservationService {
                 && loans.countByMemberAndStatus(member, LoanStatus.ACTIVE) < limits.limitFor(member);
     }
 
+    /**
+     * The member cancels one of their own open reservations (LIB-36, BR-16, SR-11). A reservation of another member is
+     * refused as if it did not exist, and nothing changes.
+     */
+    @Transactional
+    public void cancelOwn(Long reservationId, String username) {
+        // LIB-36 RED stub: not implemented yet.
+    }
+
+    /** A librarian cancels any open reservation (LIB-36, BR-16, SR-11). */
+    @Transactional
+    public void cancelAny(Long reservationId) {
+        // LIB-36 RED stub: not implemented yet.
+    }
+
     /** The reservation's place in its title's queue, counted from 1; the member never sees who is ahead (S1-Q05). */
     @Transactional(readOnly = true)
     public int queuePosition(Long reservationId) {
