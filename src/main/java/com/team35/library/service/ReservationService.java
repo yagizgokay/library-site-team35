@@ -149,14 +149,30 @@ public class ReservationService {
         Reservation reservation = reservations.findWithItemAndMemberById(reservationId)
                 .filter(found -> found.getMember().getUsername().equals(username))
                 .orElseThrow(() -> unknownReservation(reservationId));
-        reservation.cancel();
+        cancel(reservation);
     }
 
     /** A librarian cancels any open reservation (LIB-36, BR-16, SR-11). */
     @Transactional
     public void cancelAny(Long reservationId) {
         Reservation reservation = reservations.findById(reservationId).orElseThrow(() -> unknownReservation(reservationId));
-        reservation.cancel();
+        cancel(reservation);
+    }
+
+    /**
+     * Cancels the reservation and, if it was READY, offers its copy to the next eligible waiter or puts it back on the
+     * shelf (BR-16 via BR-15). A READY hold is handled as in {@link #expireHolds()}: the copy row is locked first and
+     * the reservation read again, so a desk collecting the same hold at the same moment either wins or is refused.
+     */
+    private void cancel(Reservation reservation) {
+        if (reservation.getStatus() == ReservationStatus.READY) {
+            entityManager.refresh(reservation.getCopy(), LockModeType.PESSIMISTIC_WRITE);
+            entityManager.refresh(reservation);
+        }
+        Copy released = reservation.cancel();
+        if (released != null) {
+            allocate(released);
+        }
     }
 
     private static UnknownRecordException unknownReservation(Long reservationId) {
