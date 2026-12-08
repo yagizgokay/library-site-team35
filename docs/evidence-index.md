@@ -18,7 +18,7 @@ Final assessment revision: release tag `v?.?.?`, commit `<sha>`.
 | Test reports and coverage | CI run artifacts, docs/evidence/coverage/core-coverage.md |
 | Fault injection | docs/evidence/ |
 | NFR measurements | docs/evidence/nfr/ |
-| CI history and failure diagnosis | GitHub Actions runs, docs/evidence/ci/ |
+| CI history and failure diagnosis | GitHub Actions runs, docs/evidence/ci/LIB-43-ci-failure-record.md (one genuine failure, one controlled exercise; tag `ci/LIB-43-broken`) |
 | Deployment, rollback | docs/evidence/docker/, docs/setup-guide.md |
 | Reviews | Pull requests, docs/reviews/ |
 | Defect learning | docs/defect-log.md |

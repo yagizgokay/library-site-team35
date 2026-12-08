@@ -33,8 +33,17 @@ services:
       # Password of the seeded accounts, taken from your shell or a local .env file (never committed).
       # Without it the seeded accounts exist but cannot sign in.
       SEED_PASSWORD: ${SEED_PASSWORD:-}
+    # The deployment counts as healthy only when /actuator/health answers UP (LIB-46):
+    # "docker compose up -d --wait" fails if the app is not healthy within start_period + retries.
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health"]
+      interval: 5s
+      timeout: 3s
+      start_period: 60s
+      retries: 6
     ports:
-      - "8080:8080"
+      # Host port; change it with APP_PORT if 8080 is taken.
+      - "${APP_PORT:-8080}:8080"
 
 volumes:
   db-data:

@@ -25,6 +25,9 @@ management:
 # Circulation policy values. Agree them with the client and record them in the SRS,
 # then cover the shipped values with a test.
 library:
+  # OQ-07, LIB-69: the library's time zone. Due days, the end of a due day (23:59:59), hold deadlines and fine days
+  # are all counted in this zone, whatever the time zone of the machine or container the app runs on.
+  time-zone: Europe/Istanbul
   loan-days:            # S1-Q10: loan period in calendar days per member category
     UNDERGRADUATE: 14
     GRADUATE: 14
