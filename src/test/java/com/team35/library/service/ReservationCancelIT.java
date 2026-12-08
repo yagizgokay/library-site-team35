@@ -6,6 +6,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import com.team35.library.domain.Copy;
 import com.team35.library.domain.CopyState;
 import com.team35.library.domain.Item;
+import com.team35.library.domain.LoanPeriodPolicy;
 import com.team35.library.domain.Member;
 import com.team35.library.domain.MemberCategory;
 import com.team35.library.domain.Reservation;
@@ -63,6 +64,9 @@ class ReservationCancelIT {
 
     @Autowired
     private ReservationRepository reservations;
+
+    @Autowired
+    private LoanPeriodPolicy policy;
 
     private Item item;
 
@@ -147,6 +151,46 @@ class ReservationCancelIT {
 
         assertThat(statusOf(waiting)).isEqualTo(ReservationStatus.CANCELLED);
         assertThat(statusOf(ready)).isEqualTo(ReservationStatus.CANCELLED);
+    }
+
+    @Test
+    void cancellingAReadyReservationWithNobodyWaitingPutsTheCopyBackOnTheShelf() {
+        Reservation mine = ready("BC-3611", "cancel.owner");
+
+        service.cancelOwn(mine.getId(), "cancel.owner");
+
+        assertThat(copies.findWithItemByBarcode("BC-3611").orElseThrow().getState()).isEqualTo(CopyState.AVAILABLE);
+    }
+
+    @Test
+    void cancellingAReadyReservationPassesTheCopyToTheNextWaiterWithANewThreeDayHold() {
+        Reservation mine = ready("BC-3612", "cancel.owner");
+        Reservation next = waiting("cancel.other", 24);
+
+        service.cancelAny(mine.getId());
+
+        Reservation nowReady = reservations.findById(next.getId()).orElseThrow();
+        assertThat(nowReady.getStatus()).isEqualTo(ReservationStatus.READY);
+        assertThat(nowReady.getHoldUntil()).isEqualTo(NOW.plus(Duration.ofDays(3)));
+        assertThat(copies.findWithItemByBarcode("BC-3612").orElseThrow().getState()).isEqualTo(CopyState.RESERVED);
+    }
+
+    @Test
+    void cancellingAReadyReservationSkipsAWaiterWhoCannotBorrowNow() {
+        Reservation mine = ready("BC-3613", "cancel.owner");
+        // The first waiter has an overdue loan (BR-05) and is skipped, keeping their place; the second gets the copy.
+        Copy overdueCopy = copies.save(new Copy(item, "BC-3614"));
+        loans.save(overdueCopy.lendTo(member("cancel.other"), NOW.minus(Duration.ofDays(20)), policy));
+        copies.save(overdueCopy);
+        Reservation blocked = waiting("cancel.other", 48);
+        members.save(new Member("cancel.third", "Cancel Third", MemberCategory.GRADUATE, Role.MEMBER));
+        Reservation eligible = waiting("cancel.third", 24);
+
+        service.cancelOwn(mine.getId(), "cancel.owner");
+
+        assertThat(statusOf(blocked)).isEqualTo(ReservationStatus.WAITING);
+        assertThat(statusOf(eligible)).isEqualTo(ReservationStatus.READY);
+        assertThat(copies.findWithItemByBarcode("BC-3613").orElseThrow().getState()).isEqualTo(CopyState.RESERVED);
     }
 
     @Test
