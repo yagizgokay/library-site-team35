@@ -17,7 +17,7 @@ This guide is prepared **before** the session. The record of what actually happe
 
 - The role-player keeps the persona and answers from session 1 ([record](session-1-2026-12-01.md)). If the persona would not know, or the decision belongs to the Library Board, say so: the question stays **open** with the current working assumption. Do not invent an answer to fill the gap.
 - Start the prototype from `main` with the Docker Compose environment and seed data ([setup guide](../../setup-guide.md)). Check before the session that `librarian1` and the member accounts can sign in.
-- The seed data has no loans or fines. Before the session, lend 3 copies to one member for S2-T03 through the desk page. S2-T05 and S2-T09 need an overdue loan and a fine, which cannot be made through the pages on the current date: prepare them with synthetic data in the test database, or skip the two tasks and write in the record that they were skipped.
+- The seed data has no loans or fines. On the day of the session, after the app has started, load [session-2-demo-data.sql](session-2-demo-data.sql) into the test database (the command is at the top of the file). It gives `student1` three loans, so S2-T03 is refused at the limit when lending `SEED-0002` to `student1`, and gives `student2` a loan of `SEED-0011` that was due 6 days earlier: returning it in S2-T05 creates the fine that `student2` then sees in S2-T09. It refuses to run twice; start from a fresh database to load it again.
 - The facilitator does not explain how to do a task unless the client is stuck for about a minute. The note-taker writes down where the client hesitates, what they say while working, and every request for a change.
 - Each observation or answer gets the task or question ID (S2-Txx, S2-Qxx).
 
