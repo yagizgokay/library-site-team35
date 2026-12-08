@@ -68,6 +68,8 @@ The tag starts the CI workflow. **Build & Test** runs on the tagged revision; on
 3. builds the Docker image `library-site:X.Y.Z-<short SHA>` for `linux/amd64` and `linux/arm64`, with the version and the full source revision as image labels;
 4. publishes a GitHub release with the jar, both images (`docker save` archives) and `SHA256SUMS`. The release notes give the source revision, the link to the CI run and the work items (LIB-n) named in the commit messages since the previous release.
 
+The released jar and image are built again from the tagged revision after the version is set, so they are not the same files that Build & Test checked. The source revision and the dependencies are the same, and Build & Test passed on that revision.
+
 Run a released image on the test environment:
 ```bash
 gh release download v0.1.0 --pattern '*image-arm64.tar.gz'   # amd64 on Intel/AMD machines
