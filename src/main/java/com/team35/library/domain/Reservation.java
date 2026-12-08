@@ -84,6 +84,11 @@ public class Reservation {
         return holdUntil;
     }
 
+    /** Why the reservation was cancelled by the system, e.g. "title withdrawn" (BR-18); {@code null} otherwise. */
+    public String getCancelReason() {
+        return null; // LIB-40 RED stub
+    }
+
     /** Sets the returned copy aside for this reservation until the given deadline (BR-09, BR-14). */
     public void setAside(Copy returned, Instant until) {
         this.status = ReservationStatus.READY;
