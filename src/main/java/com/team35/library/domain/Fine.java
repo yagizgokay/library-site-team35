@@ -42,6 +42,13 @@ public class Fine {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
+    @Column(name = "cleared_at")
+    private Instant clearedAt;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "cleared_by_id")
+    private Member clearedBy;
+
     protected Fine() {
         // for JPA
     }
@@ -77,5 +84,20 @@ public class Fine {
 
     public Instant getCreatedAt() {
         return createdAt;
+    }
+
+    /** When a librarian cleared the fine, or {@code null} while it is unpaid. */
+    public Instant getClearedAt() {
+        return clearedAt;
+    }
+
+    /** The librarian who cleared the fine, or {@code null} while it is unpaid. */
+    public Member getClearedBy() {
+        return clearedBy;
+    }
+
+    /** Records that the fine was paid at the desk and cleared by this librarian (LIB-63). */
+    public void clear(Member librarian, Instant at) {
+        // LIB-63 RED: not implemented yet.
     }
 }
