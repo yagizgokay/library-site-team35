@@ -1,8 +1,13 @@
 package com.team35.library.service;
 
+import com.team35.library.domain.Fine;
+import com.team35.library.domain.FineStatus;
+import com.team35.library.domain.Loan;
 import com.team35.library.repo.FineRepository;
 import java.math.BigDecimal;
 import java.time.Clock;
+import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,6 +27,21 @@ public class MemberFineService {
     /** The unpaid fines of the member with this username, oldest first, with their total. */
     @Transactional(readOnly = true)
     public MemberFines unpaidFinesOf(String username) {
-        return new MemberFines(List.of(), BigDecimal.ZERO);
+        List<MemberFine> unpaid = fines
+                .findByMemberUsernameAndStatusOrderByCreatedAtAscIdAsc(username, FineStatus.UNPAID).stream()
+                .map(this::toMemberFine)
+                .toList();
+        BigDecimal total = unpaid.stream().map(MemberFine::amount).reduce(BigDecimal.ZERO, BigDecimal::add);
+        return new MemberFines(unpaid, total);
+    }
+
+    /** Days late are counted as in {@code FinePolicy}: calendar days in library time from the due day to the return day. */
+    private MemberFine toMemberFine(Fine fine) {
+        Loan loan = fine.getLoan();
+        long daysLate = ChronoUnit.DAYS.between(
+                LocalDate.ofInstant(loan.getDueAt(), clock.getZone()),
+                LocalDate.ofInstant(loan.getReturnedAt(), clock.getZone()));
+        return new MemberFine(loan.getCopy().getItem().getTitle(), loan.getCopy().getBarcode(), daysLate,
+                fine.getAmount());
     }
 }
