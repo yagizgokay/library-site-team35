@@ -118,5 +118,5 @@ The check also showed that the desk page has no link to the start page or to sig
 
 - [x] Reviewed by İbrahim Yağız Gökay
 - [x] Reviewed by Emir Furkan Oymak
-- [ ] Reviewed by İsmet Özkan
+- [x] Reviewed by İsmet Özkan
 - [ ] Submitted
