@@ -33,6 +33,13 @@ public class Copy {
     @Column(nullable = false, length = 16)
     private CopyState state;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "withdrawal_reason", length = 16)
+    private WithdrawalReason withdrawalReason;
+
+    @Column(name = "withdrawn_at")
+    private Instant withdrawnAt;
+
     protected Copy() {
         // for JPA
     }
@@ -59,6 +66,16 @@ public class Copy {
         return state;
     }
 
+    /** Why the copy was withdrawn, or {@code null} while it is in circulation (BR-17). */
+    public WithdrawalReason getWithdrawalReason() {
+        return withdrawalReason;
+    }
+
+    /** When the copy was withdrawn, or {@code null} while it is in circulation. */
+    public Instant getWithdrawnAt() {
+        return withdrawnAt;
+    }
+
     /** Lends this copy to the member; the due date comes from the loan period policy. */
     public Loan lendTo(Member member, Instant loanedAt, LoanPeriodPolicy policy) {
         if (state != CopyState.AVAILABLE) {
@@ -69,6 +86,29 @@ public class Copy {
         }
         this.state = CopyState.LOANED;
         return new Loan(this, member, loanedAt, policy.dueAt(member.getCategory(), loanedAt));
+    }
+
+    /**
+     * A librarian withdraws this copy, giving a reason (LIB-40, BR-17, SR-16): it is no longer lent or counted.
+     * Only an AVAILABLE copy can be withdrawn; anything else is refused and nothing changes.
+     */
+    public void withdraw(WithdrawalReason reason, Instant at) {
+        if (state == CopyState.LOANED) {
+            throw new WithdrawalNotAllowedException("This copy is on loan and cannot be withdrawn. Record its return first.");
+        }
+        if (state == CopyState.RESERVED) {
+            throw new WithdrawalNotAllowedException(
+                    "This copy is held for a reservation and cannot be withdrawn. Cancel the reservation first.");
+        }
+        if (state == CopyState.WITHDRAWN) {
+            throw new WithdrawalNotAllowedException("This copy is already withdrawn.");
+        }
+        if (reason == null) {
+            throw new WithdrawalNotAllowedException("Choose a reason: lost, damaged, outdated or other.");
+        }
+        this.state = CopyState.WITHDRAWN;
+        this.withdrawalReason = reason;
+        this.withdrawnAt = at;
     }
 
     /** The copy is back on the shelf after its loan was returned. */

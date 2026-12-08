@@ -45,6 +45,10 @@ public class Reservation {
     @Column(name = "hold_until")
     private Instant holdUntil;
 
+    /** Set when the system cancels the reservation, e.g. "title withdrawn" (BR-18). */
+    @Column(name = "cancel_reason", length = 64)
+    private String cancelReason;
+
     protected Reservation() {
         // for JPA
     }
@@ -82,6 +86,11 @@ public class Reservation {
 
     public Instant getHoldUntil() {
         return holdUntil;
+    }
+
+    /** Why the reservation was cancelled by the system, e.g. "title withdrawn" (BR-18); {@code null} otherwise. */
+    public String getCancelReason() {
+        return cancelReason;
     }
 
     /** Sets the returned copy aside for this reservation until the given deadline (BR-09, BR-14). */
@@ -122,6 +131,18 @@ public class Reservation {
         }
         copy.releaseHold();
         return copy;
+    }
+
+    /**
+     * The title's last copy in circulation was withdrawn (LIB-40, BR-18): this waiting reservation can never be
+     * served, so it is cancelled with the reason "title withdrawn".
+     */
+    public void cancelBecauseTitleWithdrawn() {
+        if (status != ReservationStatus.WAITING) {
+            throw new IllegalStateException("Only a WAITING reservation is cancelled when its title is withdrawn");
+        }
+        this.status = ReservationStatus.CANCELLED;
+        this.cancelReason = "title withdrawn";
     }
 
     /** The member collects the copy held for them: the reservation is fulfilled and the copy is lent (LIB-34). */

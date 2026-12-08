@@ -4,9 +4,14 @@ import com.team35.library.domain.CopyNotAvailableException;
 import com.team35.library.domain.CopyNotOnLoanException;
 import com.team35.library.domain.Loan;
 import com.team35.library.domain.MemberNotEligibleException;
+import com.team35.library.domain.WithdrawalNotAllowedException;
+import com.team35.library.domain.WithdrawalReason;
 import com.team35.library.service.LoanService;
 import com.team35.library.service.ReturnReceipt;
 import com.team35.library.service.UnknownRecordException;
+import com.team35.library.service.WithdrawalReceipt;
+import com.team35.library.service.WithdrawalService;
+import java.util.Arrays;
 import java.time.Clock;
 import java.time.LocalDate;
 import org.springframework.stereotype.Controller;
@@ -17,7 +22,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 /**
  * Circulation desk for librarians (LIB-39, FS-01, FS-02): lend in three steps (enter, preview, confirm with Enter)
- * and record returns. Every refusal is shown in plain language and changes nothing. Withdrawals come with LIB-40.
+ * record returns and withdraw copies with a reason (LIB-40). Every refusal is shown in plain language and changes nothing.
  */
 @Controller
 public class LibrarianDeskController {
@@ -25,10 +30,12 @@ public class LibrarianDeskController {
     private static final String DESK = "librarian/desk";
 
     private final LoanService loans;
+    private final WithdrawalService withdrawals;
     private final Clock clock;
 
-    public LibrarianDeskController(LoanService loans, Clock clock) {
+    public LibrarianDeskController(LoanService loans, WithdrawalService withdrawals, Clock clock) {
         this.loans = loans;
+        this.withdrawals = withdrawals;
         this.clock = clock;
     }
 
@@ -72,6 +79,31 @@ public class LibrarianDeskController {
             model.addAttribute("returnError", refused.getMessage());
         }
         return DESK;
+    }
+
+    /** LIB-40 (BR-17, BR-18): the reason is required; a missing or unknown one is refused by the rule itself. */
+    @PostMapping("/librarian/desk/withdraw")
+    public String withdraw(@RequestParam String barcode, @RequestParam(required = false) String reason, Model model) {
+        try {
+            WithdrawalReceipt receipt = withdrawals.withdraw(barcode.strip(), parseReason(reason));
+            model.addAttribute("withdrawn", "Withdrew " + receipt.title() + " (" + receipt.barcode() + "): "
+                    + receipt.reason().name().toLowerCase() + ".");
+            if (receipt.cancelledReservations() > 0) {
+                model.addAttribute("withdrawnCancelled", "This was the last copy: " + receipt.cancelledReservations()
+                        + " waiting reservation(s) cancelled (title withdrawn).");
+            }
+        } catch (WithdrawalNotAllowedException | UnknownRecordException refused) {
+            model.addAttribute("withdrawBarcode", barcode.strip());
+            model.addAttribute("withdrawError", refused.getMessage());
+        }
+        return DESK;
+    }
+
+    private static WithdrawalReason parseReason(String reason) {
+        return Arrays.stream(WithdrawalReason.values())
+                .filter(known -> known.name().equals(reason))
+                .findFirst()
+                .orElse(null);
     }
 
     private static void keepInput(Model model, String barcode, String username) {
