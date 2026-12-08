@@ -11,6 +11,6 @@ public class SameLimitForEveryMember implements BorrowingLimitPolicy {
 
     @Override
     public int limitFor(Member member) {
-        return limit + 1; // LIB-43 controlled CI failure exercise: deliberately wrong, never merge
+        return limit;
     }
 }
