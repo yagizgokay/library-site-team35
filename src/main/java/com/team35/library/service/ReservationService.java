@@ -165,8 +165,17 @@ public class ReservationService {
      * Cancels the reservation and, if it was READY, offers its copy to the next eligible waiter or puts it back on the
      * shelf (BR-16 via BR-15). A READY hold is handled as in {@link #expireHolds()}: the copy row is locked first and
      * the reservation read again, so a desk collecting the same hold at the same moment either wins or is refused.
+     *
+     * <p>A WAITING reservation is locked and read again first (PR #42 review): a desk return that is giving it a copy
+     * at this moment commits first, and the cancel then sees it READY and releases the copy, instead of overwriting the
+     * hold and leaving the copy RESERVED for nobody. Only in that case is the copy locked after the reservation; the
+     * only other transaction that could hold that copy then is a desk collecting this same new hold, and if the two
+     * deadlock the database aborts one of them.
      */
     private CancelledReservation cancel(Reservation reservation) {
+        if (reservation.getStatus() == ReservationStatus.WAITING) {
+            entityManager.refresh(reservation, LockModeType.PESSIMISTIC_WRITE);
+        }
         if (reservation.getStatus() == ReservationStatus.READY) {
             entityManager.refresh(reservation.getCopy(), LockModeType.PESSIMISTIC_WRITE);
             entityManager.refresh(reservation);
