@@ -105,6 +105,25 @@ public class Reservation {
         return copy;
     }
 
+    /**
+     * The member or a librarian cancels this open reservation (LIB-36, BR-16): it leaves the queue as CANCELLED.
+     * A READY reservation's copy comes off the hold shelf and is returned, to be passed on to the next waiter as on
+     * expiry (BR-15); a WAITING reservation has no copy and returns {@code null}. A reservation that is no longer
+     * open is refused and nothing changes.
+     */
+    public Copy cancel() {
+        if (status != ReservationStatus.WAITING && status != ReservationStatus.READY) {
+            throw new ReservationNotAllowedException("This reservation is no longer open, so it cannot be cancelled.");
+        }
+        boolean wasReady = status == ReservationStatus.READY;
+        this.status = ReservationStatus.CANCELLED;
+        if (!wasReady) {
+            return null;
+        }
+        copy.releaseHold();
+        return copy;
+    }
+
     /** The member collects the copy held for them: the reservation is fulfilled and the copy is lent (LIB-34). */
     public Loan collect(Instant at, LoanPeriodPolicy policy) {
         if (status != ReservationStatus.READY) {

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cancel a reservation</title>
+</head>
+<body>
+<h1>Cancel a reservation</h1>
+
+<p th:if="${error}" role="alert" th:text="${error}">Refusal reason</p>
+
+<div th:if="${done}" role="status">
+    <p th:text="${done}">Cancelled.</p>
+    <p th:if="${copyNext}" th:text="${copyNext}">Where the copy goes.</p>
+</div>
+
+<p><a th:href="@{${back}}">Back</a></p>
+</body>
+</html>
