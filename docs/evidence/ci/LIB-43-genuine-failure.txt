@@ -1,0 +1,12 @@
+# Genuine CI failure: failing step log
+# Source: https://github.com/yagizgokay/library-site-team35/actions/runs/46963347765 (commit a029619)
+
+2026-12-02T20:26:46.2235301Z ##[group]Run ./mvnw -B clean verify
+2026-12-02T20:26:46.2235773Z ^[[36;1m./mvnw -B clean verify^[[0m
+2026-12-02T20:26:46.2259227Z shell: /usr/bin/bash -e {0}
+2026-12-02T20:26:46.2259561Z env:
+2026-12-02T20:26:46.2259855Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-02T20:26:46.2260328Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-02T20:26:46.2260663Z ##[endgroup]
+2026-12-02T20:26:46.4774807Z wget: Failed to fetch https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.9/apache-maven-3.9.9-bin.zip
+2026-12-02T20:26:46.4795539Z ##[error]Process completed with exit code 1.
