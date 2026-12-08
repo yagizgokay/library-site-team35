@@ -1,6 +1,6 @@
 # Software Requirements Specification — Library Site
 
-Version: 0.5.4 (first baseline 0.2 of 2026-12-02) · Owner: İsmet Özkan (requirements coordination) · Change history: §15 · Changes after the baseline: [change-log.md](change-log.md)
+Version: 0.5.5 (first baseline 0.2 of 2026-12-02) · Owner: İsmet Özkan (requirements coordination) · Change history: §15 · Changes after the baseline: [change-log.md](change-log.md)
 
 > Educational SRS adapted from Sommerville Ch. 4 / ISO/IEC/IEEE 29148 principles. Requirements evolve iteratively; update this file, do not copy it.
 
@@ -247,10 +247,14 @@ Links to `docs/uml/`, `docs/adr/`. Assumptions and open questions:
 | AM-05 | "Serve reservations in order" | Regulations say nothing about a first waiter who cannot borrow | Skip ineligible members; they keep their place (BR-09) | DA ambiguity 4; S1-Q17 |
 
 ## 13. Traceability matrix
-To be filled in LIB-25.
+To be completed in LIB-25. The rows below link the acceptance tests of LIB-49 (`CirculationAcceptanceIT`, Given/When/Then over the real pages in a headless browser, run in CI) to the user requirements they check; LIB-25 adds the other tests, the remaining URs and the release.
 
 | UR | SR / BR | Tests | Release | Status |
 |---|---|---|---|---|
+| UR-01 | SR-01, SR-02, SR-03; BR-01, BR-02, BR-03 | AT-01 `aLibrarianLendsACopyAndRecordsItsReturn`; AT-02 `aReturnedCopyIsHeldForTheWaiterAndOnlyTheWaiterCanBorrowIt`; AT-03 `aLoanBeyondTheBorrowingLimitIsRefused` | – | Acceptance tests pass |
+| UR-02 | SR-06, SR-07, SR-08; BR-09, BR-14 | AT-01; AT-02 | – | Acceptance tests pass |
+| UR-04 | SR-08; BR-14 | AT-02 (only the held copy and its collection; reserving through a page is not built yet) | – | Partly covered |
+| UR-08 | SR-14 | AT-01, AT-02, AT-03 (librarian signs in through the login page); AT-04 `aMemberCannotOpenTheDesk` | – | Acceptance tests pass |
 
 ## 14. Validation record
 Review of SRS v0.2.3 on 2026-12-06 by Darya Leven, an agreed role-player from outside the team, with the course's validation categories. The findings as received and how the review was done: [review record](../reviews/LIB-24-srs-review.md). Accepted items are applied in v0.3; questions for the client go to session 2 (LIB-56).
@@ -295,3 +299,4 @@ Review of SRS v0.2.3 on 2026-12-06 by Darya Leven, an agreed role-player from ou
 | 0.5.2 | 2026-12-06 | İbrahim Yağız Gökay | SR-17 and SR-18 verification column names the LIB-61 tests (`FinePolicyTest`, `OverdueFineIT`, `FinePolicyConfigIT`, PR #28); §12 Q9 and OQ-10 record the LIB-61 working assumption for counting late days, still open for the client (LIB-56); no requirement or business rule changed, so no change request |
 | 0.5.3 | 2026-12-06 | İbrahim Yağız Gökay | SR-15 verification column names `ConcurrentLoanIT` and ADR-001 (LIB-31); no requirement or business rule changed, so no change request |
 | 0.5.4 | 2026-12-06 | İbrahim Yağız Gökay | LIB-39 desk page: SR-01 and SR-04 verification columns updated (held-copy and overdue refusal texts now implemented, `DeskPageIT`); FS-01 and FS-02 give the text of the team-assumption refusal for an unknown barcode or username; no requirement or business rule changed, so no change request |
+| 0.5.5 | 2026-12-08 | İsmet Özkan | §13 traceability matrix: first rows link the LIB-49 acceptance tests AT-01–AT-04 to UR-01, UR-02, UR-04 and UR-08; no requirement or business rule changed, so no change request |
