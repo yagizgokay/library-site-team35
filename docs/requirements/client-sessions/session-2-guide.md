@@ -73,7 +73,7 @@ The current working assumption is shown so the client can confirm it or change i
 | S2-Q04 | A person with two statuses counts in the higher category. What is the order of the four categories? | Not decided; ask for the order | OQ-08, BR-07 |
 | S2-Q05 | What exactly should the librarian read when trying to lend a withdrawn copy? | Not decided | OQ-09, LIB-67 |
 | S2-Q06 | What exactly should the member read when a reservation is refused (copy on the shelf, limit of 5, already reserved, already borrowed)? | Not decided | OQ-12, BR-12, LIB-71 |
-| S2-Q07 | Who keeps the list of official holidays? | Holidays kept in configuration by the team | OQ-11, BR-04, BR-20 |
+| S2-Q07 | Who keeps the list of official holidays? | Holidays are a configuration value (BR-20); who maintains the list is open | OQ-11, BR-04, BR-20 |
 | S2-Q08 | When a copy on the hold shelf is released or passed to another member, how should the librarian be told to move or relabel it? | Not decided | OQ-13, LIB-41 |
 | S2-Q09 | Has the Library Board decided on: library-use-only items, category limits, the fine tariff, the blocking threshold, the exam periods? | OQ-01: all copies loanable. OQ-02: 3 for everyone. OQ-03: the proposed tariff. OQ-05: any unpaid fine blocks. OQ-06: 3 calendar days normally, exam periods as date ranges in configuration | OQ-01 … OQ-06 |
 | S2-Q10 | Who represents University IT? Does IT have requirements on hosting, backups or the 99.5 % availability? | Docker Compose test environment is the only deployment target | SH-02, NFR-06 |
