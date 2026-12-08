@@ -1,5 +1,7 @@
 # --- build stage -------------------------------------------------------------
-FROM eclipse-temurin:21-jdk AS build
+# The jar does not depend on the CPU, so it is built on the builder's own platform; only the
+# runtime stage below is per platform (amd64 and arm64 release images, LIB-45).
+FROM --platform=$BUILDPLATFORM eclipse-temurin:21-jdk AS build
 WORKDIR /workspace
 COPY .mvn/ .mvn/
 COPY mvnw pom.xml ./

@@ -18,7 +18,9 @@ services:
 
   app:
     build: .
-    image: library-site:local
+    # A released image can be run instead of a local build (LIB-45), e.g.
+    #   APP_IMAGE=library-site:0.1.0-abc1234 docker compose up -d --no-build
+    image: ${APP_IMAGE:-library-site:local}
     depends_on:
       db:
         condition: service_healthy
