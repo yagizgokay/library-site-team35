@@ -154,4 +154,17 @@ class ConcurrentReservationCancelIT {
         assertThat(reservation().getStatus()).isEqualTo(ReservationStatus.CANCELLED);
         assertThat(copyState()).as("the copy must not stay on the hold shelf for nobody").isEqualTo(CopyState.AVAILABLE);
     }
+
+    @RepeatedTest(5)
+    void aReturnWhileTheSameReservationIsBeingCancelledDoesNotGiveItTheCopy() throws Exception {
+        RuntimeException giveBack = atTheSameMoment(
+                () -> reservationService.cancelOwn(waiting.getId(), "race.waiter"),
+                () -> loanService.recordReturn("BC-3631"));
+
+        assertThat(giveBack).as("the desk return").isNull();
+        assertThat(reservation().getStatus()).as("a cancelled reservation must stay cancelled")
+                .isEqualTo(ReservationStatus.CANCELLED);
+        assertThat(copyState()).as("nobody is waiting any more, so the copy goes back on the shelf")
+                .isEqualTo(CopyState.AVAILABLE);
+    }
 }
