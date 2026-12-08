@@ -26,7 +26,7 @@ Risk status (owners and full text in the [risk register](../risk-register.md)):
 
 | Risk | What happened by week 3 | Effect on feasibility |
 |---|---|---|
-| R-01 Schedule | 40 work items done (Jira), 45 pull requests merged (32 in week 2, 13 on the first day of week 3) | On track for the product; process items (meetings, metrics) are behind, see section 7 |
+| R-01 Schedule | 41 work items done (Jira), 45 pull requests merged (32 in week 2, 13 on the first day of week 3) | On track for the product; process items (meetings, metrics) are behind, see section 8 |
 | R-02 Concurrency | Pessimistic locking decided in [ADR-001](../adr/ADR-001-pessimistic-locking-for-lending.md); concurrency tests `ConcurrentLoanIT` (LIB-31) and `ConcurrentReservationCancelIT` (LIB-36, a race found in review of PR #42 and fixed test-first) | Reduced; competing returns and reservation requests remain open in LIB-66 |
 | R-03 Late requirement change | The borrowing limit is already behind a policy interface with the value in configuration; the change to category limits (LIB-48) has not been requested by the client yet | Unchanged |
 | R-05 Time-dependent behaviour | Defect D-01: the deployed app used UTC instead of Europe/Istanbul for due days; found in the rollback rehearsal, fixed in LIB-69 with a regression test ([defect log](../defect-log.md)) | Reduced |
@@ -99,11 +99,11 @@ The check also showed that the desk page has no link to the start page or to sig
 
 ## 8. Remaining scope forecast
 
-- Open items on 2026-12-08 (Jira, excluding epics and this report): 21.
+- Open items on 2026-12-08 (Jira, excluding epics and this report): 22.
   - Week 2 and 3 labels: LIB-16 (improvement meeting 1, overdue), LIB-48 (category limits), LIB-56 (client session 2), LIB-65 (instructor access).
   - Week 4 labels: 11 items, mostly member pages (LIB-70, LIB-71, LIB-72), fines (LIB-63, LIB-64), concurrency (LIB-66) and LIB-17, LIB-41, LIB-57, LIB-67, LIB-68.
   - Week 5 and 6 labels: LIB-47, LIB-50, LIB-51, LIB-52, LIB-59, LIB-73 and the final report LIB-54.
-- Throughput so far: 40 items done; 32 pull requests merged in week 2 and 13 on the first day of week 3. At that rate the product items fit into weeks 4 and 5.
+- Throughput so far: 41 items done; 32 pull requests merged in week 2 and 13 on the first day of week 3. At that rate the product items fit into weeks 4 and 5.
 - The main risk to the forecast is not code but the items that need people at the same time: client session 2 (LIB-56), the improvement meetings (LIB-16, LIB-17) and the client acceptance review (LIB-59). These have to be scheduled this week.
 - Cycle time and work item age have not been recorded yet: [flow-metrics.md](../kanban/flow-metrics.md) is still empty. It will be filled from the Jira Control Chart for the improvement meeting (LIB-16).
 
