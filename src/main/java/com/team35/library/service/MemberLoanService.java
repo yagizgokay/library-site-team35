@@ -3,6 +3,7 @@ package com.team35.library.service;
 import com.team35.library.domain.LoanStatus;
 import com.team35.library.repo.LoanRepository;
 import java.time.Clock;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
 import org.springframework.stereotype.Service;
@@ -23,12 +24,13 @@ public class MemberLoanService {
     /** The active loans of the member with this username. */
     @Transactional(readOnly = true)
     public List<MemberLoan> currentLoansOf(String username) {
+        Instant now = clock.instant();
         return loans.findByMemberUsernameAndStatusOrderByDueAtAsc(username, LoanStatus.ACTIVE).stream()
                 .map(loan -> new MemberLoan(
                         loan.getCopy().getItem().getTitle(),
                         loan.getCopy().getBarcode(),
                         LocalDate.ofInstant(loan.getDueAt(), clock.getZone()),
-                        false))
+                        loan.getDueAt().isBefore(now)))
                 .toList();
     }
 }
