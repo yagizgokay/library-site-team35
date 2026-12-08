@@ -57,3 +57,6 @@ library:
     GRADUATE: { daily-rate: 5, grace-days: 2, cap: 150 }
     ADMINISTRATIVE: { daily-rate: 5, grace-days: 2, cap: 150 }
     ACADEMIC: { daily-rate: 2, grace-days: 5, cap: 100 }
+  # S1-Q11, BR-05 (LIB-64): unpaid fines above this amount (TL) block borrowing and reserving. The Board has not set it
+  # yet (OQ-05), so the working assumption is 0: any unpaid fine blocks.
+  unpaid-fine-blocking-threshold: 0

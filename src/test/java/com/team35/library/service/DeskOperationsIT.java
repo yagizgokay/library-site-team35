@@ -102,6 +102,7 @@ class DeskOperationsIT {
     @Test
     void thePreviewShowsTheMemberTheirLoansAndFinesTheTitleAndTheDueDateAndChangesNothing() {
         // One copy returned four days late (30 TL unpaid fine, as in OverdueFineIT) and one copy still on loan.
+        // Since LIB-64 the unpaid fine also blocks the loan (BR-05), so the preview carries that refusal too.
         lentDaysAgo("BC-3902", 18);
         loanService.returnCopy("BC-3902");
         lentDaysAgo("BC-3903", 2);
@@ -114,7 +115,7 @@ class DeskOperationsIT {
                 .withComparatorForType(BigDecimal::compareTo, BigDecimal.class)
                 .isEqualTo(new LoanPreview("Synthetic Student", MemberCategory.UNDERGRADUATE, 1, 3,
                         new BigDecimal("30"), "Synthetic Desk Title", "BC-3901", CopyState.AVAILABLE,
-                        LocalDate.of(2026, 12, 21), null));
+                        LocalDate.of(2026, 12, 21), "desk.student cannot borrow: 30.00 TL unpaid fines."));
         assertThat(loans.count()).isEqualTo(loansBefore);
         assertThat(copies.findWithItemByBarcode("BC-3901").orElseThrow().getState()).isEqualTo(CopyState.AVAILABLE);
     }
