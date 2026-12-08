@@ -96,8 +96,19 @@ public class Fine {
         return clearedBy;
     }
 
-    /** Records that the fine was paid at the desk and cleared by this librarian (LIB-63). */
+    /**
+     * Records that the fine was paid at the desk and cleared by this librarian (LIB-63, UR-07, SR-18). Only a
+     * librarian may clear a fine (UR-08), and only once; a refusal changes nothing.
+     */
     public void clear(Member librarian, Instant at) {
-        // LIB-63 RED: not implemented yet.
+        if (librarian.getRole() != Role.LIBRARIAN) {
+            throw new FineClearingNotAllowedException("Only a librarian can clear a fine.");
+        }
+        if (status == FineStatus.CLEARED) {
+            throw new FineClearingNotAllowedException("This fine is already cleared.");
+        }
+        this.status = FineStatus.CLEARED;
+        this.clearedAt = at;
+        this.clearedBy = librarian;
     }
 }
