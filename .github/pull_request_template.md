@@ -21,6 +21,7 @@ Implements / changes: <UR-xx, SR-xx, BR-xx>
 ## Definition of Done
 - [ ] Acceptance criteria met
 - [ ] Docs updated (SRS / traceability / change log / defect log if relevant)
+- [ ] Traceability matrix (SRS §13) rows updated for the URs this story implements or this requirement change affects
 - [ ] No unresolved critical defect
 
 ## Reviewer notes
