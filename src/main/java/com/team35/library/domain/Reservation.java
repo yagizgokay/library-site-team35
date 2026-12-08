@@ -105,6 +105,17 @@ public class Reservation {
         return copy;
     }
 
+    /**
+     * The member or a librarian cancels this open reservation (LIB-36, BR-16): it leaves the queue as CANCELLED.
+     * A reservation that is no longer open is refused and nothing changes.
+     */
+    public void cancel() {
+        if (status != ReservationStatus.WAITING && status != ReservationStatus.READY) {
+            throw new ReservationNotAllowedException("This reservation is no longer open, so it cannot be cancelled.");
+        }
+        this.status = ReservationStatus.CANCELLED;
+    }
+
     /** The member collects the copy held for them: the reservation is fulfilled and the copy is lent (LIB-34). */
     public Loan collect(Instant at, LoanPeriodPolicy policy) {
         if (status != ReservationStatus.READY) {

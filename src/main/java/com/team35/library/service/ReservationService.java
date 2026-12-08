@@ -146,13 +146,21 @@ public class ReservationService {
      */
     @Transactional
     public void cancelOwn(Long reservationId, String username) {
-        // LIB-36 RED stub: not implemented yet.
+        Reservation reservation = reservations.findWithItemAndMemberById(reservationId)
+                .filter(found -> found.getMember().getUsername().equals(username))
+                .orElseThrow(() -> unknownReservation(reservationId));
+        reservation.cancel();
     }
 
     /** A librarian cancels any open reservation (LIB-36, BR-16, SR-11). */
     @Transactional
     public void cancelAny(Long reservationId) {
-        // LIB-36 RED stub: not implemented yet.
+        Reservation reservation = reservations.findById(reservationId).orElseThrow(() -> unknownReservation(reservationId));
+        reservation.cancel();
+    }
+
+    private static UnknownRecordException unknownReservation(Long reservationId) {
+        return new UnknownRecordException("No reservation " + reservationId + ".");
     }
 
     /** The reservation's place in its title's queue, counted from 1; the member never sees who is ahead (S1-Q05). */
