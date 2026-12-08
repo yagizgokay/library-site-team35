@@ -59,6 +59,16 @@ public class Copy {
         return state;
     }
 
+    /** Why the copy was withdrawn, or {@code null} while it is in circulation (BR-17). */
+    public WithdrawalReason getWithdrawalReason() {
+        return null; // LIB-40 RED stub
+    }
+
+    /** When the copy was withdrawn, or {@code null} while it is in circulation. */
+    public Instant getWithdrawnAt() {
+        return null; // LIB-40 RED stub
+    }
+
     /** Lends this copy to the member; the due date comes from the loan period policy. */
     public Loan lendTo(Member member, Instant loanedAt, LoanPeriodPolicy policy) {
         if (state != CopyState.AVAILABLE) {
@@ -69,6 +79,14 @@ public class Copy {
         }
         this.state = CopyState.LOANED;
         return new Loan(this, member, loanedAt, policy.dueAt(member.getCategory(), loanedAt));
+    }
+
+    /**
+     * A librarian withdraws this copy, giving a reason (LIB-40, BR-17, SR-16): it is no longer lent or counted.
+     * Only an AVAILABLE copy can be withdrawn; anything else is refused and nothing changes.
+     */
+    public void withdraw(WithdrawalReason reason, Instant at) {
+        // LIB-40 RED stub: not implemented yet.
     }
 
     /** The copy is back on the shelf after its loan was returned. */
