@@ -119,4 +119,5 @@ The check also showed that the desk page has no link to the start page or to sig
 - [x] Reviewed by İbrahim Yağız Gökay
 - [x] Reviewed by Emir Furkan Oymak
 - [x] Reviewed by İsmet Özkan
-- [ ] Submitted
+
+Weekly reports are not submitted separately; this report is part of the final project report submitted at the end of the project.
