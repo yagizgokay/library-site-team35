@@ -3,6 +3,8 @@ name: CI
 on:
   push:
     branches: ["**"]
+    # Release tags (LIB-45): build and test the tagged revision, then publish the release.
+    tags: ["v*.*.*"]
   pull_request:
     branches: [main]
 
@@ -52,3 +54,73 @@ jobs:
       - uses: actions/checkout@v7
       - name: Build image tagged with the source revision
         run: docker build --label org.opencontainers.image.revision=${{ github.sha }} -t library-site:${{ github.sha }} .
+
+  # LIB-45: a release tag vX.Y.Z on main publishes a GitHub release with the jar and the
+  # Docker image, both named <version>-<short SHA>. Runs only if Build & Test succeeded
+  # for the same tagged revision.
+  release:
+    name: Release
+    needs: build-and-test
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write            # create the GitHub release
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0         # full history and tags for the checks and the notes
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Check the tag
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Tag $TAG is not vMAJOR.MINOR.PATCH"; exit 1; }
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "::error::Tag $TAG is not on main"; exit 1; }
+
+      - name: Set names
+        run: |
+          version="${TAG#v}"
+          short="$(git rev-parse --short=7 "$GITHUB_SHA")"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "NAME=library-site-$version-$short" >> "$GITHUB_ENV"
+          echo "IMAGE=library-site:$version-$short" >> "$GITHUB_ENV"
+
+      # Tests already passed in Build & Test for this revision; only the version changes here.
+      - name: Build the versioned jar
+        run: |
+          ./mvnw -B -q versions:set -DnewVersion="$VERSION" -DgenerateBackupPoms=false
+          ./mvnw -B -q package -DskipTests -Djacoco.skip=true
+          mkdir dist
+          cp "target/library-site-$VERSION.jar" "dist/$NAME.jar"
+
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+
+      # The jar is built once on the runner's platform; only the JRE base differs per platform.
+      - name: Build the Docker images
+        run: |
+          for platform in amd64 arm64; do
+            docker buildx build --platform "linux/$platform" \
+              --label org.opencontainers.image.version="$VERSION" \
+              --label org.opencontainers.image.revision="$GITHUB_SHA" \
+              -t "$IMAGE" --output "type=docker,dest=dist/$NAME-image-$platform.tar" .
+            gzip dist/$NAME-image-$platform.tar
+          done
+          (cd dist && sha256sum * > SHA256SUMS)
+          ls -l dist
+
+      # The token is given only to this step, not to the Maven and Docker steps above.
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          bash .github/scripts/release-notes.sh "$TAG" \
+            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > notes.md
+          cat notes.md
+          gh release create "$TAG" dist/* --title "$TAG" --notes-file notes.md --verify-tag
