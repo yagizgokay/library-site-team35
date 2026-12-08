@@ -1,6 +1,6 @@
 # Class diagram of the core domain
 
-Entities in `com.team35.library.domain` with their multiplicities, as stored by Flyway V1–V7. Getters, JPA constructors and ids are left out. Policies are built from `application.yml` (BR-20, SR-17).
+Entities in `com.team35.library.domain` with their multiplicities, as stored by Flyway V1–V8. Getters, JPA constructors and ids are left out. Policies are built from `application.yml` (BR-20, SR-17).
 
 ```mermaid
 classDiagram
@@ -38,6 +38,7 @@ classDiagram
         holdUntil : Instant
         setAside(copy, until)
         collect(at, policy) Loan
+        expire() Copy
     }
     class Fine {
         amount : BigDecimal
@@ -62,6 +63,7 @@ classDiagram
         WAITING
         READY
         FULFILLED
+        EXPIRED
     }
     class FineStatus {
         <<enumeration>>
@@ -98,7 +100,7 @@ classDiagram
 
     note for Copy "BR-01: only an AVAILABLE copy is lent.\nAt most one ACTIVE loan per copy (UR-09, SR-15, ADR-001)."
     note for Member "BR-02: at most 3 ACTIVE loans (BorrowingLimitPolicy).\nBR-06: an inactive member cannot borrow or reserve.\nBR-13: at most 5 WAITING or READY reservations."
-    note for Reservation "A READY or FULFILLED reservation holds its copy and holdUntil;\na WAITING one holds none (V6 check). BR-09, BR-14."
+    note for Reservation "A READY, FULFILLED or EXPIRED reservation holds its copy and holdUntil;\na WAITING one holds none (V6, V8 checks). BR-09, BR-14, BR-15."
     note for Fine "One fine per loan (V7 unique loan_id), amount above 0.\nBR-11, SR-18. Clearing (PAID or CLEARED) planned in LIB-63."
 ```
 

@@ -103,6 +103,12 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-failsafe-plugin</artifactId>
+                <configuration>
+                    <systemPropertyVariables>
+                        <!-- LIB-37: no background hold expiry while tests set up holds with a fixed Clock. -->
+                        <library.hold-expiry.enabled>false</library.hold-expiry.enabled>
+                    </systemPropertyVariables>
+                </configuration>
                 <executions>
                     <execution>
                         <goals>

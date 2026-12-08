@@ -16,6 +16,9 @@ import com.team35.library.repo.ItemRepository;
 import com.team35.library.repo.LoanRepository;
 import com.team35.library.repo.MemberRepository;
 import com.team35.library.repo.ReservationRepository;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.LockModeType;
+import jakarta.persistence.PersistenceContext;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.EnumSet;
@@ -42,6 +45,9 @@ public class ReservationService {
     private final BorrowingLimitPolicy limits;
     private final Clock clock;
 
+    @PersistenceContext
+    private EntityManager entityManager;
+
     public ReservationService(ItemRepository items, CopyRepository copies, MemberRepository members,
             LoanRepository loans, ReservationRepository reservations, HoldWindowPolicy holdWindow,
             BorrowingLimitPolicy limits, Clock clock) {
@@ -53,6 +59,29 @@ public class ReservationService {
         this.holdWindow = holdWindow;
         this.limits = limits;
         this.clock = clock;
+    }
+
+    /**
+     * Expires every hold whose deadline has passed (LIB-37, BR-15, SR-09): the reservation becomes EXPIRED and the
+     * copy goes to the next eligible waiter or back to the shelf. Returns how many holds expired.
+     */
+    @Transactional
+    public int expireHolds() {
+        int expired = 0;
+        Instant now = clock.instant();
+        for (Reservation hold : reservations.findByStatusAndHoldUntilBefore(ReservationStatus.READY, now)) {
+            // Lock the copy row as a desk lend does (ADR-001), then read the hold again: if the holder collected it
+            // in the meantime, the committed loan wins and the hold is left alone. No member row is locked here, so
+            // this cannot deadlock with a lend (member, then copy).
+            entityManager.refresh(hold.getCopy(), LockModeType.PESSIMISTIC_WRITE);
+            entityManager.refresh(hold);
+            if (hold.getStatus() != ReservationStatus.READY || !hold.getHoldUntil().isBefore(now)) {
+                continue;
+            }
+            allocate(hold.expire());
+            expired++;
+        }
+        return expired;
     }
 
     /** Reserves the title with this ISBN for the member with this username. */
