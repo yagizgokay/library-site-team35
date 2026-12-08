@@ -55,6 +55,27 @@ docker compose exec db psql -U library -d library -Atc \
 ```
 Run it before `down -v` and after the new start; the two outputs must be identical.
 
+## Releases
+A release is a tag `vMAJOR.MINOR.PATCH` on a commit of `main`.
+```bash
+git checkout main && git pull
+git tag -a v0.1.0 -m "v0.1.0"
+git push origin v0.1.0
+```
+The tag starts the CI workflow. **Build & Test** runs on the tagged revision; only if it passes, the **Release** job:
+1. checks that the tag has the form `vX.Y.Z` and is on `main`;
+2. builds the jar with the version set to `X.Y.Z` and names it `library-site-X.Y.Z-<short SHA>.jar`;
+3. builds the Docker image `library-site:X.Y.Z-<short SHA>` for `linux/amd64` and `linux/arm64`, with the version and the full source revision as image labels;
+4. publishes a GitHub release with the jar, both images (`docker save` archives) and `SHA256SUMS`. The release notes give the source revision, the link to the CI run and the work items (LIB-n) named in the commit messages since the previous release.
+
+Run a released image on the test environment:
+```bash
+gh release download v0.1.0 --pattern '*image-arm64.tar.gz'   # amd64 on Intel/AMD machines
+docker load -i library-site-0.1.0-*-image-arm64.tar.gz       # prints the image name
+APP_IMAGE=library-site:0.1.0-<short SHA> docker compose up -d --no-build
+curl http://localhost:8080/actuator/health
+```
+
 ## Rollback
 _To be written with the first release (re-deploy the previous image tag; migrations are forward-only and additive)._
 
