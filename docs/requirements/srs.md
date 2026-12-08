@@ -1,6 +1,6 @@
 # Software Requirements Specification — Library Site
 
-Version: 0.5.5 (first baseline 0.2 of 2026-12-02) · Owner: İsmet Özkan (requirements coordination) · Change history: §15 · Changes after the baseline: [change-log.md](change-log.md)
+Version: 0.5.6 (first baseline 0.2 of 2026-12-02) · Owner: İsmet Özkan (requirements coordination) · Change history: §15 · Changes after the baseline: [change-log.md](change-log.md)
 
 > Educational SRS adapted from Sommerville Ch. 4 / ISO/IEC/IEEE 29148 principles. Requirements evolve iteratively; update this file, do not copy it.
 
@@ -247,14 +247,21 @@ Links to `docs/uml/`, `docs/adr/`. Assumptions and open questions:
 | AM-05 | "Serve reservations in order" | Regulations say nothing about a first waiter who cannot borrow | Skip ineligible members; they keep their place (BR-09) | DA ambiguity 4; S1-Q17 |
 
 ## 13. Traceability matrix
-To be completed in LIB-25. The rows below link the acceptance tests of LIB-49 (`CirculationAcceptanceIT`, Given/When/Then over the real pages in a headless browser, run in CI) to the user requirements they check; LIB-25 adds the other tests, the remaining URs and the release.
+Each user requirement with the system requirements and business rules that refine it, the automated tests that check it today and its status on `main`. Test names are classes in `src/test/java`; AT-01–AT-04 are the acceptance scenarios in `CirculationAcceptanceIT` (Given/When/Then over the real pages, LIB-49). Release: no release is tagged yet; the first release tag (LIB-45) fills this column.
+
+**Keeping it current:** the pull request of every implemented story and of every requirement change updates the affected rows (tests, status, release) in the same change, as the Definition of Done requires ("SRS, traceability"). The pull request template asks for it.
 
 | UR | SR / BR | Tests | Release | Status |
 |---|---|---|---|---|
-| UR-01 | SR-01, SR-02, SR-03; BR-01, BR-02, BR-03 | AT-01 `aLibrarianLendsACopyAndRecordsItsReturn`; AT-02 `aReturnedCopyIsHeldForTheWaiterAndOnlyTheWaiterCanBorrowIt`; AT-03 `aLoanBeyondTheBorrowingLimitIsRefused` | – | Acceptance tests pass |
-| UR-02 | SR-06, SR-07, SR-08; BR-09, BR-14 | AT-01; AT-02 | – | Acceptance tests pass |
-| UR-04 | SR-08; BR-14 | AT-02 (only the held copy and its collection; reserving through a page is not built yet) | – | Partly covered |
-| UR-08 | SR-14 | AT-01, AT-02, AT-03 (librarian signs in through the login page); AT-04 `aMemberCannotOpenTheDesk` | – | Acceptance tests pass |
+| UR-01 Lend after a preview | SR-01, SR-02, SR-03, SR-04, SR-05, SR-17; BR-01–BR-07, BR-20 | Unit: `CopyLendingTest`, `LoanPeriodPolicyTest`. Integration: `LoanServiceIT`, `DeskOperationsIT`, `ReturnAllocationIT` (held copy). Configuration: `LoanPeriodPolicyConfigIT`. Page: `DeskPageIT`. Acceptance: AT-01, AT-02, AT-03 | – | Partly implemented. Open: block on unpaid fines (SR-04, LIB-64); refusal text for a WITHDRAWN copy (OQ-09, LIB-67); higher category for two statuses (BR-07, OQ-08); shipped-configuration test of the borrowing limit (SR-17) |
+| UR-02 Return, then hold or shelf | SR-06, SR-07, SR-08; BR-08, BR-09, BR-10, BR-14 | Unit: `CopyReturnTest`, `ReservationHoldTest`, `HoldWindowPolicyTest`. Integration: `LoanServiceIT`, `ReturnAllocationIT`, `DeskOperationsIT`, `LoanRepositoryIT`. Configuration: `HoldWindowPolicyConfigIT`. Page: `DeskPageIT`. Acceptance: AT-01, AT-02 | – | Implemented. Open: test that a librarian can record the return of an inactive member's copy (SR-05) |
+| UR-03 Search with availability | SR-12, SR-13; BR-19 | Integration: `CatalogueServiceIT` | – | Partly implemented: search works in the service layer; no search page for members yet |
+| UR-04 Reserve, see place, cancel | SR-08, SR-09, SR-10, SR-11; BR-12–BR-16 | Unit: `ReservationHoldTest`, `HoldWindowPolicyTest`. Integration: `ReservationServiceIT`, `ReservationRepositoryIT`, `ReturnAllocationIT`. Acceptance: AT-02 (hold and collection) | – | Partly implemented: reserving and queue position in the service layer. Open: hold expiry (SR-09, LIB-37, in review in PR #34); cancelling (SR-11, LIB-36); reservation pages for members |
+| UR-05 Member sees own loans and reservations | SR-13; BR-19 | None | – | Not started (LIB-32) |
+| UR-06 Withdraw a copy with a reason | SR-16; BR-17, BR-18 | None | – | Not started (LIB-40) |
+| UR-07 Fines | SR-04, SR-17, SR-18; BR-05, BR-11, BR-20 | Unit: `FinePolicyTest`. Integration: `OverdueFineIT`, `DeskOperationsIT` (fine on a late return). Configuration: `FinePolicyConfigIT`. Page: `DeskPageIT` (fine shown on a late return) | – | Partly implemented: fine calculated and recorded on return. Open: balance shown to member and librarian (LIB-62); clearing after payment (LIB-63); block on unpaid fines (LIB-64) |
+| UR-08 Librarian-only actions, own data only | SR-13, SR-14; BR-19 | Integration: `SignInIT`, `SeedDataIT.theSeededLibrarianOpensTheDeskAndASeededStudentDoesNot`, `CatalogueServiceIT.searchResultsNeverCarryWhoHoldsACopy`. Page: `DeskPageIT.aMemberCannotLendOrReturnAtTheDesk`. Acceptance: AT-01–AT-03 (librarian signs in), AT-04 | – | Partly implemented: sign-in and librarian-only desk. Open: member pages with own data only (LIB-32); withdrawals (LIB-40) and clearing fines (LIB-63) do not exist yet |
+| UR-09 Same rules at all desks at the same time | SR-15; BR-10 | Concurrency: `ConcurrentLoanIT` (same copy, borrowing limit). Integration: `ReturnAllocationIT.twoCopiesReturnedAtTheSameTimeGoToTwoDifferentWaiters` (two returns one after the other) | – | Partly implemented: parallel loans. Open: two returns of one copy at the same time and two copies returned in parallel (SR-15; LIB-66) |
 
 ## 14. Validation record
 Review of SRS v0.2.3 on 2026-12-06 by Darya Leven, an agreed role-player from outside the team, with the course's validation categories. The findings as received and how the review was done: [review record](../reviews/LIB-24-srs-review.md). Accepted items are applied in v0.3; questions for the client go to session 2 (LIB-56).
@@ -300,3 +307,4 @@ Review of SRS v0.2.3 on 2026-12-06 by Darya Leven, an agreed role-player from ou
 | 0.5.3 | 2026-12-06 | İbrahim Yağız Gökay | SR-15 verification column names `ConcurrentLoanIT` and ADR-001 (LIB-31); no requirement or business rule changed, so no change request |
 | 0.5.4 | 2026-12-06 | İbrahim Yağız Gökay | LIB-39 desk page: SR-01 and SR-04 verification columns updated (held-copy and overdue refusal texts now implemented, `DeskPageIT`); FS-01 and FS-02 give the text of the team-assumption refusal for an unknown barcode or username; no requirement or business rule changed, so no change request |
 | 0.5.5 | 2026-12-08 | İsmet Özkan | §13 traceability matrix: first rows link the LIB-49 acceptance tests AT-01–AT-04 to UR-01, UR-02, UR-04 and UR-08; no requirement or business rule changed, so no change request |
+| 0.5.6 | 2026-12-08 | İsmet Özkan | §13 traceability matrix completed for UR-01–UR-09 with their SRs and BRs, the automated tests on `main` and the status (LIB-25); no requirement or business rule changed, so no change request |
