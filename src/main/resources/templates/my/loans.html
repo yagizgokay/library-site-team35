@@ -30,6 +30,37 @@
     </tbody>
 </table>
 
+<section id="fines" aria-labelledby="fines-heading">
+    <h2 id="fines-heading">Unpaid fines</h2>
+
+    <p th:if="${fines.fines().isEmpty()}">You have no unpaid fines.</p>
+
+    <table th:unless="${fines.fines().isEmpty()}">
+        <caption>Fines for items returned late, oldest first.</caption>
+        <thead>
+        <tr>
+            <th scope="col">Title</th>
+            <th scope="col">Barcode</th>
+            <th scope="col">Days late</th>
+            <th scope="col">Amount</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="fine : ${fines.fines()}">
+            <td th:text="${fine.title()}">Title</td>
+            <td th:text="${fine.barcode()}">Barcode</td>
+            <td th:text="${fine.daysLate() == 1 ? '1 day late' : fine.daysLate() + ' days late'}">3 days late</td>
+            <td th:text="${#numbers.formatDecimal(fine.amount(), 1, 2, 'POINT')} + ' TL'">20.00 TL</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p th:unless="${fines.fines().isEmpty()}"><strong
+            th:text="'Total owed: ' + ${#numbers.formatDecimal(fines.total(), 1, 2, 'POINT')} + ' TL'">Total owed: 50.00 TL</strong></p>
+
+    <p>Fines are paid at the circulation desk.</p>
+</section>
+
 <p><a th:href="@{/}">Back to the start page</a></p>
 </body>
 </html>
