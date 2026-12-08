@@ -7,6 +7,8 @@ import com.team35.library.domain.HoldWindowPolicy;
 import com.team35.library.domain.LoanPeriodPolicy;
 import com.team35.library.domain.MemberCategory;
 import com.team35.library.domain.SameLimitForEveryMember;
+import com.team35.library.domain.UnpaidFineBlockPolicy;
+import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.LocalDate;
@@ -26,12 +28,12 @@ class CirculationPolicyConfig {
     /**
      * The {@code library.*} values: loan period in days per member category (S1-Q10) and the
      * official holidays on which the library is closed (S1-Q35), the borrowing limit (S1-Q09) and
-     * the hold window with the exam periods (S1-Q18) and the fine tariff per member category (S1-Q11).
+     * the hold window with the exam periods (S1-Q18) the fine tariff per member category and the unpaid-fine blocking threshold (S1-Q11).
      */
     @ConfigurationProperties(prefix = "library")
     record LibraryProperties(Map<MemberCategory, Integer> loanDays, List<LocalDate> holidays,
             Integer borrowingLimit, Integer holdDays, Integer examHoldHours, List<ExamPeriod> examPeriods,
-            Map<MemberCategory, FinePolicy.Tariff> fines) {
+            Map<MemberCategory, FinePolicy.Tariff> fines, BigDecimal unpaidFineBlockingThreshold) {
     }
 
     @Bean
@@ -56,6 +58,14 @@ class CirculationPolicyConfig {
         List<ExamPeriod> examPeriods = properties.examPeriods() == null ? List.of() : properties.examPeriods();
         return new HoldWindowPolicy(Duration.ofDays(properties.holdDays()),
                 Duration.ofHours(properties.examHoldHours()), examPeriods, clock.getZone());
+    }
+
+    @Bean
+    UnpaidFineBlockPolicy unpaidFineBlockPolicy(LibraryProperties properties) {
+        if (properties.unpaidFineBlockingThreshold() == null) {
+            throw new IllegalStateException("library.unpaid-fine-blocking-threshold is not configured");
+        }
+        return new UnpaidFineBlockPolicy(properties.unpaidFineBlockingThreshold());
     }
 
     @Bean

@@ -15,6 +15,7 @@ import com.team35.library.domain.Member;
 import com.team35.library.domain.MemberNotEligibleException;
 import com.team35.library.domain.Reservation;
 import com.team35.library.domain.ReservationStatus;
+import com.team35.library.domain.UnpaidFineBlockPolicy;
 import com.team35.library.repo.CopyRepository;
 import com.team35.library.repo.FineRepository;
 import com.team35.library.repo.LoanRepository;
@@ -24,6 +25,7 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.LockModeType;
 import jakarta.persistence.PersistenceContext;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -44,6 +46,7 @@ public class LoanService {
     private final ReservationRepository holds;
     private final FinePolicy finePolicy;
     private final FineRepository fines;
+    private final UnpaidFineBlockPolicy fineBlock;
     private final Clock clock;
 
     @PersistenceContext
@@ -51,7 +54,8 @@ public class LoanService {
 
     public LoanService(CopyRepository copies, MemberRepository members, LoanRepository loans,
             LoanPeriodPolicy policy, BorrowingLimitPolicy limits, ReservationService reservations,
-            ReservationRepository holds, FinePolicy finePolicy, FineRepository fines, Clock clock) {
+            ReservationRepository holds, FinePolicy finePolicy, FineRepository fines, UnpaidFineBlockPolicy fineBlock,
+            Clock clock) {
         this.copies = copies;
         this.members = members;
         this.loans = loans;
@@ -61,6 +65,7 @@ public class LoanService {
         this.holds = holds;
         this.finePolicy = finePolicy;
         this.fines = fines;
+        this.fineBlock = fineBlock;
         this.clock = clock;
     }
 
@@ -153,11 +158,15 @@ public class LoanService {
                         "This copy is held for another member until " + holdDateOf(copy) + ".");
             }
         }
+        // BR-05: an overdue loan or unpaid fines above the threshold, both named in one message (S1-Q29, FS-01).
         long overdue = loans.countByMemberAndStatusAndDueAtBefore(member, LoanStatus.ACTIVE, now);
-        if (overdue > 0) {
-            // S1-Q29; the unpaid-fine part of the message comes with the fine block (LIB-64).
-            throw new MemberNotEligibleException(
-                    member.getUsername() + " cannot borrow: " + overdue + " overdue item(s).");
+        BigDecimal unpaid = fines.totalAmount(member, FineStatus.UNPAID);
+        boolean finesBlock = fineBlock.blocks(unpaid);
+        if (overdue > 0 || finesBlock) {
+            String unpaidText = unpaid.setScale(2, RoundingMode.HALF_UP).toPlainString() + " TL unpaid fines";
+            String reason = overdue > 0 && finesBlock ? overdue + " overdue item(s) and " + unpaidText
+                    : overdue > 0 ? overdue + " overdue item(s)" : unpaidText;
+            throw new MemberNotEligibleException(member.getUsername() + " cannot borrow: " + reason + ".");
         }
         long active = loans.countByMemberAndStatus(member, LoanStatus.ACTIVE);
         int limit = limits.limitFor(member);

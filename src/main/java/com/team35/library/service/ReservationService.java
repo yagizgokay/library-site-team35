@@ -3,6 +3,7 @@ package com.team35.library.service;
 import com.team35.library.domain.BorrowingLimitPolicy;
 import com.team35.library.domain.Copy;
 import com.team35.library.domain.CopyState;
+import com.team35.library.domain.FineStatus;
 import com.team35.library.domain.HoldWindowPolicy;
 import com.team35.library.domain.Item;
 import com.team35.library.domain.LoanStatus;
@@ -11,7 +12,9 @@ import com.team35.library.domain.MemberNotEligibleException;
 import com.team35.library.domain.Reservation;
 import com.team35.library.domain.ReservationNotAllowedException;
 import com.team35.library.domain.ReservationStatus;
+import com.team35.library.domain.UnpaidFineBlockPolicy;
 import com.team35.library.repo.CopyRepository;
+import com.team35.library.repo.FineRepository;
 import com.team35.library.repo.ItemRepository;
 import com.team35.library.repo.LoanRepository;
 import com.team35.library.repo.MemberRepository;
@@ -44,6 +47,8 @@ public class ReservationService {
     private final ReservationRepository reservations;
     private final HoldWindowPolicy holdWindow;
     private final BorrowingLimitPolicy limits;
+    private final FineRepository fines;
+    private final UnpaidFineBlockPolicy fineBlock;
     private final Clock clock;
 
     @PersistenceContext
@@ -51,7 +56,7 @@ public class ReservationService {
 
     public ReservationService(ItemRepository items, CopyRepository copies, MemberRepository members,
             LoanRepository loans, ReservationRepository reservations, HoldWindowPolicy holdWindow,
-            BorrowingLimitPolicy limits, Clock clock) {
+            BorrowingLimitPolicy limits, FineRepository fines, UnpaidFineBlockPolicy fineBlock, Clock clock) {
         this.items = items;
         this.copies = copies;
         this.members = members;
@@ -59,6 +64,8 @@ public class ReservationService {
         this.reservations = reservations;
         this.holdWindow = holdWindow;
         this.limits = limits;
+        this.fines = fines;
+        this.fineBlock = fineBlock;
         this.clock = clock;
     }
 
@@ -96,6 +103,10 @@ public class ReservationService {
         Instant now = clock.instant();
         if (loans.existsByMemberAndStatusAndDueAtBefore(member, LoanStatus.ACTIVE, now)) {
             throw new MemberNotEligibleException("Member " + member.getUsername() + " cannot reserve: has an overdue loan");
+        }
+        if (hasBlockingFines(member)) {
+            // BR-05; the wording is the team's working assumption until the client answers OQ-12 (LIB-56).
+            throw new MemberNotEligibleException("Member " + member.getUsername() + " cannot reserve: has unpaid fines");
         }
         if (copies.existsByItemAndState(item, CopyState.AVAILABLE)) {
             throw new ReservationNotAllowedException("A copy of this title is on the shelf; borrow it at the desk.");
@@ -149,7 +160,13 @@ public class ReservationService {
     private boolean canBorrowNow(Member member) {
         return member.isActive()
                 && !loans.existsByMemberAndStatusAndDueAtBefore(member, LoanStatus.ACTIVE, clock.instant())
+                && !hasBlockingFines(member)
                 && loans.countByMemberAndStatus(member, LoanStatus.ACTIVE) < limits.limitFor(member);
+    }
+
+    /** True if the member's unpaid fines are above the blocking threshold (BR-05, SR-04). */
+    private boolean hasBlockingFines(Member member) {
+        return fineBlock.blocks(fines.totalAmount(member, FineStatus.UNPAID));
     }
 
     /**
