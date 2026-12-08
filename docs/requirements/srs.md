@@ -1,6 +1,6 @@
 # Software Requirements Specification — Library Site
 
-Version: 0.5.11 (first baseline 0.2 of 2026-12-02) · Owner: İsmet Özkan (requirements coordination) · Change history: §15 · Changes after the baseline: [change-log.md](change-log.md)
+Version: 0.5.12 (first baseline 0.2 of 2026-12-02) · Owner: İsmet Özkan (requirements coordination) · Change history: §15 · Changes after the baseline: [change-log.md](change-log.md)
 
 > Educational SRS adapted from Sommerville Ch. 4 / ISO/IEC/IEEE 29148 principles. Requirements evolve iteratively; update this file, do not copy it.
 
@@ -232,7 +232,7 @@ Links to `docs/uml/`, `docs/adr/`. Assumptions and open questions:
 | OQ-09 | Exact refusal message when a librarian tries to lend a WITHDRAWN copy (S1-Q29) | 2026-12-06, review V-09 | Open; ask in LIB-56 |
 | OQ-10 | How are part days counted for fines: does one hour past the due moment or the grace period count as a full day? (with Q9) | 2026-12-06, review V-14 | Open; ask in LIB-56. Working assumption (LIB-61, PR #28): every calendar day after the due day counts in full from 00:00 Europe/Istanbul, so any moment on that day counts the whole day |
 | OQ-11 | Who maintains the list of official holidays (BR-04, BR-20)? | 2026-12-06, review V-10 | Open; ask in LIB-56 |
-| OQ-12 | Exact refusal messages when a reservation is refused under BR-12 (S1-Q29) | 2026-12-06, review V-15 | Open; ask in LIB-56 |
+| OQ-12 | Exact refusal messages when a reservation is refused under BR-12 (S1-Q29), and when it is refused under BR-05 because of an overdue loan or unpaid fines | 2026-12-06, review V-15; BR-05 part 2026-12-08, Yağız Gökay's review of LIB-64 | Open; ask in LIB-56. Working assumption for BR-05 (team wording, not from the client): "Member <member> cannot reserve: has an overdue loan" and "Member <member> cannot reserve: has unpaid fines" |
 | OQ-13 | When a held copy is released or passed to another member, how is the librarian told to move or relabel it on the hold shelf? New need, not in session 1 | 2026-12-06, review V-17 | Open; ask in LIB-56 |
 | SH-01, SH-02 | Independent reviewer; University IT hosting and the 99.5 % availability: see [stakeholders](../stakeholders.md) §4 | 2026-11-30 | SH-01 answered (review below, §14); SH-02 open, ask in LIB-56 |
 
@@ -313,3 +313,4 @@ Review of SRS v0.2.3 on 2026-12-06 by Darya Leven, an agreed role-player from ou
 | 0.5.9 | 2026-12-08 | İsmet Özkan | LIB-36 cancelling a reservation: SR-11 verification names `ReservationCancelIT` and `ReservationCancelPageIT`; §13 UR-04 row updated; no requirement or business rule changed, so no change request |
 | 0.5.10 | 2026-12-08 | İsmet Özkan | LIB-40 withdrawing a copy: SR-16 verification names `CopyWithdrawalTest`, `WithdrawalServiceIT` and `WithdrawPageIT`, and records that the refusal wording is a team assumption; §13 rows for UR-06 and UR-08 updated; no requirement or business rule changed, so no change request |
 | 0.5.11 | 2026-12-08 | İsmet Özkan | LIB-62 fine balance: SR-13 and SR-18 verification and the §13 row for UR-07 name `MemberFineServiceIT` and `MyFinesPageIT`; UR-07 partly implemented (clearing still open, LIB-63); numbered after 0.5.9 (LIB-36) and 0.5.10 (LIB-40) on open branches; no requirement or business rule changed, so no change request |
+| 0.5.12 | 2026-12-08 | Emir Furkan Oymak | LIB-64 review (Yağız Gökay): OQ-12 also covers the reservation refusal for an overdue loan or unpaid fines (BR-05), with the team's working wording; the loan refusal for both reasons keeps the client's wording from S1-Q29 (FS-01); no requirement or business rule changed, so no change request |
