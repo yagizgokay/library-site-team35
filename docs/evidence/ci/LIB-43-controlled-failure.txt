@@ -1,0 +1,223 @@
+# LIB-43 controlled CI failure exercise: failing part of the CI log
+# Source: https://github.com/yagizgokay/library-site-team35/actions/runs/48124305939 (commit fee2f0e, tag ci/LIB-43-broken)
+# Step "Build, unit + integration tests, coverage gate", lines from the Maven failure summary to the end.
+
+2026-12-08T17:57:42.034Z  INFO 2628 --- [library-site] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08T17:57:42.035Z  INFO 2628 --- [library-site] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-14 - Shutdown initiated...
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   CirculationAcceptanceIT.aLibrarianLendsACopyAndRecordsItsReturn:146 
+Expecting actual:
+  "Circulation desk
+Circulation desk
+Lend a copy
+Check before confirming
+Member
+Synthetic Student (UNDERGRADUATE)
+Items on loan
+0 of 4
+Unpaid fines
+0.00 TL
+Title
+Synthetic Software Engineering
+Copy
+AT-0001 (AVAILABLE)
+Due date if lent now
+2026-12-22
+Confirm loan Cancel
+Record a return
+Copy barcode Record return"
+to contain:
+  ["Check before confirming",
+    "Synthetic Student (UNDERGRADUATE)",
+    "0 of 3",
+    "Synthetic Software Engineering",
+    "AT-0001 (AVAILABLE)",
+    "2026-12-22"]
+but could not find:
+  ["0 of 3"]
+ 
+[ERROR]   CirculationAcceptanceIT.aLoanBeyondTheBorrowingLimitIsRefused:231 
+Expecting actual:
+  "Circulation desk
+Circulation desk
+Lend a copy
+Check before confirming
+Member
+Synthetic Academic (ACADEMIC)
+Items on loan
+3 of 4
+Unpaid fines
+0.00 TL
+Title
+Synthetic Software Engineering
+Copy
+AT-0001 (AVAILABLE)
+Due date if lent now
+2027-01-07
+Confirm loan Cancel
+Record a return
+Copy barcode Record return"
+to contain:
+  ["This loan would be refused",
+    "at.academic already has 3 items on loan (limit 3).",
+    "3 of 3"]
+but could not find:
+  ["This loan would be refused",
+    "at.academic already has 3 items on loan (limit 3).",
+    "3 of 3"]
+ 
+[ERROR] com.team35.library.service.ConcurrentLoanIT.twoDesksLendingToAMemberWithOneFreeSlotGiveAtMostOneLoan
+[ERROR]   Run 1: ConcurrentLoanIT.twoDesksLendingToAMemberWithOneFreeSlotGiveAtMostOneLoan:146 [ACTIVE loans of the member] 
+Expected size: 3 but was: 4 in:
+[com.team35.library.domain.Loan@54408c3c,
+    com.team35.library.domain.Loan@edae9ac,
+    com.team35.library.domain.Loan@26c8eb3d,
+    com.team35.library.domain.Loan@75dcb792]
+[ERROR]   Run 2: ConcurrentLoanIT.twoDesksLendingToAMemberWithOneFreeSlotGiveAtMostOneLoan:146 [ACTIVE loans of the member] 
+Expected size: 3 but was: 4 in:
+[com.team35.library.domain.Loan@50600513,
+    com.team35.library.domain.Loan@499152c5,
+    com.team35.library.domain.Loan@75599ac9,
+    com.team35.library.domain.Loan@7a263568]
+[ERROR]   Run 3: ConcurrentLoanIT.twoDesksLendingToAMemberWithOneFreeSlotGiveAtMostOneLoan:146 [ACTIVE loans of the member] 
+Expected size: 3 but was: 4 in:
+[com.team35.library.domain.Loan@367ee588,
+    com.team35.library.domain.Loan@54ca5d6e,
+    com.team35.library.domain.Loan@5d90204e,
+    com.team35.library.domain.Loan@39f70ab]
+[ERROR]   Run 4: ConcurrentLoanIT.twoDesksLendingToAMemberWithOneFreeSlotGiveAtMostOneLoan:146 [ACTIVE loans of the member] 
+Expected size: 3 but was: 4 in:
+[com.team35.library.domain.Loan@5b209d41,
+    com.team35.library.domain.Loan@fd255bb,
+    com.team35.library.domain.Loan@3a6d3c5c,
+    com.team35.library.domain.Loan@1e6e75f6]
+[ERROR]   Run 5: ConcurrentLoanIT.twoDesksLendingToAMemberWithOneFreeSlotGiveAtMostOneLoan:146 [ACTIVE loans of the member] 
+Expected size: 3 but was: 4 in:
+[com.team35.library.domain.Loan@7ab54b09,
+    com.team35.library.domain.Loan@161ba693,
+    com.team35.library.domain.Loan@717af906,
+    com.team35.library.domain.Loan@12f7e432]
+[INFO] 
+[ERROR]   DeskOperationsIT.thePreviewShowsTheMemberTheirLoansAndFinesTheTitleAndTheDueDateAndChangesNothing:115 
+Expecting actual:
+  LoanPreview[fullName=Synthetic Student, category=UNDERGRADUATE, activeLoans=1, limit=4, unpaidFines=30.00, title=Synthetic Desk Title, barcode=BC-3901, copyState=AVAILABLE, dueDate=2026-12-21, refusal=null]
+to be equal to:
+  LoanPreview[fullName=Synthetic Student, category=UNDERGRADUATE, activeLoans=1, limit=3, unpaidFines=30, title=Synthetic Desk Title, barcode=BC-3901, copyState=AVAILABLE, dueDate=2026-12-21, refusal=null]
+when recursively comparing field by field, but found the following difference:
+
+field/property 'limit' differ:
+- actual value  : 4
+- expected value: 3
+
+The recursive comparison was performed with this configuration:
+- no equals methods were used in the comparison EXCEPT for java JDK types since introspecting JDK types is forbidden in java 17+ (use withEqualsForType to register a specific way to compare a JDK type if you need it)
+- these types were compared with the following comparators:
+  - java.lang.Double -> DoubleComparator[precision=1.0E-15]
+  - java.lang.Float -> FloatComparator[precision=1.0E-6]
+  - java.math.BigDecimal -> com.team35.library.service.DeskOperationsIT$$Lambda/0x000077249d2d5120@7db906e3
+  - java.nio.file.Path -> lexicographic comparator (Path natural order)
+- actual and expected objects and their fields were compared field by field recursively even if they were not of the same type, this allows for example to compare a Person to a PersonDto (call strictTypeChecking(true) to change that behavior).
+- the introspection strategy used was: DefaultRecursiveComparisonIntrospectionStrategy
+
+[ERROR]   LoanServiceIT.memberAtTheLimitIsRefusedAndNothingChanges:189 
+Expecting code to raise a throwable.
+[ERROR]   DeskPageIT.thePreviewShowsTheMemberTheTitleAndTheDueDateWithAConfirmButtonAndLendsNothing:129 Response content
+Expected: (a string containing "Synthetic Student" and a string containing "UNDERGRADUATE" and a string containing "0 of 3" and a string containing "Synthetic Desk Title" and a string containing "2026-12-21" and a string containing "action=\"/librarian/desk/lend\"" and a string containing "Confirm loan")
+     but: a string containing "0 of 3" was "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Circulation desk</title>
+</head>
+<body>
+<h1>Circulation desk</h1>
+
+<section aria-labelledby="lend-heading">
+    <h2 id="lend-heading">Lend a copy</h2>
+
+    
+
+    
+
+    <div>
+        <h3>Check before confirming</h3>
+        
+        <dl>
+            <dt>Member</dt>
+            <dd>Synthetic Student (UNDERGRADUATE)</dd>
+            <dt>Items on loan</dt>
+            <dd>0 of 4</dd>
+            <dt>Unpaid fines</dt>
+            <dd>0.00 TL</dd>
+            <dt>Title</dt>
+            <dd>Synthetic Desk Title</dd>
+            <dt>Copy</dt>
+            <dd>BC-3910 (AVAILABLE)</dd>
+            
+                <dt>Due date if lent now</dt>
+                <dd>2026-12-21</dd>
+            
+        </dl>
+        <form action="/librarian/desk/lend" method="post"><input type="hidden" name="_csrf" value="g6wdY3wx0je_FHEj77z4h9SO0Op_hlnIZOLmn2Gx4GTeyKo8u8grBhgDsVaSJhQX3ZHM4eO6_dJNtTvlU4aAqVLTgVG_rp5f"/>
+            <input type="hidden" name="barcode" value="BC-3910">
+            <input type="hidden" name="username" value="desk.student">
+            <button type="submit" autofocus>Confirm loan</button>
+            <a href="/librarian/desk">Cancel</a>
+        </form>
+    </div>
+
+    
+</section>
+
+<section aria-labelledby="return-heading">
+    <h2 id="return-heading">Record a return</h2>
+
+    
+
+    
+
+    <form action="/librarian/desk/return" method="post"><input type="hidden" name="_csrf" value="g6wdY3wx0je_FHEj77z4h9SO0Op_hlnIZOLmn2Gx4GTeyKo8u8grBhgDsVaSJhQX3ZHM4eO6_dJNtTvlU4aAqVLTgVG_rp5f"/>
+        <label for="return-barcode">Copy barcode</label>
+        <input id="return-barcode" name="barcode" required value="">
+        <button type="submit">Record return</button>
+    </form>
+</section>
+<script>
+    // After a refusal the barcode stays in the focused field; select it so the next scan replaces it.
+    const focused = document.querySelector('input[autofocus]');
+    if (focused) { focused.focus(); focused.select(); }
+</script>
+</body>
+</html>
+"
+[INFO] 
+[ERROR] Tests run: 116, Failures: 6, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.12:merge (merge) @ library-site ---
+[INFO] Loading execution data file /home/runner/work/library-site-team35/library-site-team35/target/jacoco-it.exec
+[INFO] Loading execution data file /home/runner/work/library-site-team35/library-site-team35/target/jacoco.exec
+[INFO] Writing merged execution data to /home/runner/work/library-site-team35/library-site-team35/target/jacoco-merged.exec
+[INFO] 
+[INFO] --- failsafe:3.2.5:verify (default) @ library-site ---
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  48.933 s
+[INFO] Finished at: 2026-12-08T17:57:42Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-failsafe-plugin:3.2.5:verify (default) on project library-site: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /home/runner/work/library-site-team35/library-site-team35/target/failsafe-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+##[error]Process completed with exit code 1.

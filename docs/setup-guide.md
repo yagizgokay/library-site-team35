@@ -28,6 +28,8 @@ docker compose logs app | grep "Seed data"   # Seed data loaded: 8 members, 6 ti
 ```
 Then sign in at http://localhost:8080/login with a seeded username and `SEED_PASSWORD`. Without `SEED_PASSWORD` the accounts are still created but cannot sign in.
 
+The `app` container has a health check on `/actuator/health`. `docker compose up -d --wait` returns only when the app is healthy and exits with an error if it is not (at most 60 s start period plus 6 failed checks 5 s apart). If port 8080 is taken, set another host port, e.g. `APP_PORT=18080 docker compose up -d`.
+
 ## Seed data (synthetic)
 The `seed` profile (on in `docker-compose.yml`) fills an **empty** database on startup; a restart with data already present changes nothing. Source: `SeedData` in `src/main/java/com/team35/library/config/`. All names are invented.
 
@@ -79,7 +81,24 @@ curl http://localhost:8080/actuator/health
 ```
 
 ## Rollback
-_To be written with the first release (re-deploy the previous image tag; migrations are forward-only and additive)._
+If a new image fails its health check after deployment, put the previous released image back. The database stays as it is.
+
+1. Detect: deploy with `--wait`; a non-zero exit, or `docker compose ps` showing `unhealthy`, means the new image is not healthy.
+   ```bash
+   APP_IMAGE=library-site:<new version>-<short SHA> docker compose up -d --wait --no-build app
+   docker compose ps app
+   curl http://localhost:8080/actuator/health        # {"status":"DOWN"} with HTTP 503
+   ```
+2. Roll back: load the previous release's image (see Releases) if it is not on the machine, and start it on the same database. Do not use `down -v`: it deletes the data.
+   ```bash
+   APP_IMAGE=library-site:<previous version>-<short SHA> docker compose up -d --wait --no-build app
+   curl http://localhost:8080/actuator/health        # {"status":"UP"}
+   ```
+3. Check: sign in, look at a record created before the failed deployment, and record the run in `docs/evidence/docker/`.
+
+**Data compatibility.** Migrations are forward-only: the database is never migrated down, so after a rollback it keeps the schema version of the newer image. This is safe because every migration is additive (new tables, new nullable or defaulted columns). The previous release does not read the new structure, Hibernate's `validate` accepts extra columns, and Flyway logs only a warning that the schema is newer than its own migrations. A change that is not additive (drop, rename, new `NOT NULL` without default, type change) must be split over two releases so that the previous release keeps working.
+
+Rehearsed on 2026-12-08 with v0.1.0 and a broken candidate: [LIB-46-rollback-rehearsal.md](evidence/docker/LIB-46-rollback-rehearsal.md).
 
 ## Independent setup attempts
 | Date | Person (not the guide's author) | Result | Problems found | Fixes |
