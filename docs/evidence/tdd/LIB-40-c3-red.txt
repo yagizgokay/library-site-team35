@@ -1,0 +1,512 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< com.team35:library-site >-----------------------
+[INFO] Building Library Site 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ library-site ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] argLine set to empty
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ library-site ---
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] Copying 17 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ library-site ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ library-site ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ library-site ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 35 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ library-site ---
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ library-site ---
+[INFO] 
+[INFO] --- spring-boot:3.3.5:repackage (repackage) @ library-site ---
+[INFO] Replacing main artifact /Users/yagizgokay/Desktop/İsmet Özkan SWE Library Project /library-site-team35/target/library-site-0.1.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /Users/yagizgokay/Desktop/İsmet Özkan SWE Library Project /library-site-team35/target/library-site-0.1.0-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent-integration (prepare-agent-it) @ library-site ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- failsafe:3.2.5:integration-test (default) @ library-site ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.team35.library.web.WithdrawPageIT
+19:09:37.256 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.web.WithdrawPageIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-08T19:09:37.462+03:00  INFO 18940 --- [library-site] [           main] com.team35.library.web.WithdrawPageIT    : Starting WithdrawPageIT using Java 22.0.2 with PID 18940 (started by yagizgokay in /Users/yagizgokay/Desktop/İsmet Özkan SWE Library Project /library-site-team35)
+2026-12-08T19:09:37.463+03:00  INFO 18940 --- [library-site] [           main] com.team35.library.web.WithdrawPageIT    : No active profile set, falling back to 1 default profile: "default"
+2026-12-08T19:09:37.972+03:00  INFO 18940 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-08T19:09:38.011+03:00  INFO 18940 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 33 ms. Found 6 JPA repository interfaces.
+2026-12-08T19:09:38.489+03:00  INFO 18940 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-08T19:09:38.569+03:00  INFO 18940 --- [library-site] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:library user=SA
+2026-12-08T19:09:38.570+03:00  INFO 18940 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-08T19:09:38.599+03:00  INFO 18940 --- [library-site] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:library (H2 2.2)
+2026-12-08T19:09:38.606+03:00  WARN 18940 --- [library-site] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-12-08T19:09:38.622+03:00  INFO 18940 --- [library-site] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-12-08T19:09:38.623+03:00  INFO 18940 --- [library-site] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 10 migrations (execution time 00:00.013s)
+2026-12-08T19:09:38.626+03:00  INFO 18940 --- [library-site] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-12-08T19:09:38.640+03:00  INFO 18940 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-12-08T19:09:38.643+03:00  INFO 18940 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - items copies members"
+2026-12-08T19:09:38.654+03:00  INFO 18940 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - loans"
+2026-12-08T19:09:38.660+03:00  INFO 18940 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - reservations"
+2026-12-08T19:09:38.663+03:00  INFO 18940 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - loan returns"
+2026-12-08T19:09:38.671+03:00  INFO 18940 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - member passwords"
+2026-12-08T19:09:38.676+03:00  INFO 18940 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - reservation holds"
+2026-12-08T19:09:38.686+03:00  INFO 18940 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - fines"
+2026-12-08T19:09:38.690+03:00  INFO 18940 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - reservation expiry"
+2026-12-08T19:09:38.693+03:00  INFO 18940 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - reservation cancel"
+2026-12-08T19:09:38.695+03:00  INFO 18940 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - copy withdrawal"
+2026-12-08T19:09:38.705+03:00  INFO 18940 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 10 migrations to schema "PUBLIC", now at version v10 (execution time 00:00.036s)
+2026-12-08T19:09:38.761+03:00  INFO 18940 --- [library-site] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-08T19:09:38.793+03:00  INFO 18940 --- [library-site] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-08T19:09:38.811+03:00  INFO 18940 --- [library-site] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-08T19:09:38.955+03:00  INFO 18940 --- [library-site] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-08T19:09:39.413+03:00  INFO 18940 --- [library-site] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-08T19:09:39.421+03:00  INFO 18940 --- [library-site] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-08T19:09:39.595+03:00  INFO 18940 --- [library-site] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-08T19:09:40.039+03:00  INFO 18940 --- [library-site] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name memberUserDetailsService
+2026-12-08T19:09:40.233+03:00  INFO 18940 --- [library-site] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-08T19:09:40.587+03:00  INFO 18940 --- [library-site] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-08T19:09:40.587+03:00  INFO 18940 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-08T19:09:40.588+03:00  INFO 18940 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-08T19:09:40.846+03:00  INFO 18940 --- [library-site] [           main] com.team35.library.web.WithdrawPageIT    : Started WithdrawPageIT in 3.524 seconds (process running for 4.0)
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/yagizgokay/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.19/byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /librarian/desk/withdraw
+       Parameters = {barcode=[WD-2003], reason=[LOST], _csrf=[QWrvyZQY8XPbsPlDuO7i33QqRIaUS3YmR8l3_IPotxArMmpOcF_f-qZ-whD2gMwngcPW50Ieab6mLRMLJaxPxeDc1HMTUFl3]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=lib.desk, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_LIBRARIAN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_LIBRARIAN]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = No static resource librarian/desk/withdraw.
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /librarian/desk/withdraw
+       Parameters = {barcode=[WD-2001], reason=[DAMAGED], _csrf=[416s8Rd3bB0YwbvnQOGSnlLxsfO191Wrl54mA3S78s53FwXXhm2UkHJAXH81pN_XdsymqmrGnMrRkTSGp60XMBHel6pEJj3u]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=lib.desk, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_LIBRARIAN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_LIBRARIAN]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = No static resource librarian/desk/withdraw.
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /librarian/desk
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository.CSRF_TOKEN=org.springframework.security.web.csrf.DefaultCsrfToken@692e4a35, SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=lib.desk, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_LIBRARIAN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_LIBRARIAN]]]}
+
+Handler:
+             Type = com.team35.library.web.LibrarianDeskController
+           Method = com.team35.library.web.LibrarianDeskController#desk()
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = librarian/desk
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Circulation desk</title>
+</head>
+<body>
+<h1>Circulation desk</h1>
+
+<section aria-labelledby="lend-heading">
+    <h2 id="lend-heading">Lend a copy</h2>
+
+    
+
+    
+
+    
+
+    <form action="/librarian/desk/lend/preview" method="post"><input type="hidden" name="_csrf" value="uu2RPebOmzeIf_g6aiZPgJCirSGYGWO-6ZIgYE84rhyfneEo39yiXtWq-AGlRp5ZWQt7taiTgECqIAGT2apCBi1azCz-pdhO"/>
+        <label for="lend-barcode">Copy barcode</label>
+        <input id="lend-barcode" name="barcode" required value="" autofocus="autofocus">
+        <label for="lend-username">Member username</label>
+        <input id="lend-username" name="username" required value="">
+        <button type="submit">Preview</button>
+    </form>
+</section>
+
+<section aria-labelledby="return-heading">
+    <h2 id="return-heading">Record a return</h2>
+
+    
+
+    
+
+    <form action="/librarian/desk/return" method="post"><input type="hidden" name="_csrf" value="uu2RPebOmzeIf_g6aiZPgJCirSGYGWO-6ZIgYE84rhyfneEo39yiXtWq-AGlRp5ZWQt7taiTgECqIAGT2apCBi1azCz-pdhO"/>
+        <label for="return-barcode">Copy barcode</label>
+        <input id="return-barcode" name="barcode" required value="">
+        <button type="submit">Record return</button>
+    </form>
+</section>
+<script>
+    // After a refusal the barcode stays in the focused field; select it so the next scan replaces it.
+    const focused = document.querySelector('input[autofocus]');
+    if (focused) { focused.focus(); focused.select(); }
+</script>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /librarian/desk/withdraw
+       Parameters = {barcode=[WD-2005], _csrf=[nuKFSW0mN3_26wG35tnXezsVv8ud16ENXXsnokMjlt-epBy9-Ia2flsRVEzbijaC1vTjGlh3kqr-5ZggZBkelnQR9LyvxiiE]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=lib.desk, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_LIBRARIAN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_LIBRARIAN]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = No static resource librarian/desk/withdraw.
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /librarian/desk/withdraw
+       Parameters = {barcode=[WD-2004], reason=[LOST], _csrf=[fEC-yTMD1upWdDWYj8aDLLWfowKA6ChDBtsCM7PQvOWyKnyvT3Lc8FI74Il7EQL-uuu3GoWojmOy0BFuM7k2BIPp2YGCG0qc]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=lib.desk, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_LIBRARIAN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_LIBRARIAN]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = No static resource librarian/desk/withdraw.
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 6, Failures: 5, Errors: 0, Skipped: 0, Time elapsed: 4.519 s <<< FAILURE! -- in com.team35.library.web.WithdrawPageIT
+[ERROR] com.team35.library.web.WithdrawPageIT.withdrawingTheLastCopyTellsTheLibrarianWhichReservationsWereCancelled -- Time elapsed: 0.451 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<404>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:637)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.WithdrawPageIT.withdrawingTheLastCopyTellsTheLibrarianWhichReservationsWereCancelled(WithdrawPageIT.java:136)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.WithdrawPageIT.anAvailableCopyIsWithdrawnAndTheDeskSaysSo -- Time elapsed: 0.013 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<404>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:637)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.WithdrawPageIT.anAvailableCopyIsWithdrawnAndTheDeskSaysSo(WithdrawPageIT.java:122)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.WithdrawPageIT.theDeskShowsAWithdrawFormWithTheFourReasons -- Time elapsed: 0.167 s <<< FAILURE!
+java.lang.AssertionError: 
+Response content
+Expected: (a string containing "action=\"/librarian/desk/withdraw\"" and a string containing "name=\"reason\"" and a string containing "value=\"LOST\"" and a string containing "value=\"DAMAGED\"" and a string containing "value=\"OUTDATED\"" and a string containing "value=\"OTHER\"")
+     but: a string containing "action=\"/librarian/desk/withdraw\"" was "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Circulation desk</title>
+</head>
+<body>
+<h1>Circulation desk</h1>
+
+<section aria-labelledby="lend-heading">
+    <h2 id="lend-heading">Lend a copy</h2>
+
+    
+
+    
+
+    
+
+    <form action="/librarian/desk/lend/preview" method="post"><input type="hidden" name="_csrf" value="uu2RPebOmzeIf_g6aiZPgJCirSGYGWO-6ZIgYE84rhyfneEo39yiXtWq-AGlRp5ZWQt7taiTgECqIAGT2apCBi1azCz-pdhO"/>
+        <label for="lend-barcode">Copy barcode</label>
+        <input id="lend-barcode" name="barcode" required value="" autofocus="autofocus">
+        <label for="lend-username">Member username</label>
+        <input id="lend-username" name="username" required value="">
+        <button type="submit">Preview</button>
+    </form>
+</section>
+
+<section aria-labelledby="return-heading">
+    <h2 id="return-heading">Record a return</h2>
+
+    
+
+    
+
+    <form action="/librarian/desk/return" method="post"><input type="hidden" name="_csrf" value="uu2RPebOmzeIf_g6aiZPgJCirSGYGWO-6ZIgYE84rhyfneEo39yiXtWq-AGlRp5ZWQt7taiTgECqIAGT2apCBi1azCz-pdhO"/>
+        <label for="return-barcode">Copy barcode</label>
+        <input id="return-barcode" name="barcode" required value="">
+        <button type="submit">Record return</button>
+    </form>
+</section>
+<script>
+    // After a refusal the barcode stays in the focused field; select it so the next scan replaces it.
+    const focused = document.querySelector('input[autofocus]');
+    if (focused) { focused.focus(); focused.select(); }
+</script>
+</body>
+</html>
+"
+	at org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)
+	at org.springframework.test.web.servlet.result.ContentResultMatchers.lambda$string$3(ContentResultMatchers.java:141)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.WithdrawPageIT.theDeskShowsAWithdrawFormWithTheFourReasons(WithdrawPageIT.java:107)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.WithdrawPageIT.withoutAReasonNothingIsWithdrawn -- Time elapsed: 0.011 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<404>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:637)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.WithdrawPageIT.withoutAReasonNothingIsWithdrawn(WithdrawPageIT.java:163)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.WithdrawPageIT.aLoanedCopyIsRefusedInPlainLanguageAndKeptInTheForm -- Time elapsed: 0.017 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<404>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:637)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.WithdrawPageIT.aLoanedCopyIsRefusedInPlainLanguageAndKeptInTheForm(WithdrawPageIT.java:149)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   WithdrawPageIT.aLoanedCopyIsRefusedInPlainLanguageAndKeptInTheForm:149 Status expected:<200> but was:<404>
+[ERROR]   WithdrawPageIT.anAvailableCopyIsWithdrawnAndTheDeskSaysSo:122 Status expected:<200> but was:<404>
+[ERROR]   WithdrawPageIT.theDeskShowsAWithdrawFormWithTheFourReasons:107 Response content
+Expected: (a string containing "action=\"/librarian/desk/withdraw\"" and a string containing "name=\"reason\"" and a string containing "value=\"LOST\"" and a string containing "value=\"DAMAGED\"" and a string containing "value=\"OUTDATED\"" and a string containing "value=\"OTHER\"")
+     but: a string containing "action=\"/librarian/desk/withdraw\"" was "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Circulation desk</title>
+</head>
+<body>
+<h1>Circulation desk</h1>
+
+<section aria-labelledby="lend-heading">
+    <h2 id="lend-heading">Lend a copy</h2>
+
+    
+
+    
+
+    
+
+    <form action="/librarian/desk/lend/preview" method="post"><input type="hidden" name="_csrf" value="uu2RPebOmzeIf_g6aiZPgJCirSGYGWO-6ZIgYE84rhyfneEo39yiXtWq-AGlRp5ZWQt7taiTgECqIAGT2apCBi1azCz-pdhO"/>
+        <label for="lend-barcode">Copy barcode</label>
+        <input id="lend-barcode" name="barcode" required value="" autofocus="autofocus">
+        <label for="lend-username">Member username</label>
+        <input id="lend-username" name="username" required value="">
+        <button type="submit">Preview</button>
+    </form>
+</section>
+
+<section aria-labelledby="return-heading">
+    <h2 id="return-heading">Record a return</h2>
+
+    
+
+    
+
+    <form action="/librarian/desk/return" method="post"><input type="hidden" name="_csrf" value="uu2RPebOmzeIf_g6aiZPgJCirSGYGWO-6ZIgYE84rhyfneEo39yiXtWq-AGlRp5ZWQt7taiTgECqIAGT2apCBi1azCz-pdhO"/>
+        <label for="return-barcode">Copy barcode</label>
+        <input id="return-barcode" name="barcode" required value="">
+        <button type="submit">Record return</button>
+    </form>
+</section>
+<script>
+    // After a refusal the barcode stays in the focused field; select it so the next scan replaces it.
+    const focused = document.querySelector('input[autofocus]');
+    if (focused) { focused.focus(); focused.select(); }
+</script>
+</body>
+</html>
+"
+[ERROR]   WithdrawPageIT.withdrawingTheLastCopyTellsTheLibrarianWhichReservationsWereCancelled:136 Status expected:<200> but was:<404>
+[ERROR]   WithdrawPageIT.withoutAReasonNothingIsWithdrawn:163 Status expected:<200> but was:<404>
+[INFO] 
+[ERROR] Tests run: 6, Failures: 5, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.12:merge (merge) @ library-site ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- failsafe:3.2.5:verify (default) @ library-site ---
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  7.038 s
+[INFO] Finished at: 2026-12-08T19:09:41+03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-failsafe-plugin:3.2.5:verify (default) on project library-site: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /Users/yagizgokay/Desktop/İsmet Özkan SWE Library Project /library-site-team35/target/failsafe-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
