@@ -31,7 +31,7 @@ Risk status (owners and full text in the [risk register](../risk-register.md)):
 | R-03 Late requirement change | The borrowing limit is already behind a policy interface with the value in configuration; the change to category limits (LIB-48) has not been requested by the client yet | Unchanged |
 | R-05 Time-dependent behaviour | Defect D-01: the deployed app used UTC instead of Europe/Istanbul for due days; found in the rollback rehearsal, fixed in LIB-69 with a regression test ([defect log](../defect-log.md)) | Reduced |
 | R-06 Simulated-client bias | Independent SRS review by a classmate outside the team ([review record](../reviews/LIB-24-srs-review.md)); 8 open questions logged with working assumptions | Unchanged until client session 2 |
-| R-08 Build infrastructure | One genuine CI failure (Maven download, 2026-12-02), diagnosed in [LIB-43](../evidence/ci/LIB-43-ci-failure-record.md) | Low |
+| R-08 Build infrastructure | Two genuine CI failures, both a failed Maven download: on 2026-12-02 in Build & Test on a feature branch, and on 2026-12-08 in the Docker image job on `main` after this report was merged (`84f8886`); both diagnosed in [LIB-43](../evidence/ci/LIB-43-ci-failure-record.md) | Low |
 
 ## 3. Requirements
 
@@ -78,9 +78,9 @@ Core coverage on `main` `cbbcb44` (JaCoCo, unit and integration tests together; 
 | Core (domain + service), gate ≥ 80 % | 98.4 % (490/498) | 95.7 % (134/140) |
 
 CI (GitHub Actions, `.github/workflows/ci.yml`; numbers from the Actions API on 2026-12-08):
-- 262 workflow runs, 260 successful and 2 failed. All 47 runs on `main` succeeded.
+- 262 workflow runs, 260 successful and 2 failed. All 47 runs on `main` succeeded. (After this snapshot, the run for the merge of this report failed in the Docker image job; see R-08 in section 2.)
 - The two failures are recorded in [LIB-43](../evidence/ci/LIB-43-ci-failure-record.md): a genuine one (Maven download failed) and a labelled controlled exercise (broken borrowing limit caught by 6 tests).
-- `main` is protected: one non-author approval, green Build & Test, branch up to date and resolved conversations. Review changed code twice before merge in week 3: the hold-expiry race in PR #34 and the cancel/return race in PR #42, each fixed with a RED/GREEN cycle.
+- `main` is protected: one non-author approval, green Build & Test, branch up to date and resolved conversations. Review changed code twice before merge: the hold-expiry race in PR #34 (found and fixed in week 2) and the cancel/return race in PR #42 (week 3), each fixed with a RED/GREEN cycle.
 
 ## 7. Initial NFR checks
 
@@ -116,7 +116,7 @@ The check also showed that the desk page has no link to the start page or to sig
 
 ## 10. Review and submission
 
-- [ ] Reviewed by İbrahim Yağız Gökay
+- [x] Reviewed by İbrahim Yağız Gökay
 - [ ] Reviewed by Emir Furkan Oymak
 - [ ] Reviewed by İsmet Özkan
 - [ ] Submitted
