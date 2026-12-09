@@ -35,8 +35,8 @@ This guide is prepared **before** the session. The record of what actually happe
 ## 1. Opening
 
 Tell the client what they will see and what is **not** built yet, so that missing pages are not recorded as findings:
-- Built: sign-in, the circulation desk page (lend with preview, return, withdraw a copy), fines on late return, the member's own loans, reservations and fines page (LIB-72).
-- Not built yet: catalogue search page for members (LIB-70), reserve page and queue position (LIB-71), hold shelf list (LIB-41), clearing a fine (LIB-63), blocking on unpaid fines (LIB-64).
+- Built: sign-in, the circulation desk page (lend with preview, return, withdraw a copy), fines on late return, the member's own loans, reservations and fines page (LIB-72), the catalogue search page (LIB-70).
+- Not built yet: reserve page and queue position (LIB-71), hold shelf list (LIB-41), clearing a fine (LIB-63), blocking on unpaid fines (LIB-64).
 
 ## 2. Prototype tasks at the desk
 

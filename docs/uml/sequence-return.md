@@ -22,6 +22,8 @@ sequenceDiagram
         Note over LS,DB: nothing changes
     else C2 is LOANED
         LS->>DB: find the ACTIVE loan of C2
+        LS->>DB: SELECT … FOR UPDATE borrower's member row, then C2 (ADR-001)
+        Note over LS,DB: a second desk returning C2 waits here,<br/>then reads C2 again: no longer LOANED → BR-08 refusal
         LS->>LN: returnCopy(now from Clock)
         Note over LN: loan RETURNED with returnedAt,<br/>copy C2 → AVAILABLE
         LS->>FP: fineFor(category, dueAt, now)
@@ -33,7 +35,7 @@ sequenceDiagram
         activate RS
         RS->>DB: WAITING reservations of the title, oldest first
         loop each waiter in queue order (DT-01)
-            Note over RS: skip if inactive (BR-06), overdue (BR-05),<br/>at the limit (BR-02) or has the title on loan (R5)
+            Note over RS: skip if inactive (BR-06), overdue or with unpaid fines (BR-05),<br/>at the limit (BR-02) or has the title on loan (R5)
         end
         alt an eligible waiter is found
             RS->>HW: holdUntil(now)
@@ -52,6 +54,6 @@ sequenceDiagram
 Notes
 - Everything after the check runs in one transaction; if any step fails, nothing is saved.
 - Skipped waiters keep their place in the queue (BR-09). Two copies returned at the same moment go to two different waiters (BR-10, `ReturnAllocationIT`).
-- The unpaid-fine part of the eligibility check (BR-05) is planned in LIB-64; today only an overdue loan blocks.
-- Two desks returning the same copy at once, and the lock order between returning and lending, are open in LIB-66.
-- Tests: `OverdueFineIT`, `FinePolicyTest`, `ReturnAllocationIT`, `LoanServiceIT`.
+- The eligibility check also skips a waiter with unpaid fines above the threshold (BR-05, LIB-64).
+- Two desks returning the same copy at once: the return locks the borrower, then the copy, in the same order as a lend (ADR-001, LIB-66), so the copy is returned once, gets at most one fine and goes to at most one waiter; a return and a lend cannot deadlock.
+- Tests: `OverdueFineIT`, `FinePolicyTest`, `ReturnAllocationIT`, `LoanServiceIT`, `ConcurrentReturnIT`.

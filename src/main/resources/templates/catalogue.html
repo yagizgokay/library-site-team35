@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogue</title>
+</head>
+<body>
+<h1>Catalogue</h1>
+
+<form th:action="@{/catalogue}" method="get" role="search">
+    <label for="q">Title, author or ISBN</label>
+    <input id="q" name="q" type="search" th:value="${query}" autofocus>
+    <button type="submit">Search</button>
+</form>
+
+<p th:if="${message != null}" th:text="${message}">Enter a title, author or ISBN to search.</p>
+
+<table th:unless="${rows.isEmpty()}">
+    <caption>Titles that match your search. A title with no copy on the shelf shows when the first copy is due back.</caption>
+    <thead>
+    <tr>
+        <th scope="col">Title</th>
+        <th scope="col">Author</th>
+        <th scope="col">ISBN</th>
+        <th scope="col">Availability</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="row : ${rows}" th:attr="data-isbn=${row.isbn()}">
+        <td th:text="${row.title()}">Title</td>
+        <td th:text="${row.author()}">Author</td>
+        <td th:text="${row.isbn()}">9780000000000</td>
+        <td>
+            <span th:text="${row.available()} + ' of ' + ${row.total()} + ' available'">2 of 3 available</span>
+            <span th:if="${row.earliestDueDate() != null}"
+                  th:text="'Earliest due date: ' + ${row.earliestDueDate()}">Earliest due date: 2026-12-12</span>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<p><a th:href="@{/}">Back to the start page</a></p>
+</body>
+</html>

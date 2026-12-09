@@ -96,6 +96,17 @@ public class LoanService {
             throw new CopyNotOnLoanException(copy.getState());
         }
         Loan loan = loans.findByCopyAndStatus(copy, LoanStatus.ACTIVE).orElseThrow();
+        // LIB-66 (ADR-001): lock the borrower's member row, then the copy row, in the same order as lend, and read
+        // them again. A second desk returning the same copy waits for the first one's commit, then sees the copy is
+        // no longer LOANED and gets the BR-08 refusal; a return and a lend can never wait on each other in a circle.
+        entityManager.refresh(loan.getMember(), LockModeType.PESSIMISTIC_WRITE);
+        entityManager.refresh(copy, LockModeType.PESSIMISTIC_WRITE);
+        if (copy.getState() != CopyState.LOANED) {
+            throw new CopyNotOnLoanException(copy.getState());
+        }
+        // The loan was read before the locks: another desk may have returned it and lent the copy again meanwhile.
+        // Read it again, so Loan.returnCopy refuses a loan that is no longer ACTIVE (PR #54 review).
+        entityManager.refresh(loan);
         Instant now = clock.instant();
         loan.returnCopy(now);
         BigDecimal amount = finePolicy.fineFor(loan.getMember().getCategory(), loan.getDueAt(), now);
