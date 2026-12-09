@@ -102,6 +102,10 @@ public class ReservationService {
         // same member waits for the first one's commit and then counts it (BR-12 duplicate title, BR-13 limit of 5).
         // Member first, as in lending and returning.
         entityManager.refresh(member, LockModeType.PESSIMISTIC_WRITE);
+        // LIB-66 (ADR-001): then lock the title's item row, so a withdrawal of its last copy at the same moment either
+        // commits first, and this reservation is refused because the title is withdrawn, or waits and then cancels it
+        // (BR-18). Member, then item, as in the lock order member, item, copy.
+        entityManager.refresh(item, LockModeType.PESSIMISTIC_WRITE);
         if (!member.isActive()) {
             throw new MemberNotEligibleException("Member " + member.getUsername() + " cannot reserve: the account is inactive");
         }

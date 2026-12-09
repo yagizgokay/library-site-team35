@@ -41,6 +41,10 @@ public class WithdrawalService {
     public WithdrawalReceipt withdraw(String barcode, WithdrawalReason reason) {
         Copy copy = copies.findWithItemByBarcode(barcode)
                 .orElseThrow(() -> new UnknownRecordException("No copy with barcode " + barcode + "."));
+        // LIB-66 (ADR-001): lock the title's item row first, so a withdrawal of another copy of the title or a
+        // reservation of the title waits for this one's commit; then the last-copy check below sees their result.
+        // Item before copy, as in the lock order member, item, copy.
+        entityManager.refresh(copy.getItem(), LockModeType.PESSIMISTIC_WRITE);
         // Lock the copy row and read it again (ADR-001), so a desk lending the same copy at the same moment either
         // finishes first, and the withdrawal is refused, or waits and is then refused itself.
         entityManager.refresh(copy, LockModeType.PESSIMISTIC_WRITE);
