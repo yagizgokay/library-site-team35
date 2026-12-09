@@ -1,0 +1,771 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< com.team35:library-site >-----------------------
+[INFO] Building Library Site 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ library-site ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] argLine set to empty
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ library-site ---
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] Copying 18 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ library-site ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ library-site ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ library-site ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 45 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ library-site ---
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ library-site ---
+[INFO] 
+[INFO] --- spring-boot:3.3.5:repackage (repackage) @ library-site ---
+[INFO] Replacing main artifact /Users/yagizgokay/Desktop/SWEng Project Team35/target/library-site-0.1.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /Users/yagizgokay/Desktop/SWEng Project Team35/target/library-site-0.1.0-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent-integration (prepare-agent-it) @ library-site ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- failsafe:3.2.5:integration-test (default) @ library-site ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.team35.library.web.DeskFinesPageIT
+03:02:53.938 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.web.DeskFinesPageIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-09T03:02:54.111+03:00  INFO 50247 --- [library-site] [           main] com.team35.library.web.DeskFinesPageIT   : Starting DeskFinesPageIT using Java 22.0.2 with PID 50247 (started by yagizgokay in /Users/yagizgokay/Desktop/SWEng Project Team35)
+2026-12-09T03:02:54.111+03:00  INFO 50247 --- [library-site] [           main] com.team35.library.web.DeskFinesPageIT   : No active profile set, falling back to 1 default profile: "default"
+2026-12-09T03:02:54.443+03:00  INFO 50247 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-09T03:02:54.473+03:00  INFO 50247 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 26 ms. Found 6 JPA repository interfaces.
+2026-12-09T03:02:54.756+03:00  INFO 50247 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-09T03:02:54.831+03:00  INFO 50247 --- [library-site] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:library user=SA
+2026-12-09T03:02:54.831+03:00  INFO 50247 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-09T03:02:54.849+03:00  INFO 50247 --- [library-site] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:library (H2 2.2)
+2026-12-09T03:02:54.853+03:00  WARN 50247 --- [library-site] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-12-09T03:02:54.864+03:00  INFO 50247 --- [library-site] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-12-09T03:02:54.865+03:00  INFO 50247 --- [library-site] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.008s)
+2026-12-09T03:02:54.867+03:00  INFO 50247 --- [library-site] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-12-09T03:02:54.880+03:00  INFO 50247 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-12-09T03:02:54.882+03:00  INFO 50247 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - items copies members"
+2026-12-09T03:02:54.891+03:00  INFO 50247 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - loans"
+2026-12-09T03:02:54.896+03:00  INFO 50247 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - reservations"
+2026-12-09T03:02:54.900+03:00  INFO 50247 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - loan returns"
+2026-12-09T03:02:54.905+03:00  INFO 50247 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - member passwords"
+2026-12-09T03:02:54.909+03:00  INFO 50247 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - reservation holds"
+2026-12-09T03:02:54.918+03:00  INFO 50247 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - fines"
+2026-12-09T03:02:54.921+03:00  INFO 50247 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - reservation expiry"
+2026-12-09T03:02:54.925+03:00  INFO 50247 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - reservation cancel"
+2026-12-09T03:02:54.927+03:00  INFO 50247 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - copy withdrawal"
+2026-12-09T03:02:54.935+03:00  INFO 50247 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - fine clearing"
+2026-12-09T03:02:54.943+03:00  INFO 50247 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 11 migrations to schema "PUBLIC", now at version v11 (execution time 00:00.032s)
+2026-12-09T03:02:54.988+03:00  INFO 50247 --- [library-site] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-09T03:02:55.013+03:00  INFO 50247 --- [library-site] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-09T03:02:55.026+03:00  INFO 50247 --- [library-site] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-09T03:02:55.130+03:00  INFO 50247 --- [library-site] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-09T03:02:55.490+03:00  INFO 50247 --- [library-site] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-09T03:02:55.498+03:00  INFO 50247 --- [library-site] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-09T03:02:55.638+03:00  INFO 50247 --- [library-site] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-09T03:02:56.003+03:00  INFO 50247 --- [library-site] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name memberUserDetailsService
+2026-12-09T03:02:56.156+03:00  INFO 50247 --- [library-site] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-09T03:02:56.407+03:00  INFO 50247 --- [library-site] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T03:02:56.407+03:00  INFO 50247 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T03:02:56.408+03:00  INFO 50247 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-09T03:02:56.618+03:00  INFO 50247 --- [library-site] [           main] com.team35.library.web.DeskFinesPageIT   : Started DeskFinesPageIT in 2.632 seconds (process running for 2.994)
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/yagizgokay/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.19/byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /librarian/desk/fines
+       Parameters = {username=[finedesk.student], _csrf=[LFIC_k26KJOo2hyXUR3sktGdxfIYJvh9jr83PK9_Od5JkvH4HWswznyLTauF43j2YDDY9OT76JMhE8tQvo0OC5ZGAL0t98XJ]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=finedesk.librarian, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_LIBRARIAN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_LIBRARIAN]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = No static resource librarian/desk/fines.
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /librarian/desk
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository.CSRF_TOKEN=org.springframework.security.web.csrf.DefaultCsrfToken@579e30b7, SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=finedesk.librarian, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_LIBRARIAN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_LIBRARIAN]]]}
+
+Handler:
+             Type = com.team35.library.web.LibrarianDeskController
+           Method = com.team35.library.web.LibrarianDeskController#desk()
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = librarian/desk
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Circulation desk</title>
+</head>
+<body>
+<h1>Circulation desk</h1>
+
+<section aria-labelledby="lend-heading">
+    <h2 id="lend-heading">Lend a copy</h2>
+
+    
+
+    
+
+    
+
+    <form action="/librarian/desk/lend/preview" method="post"><input type="hidden" name="_csrf" value="_BE95_DaiT5n4TOGEGJ2A9_drDo6NAPHAw7bzFWvnc05n2pFz3QN15Tqug1K0wO1JU9CYe3rgQIMATbqYDfj-WKY_KgOqwt9"/>
+        <label for="lend-barcode">Copy barcode</label>
+        <input id="lend-barcode" name="barcode" required value="" autofocus="autofocus">
+        <label for="lend-username">Member username</label>
+        <input id="lend-username" name="username" required value="">
+        <button type="submit">Preview</button>
+    </form>
+</section>
+
+<section aria-labelledby="return-heading">
+    <h2 id="return-heading">Record a return</h2>
+
+    
+
+    
+
+    <form action="/librarian/desk/return" method="post"><input type="hidden" name="_csrf" value="_BE95_DaiT5n4TOGEGJ2A9_drDo6NAPHAw7bzFWvnc05n2pFz3QN15Tqug1K0wO1JU9CYe3rgQIMATbqYDfj-WKY_KgOqwt9"/>
+        <label for="return-barcode">Copy barcode</label>
+        <input id="return-barcode" name="barcode" required value="">
+        <button type="submit">Record return</button>
+    </form>
+</section>
+
+<section aria-labelledby="withdraw-heading">
+    <h2 id="withdraw-heading">Withdraw a copy</h2>
+
+    
+
+    
+
+    <form action="/librarian/desk/withdraw" method="post"><input type="hidden" name="_csrf" value="_BE95_DaiT5n4TOGEGJ2A9_drDo6NAPHAw7bzFWvnc05n2pFz3QN15Tqug1K0wO1JU9CYe3rgQIMATbqYDfj-WKY_KgOqwt9"/>
+        <label for="withdraw-barcode">Copy barcode</label>
+        <input id="withdraw-barcode" name="barcode" required value="">
+        <label for="withdraw-reason">Reason</label>
+        <select id="withdraw-reason" name="reason" required>
+            <option value="">Choose a reason</option>
+            <option value="LOST">Lost</option>
+            <option value="DAMAGED">Damaged</option>
+            <option value="OUTDATED">Outdated</option>
+            <option value="OTHER">Other</option>
+        </select>
+        <button type="submit">Withdraw</button>
+    </form>
+</section>
+<script>
+    // After a refusal the barcode stays in the focused field; select it so the next scan replaces it.
+    const focused = document.querySelector('input[autofocus]');
+    if (focused) { focused.focus(); focused.select(); }
+</script>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /librarian/desk/fines/clear
+       Parameters = {fineId=[2], _csrf=[sD9sDG_QNkgRwsfoveKyfPu-amUKJiD4NPqEDcuRvf3Mlal51VxdPgrlAHA8p6LQjM-GRcmKRwdrFkPVDM_gOP-k38v_959L]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=finedesk.librarian, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_LIBRARIAN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_LIBRARIAN]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = No static resource librarian/desk/fines/clear.
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /librarian/desk/fines/preview
+       Parameters = {fineId=[-1], _csrf=[jYlePZr37zwl0w9T1Cu4A7SLdh9GXT4Di94d-2ptZwy9GZGjv71nWfzP2l4ItWthsQaMNdC-W30gOAguvuslnlxfUDiEKqGR]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=finedesk.librarian, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_LIBRARIAN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_LIBRARIAN]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = No static resource librarian/desk/fines/preview.
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /librarian/desk/fines
+       Parameters = {username=[nobody.here], _csrf=[UCVTNCazq28XNAoIEfDDSsnFDK7o1BOONFDVqJl24Gfi_UqpZR02BxSEz1c6UG9rId33fvnyIZfd5CqjBTKwm_1OgwSBm3rN]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=finedesk.librarian, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_LIBRARIAN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_LIBRARIAN]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = No static resource librarian/desk/fines.
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /librarian/desk/fines/preview
+       Parameters = {fineId=[4], _csrf=[R-NgoKlUIoQjQyKYiOXdrOVOXFNmjOdRUBseFvH_Wr3-McB6IYVYl8xlQ7EOdESu7sjpmtYtcWtf6t98NiMnL8nGPoWaAPlP]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=finedesk.librarian, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_LIBRARIAN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_LIBRARIAN]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = No static resource librarian/desk/fines/preview.
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /librarian/desk/fines
+       Parameters = {username=[finedesk.student], _csrf=[aQZs0mBMGRumTbIW-xpBrJSNT8Q3LfgjQAesWTrKUrbsj9LMC2UOtlB6e3-LLocvmjd1maLoYv1WGc4OcmScblvyYYSK7LP7]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=finedesk.librarian, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_LIBRARIAN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_LIBRARIAN]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = No static resource librarian/desk/fines.
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /librarian/desk/fines/clear
+       Parameters = {fineId=[7], _csrf=[NifLztiKewr3OziokllRHtCGPU_oElHYcibrBGIL4JMZKM7JUB6q_-C9HWzaD16b8HRlf-i0EHeMcWD1RxfZZlNo2aF8Ta_w]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=finedesk.librarian, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_LIBRARIAN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_LIBRARIAN]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = No static resource librarian/desk/fines/clear.
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /librarian/desk/fines/preview
+       Parameters = {fineId=[8], _csrf=[OqdNzmOCbz8SH59eFacG0o4AkVkrMJ9MwXjVUERrah-bys3JDpEo_QWzXFw_LP5mIooy5bpkvGFICKxhpU_tMXRYXnyr_vj4]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=finedesk.librarian, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_LIBRARIAN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_LIBRARIAN]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = No static resource librarian/desk/fines/preview.
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 10, Failures: 9, Errors: 0, Skipped: 0, Time elapsed: 3.475 s <<< FAILURE! -- in com.team35.library.web.DeskFinesPageIT
+[ERROR] com.team35.library.web.DeskFinesPageIT.aMemberWithoutUnpaidFinesIsToldSo -- Time elapsed: 0.014 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<404>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:637)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.DeskFinesPageIT.aMemberWithoutUnpaidFinesIsToldSo(DeskFinesPageIT.java:161)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.DeskFinesPageIT.theDeskHasAFormToLookUpAMembersFines -- Time elapsed: 0.151 s <<< FAILURE!
+java.lang.AssertionError: 
+Response content
+Expected: (a string containing "Clear a fine" and a string containing "action=\"/librarian/desk/fines\"" and a string containing "for=\"fines-username\"")
+     but: a string containing "Clear a fine" was "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Circulation desk</title>
+</head>
+<body>
+<h1>Circulation desk</h1>
+
+<section aria-labelledby="lend-heading">
+    <h2 id="lend-heading">Lend a copy</h2>
+
+    
+
+    
+
+    
+
+    <form action="/librarian/desk/lend/preview" method="post"><input type="hidden" name="_csrf" value="_BE95_DaiT5n4TOGEGJ2A9_drDo6NAPHAw7bzFWvnc05n2pFz3QN15Tqug1K0wO1JU9CYe3rgQIMATbqYDfj-WKY_KgOqwt9"/>
+        <label for="lend-barcode">Copy barcode</label>
+        <input id="lend-barcode" name="barcode" required value="" autofocus="autofocus">
+        <label for="lend-username">Member username</label>
+        <input id="lend-username" name="username" required value="">
+        <button type="submit">Preview</button>
+    </form>
+</section>
+
+<section aria-labelledby="return-heading">
+    <h2 id="return-heading">Record a return</h2>
+
+    
+
+    
+
+    <form action="/librarian/desk/return" method="post"><input type="hidden" name="_csrf" value="_BE95_DaiT5n4TOGEGJ2A9_drDo6NAPHAw7bzFWvnc05n2pFz3QN15Tqug1K0wO1JU9CYe3rgQIMATbqYDfj-WKY_KgOqwt9"/>
+        <label for="return-barcode">Copy barcode</label>
+        <input id="return-barcode" name="barcode" required value="">
+        <button type="submit">Record return</button>
+    </form>
+</section>
+
+<section aria-labelledby="withdraw-heading">
+    <h2 id="withdraw-heading">Withdraw a copy</h2>
+
+    
+
+    
+
+    <form action="/librarian/desk/withdraw" method="post"><input type="hidden" name="_csrf" value="_BE95_DaiT5n4TOGEGJ2A9_drDo6NAPHAw7bzFWvnc05n2pFz3QN15Tqug1K0wO1JU9CYe3rgQIMATbqYDfj-WKY_KgOqwt9"/>
+        <label for="withdraw-barcode">Copy barcode</label>
+        <input id="withdraw-barcode" name="barcode" required value="">
+        <label for="withdraw-reason">Reason</label>
+        <select id="withdraw-reason" name="reason" required>
+            <option value="">Choose a reason</option>
+            <option value="LOST">Lost</option>
+            <option value="DAMAGED">Damaged</option>
+            <option value="OUTDATED">Outdated</option>
+            <option value="OTHER">Other</option>
+        </select>
+        <button type="submit">Withdraw</button>
+    </form>
+</section>
+<script>
+    // After a refusal the barcode stays in the focused field; select it so the next scan replaces it.
+    const focused = document.querySelector('input[autofocus]');
+    if (focused) { focused.focus(); focused.select(); }
+</script>
+</body>
+</html>
+"
+	at org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)
+	at org.springframework.test.web.servlet.result.ContentResultMatchers.lambda$string$3(ContentResultMatchers.java:141)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.DeskFinesPageIT.theDeskHasAFormToLookUpAMembersFines(DeskFinesPageIT.java:129)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.DeskFinesPageIT.confirmingClearsTheFineShowsAConfirmationAndTheFineIsNoLongerListed -- Time elapsed: 0.017 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<404>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:637)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.DeskFinesPageIT.confirmingClearsTheFineShowsAConfirmationAndTheFineIsNoLongerListed(DeskFinesPageIT.java:199)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.DeskFinesPageIT.anUnknownFineIsShownInPlainLanguage -- Time elapsed: 0.008 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<404>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:637)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.DeskFinesPageIT.anUnknownFineIsShownInPlainLanguage(DeskFinesPageIT.java:252)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.DeskFinesPageIT.anUnknownUsernameIsShownInPlainLanguage -- Time elapsed: 0.008 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<404>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:637)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.DeskFinesPageIT.anUnknownUsernameIsShownInPlainLanguage(DeskFinesPageIT.java:170)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.DeskFinesPageIT.clearingAFineThatIsAlreadyClearedShowsTheReasonAndChangesNothing -- Time elapsed: 0.013 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<404>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:637)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.DeskFinesPageIT.clearingAFineThatIsAlreadyClearedShowsTheReasonAndChangesNothing(DeskFinesPageIT.java:236)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.DeskFinesPageIT.theLibrarianSeesTheMembersUnpaidFinesWithTitleBarcodeDaysLateAmountAndTotal -- Time elapsed: 0.016 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<404>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:637)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.DeskFinesPageIT.theLibrarianSeesTheMembersUnpaidFinesWithTitleBarcodeDaysLateAmountAndTotal(DeskFinesPageIT.java:142)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.DeskFinesPageIT.afterTheLastFineIsClearedTheMemberCanBorrowAgain -- Time elapsed: 0.011 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<404>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:637)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.DeskFinesPageIT.afterTheLastFineIsClearedTheMemberCanBorrowAgain(DeskFinesPageIT.java:217)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.DeskFinesPageIT.thePreviewShowsTheFineWithAConfirmButtonAndClearsNothing -- Time elapsed: 0.011 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<404>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:637)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.DeskFinesPageIT.thePreviewShowsTheFineWithAConfirmButtonAndClearsNothing(DeskFinesPageIT.java:181)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   DeskFinesPageIT.aMemberWithoutUnpaidFinesIsToldSo:161 Status expected:<200> but was:<404>
+[ERROR]   DeskFinesPageIT.afterTheLastFineIsClearedTheMemberCanBorrowAgain:217 Status expected:<200> but was:<404>
+[ERROR]   DeskFinesPageIT.anUnknownFineIsShownInPlainLanguage:252 Status expected:<200> but was:<404>
+[ERROR]   DeskFinesPageIT.anUnknownUsernameIsShownInPlainLanguage:170 Status expected:<200> but was:<404>
+[ERROR]   DeskFinesPageIT.clearingAFineThatIsAlreadyClearedShowsTheReasonAndChangesNothing:236 Status expected:<200> but was:<404>
+[ERROR]   DeskFinesPageIT.confirmingClearsTheFineShowsAConfirmationAndTheFineIsNoLongerListed:199 Status expected:<200> but was:<404>
+[ERROR]   DeskFinesPageIT.theDeskHasAFormToLookUpAMembersFines:129 Response content
+Expected: (a string containing "Clear a fine" and a string containing "action=\"/librarian/desk/fines\"" and a string containing "for=\"fines-username\"")
+     but: a string containing "Clear a fine" was "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Circulation desk</title>
+</head>
+<body>
+<h1>Circulation desk</h1>
+
+<section aria-labelledby="lend-heading">
+    <h2 id="lend-heading">Lend a copy</h2>
+
+    
+
+    
+
+    
+
+    <form action="/librarian/desk/lend/preview" method="post"><input type="hidden" name="_csrf" value="_BE95_DaiT5n4TOGEGJ2A9_drDo6NAPHAw7bzFWvnc05n2pFz3QN15Tqug1K0wO1JU9CYe3rgQIMATbqYDfj-WKY_KgOqwt9"/>
+        <label for="lend-barcode">Copy barcode</label>
+        <input id="lend-barcode" name="barcode" required value="" autofocus="autofocus">
+        <label for="lend-username">Member username</label>
+        <input id="lend-username" name="username" required value="">
+        <button type="submit">Preview</button>
+    </form>
+</section>
+
+<section aria-labelledby="return-heading">
+    <h2 id="return-heading">Record a return</h2>
+
+    
+
+    
+
+    <form action="/librarian/desk/return" method="post"><input type="hidden" name="_csrf" value="_BE95_DaiT5n4TOGEGJ2A9_drDo6NAPHAw7bzFWvnc05n2pFz3QN15Tqug1K0wO1JU9CYe3rgQIMATbqYDfj-WKY_KgOqwt9"/>
+        <label for="return-barcode">Copy barcode</label>
+        <input id="return-barcode" name="barcode" required value="">
+        <button type="submit">Record return</button>
+    </form>
+</section>
+
+<section aria-labelledby="withdraw-heading">
+    <h2 id="withdraw-heading">Withdraw a copy</h2>
+
+    
+
+    
+
+    <form action="/librarian/desk/withdraw" method="post"><input type="hidden" name="_csrf" value="_BE95_DaiT5n4TOGEGJ2A9_drDo6NAPHAw7bzFWvnc05n2pFz3QN15Tqug1K0wO1JU9CYe3rgQIMATbqYDfj-WKY_KgOqwt9"/>
+        <label for="withdraw-barcode">Copy barcode</label>
+        <input id="withdraw-barcode" name="barcode" required value="">
+        <label for="withdraw-reason">Reason</label>
+        <select id="withdraw-reason" name="reason" required>
+            <option value="">Choose a reason</option>
+            <option value="LOST">Lost</option>
+            <option value="DAMAGED">Damaged</option>
+            <option value="OUTDATED">Outdated</option>
+            <option value="OTHER">Other</option>
+        </select>
+        <button type="submit">Withdraw</button>
+    </form>
+</section>
+<script>
+    // After a refusal the barcode stays in the focused field; select it so the next scan replaces it.
+    const focused = document.querySelector('input[autofocus]');
+    if (focused) { focused.focus(); focused.select(); }
+</script>
+</body>
+</html>
+"
+[ERROR]   DeskFinesPageIT.theLibrarianSeesTheMembersUnpaidFinesWithTitleBarcodeDaysLateAmountAndTotal:142 Status expected:<200> but was:<404>
+[ERROR]   DeskFinesPageIT.thePreviewShowsTheFineWithAConfirmButtonAndClearsNothing:181 Status expected:<200> but was:<404>
+[INFO] 
+[ERROR] Tests run: 10, Failures: 9, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.12:merge (merge) @ library-site ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- failsafe:3.2.5:verify (default) @ library-site ---
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.075 s
+[INFO] Finished at: 2026-12-09T03:02:57+03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-failsafe-plugin:3.2.5:verify (default) on project library-site: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /Users/yagizgokay/Desktop/SWEng Project Team35/target/failsafe-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
