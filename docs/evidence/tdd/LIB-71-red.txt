@@ -1,0 +1,706 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< com.team35:library-site >-----------------------
+[INFO] Building Library Site 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ library-site ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] argLine set to empty
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ library-site ---
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] Copying 19 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ library-site ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 70 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ library-site ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ library-site ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 50 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ library-site ---
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ library-site ---
+[INFO] Building jar: /Users/yagizgokay/Desktop/SWEng Project Team35/target/library-site-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.3.5:repackage (repackage) @ library-site ---
+[INFO] Replacing main artifact /Users/yagizgokay/Desktop/SWEng Project Team35/target/library-site-0.1.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /Users/yagizgokay/Desktop/SWEng Project Team35/target/library-site-0.1.0-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent-integration (prepare-agent-it) @ library-site ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- failsafe:3.2.5:integration-test (default) @ library-site ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.team35.library.web.CatalogueReservePageIT
+00:56:07.359 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.web.CatalogueReservePageIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-10T00:56:07.525+03:00  INFO 67342 --- [library-site] [           main] c.t.library.web.CatalogueReservePageIT   : Starting CatalogueReservePageIT using Java 22.0.2 with PID 67342 (started by yagizgokay in /Users/yagizgokay/Desktop/SWEng Project Team35)
+2026-12-10T00:56:07.526+03:00  INFO 67342 --- [library-site] [           main] c.t.library.web.CatalogueReservePageIT   : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T00:56:07.856+03:00  INFO 67342 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-10T00:56:07.889+03:00  INFO 67342 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 30 ms. Found 6 JPA repository interfaces.
+2026-12-10T00:56:08.194+03:00  INFO 67342 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-10T00:56:08.262+03:00  INFO 67342 --- [library-site] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:library user=SA
+2026-12-10T00:56:08.263+03:00  INFO 67342 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-10T00:56:08.282+03:00  INFO 67342 --- [library-site] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:library (H2 2.2)
+2026-12-10T00:56:08.288+03:00  WARN 67342 --- [library-site] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-12-10T00:56:08.297+03:00  INFO 67342 --- [library-site] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-12-10T00:56:08.298+03:00  INFO 67342 --- [library-site] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.005s)
+2026-12-10T00:56:08.300+03:00  INFO 67342 --- [library-site] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-12-10T00:56:08.314+03:00  INFO 67342 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-12-10T00:56:08.317+03:00  INFO 67342 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - items copies members"
+2026-12-10T00:56:08.332+03:00  INFO 67342 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - loans"
+2026-12-10T00:56:08.337+03:00  INFO 67342 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - reservations"
+2026-12-10T00:56:08.342+03:00  INFO 67342 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - loan returns"
+2026-12-10T00:56:08.347+03:00  INFO 67342 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - member passwords"
+2026-12-10T00:56:08.352+03:00  INFO 67342 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - reservation holds"
+2026-12-10T00:56:08.361+03:00  INFO 67342 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - fines"
+2026-12-10T00:56:08.365+03:00  INFO 67342 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - reservation expiry"
+2026-12-10T00:56:08.369+03:00  INFO 67342 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - reservation cancel"
+2026-12-10T00:56:08.372+03:00  INFO 67342 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - copy withdrawal"
+2026-12-10T00:56:08.382+03:00  INFO 67342 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - fine clearing"
+2026-12-10T00:56:08.392+03:00  INFO 67342 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 11 migrations to schema "PUBLIC", now at version v11 (execution time 00:00.043s)
+2026-12-10T00:56:08.435+03:00  INFO 67342 --- [library-site] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-10T00:56:08.453+03:00  INFO 67342 --- [library-site] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-10T00:56:08.463+03:00  INFO 67342 --- [library-site] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-10T00:56:08.556+03:00  INFO 67342 --- [library-site] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-10T00:56:08.952+03:00  INFO 67342 --- [library-site] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-10T00:56:08.961+03:00  INFO 67342 --- [library-site] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-10T00:56:09.131+03:00  INFO 67342 --- [library-site] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-10T00:56:09.581+03:00  INFO 67342 --- [library-site] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name memberUserDetailsService
+2026-12-10T00:56:09.781+03:00  INFO 67342 --- [library-site] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-10T00:56:10.069+03:00  INFO 67342 --- [library-site] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-10T00:56:10.069+03:00  INFO 67342 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-10T00:56:10.070+03:00  INFO 67342 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-10T00:56:10.310+03:00  INFO 67342 --- [library-site] [           main] c.t.library.web.CatalogueReservePageIT   : Started CatalogueReservePageIT in 2.906 seconds (process running for 3.278)
+WARNING: A Java agent has been loaded dynamically (/Users/yagizgokay/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.19/byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /catalogue/reserve
+       Parameters = {isbn=[9780000007101], q=[shelf], _csrf=[upXJ2GNIeoG-HEtjBfw_uKlJcqjR3nsFPlMOb8eB--FUvyk4jazxuQUsTLCTKSlXPNELiZ4oX8q150IoW2c5X6KymdIyjRkO]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=res.member, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_MEMBER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_MEMBER]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = No static resource catalogue/reserve.
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /catalogue/reserve
+       Parameters = {isbn=[9780000007102], q=[queue], _csrf=[ZpnvlmwF91OEl9C4jcVOPiXqt-gWu3izyjLGmeSLpQS7rhsRA6va9149k2uporaMv-h6CB2PmopyjUGe-FD2-tO-lWKMmywh]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=res.member, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_MEMBER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_MEMBER]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = No static resource catalogue/reserve.
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /catalogue/reserve
+       Parameters = {isbn=[9780000007102], q=[queue], _csrf=[tRybMRClZsRjciF8wQ1KKqqgC0RtqXiO5lnISA2_hJFZZg2V1339BXWRUvxORRZL9iB-T5iWJiYImBmj32_8fDiG4aJhXzyj]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=res.member, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_MEMBER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_MEMBER]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = No static resource catalogue/reserve.
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /catalogue/reserve
+       Parameters = {isbn=[9780000007102], q=[queue], _csrf=[VFZpMJEn__AdsGK5MU8DnSt2kRbWlPYx3zRYO5FvUJZldGtkbWNYAKBDysAwgVPbVGI3qB1CvC7ipMUc7Q1qD6YJMqEDElpS]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=res.member, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_MEMBER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_MEMBER]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = No static resource catalogue/reserve.
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /catalogue/reserve
+       Parameters = {isbn=[9780000007102], q=[queue], _csrf=[jxE69bzbx4MfPGjSnQcSe46v6QYGLInnOQqbMGgeSY77N4gLu3RZwIm69eEyC123-yomTrfLxGRlSbHKDW-oUl59f7_KVuw9]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=res.member, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_MEMBER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_MEMBER]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = No static resource catalogue/reserve.
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /catalogue/reserve
+       Parameters = {isbn=[9789999999999], q=[], _csrf=[EaQoQLNEVYHhlSS9gA-NHG8d07dfIId99guewxnIzA6bs23rJ8URIYMmZbXM8BKOtiK5eQ18_tY7E79Qw22o8Cv8qGutgFSK]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=res.member, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_MEMBER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_MEMBER]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = No static resource catalogue/reserve.
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /catalogue/reserve
+       Parameters = {isbn=[9780000007102], q=[queue], _csrf=[brqTSdqdjS7SKGJKCb_AFCNq2Dp7mltKY6liHHTgjgcOxz4NW4Lxf--p7kj_EAdyO5L0IEBT9QNJ_jpnUJ4BLUyFvjU78Ak0]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=res.member, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_MEMBER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_MEMBER]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = No static resource catalogue/reserve.
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /catalogue
+       Parameters = {q=[synthetic reserve]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=res.member, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_MEMBER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_MEMBER]]]}
+
+Handler:
+             Type = com.team35.library.web.CatalogueController
+           Method = com.team35.library.web.CatalogueController#catalogue(String, Model)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = catalogue
+             View = null
+        Attribute = query
+            value = synthetic reserve
+        Attribute = rows
+            value = [CatalogueRow[isbn=9780000007102, title=Synthetic Reserve Queue, author=Bo Author, available=0, total=1, earliestDueDate=2026-12-19], CatalogueRow[isbn=9780000007101, title=Synthetic Reserve Shelf, author=Ada Writer, available=1, total=1, earliestDueDate=null], CatalogueRow[isbn=9780000007103, title=Synthetic Reserve Withdrawn, author=Cy Writer, available=0, total=0, earliestDueDate=null]]
+        Attribute = message
+            value = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogue</title>
+</head>
+<body>
+<h1>Catalogue</h1>
+
+<form action="/catalogue" method="get" role="search">
+    <label for="q">Title, author or ISBN</label>
+    <input id="q" name="q" type="search" value="synthetic reserve" autofocus>
+    <button type="submit">Search</button>
+</form>
+
+
+
+<table>
+    <caption>Titles that match your search. A title with no copy on the shelf shows when the first copy is due back.</caption>
+    <thead>
+    <tr>
+        <th scope="col">Title</th>
+        <th scope="col">Author</th>
+        <th scope="col">ISBN</th>
+        <th scope="col">Availability</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr data-isbn="9780000007102">
+        <td>Synthetic Reserve Queue</td>
+        <td>Bo Author</td>
+        <td>9780000007102</td>
+        <td>
+            <span>0 of 1 available</span>
+            <span>Earliest due date: 2026-12-19</span>
+        </td>
+    </tr>
+    <tr data-isbn="9780000007101">
+        <td>Synthetic Reserve Shelf</td>
+        <td>Ada Writer</td>
+        <td>9780000007101</td>
+        <td>
+            <span>1 of 1 available</span>
+            
+        </td>
+    </tr>
+    <tr data-isbn="9780000007103">
+        <td>Synthetic Reserve Withdrawn</td>
+        <td>Cy Writer</td>
+        <td>9780000007103</td>
+        <td>
+            <span>0 of 0 available</span>
+            
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<p><a href="/">Back to the start page</a></p>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 9, Failures: 8, Errors: 0, Skipped: 0, Time elapsed: 4.038 s <<< FAILURE! -- in com.team35.library.web.CatalogueReservePageIT
+[ERROR] com.team35.library.web.CatalogueReservePageIT.aTitleWithACopyOnTheShelfIsRefusedInPlainWordsAndChangesNothing -- Time elapsed: 0.407 s <<< FAILURE!
+java.lang.AssertionError: 
+[the reserve form answers with a redirect to the catalogue] 
+Expecting actual not to be null
+	at com.team35.library.web.CatalogueReservePageIT.followRedirect(CatalogueReservePageIT.java:137)
+	at com.team35.library.web.CatalogueReservePageIT.aTitleWithACopyOnTheShelfIsRefusedInPlainWordsAndChangesNothing(CatalogueReservePageIT.java:226)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.CatalogueReservePageIT.aMemberBehindAnotherSeesTheirNumberButNeverWhoIsAhead -- Time elapsed: 0.021 s <<< FAILURE!
+java.lang.AssertionError: 
+[the reserve form answers with a redirect to the catalogue] 
+Expecting actual not to be null
+	at com.team35.library.web.CatalogueReservePageIT.followRedirect(CatalogueReservePageIT.java:137)
+	at com.team35.library.web.CatalogueReservePageIT.aMemberBehindAnotherSeesTheirNumberButNeverWhoIsAhead(CatalogueReservePageIT.java:187)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.CatalogueReservePageIT.aSixthOpenReservationIsRefusedInPlainWordsAndChangesNothing -- Time elapsed: 0.027 s <<< FAILURE!
+java.lang.AssertionError: 
+[the reserve form answers with a redirect to the catalogue] 
+Expecting actual not to be null
+	at com.team35.library.web.CatalogueReservePageIT.followRedirect(CatalogueReservePageIT.java:137)
+	at com.team35.library.web.CatalogueReservePageIT.aSixthOpenReservationIsRefusedInPlainWordsAndChangesNothing(CatalogueReservePageIT.java:219)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.CatalogueReservePageIT.reservingShowsTheMemberTheirPlaceInTheQueue -- Time elapsed: 0.013 s <<< FAILURE!
+java.lang.AssertionError: Redirected URL expected:</catalogue?q=queue> but was:<null>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.MockMvcResultMatchers.lambda$redirectedUrl$2(MockMvcResultMatchers.java:130)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.CatalogueReservePageIT.reservingShowsTheMemberTheirPlaceInTheQueue(CatalogueReservePageIT.java:167)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.CatalogueReservePageIT.reservingTheSameTitleAgainIsRefusedInPlainWordsAndChangesNothing -- Time elapsed: 0.020 s <<< FAILURE!
+java.lang.AssertionError: Redirected URL expected:</catalogue?q=queue> but was:<null>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.MockMvcResultMatchers.lambda$redirectedUrl$2(MockMvcResultMatchers.java:130)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.CatalogueReservePageIT.reservingTheSameTitleAgainIsRefusedInPlainWordsAndChangesNothing(CatalogueReservePageIT.java:201)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.CatalogueReservePageIT.anUnknownIsbnIsRefusedInPlainWords -- Time elapsed: 0.020 s <<< FAILURE!
+java.lang.AssertionError: 
+[the reserve form answers with a redirect to the catalogue] 
+Expecting actual not to be null
+	at com.team35.library.web.CatalogueReservePageIT.followRedirect(CatalogueReservePageIT.java:137)
+	at com.team35.library.web.CatalogueReservePageIT.anUnknownIsbnIsRefusedInPlainWords(CatalogueReservePageIT.java:245)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.CatalogueReservePageIT.aMemberWithAnOverdueLoanIsRefusedInPlainWordsAndChangesNothing -- Time elapsed: 0.034 s <<< FAILURE!
+java.lang.AssertionError: 
+[the reserve form answers with a redirect to the catalogue] 
+Expecting actual not to be null
+	at com.team35.library.web.CatalogueReservePageIT.followRedirect(CatalogueReservePageIT.java:137)
+	at com.team35.library.web.CatalogueReservePageIT.aMemberWithAnOverdueLoanIsRefusedInPlainWordsAndChangesNothing(CatalogueReservePageIT.java:237)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.CatalogueReservePageIT.onlyATitleWithNoCopyOnTheShelfHasAReserveButton -- Time elapsed: 0.349 s <<< FAILURE!
+java.lang.AssertionError: 
+Response content
+Expected: (a string containing "aria-label=\"Reserve Synthetic Reserve Queue\"" and not a string containing "aria-label=\"Reserve Synthetic Reserve Shelf\"" and not a string containing "aria-label=\"Reserve Synthetic Reserve Withdrawn\"")
+     but: a string containing "aria-label=\"Reserve Synthetic Reserve Queue\"" was "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogue</title>
+</head>
+<body>
+<h1>Catalogue</h1>
+
+<form action="/catalogue" method="get" role="search">
+    <label for="q">Title, author or ISBN</label>
+    <input id="q" name="q" type="search" value="synthetic reserve" autofocus>
+    <button type="submit">Search</button>
+</form>
+
+
+
+<table>
+    <caption>Titles that match your search. A title with no copy on the shelf shows when the first copy is due back.</caption>
+    <thead>
+    <tr>
+        <th scope="col">Title</th>
+        <th scope="col">Author</th>
+        <th scope="col">ISBN</th>
+        <th scope="col">Availability</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr data-isbn="9780000007102">
+        <td>Synthetic Reserve Queue</td>
+        <td>Bo Author</td>
+        <td>9780000007102</td>
+        <td>
+            <span>0 of 1 available</span>
+            <span>Earliest due date: 2026-12-19</span>
+        </td>
+    </tr>
+    <tr data-isbn="9780000007101">
+        <td>Synthetic Reserve Shelf</td>
+        <td>Ada Writer</td>
+        <td>9780000007101</td>
+        <td>
+            <span>1 of 1 available</span>
+            
+        </td>
+    </tr>
+    <tr data-isbn="9780000007103">
+        <td>Synthetic Reserve Withdrawn</td>
+        <td>Cy Writer</td>
+        <td>9780000007103</td>
+        <td>
+            <span>0 of 0 available</span>
+            
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<p><a href="/">Back to the start page</a></p>
+</body>
+</html>
+"
+	at org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)
+	at org.springframework.test.web.servlet.result.ContentResultMatchers.lambda$string$3(ContentResultMatchers.java:141)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.CatalogueReservePageIT.onlyATitleWithNoCopyOnTheShelfHasAReserveButton(CatalogueReservePageIT.java:158)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   CatalogueReservePageIT.aMemberBehindAnotherSeesTheirNumberButNeverWhoIsAhead:187->followRedirect:137 [the reserve form answers with a redirect to the catalogue] 
+Expecting actual not to be null
+[ERROR]   CatalogueReservePageIT.aMemberWithAnOverdueLoanIsRefusedInPlainWordsAndChangesNothing:237->followRedirect:137 [the reserve form answers with a redirect to the catalogue] 
+Expecting actual not to be null
+[ERROR]   CatalogueReservePageIT.aSixthOpenReservationIsRefusedInPlainWordsAndChangesNothing:219->followRedirect:137 [the reserve form answers with a redirect to the catalogue] 
+Expecting actual not to be null
+[ERROR]   CatalogueReservePageIT.aTitleWithACopyOnTheShelfIsRefusedInPlainWordsAndChangesNothing:226->followRedirect:137 [the reserve form answers with a redirect to the catalogue] 
+Expecting actual not to be null
+[ERROR]   CatalogueReservePageIT.anUnknownIsbnIsRefusedInPlainWords:245->followRedirect:137 [the reserve form answers with a redirect to the catalogue] 
+Expecting actual not to be null
+[ERROR]   CatalogueReservePageIT.onlyATitleWithNoCopyOnTheShelfHasAReserveButton:158 Response content
+Expected: (a string containing "aria-label=\"Reserve Synthetic Reserve Queue\"" and not a string containing "aria-label=\"Reserve Synthetic Reserve Shelf\"" and not a string containing "aria-label=\"Reserve Synthetic Reserve Withdrawn\"")
+     but: a string containing "aria-label=\"Reserve Synthetic Reserve Queue\"" was "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogue</title>
+</head>
+<body>
+<h1>Catalogue</h1>
+
+<form action="/catalogue" method="get" role="search">
+    <label for="q">Title, author or ISBN</label>
+    <input id="q" name="q" type="search" value="synthetic reserve" autofocus>
+    <button type="submit">Search</button>
+</form>
+
+
+
+<table>
+    <caption>Titles that match your search. A title with no copy on the shelf shows when the first copy is due back.</caption>
+    <thead>
+    <tr>
+        <th scope="col">Title</th>
+        <th scope="col">Author</th>
+        <th scope="col">ISBN</th>
+        <th scope="col">Availability</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr data-isbn="9780000007102">
+        <td>Synthetic Reserve Queue</td>
+        <td>Bo Author</td>
+        <td>9780000007102</td>
+        <td>
+            <span>0 of 1 available</span>
+            <span>Earliest due date: 2026-12-19</span>
+        </td>
+    </tr>
+    <tr data-isbn="9780000007101">
+        <td>Synthetic Reserve Shelf</td>
+        <td>Ada Writer</td>
+        <td>9780000007101</td>
+        <td>
+            <span>1 of 1 available</span>
+            
+        </td>
+    </tr>
+    <tr data-isbn="9780000007103">
+        <td>Synthetic Reserve Withdrawn</td>
+        <td>Cy Writer</td>
+        <td>9780000007103</td>
+        <td>
+            <span>0 of 0 available</span>
+            
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<p><a href="/">Back to the start page</a></p>
+</body>
+</html>
+"
+[ERROR]   CatalogueReservePageIT.reservingShowsTheMemberTheirPlaceInTheQueue:167 Redirected URL expected:</catalogue?q=queue> but was:<null>
+[ERROR]   CatalogueReservePageIT.reservingTheSameTitleAgainIsRefusedInPlainWordsAndChangesNothing:201 Redirected URL expected:</catalogue?q=queue> but was:<null>
+[INFO] 
+[ERROR] Tests run: 9, Failures: 8, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.12:merge (merge) @ library-site ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- failsafe:3.2.5:verify (default) @ library-site ---
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  7.084 s
+[INFO] Finished at: 2026-12-10T00:56:11+03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-failsafe-plugin:3.2.5:verify (default) on project library-site: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /Users/yagizgokay/Desktop/SWEng Project Team35/target/failsafe-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

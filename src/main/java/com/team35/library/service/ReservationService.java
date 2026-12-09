@@ -95,7 +95,8 @@ public class ReservationService {
     /** Reserves the title with this ISBN for the member with this username. */
     @Transactional
     public Reservation reserve(String isbn, String username) {
-        Item item = items.findByIsbn(isbn).orElseThrow();
+        // LIB-71: the catalogue page posts the ISBN, so an unknown one is refused in plain words (team wording).
+        Item item = items.findByIsbn(isbn).orElseThrow(() -> new UnknownRecordException("No title with ISBN " + isbn + "."));
         Member member = members.findByUsername(username).orElseThrow();
         // LIB-66 (ADR-001): lock the member row and read it again before the checks, so a second reservation for the
         // same member waits for the first one's commit and then counts it (BR-12 duplicate title, BR-13 limit of 5).
