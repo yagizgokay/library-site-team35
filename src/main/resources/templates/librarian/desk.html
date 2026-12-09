@@ -47,7 +47,8 @@
     <form th:if="${preview == null or preview.refusal != null}" th:action="@{/librarian/desk/lend/preview}" method="post">
         <label for="lend-barcode">Copy barcode</label>
         <input id="lend-barcode" name="barcode" required th:value="${barcode}"
-               th:autofocus="${receipt == null and returnError == null and withdrawn == null and withdrawError == null}">
+               th:autofocus="${receipt == null and returnError == null and withdrawn == null and withdrawError == null
+                              and finesUsername == null and fineError == null and fineToClear == null}">
         <label for="lend-username">Member username</label>
         <input id="lend-username" name="username" required th:value="${username}">
         <button type="submit">Preview</button>
@@ -99,6 +100,71 @@
             <option value="OTHER">Other</option>
         </select>
         <button type="submit">Withdraw</button>
+    </form>
+</section>
+<section aria-labelledby="fines-heading">
+    <h2 id="fines-heading">Clear a fine</h2>
+
+    <p th:if="${fineError}" role="alert" th:text="${fineError}">Refusal reason</p>
+    <p th:if="${fineCleared}" role="status" th:text="${fineCleared}">Cleared the fine.</p>
+
+    <div th:if="${fineToClear}">
+        <h3>Check before clearing</h3>
+        <dl>
+            <dt>Member</dt>
+            <dd th:text="|${fineToClear.fullName} (${fineToClear.username})|">Full name (username)</dd>
+            <dt>Item</dt>
+            <dd th:text="|${fineToClear.title} (${fineToClear.barcode})|">Title (barcode)</dd>
+            <dt>Returned</dt>
+            <dd th:text="|${fineToClear.daysLate} days late|">0 days late</dd>
+            <dt>Amount paid at the desk</dt>
+            <dd th:text="|${#numbers.formatDecimal(fineToClear.amount, 1, 2, 'POINT')} TL|">0.00 TL</dd>
+        </dl>
+        <form th:action="@{/librarian/desk/fines/clear}" method="post">
+            <input type="hidden" name="fineId" th:value="${fineToClear.fineId}">
+            <button type="submit" autofocus>Confirm payment and clear</button>
+            <a th:href="@{/librarian/desk}">Cancel</a>
+        </form>
+    </div>
+
+    <div th:if="${deskFines}">
+        <p th:if="${deskFines.unpaid.fines.isEmpty()}" th:text="|${deskFines.username} has no unpaid fines.|">No unpaid fines.</p>
+        <th:block th:unless="${deskFines.unpaid.fines.isEmpty()}">
+            <table>
+                <caption th:text="|Unpaid fines of ${deskFines.fullName} (${deskFines.username})|">Unpaid fines</caption>
+                <thead>
+                <tr>
+                    <th scope="col">Title</th>
+                    <th scope="col">Barcode</th>
+                    <th scope="col">Days late</th>
+                    <th scope="col">Amount</th>
+                    <th scope="col">Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="fine : ${deskFines.unpaid.fines}">
+                    <td th:text="${fine.title}">Title</td>
+                    <td th:text="${fine.barcode}">Barcode</td>
+                    <td th:text="${fine.daysLate}">0</td>
+                    <td th:text="|${#numbers.formatDecimal(fine.amount, 1, 2, 'POINT')} TL|">0.00 TL</td>
+                    <td>
+                        <form th:action="@{/librarian/desk/fines/preview}" method="post">
+                            <input type="hidden" name="fineId" th:value="${fine.fineId}">
+                            <button type="submit" th:attr="aria-label=|Clear the fine for ${fine.barcode}|">Clear</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+            <p th:text="|Total unpaid: ${#numbers.formatDecimal(deskFines.unpaid.total, 1, 2, 'POINT')} TL|">Total unpaid: 0.00 TL</p>
+        </th:block>
+    </div>
+
+    <form th:if="${fineToClear == null}" th:action="@{/librarian/desk/fines}" method="post">
+        <label for="fines-username">Member username</label>
+        <input id="fines-username" name="username" required th:value="${finesUsername}"
+               th:autofocus="${finesUsername != null or fineError != null}">
+        <button type="submit">Show unpaid fines</button>
     </form>
 </section>
 <script>
