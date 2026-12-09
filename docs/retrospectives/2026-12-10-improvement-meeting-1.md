@@ -28,5 +28,14 @@ All decisions were taken by the whole team.
 | Look at the process, not at who updated late, so that the improvement meeting does not turn into a blame meeting | Whole team | Not set | Not set |
 | Hold the meeting as early as possible, with at least one week of work before the next one, so that the effect of the decisions can be seen | Whole team | Not set | Not set |
 
+### Owners and checks (set after the meeting, 2026-12-10)
+Three of the decisions above were made concrete after the meeting in the team chat. The table below merges the answers of Emir Furkan Oymak and İsmet Özkan, which did not contradict each other.
+
+| Action | Owner | Due | How we will check the effect |
+|---|---|---|---|
+| Move the card to In Progress when the work starts and to Review when the PR is opened; the member who merges the PR moves the card to Done | Every member, for their own cards; the merging member for Done | Now, from the next work item on | Has the number of items "done" in less than 1 hour gone down? On the check day, do the statuses in Jira match the states of the PRs? |
+| First review within 24 hours after a PR is opened; whoever looks first reviews, and a member who cannot review writes that on the PR | The two members other than the author; İsmet Özkan measures | Now | Has the 85th percentile of the time from opening a PR to its first review in GitHub gone below 24 hours? |
+| Fill in `flow-metrics.md` with the Jira figures before the meeting | İbrahim Yağız Gökay | One day before the next meeting | Was the table filled in before the meeting, and is the raw data (CSV) file in the folder? |
+
 ## Results of previous actions
 PI-1 (In Progress WIP limit 3 → 4) and PI-2 (Review WIP limit 2 → 4): not recorded.
