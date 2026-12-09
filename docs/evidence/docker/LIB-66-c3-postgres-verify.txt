@@ -1,0 +1,196 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< com.team35:library-site >-----------------------
+[INFO] Building Library Site 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ library-site ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] argLine set to empty
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ library-site ---
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] Copying 19 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ library-site ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ library-site ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ library-site ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ library-site ---
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ library-site ---
+[INFO] 
+[INFO] --- spring-boot:3.3.5:repackage (repackage) @ library-site ---
+[INFO] Replacing main artifact /Users/yagizgokay/Desktop/Emir Furkan SWE Library Project/library-site-team35/target/library-site-0.1.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /Users/yagizgokay/Desktop/Emir Furkan SWE Library Project/library-site-team35/target/library-site-0.1.0-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent-integration (prepare-agent-it) @ library-site ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- failsafe:3.2.5:integration-test (default) @ library-site ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.team35.library.service.ConcurrentReservationCancelIT
+00:59:18.559 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.team35.library.service.ConcurrentReservationCancelIT]: ConcurrentReservationCancelIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+00:59:18.644 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.service.ConcurrentReservationCancelIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-10T00:59:18.942+03:00  INFO 68938 --- [library-site] [           main] c.t.l.s.ConcurrentReservationCancelIT    : Starting ConcurrentReservationCancelIT using Java 22.0.2 with PID 68938 (started by yagizgokay in /Users/yagizgokay/Desktop/Emir Furkan SWE Library Project/library-site-team35)
+2026-12-10T00:59:18.943+03:00  INFO 68938 --- [library-site] [           main] c.t.l.s.ConcurrentReservationCancelIT    : The following 1 profile is active: "postgres"
+2026-12-10T00:59:19.442+03:00  INFO 68938 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-10T00:59:19.475+03:00  INFO 68938 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 31 ms. Found 6 JPA repository interfaces.
+2026-12-10T00:59:19.823+03:00  INFO 68938 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-10T00:59:19.942+03:00  INFO 68938 --- [library-site] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@280ecc33
+2026-12-10T00:59:19.943+03:00  INFO 68938 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-10T00:59:19.959+03:00  INFO 68938 --- [library-site] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:55432/library (PostgreSQL 16.16)
+2026-12-10T00:59:19.985+03:00  INFO 68938 --- [library-site] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-10T00:59:19.988+03:00  INFO 68938 --- [library-site] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.013s)
+2026-12-10T00:59:20.000+03:00  INFO 68938 --- [library-site] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-10T00:59:20.042+03:00  INFO 68938 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-10T00:59:20.050+03:00  INFO 68938 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - items copies members"
+2026-12-10T00:59:20.074+03:00  INFO 68938 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - loans"
+2026-12-10T00:59:20.089+03:00  INFO 68938 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - reservations"
+2026-12-10T00:59:20.100+03:00  INFO 68938 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - loan returns"
+2026-12-10T00:59:20.124+03:00  INFO 68938 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - member passwords"
+2026-12-10T00:59:20.133+03:00  INFO 68938 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "6 - reservation holds"
+2026-12-10T00:59:20.143+03:00  INFO 68938 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "7 - fines"
+2026-12-10T00:59:20.154+03:00  INFO 68938 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "8 - reservation expiry"
+2026-12-10T00:59:20.162+03:00  INFO 68938 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "9 - reservation cancel"
+2026-12-10T00:59:20.170+03:00  INFO 68938 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "10 - copy withdrawal"
+2026-12-10T00:59:20.182+03:00  INFO 68938 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "11 - fine clearing"
+2026-12-10T00:59:20.191+03:00  INFO 68938 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 11 migrations to schema "public", now at version v11 (execution time 00:00.063s)
+2026-12-10T00:59:20.247+03:00  INFO 68938 --- [library-site] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-10T00:59:20.268+03:00  INFO 68938 --- [library-site] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-10T00:59:20.281+03:00  INFO 68938 --- [library-site] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-10T00:59:20.381+03:00  INFO 68938 --- [library-site] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-10T00:59:20.880+03:00  INFO 68938 --- [library-site] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-10T00:59:20.905+03:00  INFO 68938 --- [library-site] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-10T00:59:21.118+03:00  INFO 68938 --- [library-site] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-10T00:59:21.795+03:00  INFO 68938 --- [library-site] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name memberUserDetailsService
+2026-12-10T00:59:22.074+03:00  INFO 68938 --- [library-site] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-10T00:59:22.575+03:00  INFO 68938 --- [library-site] [           main] c.t.l.s.ConcurrentReservationCancelIT    : Started ConcurrentReservationCancelIT in 3.848 seconds (process running for 4.562)
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/yagizgokay/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.19/byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.163 s -- in com.team35.library.service.ConcurrentReservationCancelIT
+[INFO] Running com.team35.library.service.ConcurrentReturnIT
+2026-12-10T00:59:27.634+03:00  INFO 68938 --- [library-site] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.team35.library.service.ConcurrentReturnIT]: ConcurrentReturnIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T00:59:27.635+03:00  INFO 68938 --- [library-site] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.service.ConcurrentReturnIT
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.041 s -- in com.team35.library.service.ConcurrentReturnIT
+[INFO] Running com.team35.library.service.ConcurrentLoanIT
+2026-12-10T00:59:31.676+03:00  INFO 68938 --- [library-site] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.team35.library.service.ConcurrentLoanIT]: ConcurrentLoanIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T00:59:31.677+03:00  INFO 68938 --- [library-site] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.service.ConcurrentLoanIT
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.028 s -- in com.team35.library.service.ConcurrentLoanIT
+[INFO] Running com.team35.library.service.ConcurrentReservationIT
+2026-12-10T00:59:35.706+03:00  INFO 68938 --- [library-site] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.team35.library.service.ConcurrentReservationIT]: ConcurrentReservationIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T00:59:35.707+03:00  INFO 68938 --- [library-site] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.service.ConcurrentReservationIT
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.435 s -- in com.team35.library.service.ConcurrentReservationIT
+[INFO] Running com.team35.library.service.WithdrawalServiceIT
+2026-12-10T00:59:40.143+03:00  INFO 68938 --- [library-site] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.service.WithdrawalServiceIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-10T00:59:40.170+03:00  INFO 68938 --- [library-site] [           main] c.t.library.service.WithdrawalServiceIT  : Starting WithdrawalServiceIT using Java 22.0.2 with PID 68938 (started by yagizgokay in /Users/yagizgokay/Desktop/Emir Furkan SWE Library Project/library-site-team35)
+2026-12-10T00:59:40.170+03:00  INFO 68938 --- [library-site] [           main] c.t.library.service.WithdrawalServiceIT  : The following 1 profile is active: "postgres"
+2026-12-10T00:59:40.332+03:00  INFO 68938 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-10T00:59:40.344+03:00  INFO 68938 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 12 ms. Found 6 JPA repository interfaces.
+2026-12-10T00:59:40.420+03:00  INFO 68938 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-10T00:59:40.437+03:00  INFO 68938 --- [library-site] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@4a6c928b
+2026-12-10T00:59:40.437+03:00  INFO 68938 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-10T00:59:40.440+03:00  INFO 68938 --- [library-site] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:55432/library (PostgreSQL 16.16)
+2026-12-10T00:59:40.468+03:00  INFO 68938 --- [library-site] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.018s)
+2026-12-10T00:59:40.493+03:00  INFO 68938 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 11
+2026-12-10T00:59:40.494+03:00  INFO 68938 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-12-10T00:59:40.533+03:00  INFO 68938 --- [library-site] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-10T00:59:40.534+03:00  INFO 68938 --- [library-site] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-10T00:59:40.537+03:00  INFO 68938 --- [library-site] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-10T00:59:40.637+03:00  INFO 68938 --- [library-site] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-10T00:59:40.650+03:00  INFO 68938 --- [library-site] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-10T00:59:40.773+03:00  INFO 68938 --- [library-site] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name memberUserDetailsService
+2026-12-10T00:59:40.885+03:00  INFO 68938 --- [library-site] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-10T00:59:41.049+03:00  INFO 68938 --- [library-site] [           main] c.t.library.service.WithdrawalServiceIT  : Started WithdrawalServiceIT in 0.903 seconds (process running for 23.036)
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.257 s -- in com.team35.library.service.WithdrawalServiceIT
+[INFO] Running com.team35.library.service.ConcurrentWithdrawalIT
+2026-12-10T00:59:41.400+03:00  INFO 68938 --- [library-site] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.team35.library.service.ConcurrentWithdrawalIT]: ConcurrentWithdrawalIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T00:59:41.400+03:00  INFO 68938 --- [library-site] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.service.ConcurrentWithdrawalIT
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.564 s -- in com.team35.library.service.ConcurrentWithdrawalIT
+[INFO] Running com.team35.library.service.ReservationServiceIT
+2026-12-10T00:59:44.967+03:00  INFO 68938 --- [library-site] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.service.ReservationServiceIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-10T00:59:44.987+03:00  INFO 68938 --- [library-site] [           main] c.t.l.service.ReservationServiceIT       : Starting ReservationServiceIT using Java 22.0.2 with PID 68938 (started by yagizgokay in /Users/yagizgokay/Desktop/Emir Furkan SWE Library Project/library-site-team35)
+2026-12-10T00:59:44.987+03:00  INFO 68938 --- [library-site] [           main] c.t.l.service.ReservationServiceIT       : The following 1 profile is active: "postgres"
+2026-12-10T00:59:45.109+03:00  INFO 68938 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-10T00:59:45.119+03:00  INFO 68938 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 8 ms. Found 6 JPA repository interfaces.
+2026-12-10T00:59:45.182+03:00  INFO 68938 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-10T00:59:45.198+03:00  INFO 68938 --- [library-site] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection org.postgresql.jdbc.PgConnection@7b1d1c75
+2026-12-10T00:59:45.199+03:00  INFO 68938 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-12-10T00:59:45.203+03:00  INFO 68938 --- [library-site] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:55432/library (PostgreSQL 16.16)
+2026-12-10T00:59:45.221+03:00  INFO 68938 --- [library-site] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.009s)
+2026-12-10T00:59:45.243+03:00  INFO 68938 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 11
+2026-12-10T00:59:45.244+03:00  INFO 68938 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-12-10T00:59:45.261+03:00  INFO 68938 --- [library-site] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-10T00:59:45.262+03:00  INFO 68938 --- [library-site] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-10T00:59:45.265+03:00  INFO 68938 --- [library-site] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-10T00:59:45.320+03:00  INFO 68938 --- [library-site] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-10T00:59:45.330+03:00  INFO 68938 --- [library-site] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-10T00:59:45.420+03:00  INFO 68938 --- [library-site] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name memberUserDetailsService
+2026-12-10T00:59:45.481+03:00  INFO 68938 --- [library-site] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-10T00:59:45.652+03:00  INFO 68938 --- [library-site] [           main] c.t.l.service.ReservationServiceIT       : Started ReservationServiceIT in 0.682 seconds (process running for 27.64)
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.674 s -- in com.team35.library.service.ReservationServiceIT
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 65, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.12:merge (merge) @ library-site ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- failsafe:3.2.5:verify (default) @ library-site ---
+[INFO] 
+[INFO] --- jacoco:0.8.12:report (report) @ library-site ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- jacoco:0.8.12:check (check-core) @ library-site ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  30.677 s
+[INFO] Finished at: 2026-12-10T00:59:46+03:00
+[INFO] ------------------------------------------------------------------------
