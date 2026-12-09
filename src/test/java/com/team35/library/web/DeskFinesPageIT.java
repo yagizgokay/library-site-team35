@@ -122,6 +122,11 @@ class DeskFinesPageIT {
         return fines.findById(fine.getId()).orElseThrow();
     }
 
+    /** Id of the librarian who cleared the fine; the proxy gives its id without loading it outside a session. */
+    private Long clearedById(Fine fine) {
+        return reload(fine).getClearedBy().getId();
+    }
+
     @Test
     void theDeskHasAFormToLookUpAMembersFines() throws Exception {
         mvc.perform(get("/librarian/desk"))
@@ -205,7 +210,7 @@ class DeskFinesPageIT {
 
         Fine after = reload(cleared);
         assertThat(after.getStatus()).isEqualTo(FineStatus.CLEARED);
-        assertThat(after.getClearedBy().getUsername()).isEqualTo("finedesk.librarian");
+        assertThat(clearedById(cleared)).isEqualTo(librarian.getId());
         assertThat(after.getClearedAt()).isEqualTo(NOW);
     }
 
@@ -242,7 +247,7 @@ class DeskFinesPageIT {
                 .andExpect(content().string(containsString("This fine is already cleared.")));
 
         Fine after = reload(fine);
-        assertThat(after.getClearedBy().getUsername()).isEqualTo("finedesk.other");
+        assertThat(clearedById(fine)).isEqualTo(otherLibrarian.getId());
         assertThat(after.getClearedAt()).isEqualTo(NOW.minus(Duration.ofHours(1)));
     }
 
