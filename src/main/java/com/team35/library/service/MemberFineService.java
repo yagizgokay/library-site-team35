@@ -41,7 +41,7 @@ public class MemberFineService {
         long daysLate = ChronoUnit.DAYS.between(
                 LocalDate.ofInstant(loan.getDueAt(), clock.getZone()),
                 LocalDate.ofInstant(loan.getReturnedAt(), clock.getZone()));
-        return new MemberFine(loan.getCopy().getItem().getTitle(), loan.getCopy().getBarcode(), daysLate,
+        return new MemberFine(0L, loan.getCopy().getItem().getTitle(), loan.getCopy().getBarcode(), daysLate,
                 fine.getAmount());
     }
 }
