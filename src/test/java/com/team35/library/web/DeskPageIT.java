@@ -8,6 +8,7 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.team35.library.domain.Copy;
@@ -40,6 +41,8 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.MvcResult;
+import org.springframework.test.web.servlet.ResultActions;
 
 /** LIB-39 acceptance tests: the circulation desk page, through MockMvc, the security chain and the real schema. */
 @SpringBootTest
@@ -159,9 +162,12 @@ class DeskPageIT {
 
     @Test
     void confirmingTheLoanLendsTheCopyAndShowsTheDueDate() throws Exception {
-        mvc.perform(post("/librarian/desk/lend").with(csrf())
+        MvcResult lent = mvc.perform(post("/librarian/desk/lend").with(csrf())
                         .param("barcode", "BC-3910").param("username", "desk.student"))
-                .andExpect(status().isOk())
+                .andExpect(redirectedUrl("/librarian/desk"))
+                .andReturn();
+
+        followRedirect(lent)
                 .andExpect(content().string(allOf(
                         containsString("Lent Synthetic Desk Title (BC-3910) to Synthetic Student."),
                         containsString("Due back on 2026-12-21."))));
@@ -200,8 +206,11 @@ class DeskPageIT {
     void aLateReturnWithNobodyWaitingShowsTheFineAndTheOpenShelf() throws Exception {
         lentDaysAgo("BC-3912", 18);
 
-        mvc.perform(post("/librarian/desk/return").with(csrf()).param("barcode", "BC-3912"))
-                .andExpect(status().isOk())
+        MvcResult returned = mvc.perform(post("/librarian/desk/return").with(csrf()).param("barcode", "BC-3912"))
+                .andExpect(redirectedUrl("/librarian/desk"))
+                .andReturn();
+
+        followRedirect(returned)
                 .andExpect(content().string(allOf(
                         containsString("Returned Synthetic Desk Title (BC-3912)."),
                         containsString("Fine: 30.00 TL, unpaid."),
@@ -214,8 +223,11 @@ class DeskPageIT {
         Member waiter = members.save(new Member("desk.waiter", "Waiting Member", MemberCategory.GRADUATE, Role.MEMBER));
         reservations.save(new Reservation(item, waiter, NOW.minus(Duration.ofDays(1))));
 
-        mvc.perform(post("/librarian/desk/return").with(csrf()).param("barcode", "BC-3913"))
-                .andExpect(status().isOk())
+        MvcResult returned = mvc.perform(post("/librarian/desk/return").with(csrf()).param("barcode", "BC-3913"))
+                .andExpect(redirectedUrl("/librarian/desk"))
+                .andReturn();
+
+        followRedirect(returned)
                 .andExpect(content().string(allOf(
                         containsString("Returned Synthetic Desk Title (BC-3913)."),
                         containsString("Place the copy on the hold shelf for Waiting Member until 2026-12-10."),
@@ -232,6 +244,51 @@ class DeskPageIT {
                         containsString("focused.select()"))));
 
         assertThat(copies.findWithItemByBarcode("BC-3910").orElseThrow().getState()).isEqualTo(CopyState.AVAILABLE);
+    }
+
+    /** LIB-68: after a successful lend the browser holds a GET, so reloading sends nothing again and shows no refusal. */
+    @Test
+    void reloadingAfterASuccessfulLendSendsNothingAgainAndShowsNoRefusal() throws Exception {
+        MvcResult lent = mvc.perform(post("/librarian/desk/lend").with(csrf())
+                        .param("barcode", "BC-3910").param("username", "desk.student"))
+                .andExpect(redirectedUrl("/librarian/desk"))
+                .andReturn();
+        followRedirect(lent);
+
+        mvc.perform(get("/librarian/desk"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(allOf(
+                        containsString("Lend a copy"),
+                        not(containsString("role=\"alert\"")),
+                        not(containsString("not available")))));
+
+        assertThat(loans.count()).isEqualTo(1);
+    }
+
+    /** LIB-68: the same for a return; the copy is returned once and the reload shows no "not on loan" refusal. */
+    @Test
+    void reloadingAfterASuccessfulReturnSendsNothingAgainAndShowsNoRefusal() throws Exception {
+        lentDaysAgo("BC-3912", 18);
+        MvcResult returned = mvc.perform(post("/librarian/desk/return").with(csrf()).param("barcode", "BC-3912"))
+                .andExpect(redirectedUrl("/librarian/desk"))
+                .andReturn();
+        followRedirect(returned);
+
+        mvc.perform(get("/librarian/desk"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(allOf(
+                        containsString("Record a return"),
+                        not(containsString("This copy is not on loan and cannot be returned.")))));
+
+        assertThat(fines.count()).isEqualTo(1);
+        assertThat(loans.findAll()).singleElement()
+                .satisfies(loan -> assertThat(loan.getStatus()).isEqualTo(LoanStatus.RETURNED));
+    }
+
+    /** The GET the browser sends after the redirect, carrying the flash attributes of the POST (LIB-68). */
+    private ResultActions followRedirect(MvcResult post) throws Exception {
+        return mvc.perform(get("/librarian/desk").flashAttrs(post.getFlashMap()))
+                .andExpect(status().isOk());
     }
 
     @Test
