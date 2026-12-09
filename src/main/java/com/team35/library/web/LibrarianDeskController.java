@@ -2,17 +2,23 @@ package com.team35.library.web;
 
 import com.team35.library.domain.CopyNotAvailableException;
 import com.team35.library.domain.CopyNotOnLoanException;
+import com.team35.library.domain.FineClearingNotAllowedException;
 import com.team35.library.domain.Loan;
 import com.team35.library.domain.MemberNotEligibleException;
 import com.team35.library.domain.WithdrawalNotAllowedException;
 import com.team35.library.domain.WithdrawalReason;
+import com.team35.library.service.DeskFineService;
+import com.team35.library.service.FineClearingService;
+import com.team35.library.service.FineToClear;
 import com.team35.library.service.LoanService;
 import com.team35.library.service.ReturnReceipt;
 import com.team35.library.service.UnknownRecordException;
 import com.team35.library.service.WithdrawalReceipt;
 import com.team35.library.service.WithdrawalService;
-import java.util.Arrays;
+import java.math.RoundingMode;
+import java.security.Principal;
 import java.time.Clock;
+import java.util.Arrays;
 import java.time.LocalDate;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -22,7 +28,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 /**
  * Circulation desk for librarians (LIB-39, FS-01, FS-02): lend in three steps (enter, preview, confirm with Enter)
- * record returns and withdraw copies with a reason (LIB-40). Every refusal is shown in plain language and changes nothing.
+ * record returns, withdraw copies with a reason (LIB-40) and clear a paid fine after a preview (LIB-74). Every refusal is
+ * shown in plain language and changes nothing.
  */
 @Controller
 public class LibrarianDeskController {
@@ -31,11 +38,16 @@ public class LibrarianDeskController {
 
     private final LoanService loans;
     private final WithdrawalService withdrawals;
+    private final DeskFineService deskFines;
+    private final FineClearingService fineClearing;
     private final Clock clock;
 
-    public LibrarianDeskController(LoanService loans, WithdrawalService withdrawals, Clock clock) {
+    public LibrarianDeskController(LoanService loans, WithdrawalService withdrawals, DeskFineService deskFines,
+            FineClearingService fineClearing, Clock clock) {
         this.loans = loans;
         this.withdrawals = withdrawals;
+        this.deskFines = deskFines;
+        this.fineClearing = fineClearing;
         this.clock = clock;
     }
 
@@ -97,6 +109,53 @@ public class LibrarianDeskController {
             model.addAttribute("withdrawError", refused.getMessage());
         }
         return DESK;
+    }
+
+    /** LIB-74 (UR-07, SR-18): the member's unpaid fines, each with a button that previews clearing it. */
+    @PostMapping("/librarian/desk/fines")
+    public String fines(@RequestParam String username, Model model) {
+        showFines(model, username.strip());
+        return DESK;
+    }
+
+    /** LIB-74: the fine is shown before the librarian confirms that it was paid; nothing changes yet. */
+    @PostMapping("/librarian/desk/fines/preview")
+    public String previewFine(@RequestParam long fineId, Model model) {
+        try {
+            model.addAttribute("fineToClear", deskFines.fineToClear(fineId));
+        } catch (UnknownRecordException | FineClearingNotAllowedException refused) {
+            model.addAttribute("fineError", refused.getMessage());
+        }
+        return DESK;
+    }
+
+    /**
+     * LIB-74: clears the fine on behalf of the signed-in librarian (SR-14), then lists the member's remaining fines.
+     * The service locks the fine and refuses it if another desk cleared it first (OQ-14 wording).
+     */
+    @PostMapping("/librarian/desk/fines/clear")
+    public String clearFine(@RequestParam long fineId, Principal principal, Model model) {
+        FineToClear fine;
+        try {
+            fine = deskFines.fineToClear(fineId);
+            fineClearing.clear(fineId, principal.getName());
+        } catch (UnknownRecordException | FineClearingNotAllowedException refused) {
+            model.addAttribute("fineError", refused.getMessage());
+            return DESK;
+        }
+        model.addAttribute("fineCleared", "Cleared the " + fine.amount().setScale(2, RoundingMode.HALF_UP).toPlainString()
+                + " TL fine for " + fine.title() + " (" + fine.barcode() + ").");
+        showFines(model, fine.username());
+        return DESK;
+    }
+
+    private void showFines(Model model, String username) {
+        model.addAttribute("finesUsername", username);
+        try {
+            model.addAttribute("deskFines", deskFines.finesAtDesk(username));
+        } catch (UnknownRecordException refused) {
+            model.addAttribute("fineError", refused.getMessage());
+        }
     }
 
     private static WithdrawalReason parseReason(String reason) {
