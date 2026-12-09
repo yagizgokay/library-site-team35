@@ -8,6 +8,8 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.flash;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.team35.library.domain.Copy;
@@ -224,8 +226,8 @@ class DeskFinesPageIT {
 
         mvc.perform(post("/librarian/desk/lend").with(csrf())
                         .param("barcode", "FD-0100").param("username", "finedesk.student"))
-                .andExpect(status().isOk())
-                .andExpect(content().string(containsString("Lent Synthetic Fine Desk (FD-0100) to Fine Desk Student.")));
+                .andExpect(redirectedUrl("/librarian/desk"))
+                .andExpect(flash().attribute("lent", "Lent Synthetic Fine Desk (FD-0100) to Fine Desk Student."));
         assertThat(loans.findAll()).filteredOn(loan -> loan.getStatus() == LoanStatus.ACTIVE).hasSize(1);
     }
 

@@ -25,6 +25,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 /**
  * Circulation desk for librarians (LIB-39, FS-01, FS-02): lend in three steps (enter, preview, confirm with Enter)
@@ -35,6 +36,12 @@ import org.springframework.web.bind.annotation.RequestParam;
 public class LibrarianDeskController {
 
     private static final String DESK = "librarian/desk";
+
+    /**
+     * After a successful lend or return the browser is sent to the desk with a GET (Post/Redirect/Get, LIB-68), so a
+     * reload never sends the change again; the message travels as a flash attribute and is shown once.
+     */
+    private static final String BACK_TO_DESK = "redirect:/librarian/desk";
 
     private final LoanService loans;
     private final WithdrawalService withdrawals;
@@ -68,29 +75,32 @@ public class LibrarianDeskController {
     }
 
     @PostMapping("/librarian/desk/lend")
-    public String lend(@RequestParam String barcode, @RequestParam String username, Model model) {
+    public String lend(@RequestParam String barcode, @RequestParam String username, Model model,
+            RedirectAttributes next) {
         try {
             Loan loan = loans.lend(barcode.strip(), username.strip());
-            model.addAttribute("lent", "Lent " + loan.getCopy().getItem().getTitle() + " (" + loan.getCopy().getBarcode()
-                    + ") to " + loan.getMember().getFullName() + ".");
-            model.addAttribute("dueDate", LocalDate.ofInstant(loan.getDueAt(), clock.getZone()));
+            next.addFlashAttribute("lent", "Lent " + loan.getCopy().getItem().getTitle() + " ("
+                    + loan.getCopy().getBarcode() + ") to " + loan.getMember().getFullName() + ".");
+            next.addFlashAttribute("dueDate", LocalDate.ofInstant(loan.getDueAt(), clock.getZone()));
+            return BACK_TO_DESK;
         } catch (CopyNotAvailableException | MemberNotEligibleException | UnknownRecordException refused) {
             keepInput(model, barcode.strip(), username.strip());
             model.addAttribute("lendError", refused.getMessage());
+            return DESK;
         }
-        return DESK;
     }
 
     @PostMapping("/librarian/desk/return")
-    public String giveBack(@RequestParam String barcode, Model model) {
+    public String giveBack(@RequestParam String barcode, Model model, RedirectAttributes next) {
         try {
             ReturnReceipt receipt = loans.recordReturn(barcode.strip());
-            model.addAttribute("receipt", receipt);
+            next.addFlashAttribute("receipt", receipt);
+            return BACK_TO_DESK;
         } catch (CopyNotOnLoanException | UnknownRecordException refused) {
             model.addAttribute("returnBarcode", barcode.strip());
             model.addAttribute("returnError", refused.getMessage());
+            return DESK;
         }
-        return DESK;
     }
 
     /** LIB-40 (BR-17, BR-18): the reason is required; a missing or unknown one is refused by the rule itself. */

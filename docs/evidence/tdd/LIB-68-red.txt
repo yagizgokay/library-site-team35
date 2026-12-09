@@ -1,0 +1,1139 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< com.team35:library-site >-----------------------
+[INFO] Building Library Site 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ library-site ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] argLine set to empty
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ library-site ---
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] Copying 19 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ library-site ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 70 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ library-site ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ library-site ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 46 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ library-site ---
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ library-site ---
+[INFO] Building jar: /Users/yagizgokay/Desktop/SWEng Project Team35/target/library-site-0.1.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:3.3.5:repackage (repackage) @ library-site ---
+[INFO] Replacing main artifact /Users/yagizgokay/Desktop/SWEng Project Team35/target/library-site-0.1.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /Users/yagizgokay/Desktop/SWEng Project Team35/target/library-site-0.1.0-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent-integration (prepare-agent-it) @ library-site ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- failsafe:3.2.5:integration-test (default) @ library-site ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.team35.library.web.DeskFinesPageIT
+14:14:50.802 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.web.DeskFinesPageIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-09T14:14:50.978+03:00  INFO 58067 --- [library-site] [           main] com.team35.library.web.DeskFinesPageIT   : Starting DeskFinesPageIT using Java 22.0.2 with PID 58067 (started by yagizgokay in /Users/yagizgokay/Desktop/SWEng Project Team35)
+2026-12-09T14:14:50.979+03:00  INFO 58067 --- [library-site] [           main] com.team35.library.web.DeskFinesPageIT   : No active profile set, falling back to 1 default profile: "default"
+2026-12-09T14:14:51.314+03:00  INFO 58067 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-09T14:14:51.344+03:00  INFO 58067 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 28 ms. Found 6 JPA repository interfaces.
+2026-12-09T14:14:51.645+03:00  INFO 58067 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-09T14:14:51.714+03:00  INFO 58067 --- [library-site] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:library user=SA
+2026-12-09T14:14:51.714+03:00  INFO 58067 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-09T14:14:51.731+03:00  INFO 58067 --- [library-site] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:library (H2 2.2)
+2026-12-09T14:14:51.737+03:00  WARN 58067 --- [library-site] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-12-09T14:14:51.748+03:00  INFO 58067 --- [library-site] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-12-09T14:14:51.749+03:00  INFO 58067 --- [library-site] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.007s)
+2026-12-09T14:14:51.752+03:00  INFO 58067 --- [library-site] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-12-09T14:14:51.768+03:00  INFO 58067 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-12-09T14:14:51.772+03:00  INFO 58067 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - items copies members"
+2026-12-09T14:14:51.786+03:00  INFO 58067 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - loans"
+2026-12-09T14:14:51.793+03:00  INFO 58067 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - reservations"
+2026-12-09T14:14:51.798+03:00  INFO 58067 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - loan returns"
+2026-12-09T14:14:51.805+03:00  INFO 58067 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - member passwords"
+2026-12-09T14:14:51.810+03:00  INFO 58067 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - reservation holds"
+2026-12-09T14:14:51.829+03:00  INFO 58067 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - fines"
+2026-12-09T14:14:51.839+03:00  INFO 58067 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - reservation expiry"
+2026-12-09T14:14:51.843+03:00  INFO 58067 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - reservation cancel"
+2026-12-09T14:14:51.847+03:00  INFO 58067 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - copy withdrawal"
+2026-12-09T14:14:51.858+03:00  INFO 58067 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - fine clearing"
+2026-12-09T14:14:51.869+03:00  INFO 58067 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 11 migrations to schema "PUBLIC", now at version v11 (execution time 00:00.061s)
+2026-12-09T14:14:51.922+03:00  INFO 58067 --- [library-site] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-09T14:14:51.942+03:00  INFO 58067 --- [library-site] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-09T14:14:51.954+03:00  INFO 58067 --- [library-site] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-09T14:14:52.054+03:00  INFO 58067 --- [library-site] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-09T14:14:52.405+03:00  INFO 58067 --- [library-site] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-09T14:14:52.413+03:00  INFO 58067 --- [library-site] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-09T14:14:52.552+03:00  INFO 58067 --- [library-site] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-09T14:14:52.986+03:00  INFO 58067 --- [library-site] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name memberUserDetailsService
+2026-12-09T14:14:53.147+03:00  INFO 58067 --- [library-site] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-09T14:14:53.441+03:00  INFO 58067 --- [library-site] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T14:14:53.441+03:00  INFO 58067 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T14:14:53.442+03:00  INFO 58067 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-09T14:14:53.679+03:00  INFO 58067 --- [library-site] [           main] com.team35.library.web.DeskFinesPageIT   : Started DeskFinesPageIT in 2.832 seconds (process running for 3.238)
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/yagizgokay/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.19/byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /librarian/desk/fines/clear
+       Parameters = {fineId=[7], _csrf=[LG2jFIkz-sZwgNt8oBnUb9KAX90hsDlgI96VPfx3A80SmrLaSlvHLetRzaddtesdxDTgV-GxcrxE1V1NGrz2XssVNqtzo4W7]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=finedesk.librarian, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_LIBRARIAN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_LIBRARIAN]]]}
+
+Handler:
+             Type = com.team35.library.web.LibrarianDeskController
+           Method = com.team35.library.web.LibrarianDeskController#clearFine(long, Principal, Model)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = librarian/desk
+             View = null
+        Attribute = fineCleared
+            value = Cleared the 20.00 TL fine for Synthetic Fine Desk (FD-0031).
+        Attribute = finesUsername
+            value = finedesk.student
+        Attribute = deskFines
+            value = DeskFines[username=finedesk.student, fullName=Fine Desk Student, unpaid=MemberFines[fines=[], total=0]]
+           errors = []
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Circulation desk</title>
+</head>
+<body>
+<h1>Circulation desk</h1>
+
+<section aria-labelledby="lend-heading">
+    <h2 id="lend-heading">Lend a copy</h2>
+
+    
+
+    
+
+    
+
+    <form action="/librarian/desk/lend/preview" method="post"><input type="hidden" name="_csrf" value="Sbfj9rTfZswkBk-y2KQut0YamJINjJsPiHj4iW5K-NdMC_NrL4GHz9a9Ua0JM3_TvIkaj3UrtfNo6f8isRqb6lkozbEtMsQK"/>
+        <label for="lend-barcode">Copy barcode</label>
+        <input id="lend-barcode" name="barcode" required value="">
+        <label for="lend-username">Member username</label>
+        <input id="lend-username" name="username" required value="">
+        <button type="submit">Preview</button>
+    </form>
+</section>
+
+<section aria-labelledby="return-heading">
+    <h2 id="return-heading">Record a return</h2>
+
+    
+
+    
+
+    <form action="/librarian/desk/return" method="post"><input type="hidden" name="_csrf" value="Sbfj9rTfZswkBk-y2KQut0YamJINjJsPiHj4iW5K-NdMC_NrL4GHz9a9Ua0JM3_TvIkaj3UrtfNo6f8isRqb6lkozbEtMsQK"/>
+        <label for="return-barcode">Copy barcode</label>
+        <input id="return-barcode" name="barcode" required value="">
+        <button type="submit">Record return</button>
+    </form>
+</section>
+
+<section aria-labelledby="withdraw-heading">
+    <h2 id="withdraw-heading">Withdraw a copy</h2>
+
+    
+
+    
+
+    <form action="/librarian/desk/withdraw" method="post"><input type="hidden" name="_csrf" value="Sbfj9rTfZswkBk-y2KQut0YamJINjJsPiHj4iW5K-NdMC_NrL4GHz9a9Ua0JM3_TvIkaj3UrtfNo6f8isRqb6lkozbEtMsQK"/>
+        <label for="withdraw-barcode">Copy barcode</label>
+        <input id="withdraw-barcode" name="barcode" required value="">
+        <label for="withdraw-reason">Reason</label>
+        <select id="withdraw-reason" name="reason" required>
+            <option value="">Choose a reason</option>
+            <option value="LOST">Lost</option>
+            <option value="DAMAGED">Damaged</option>
+            <option value="OUTDATED">Outdated</option>
+            <option value="OTHER">Other</option>
+        </select>
+        <button type="submit">Withdraw</button>
+    </form>
+</section>
+<section aria-labelledby="fines-heading">
+    <h2 id="fines-heading">Clear a fine</h2>
+
+    
+    <p role="status">Cleared the 20.00 TL fine for Synthetic Fine Desk (FD-0031).</p>
+
+    
+
+    <div>
+        <p>finedesk.student has no unpaid fines.</p>
+        
+    </div>
+
+    <form action="/librarian/desk/fines" method="post"><input type="hidden" name="_csrf" value="Sbfj9rTfZswkBk-y2KQut0YamJINjJsPiHj4iW5K-NdMC_NrL4GHz9a9Ua0JM3_TvIkaj3UrtfNo6f8isRqb6lkozbEtMsQK"/>
+        <label for="fines-username">Member username</label>
+        <input id="fines-username" name="username" required value="finedesk.student" autofocus="autofocus">
+        <button type="submit">Show unpaid fines</button>
+    </form>
+</section>
+<script>
+    // After a refusal the barcode stays in the focused field; select it so the next scan replaces it.
+    const focused = document.querySelector('input[autofocus]');
+    if (focused) { focused.focus(); focused.select(); }
+</script>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /librarian/desk/lend
+       Parameters = {barcode=[FD-0100], username=[finedesk.student], _csrf=[WxftnsO-vUFdUcoyp_0SRXpPpcfaB92dBTFiMD8RH84wEuiaaCPcqPqOjHdwaKkKntAmIEJ5iKXiY-iwN1AAVQ4keqpVKon_]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=finedesk.librarian, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_LIBRARIAN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_LIBRARIAN]]]}
+
+Handler:
+             Type = com.team35.library.web.LibrarianDeskController
+           Method = com.team35.library.web.LibrarianDeskController#lend(String, String, Model)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = librarian/desk
+             View = null
+        Attribute = lent
+            value = Lent Synthetic Fine Desk (FD-0100) to Fine Desk Student.
+        Attribute = dueDate
+            value = 2026-12-22
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Circulation desk</title>
+</head>
+<body>
+<h1>Circulation desk</h1>
+
+<section aria-labelledby="lend-heading">
+    <h2 id="lend-heading">Lend a copy</h2>
+
+    
+
+    <div role="status">
+        <p>Lent Synthetic Fine Desk (FD-0100) to Fine Desk Student.</p>
+        <p>Due back on 2026-12-22.</p>
+    </div>
+
+    
+
+    <form action="/librarian/desk/lend/preview" method="post"><input type="hidden" name="_csrf" value="Ei-W9_x-svlxmeKMhx4whbrj2xHlzU-YZGgzSIVivkCGMQbmIRunwcVOg89coIG0vjME4ILV9nPdqXq1VglRLbRX2yTjCWeD"/>
+        <label for="lend-barcode">Copy barcode</label>
+        <input id="lend-barcode" name="barcode" required value="" autofocus="autofocus">
+        <label for="lend-username">Member username</label>
+        <input id="lend-username" name="username" required value="">
+        <button type="submit">Preview</button>
+    </form>
+</section>
+
+<section aria-labelledby="return-heading">
+    <h2 id="return-heading">Record a return</h2>
+
+    
+
+    
+
+    <form action="/librarian/desk/return" method="post"><input type="hidden" name="_csrf" value="Ei-W9_x-svlxmeKMhx4whbrj2xHlzU-YZGgzSIVivkCGMQbmIRunwcVOg89coIG0vjME4ILV9nPdqXq1VglRLbRX2yTjCWeD"/>
+        <label for="return-barcode">Copy barcode</label>
+        <input id="return-barcode" name="barcode" required value="">
+        <button type="submit">Record return</button>
+    </form>
+</section>
+
+<section aria-labelledby="withdraw-heading">
+    <h2 id="withdraw-heading">Withdraw a copy</h2>
+
+    
+
+    
+
+    <form action="/librarian/desk/withdraw" method="post"><input type="hidden" name="_csrf" value="Ei-W9_x-svlxmeKMhx4whbrj2xHlzU-YZGgzSIVivkCGMQbmIRunwcVOg89coIG0vjME4ILV9nPdqXq1VglRLbRX2yTjCWeD"/>
+        <label for="withdraw-barcode">Copy barcode</label>
+        <input id="withdraw-barcode" name="barcode" required value="">
+        <label for="withdraw-reason">Reason</label>
+        <select id="withdraw-reason" name="reason" required>
+            <option value="">Choose a reason</option>
+            <option value="LOST">Lost</option>
+            <option value="DAMAGED">Damaged</option>
+            <option value="OUTDATED">Outdated</option>
+            <option value="OTHER">Other</option>
+        </select>
+        <button type="submit">Withdraw</button>
+    </form>
+</section>
+<section aria-labelledby="fines-heading">
+    <h2 id="fines-heading">Clear a fine</h2>
+
+    
+    
+
+    
+
+    
+
+    <form action="/librarian/desk/fines" method="post"><input type="hidden" name="_csrf" value="Ei-W9_x-svlxmeKMhx4whbrj2xHlzU-YZGgzSIVivkCGMQbmIRunwcVOg89coIG0vjME4ILV9nPdqXq1VglRLbRX2yTjCWeD"/>
+        <label for="fines-username">Member username</label>
+        <input id="fines-username" name="username" required value="">
+        <button type="submit">Show unpaid fines</button>
+    </form>
+</section>
+<script>
+    // After a refusal the barcode stays in the focused field; select it so the next scan replaces it.
+    const focused = document.querySelector('input[autofocus]');
+    if (focused) { focused.focus(); focused.select(); }
+</script>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 10, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 3.793 s <<< FAILURE! -- in com.team35.library.web.DeskFinesPageIT
+[ERROR] com.team35.library.web.DeskFinesPageIT.afterTheLastFineIsClearedTheMemberCanBorrowAgain -- Time elapsed: 0.034 s <<< FAILURE!
+java.lang.AssertionError: Redirected URL expected:</librarian/desk> but was:<null>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.MockMvcResultMatchers.lambda$redirectedUrl$2(MockMvcResultMatchers.java:130)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.DeskFinesPageIT.afterTheLastFineIsClearedTheMemberCanBorrowAgain(DeskFinesPageIT.java:229)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[INFO] Running com.team35.library.web.DeskPageIT
+2026-12-09T14:14:54.464+03:00  INFO 58067 --- [library-site] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.web.DeskPageIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-09T14:14:54.479+03:00  INFO 58067 --- [library-site] [           main] com.team35.library.web.DeskPageIT        : Starting DeskPageIT using Java 22.0.2 with PID 58067 (started by yagizgokay in /Users/yagizgokay/Desktop/SWEng Project Team35)
+2026-12-09T14:14:54.479+03:00  INFO 58067 --- [library-site] [           main] com.team35.library.web.DeskPageIT        : No active profile set, falling back to 1 default profile: "default"
+2026-12-09T14:14:54.570+03:00  INFO 58067 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-09T14:14:54.576+03:00  INFO 58067 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 5 ms. Found 6 JPA repository interfaces.
+2026-12-09T14:14:54.626+03:00  INFO 58067 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-09T14:14:54.627+03:00  INFO 58067 --- [library-site] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:library user=SA
+2026-12-09T14:14:54.627+03:00  INFO 58067 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-09T14:14:54.628+03:00  INFO 58067 --- [library-site] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:library (H2 2.2)
+2026-12-09T14:14:54.628+03:00  WARN 58067 --- [library-site] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-12-09T14:14:54.631+03:00  INFO 58067 --- [library-site] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.002s)
+2026-12-09T14:14:54.632+03:00  INFO 58067 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": 11
+2026-12-09T14:14:54.632+03:00  INFO 58067 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Schema "PUBLIC" is up to date. No migration necessary.
+2026-12-09T14:14:54.643+03:00  INFO 58067 --- [library-site] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-09T14:14:54.644+03:00  INFO 58067 --- [library-site] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-09T14:14:54.647+03:00  INFO 58067 --- [library-site] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-09T14:14:54.696+03:00  INFO 58067 --- [library-site] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-09T14:14:54.697+03:00  INFO 58067 --- [library-site] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-09T14:14:54.777+03:00  INFO 58067 --- [library-site] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name memberUserDetailsService
+2026-12-09T14:14:54.855+03:00  INFO 58067 --- [library-site] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-09T14:14:54.956+03:00  INFO 58067 --- [library-site] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-09T14:14:54.956+03:00  INFO 58067 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-09T14:14:54.956+03:00  INFO 58067 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-09T14:14:54.966+03:00  INFO 58067 --- [library-site] [           main] com.team35.library.web.DeskPageIT        : Started DeskPageIT in 0.5 seconds (process running for 4.525)
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /librarian/desk/lend
+       Parameters = {barcode=[BC-3910], username=[desk.student], _csrf=[s-Lxar6g1UD1E5oe1mUaJNCRC-BEv7FLO2peSXUwYXtWfM_Wi9bCDtqWt3TYIfwuskguHbapJoJy3tNmAw9tcUwAVE83Rani]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=lib.desk, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_LIBRARIAN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_LIBRARIAN]]]}
+
+Handler:
+             Type = com.team35.library.web.LibrarianDeskController
+           Method = com.team35.library.web.LibrarianDeskController#lend(String, String, Model)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = librarian/desk
+             View = null
+        Attribute = lent
+            value = Lent Synthetic Desk Title (BC-3910) to Synthetic Student.
+        Attribute = dueDate
+            value = 2026-12-21
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Circulation desk</title>
+</head>
+<body>
+<h1>Circulation desk</h1>
+
+<section aria-labelledby="lend-heading">
+    <h2 id="lend-heading">Lend a copy</h2>
+
+    
+
+    <div role="status">
+        <p>Lent Synthetic Desk Title (BC-3910) to Synthetic Student.</p>
+        <p>Due back on 2026-12-21.</p>
+    </div>
+
+    
+
+    <form action="/librarian/desk/lend/preview" method="post"><input type="hidden" name="_csrf" value="A4qTHCos2j-R-6XomlsGoE35n4WHQ8Xrrgesd2JggLeWIneyO76geE4auAu8ycPY_nYymSvBsuexIqfGlmKfT1tQtYP3GxGG"/>
+        <label for="lend-barcode">Copy barcode</label>
+        <input id="lend-barcode" name="barcode" required value="" autofocus="autofocus">
+        <label for="lend-username">Member username</label>
+        <input id="lend-username" name="username" required value="">
+        <button type="submit">Preview</button>
+    </form>
+</section>
+
+<section aria-labelledby="return-heading">
+    <h2 id="return-heading">Record a return</h2>
+
+    
+
+    
+
+    <form action="/librarian/desk/return" method="post"><input type="hidden" name="_csrf" value="A4qTHCos2j-R-6XomlsGoE35n4WHQ8Xrrgesd2JggLeWIneyO76geE4auAu8ycPY_nYymSvBsuexIqfGlmKfT1tQtYP3GxGG"/>
+        <label for="return-barcode">Copy barcode</label>
+        <input id="return-barcode" name="barcode" required value="">
+        <button type="submit">Record return</button>
+    </form>
+</section>
+
+<section aria-labelledby="withdraw-heading">
+    <h2 id="withdraw-heading">Withdraw a copy</h2>
+
+    
+
+    
+
+    <form action="/librarian/desk/withdraw" method="post"><input type="hidden" name="_csrf" value="A4qTHCos2j-R-6XomlsGoE35n4WHQ8Xrrgesd2JggLeWIneyO76geE4auAu8ycPY_nYymSvBsuexIqfGlmKfT1tQtYP3GxGG"/>
+        <label for="withdraw-barcode">Copy barcode</label>
+        <input id="withdraw-barcode" name="barcode" required value="">
+        <label for="withdraw-reason">Reason</label>
+        <select id="withdraw-reason" name="reason" required>
+            <option value="">Choose a reason</option>
+            <option value="LOST">Lost</option>
+            <option value="DAMAGED">Damaged</option>
+            <option value="OUTDATED">Outdated</option>
+            <option value="OTHER">Other</option>
+        </select>
+        <button type="submit">Withdraw</button>
+    </form>
+</section>
+<section aria-labelledby="fines-heading">
+    <h2 id="fines-heading">Clear a fine</h2>
+
+    
+    
+
+    
+
+    
+
+    <form action="/librarian/desk/fines" method="post"><input type="hidden" name="_csrf" value="A4qTHCos2j-R-6XomlsGoE35n4WHQ8Xrrgesd2JggLeWIneyO76geE4auAu8ycPY_nYymSvBsuexIqfGlmKfT1tQtYP3GxGG"/>
+        <label for="fines-username">Member username</label>
+        <input id="fines-username" name="username" required value="">
+        <button type="submit">Show unpaid fines</button>
+    </form>
+</section>
+<script>
+    // After a refusal the barcode stays in the focused field; select it so the next scan replaces it.
+    const focused = document.querySelector('input[autofocus]');
+    if (focused) { focused.focus(); focused.select(); }
+</script>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /librarian/desk/return
+       Parameters = {barcode=[BC-3912], _csrf=[yYS6lHIi5LYVT3kaMrLt1sxeGIV-gE6MuueCwvBRrgCddHW_-OWK9UEQ1IY4ek0uVp_Z4_1nNb0d5SuhjoW0-pFjnDaoREaP]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=lib.desk, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_LIBRARIAN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_LIBRARIAN]]]}
+
+Handler:
+             Type = com.team35.library.web.LibrarianDeskController
+           Method = com.team35.library.web.LibrarianDeskController#giveBack(String, Model)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = librarian/desk
+             View = null
+        Attribute = receipt
+            value = ReturnReceipt[title=Synthetic Desk Title, barcode=BC-3912, fine=30, heldFor=null, heldUntil=null]
+           errors = []
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Circulation desk</title>
+</head>
+<body>
+<h1>Circulation desk</h1>
+
+<section aria-labelledby="lend-heading">
+    <h2 id="lend-heading">Lend a copy</h2>
+
+    
+
+    
+
+    
+
+    <form action="/librarian/desk/lend/preview" method="post"><input type="hidden" name="_csrf" value="-VUH7Yd7jve4Q38jdO4JPKOPfIaVDp8cuBUQqlHN-FgkfNflyDQ3jLRJvseVdksXEMM9CZK2Ub72a_oxjHcmkjD_ym4RTOTV"/>
+        <label for="lend-barcode">Copy barcode</label>
+        <input id="lend-barcode" name="barcode" required value="">
+        <label for="lend-username">Member username</label>
+        <input id="lend-username" name="username" required value="">
+        <button type="submit">Preview</button>
+    </form>
+</section>
+
+<section aria-labelledby="return-heading">
+    <h2 id="return-heading">Record a return</h2>
+
+    
+
+    <div role="status">
+        <p>Returned Synthetic Desk Title (BC-3912).</p>
+        <p>Fine: 30.00 TL, unpaid.</p>
+        
+        <p>Put the copy back on the open shelf.</p>
+    </div>
+
+    <form action="/librarian/desk/return" method="post"><input type="hidden" name="_csrf" value="-VUH7Yd7jve4Q38jdO4JPKOPfIaVDp8cuBUQqlHN-FgkfNflyDQ3jLRJvseVdksXEMM9CZK2Ub72a_oxjHcmkjD_ym4RTOTV"/>
+        <label for="return-barcode">Copy barcode</label>
+        <input id="return-barcode" name="barcode" required value="" autofocus="autofocus">
+        <button type="submit">Record return</button>
+    </form>
+</section>
+
+<section aria-labelledby="withdraw-heading">
+    <h2 id="withdraw-heading">Withdraw a copy</h2>
+
+    
+
+    
+
+    <form action="/librarian/desk/withdraw" method="post"><input type="hidden" name="_csrf" value="-VUH7Yd7jve4Q38jdO4JPKOPfIaVDp8cuBUQqlHN-FgkfNflyDQ3jLRJvseVdksXEMM9CZK2Ub72a_oxjHcmkjD_ym4RTOTV"/>
+        <label for="withdraw-barcode">Copy barcode</label>
+        <input id="withdraw-barcode" name="barcode" required value="">
+        <label for="withdraw-reason">Reason</label>
+        <select id="withdraw-reason" name="reason" required>
+            <option value="">Choose a reason</option>
+            <option value="LOST">Lost</option>
+            <option value="DAMAGED">Damaged</option>
+            <option value="OUTDATED">Outdated</option>
+            <option value="OTHER">Other</option>
+        </select>
+        <button type="submit">Withdraw</button>
+    </form>
+</section>
+<section aria-labelledby="fines-heading">
+    <h2 id="fines-heading">Clear a fine</h2>
+
+    
+    
+
+    
+
+    
+
+    <form action="/librarian/desk/fines" method="post"><input type="hidden" name="_csrf" value="-VUH7Yd7jve4Q38jdO4JPKOPfIaVDp8cuBUQqlHN-FgkfNflyDQ3jLRJvseVdksXEMM9CZK2Ub72a_oxjHcmkjD_ym4RTOTV"/>
+        <label for="fines-username">Member username</label>
+        <input id="fines-username" name="username" required value="">
+        <button type="submit">Show unpaid fines</button>
+    </form>
+</section>
+<script>
+    // After a refusal the barcode stays in the focused field; select it so the next scan replaces it.
+    const focused = document.querySelector('input[autofocus]');
+    if (focused) { focused.focus(); focused.select(); }
+</script>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /librarian/desk/return
+       Parameters = {barcode=[BC-3913], _csrf=[mPaepQYdn6nbvD2YiwsBTSSYlwNhmyZlUgfdvDDBdULsd9jGqMOpx2Qqr5D231j9uiY1eEH-umICqRVIamPqilWnEybUTuj_]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=lib.desk, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_LIBRARIAN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_LIBRARIAN]]]}
+
+Handler:
+             Type = com.team35.library.web.LibrarianDeskController
+           Method = com.team35.library.web.LibrarianDeskController#giveBack(String, Model)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = librarian/desk
+             View = null
+        Attribute = receipt
+            value = ReturnReceipt[title=Synthetic Desk Title, barcode=BC-3913, fine=0, heldFor=Waiting Member, heldUntil=2026-12-10]
+           errors = []
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Circulation desk</title>
+</head>
+<body>
+<h1>Circulation desk</h1>
+
+<section aria-labelledby="lend-heading">
+    <h2 id="lend-heading">Lend a copy</h2>
+
+    
+
+    
+
+    
+
+    <form action="/librarian/desk/lend/preview" method="post"><input type="hidden" name="_csrf" value="PjDgsVZggvOtoQNMCaBUNBMmmRq9sULEJwBNOseeeb_iKE10DgXX0zRXssqAwmYpOI1gAXZAtHveg3HpH2R6DKL4H9vaEX1N"/>
+        <label for="lend-barcode">Copy barcode</label>
+        <input id="lend-barcode" name="barcode" required value="">
+        <label for="lend-username">Member username</label>
+        <input id="lend-username" name="username" required value="">
+        <button type="submit">Preview</button>
+    </form>
+</section>
+
+<section aria-labelledby="return-heading">
+    <h2 id="return-heading">Record a return</h2>
+
+    
+
+    <div role="status">
+        <p>Returned Synthetic Desk Title (BC-3913).</p>
+        
+        <p>Place the copy on the hold shelf for Waiting Member until 2026-12-10.</p>
+        
+    </div>
+
+    <form action="/librarian/desk/return" method="post"><input type="hidden" name="_csrf" value="PjDgsVZggvOtoQNMCaBUNBMmmRq9sULEJwBNOseeeb_iKE10DgXX0zRXssqAwmYpOI1gAXZAtHveg3HpH2R6DKL4H9vaEX1N"/>
+        <label for="return-barcode">Copy barcode</label>
+        <input id="return-barcode" name="barcode" required value="" autofocus="autofocus">
+        <button type="submit">Record return</button>
+    </form>
+</section>
+
+<section aria-labelledby="withdraw-heading">
+    <h2 id="withdraw-heading">Withdraw a copy</h2>
+
+    
+
+    
+
+    <form action="/librarian/desk/withdraw" method="post"><input type="hidden" name="_csrf" value="PjDgsVZggvOtoQNMCaBUNBMmmRq9sULEJwBNOseeeb_iKE10DgXX0zRXssqAwmYpOI1gAXZAtHveg3HpH2R6DKL4H9vaEX1N"/>
+        <label for="withdraw-barcode">Copy barcode</label>
+        <input id="withdraw-barcode" name="barcode" required value="">
+        <label for="withdraw-reason">Reason</label>
+        <select id="withdraw-reason" name="reason" required>
+            <option value="">Choose a reason</option>
+            <option value="LOST">Lost</option>
+            <option value="DAMAGED">Damaged</option>
+            <option value="OUTDATED">Outdated</option>
+            <option value="OTHER">Other</option>
+        </select>
+        <button type="submit">Withdraw</button>
+    </form>
+</section>
+<section aria-labelledby="fines-heading">
+    <h2 id="fines-heading">Clear a fine</h2>
+
+    
+    
+
+    
+
+    
+
+    <form action="/librarian/desk/fines" method="post"><input type="hidden" name="_csrf" value="PjDgsVZggvOtoQNMCaBUNBMmmRq9sULEJwBNOseeeb_iKE10DgXX0zRXssqAwmYpOI1gAXZAtHveg3HpH2R6DKL4H9vaEX1N"/>
+        <label for="fines-username">Member username</label>
+        <input id="fines-username" name="username" required value="">
+        <button type="submit">Show unpaid fines</button>
+    </form>
+</section>
+<script>
+    // After a refusal the barcode stays in the focused field; select it so the next scan replaces it.
+    const focused = document.querySelector('input[autofocus]');
+    if (focused) { focused.focus(); focused.select(); }
+</script>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /librarian/desk/lend
+       Parameters = {barcode=[BC-3910], username=[desk.student], _csrf=[XMj3q9AOMBz3Pl7k3ugb6BiawqVo_WV_Qazh9PlxDONnDXg7OvmUk-g_An3aDT_Uv8UvjCv-78ReywBSdsrVxpxAboZWP08L]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=lib.desk, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_LIBRARIAN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_LIBRARIAN]]]}
+
+Handler:
+             Type = com.team35.library.web.LibrarianDeskController
+           Method = com.team35.library.web.LibrarianDeskController#lend(String, String, Model)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = librarian/desk
+             View = null
+        Attribute = lent
+            value = Lent Synthetic Desk Title (BC-3910) to Synthetic Student.
+        Attribute = dueDate
+            value = 2026-12-21
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Circulation desk</title>
+</head>
+<body>
+<h1>Circulation desk</h1>
+
+<section aria-labelledby="lend-heading">
+    <h2 id="lend-heading">Lend a copy</h2>
+
+    
+
+    <div role="status">
+        <p>Lent Synthetic Desk Title (BC-3910) to Synthetic Student.</p>
+        <p>Due back on 2026-12-21.</p>
+    </div>
+
+    
+
+    <form action="/librarian/desk/lend/preview" method="post"><input type="hidden" name="_csrf" value="XG6XXMyWl6jM999tc-Jcsi3oc8fniVPmIX_6P6L2j5sE80BCOl_0ZPSnpcnhxL5dEs9o1h6MXqbRvzbLFhnODcfH7f41wXdy"/>
+        <label for="lend-barcode">Copy barcode</label>
+        <input id="lend-barcode" name="barcode" required value="" autofocus="autofocus">
+        <label for="lend-username">Member username</label>
+        <input id="lend-username" name="username" required value="">
+        <button type="submit">Preview</button>
+    </form>
+</section>
+
+<section aria-labelledby="return-heading">
+    <h2 id="return-heading">Record a return</h2>
+
+    
+
+    
+
+    <form action="/librarian/desk/return" method="post"><input type="hidden" name="_csrf" value="XG6XXMyWl6jM999tc-Jcsi3oc8fniVPmIX_6P6L2j5sE80BCOl_0ZPSnpcnhxL5dEs9o1h6MXqbRvzbLFhnODcfH7f41wXdy"/>
+        <label for="return-barcode">Copy barcode</label>
+        <input id="return-barcode" name="barcode" required value="">
+        <button type="submit">Record return</button>
+    </form>
+</section>
+
+<section aria-labelledby="withdraw-heading">
+    <h2 id="withdraw-heading">Withdraw a copy</h2>
+
+    
+
+    
+
+    <form action="/librarian/desk/withdraw" method="post"><input type="hidden" name="_csrf" value="XG6XXMyWl6jM999tc-Jcsi3oc8fniVPmIX_6P6L2j5sE80BCOl_0ZPSnpcnhxL5dEs9o1h6MXqbRvzbLFhnODcfH7f41wXdy"/>
+        <label for="withdraw-barcode">Copy barcode</label>
+        <input id="withdraw-barcode" name="barcode" required value="">
+        <label for="withdraw-reason">Reason</label>
+        <select id="withdraw-reason" name="reason" required>
+            <option value="">Choose a reason</option>
+            <option value="LOST">Lost</option>
+            <option value="DAMAGED">Damaged</option>
+            <option value="OUTDATED">Outdated</option>
+            <option value="OTHER">Other</option>
+        </select>
+        <button type="submit">Withdraw</button>
+    </form>
+</section>
+<section aria-labelledby="fines-heading">
+    <h2 id="fines-heading">Clear a fine</h2>
+
+    
+    
+
+    
+
+    
+
+    <form action="/librarian/desk/fines" method="post"><input type="hidden" name="_csrf" value="XG6XXMyWl6jM999tc-Jcsi3oc8fniVPmIX_6P6L2j5sE80BCOl_0ZPSnpcnhxL5dEs9o1h6MXqbRvzbLFhnODcfH7f41wXdy"/>
+        <label for="fines-username">Member username</label>
+        <input id="fines-username" name="username" required value="">
+        <button type="submit">Show unpaid fines</button>
+    </form>
+</section>
+<script>
+    // After a refusal the barcode stays in the focused field; select it so the next scan replaces it.
+    const focused = document.querySelector('input[autofocus]');
+    if (focused) { focused.focus(); focused.select(); }
+</script>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /librarian/desk/return
+       Parameters = {barcode=[BC-3912], _csrf=[H8OR7-4MeWMSyVmIL71y5N98exLKE0Mo5bB_-6eBP5Oj_ykLLPGg3Is1GAc_q2_sFpBGgukeVnP9cHQF3YYZyZLiDPKQyBxo]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=lib.desk, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_LIBRARIAN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_LIBRARIAN]]]}
+
+Handler:
+             Type = com.team35.library.web.LibrarianDeskController
+           Method = com.team35.library.web.LibrarianDeskController#giveBack(String, Model)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = librarian/desk
+             View = null
+        Attribute = receipt
+            value = ReturnReceipt[title=Synthetic Desk Title, barcode=BC-3912, fine=30, heldFor=null, heldUntil=null]
+           errors = []
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Circulation desk</title>
+</head>
+<body>
+<h1>Circulation desk</h1>
+
+<section aria-labelledby="lend-heading">
+    <h2 id="lend-heading">Lend a copy</h2>
+
+    
+
+    
+
+    
+
+    <form action="/librarian/desk/lend/preview" method="post"><input type="hidden" name="_csrf" value="tlZbiMKNCoZnoXqqAfQVlv60ME7dA_WvJzhD4ifVITlZ-hT0hWRqu6e0a-JKw0zOONkh8MjWHS_qYMKCHw4l0BK2ElhqzSGX"/>
+        <label for="lend-barcode">Copy barcode</label>
+        <input id="lend-barcode" name="barcode" required value="">
+        <label for="lend-username">Member username</label>
+        <input id="lend-username" name="username" required value="">
+        <button type="submit">Preview</button>
+    </form>
+</section>
+
+<section aria-labelledby="return-heading">
+    <h2 id="return-heading">Record a return</h2>
+
+    
+
+    <div role="status">
+        <p>Returned Synthetic Desk Title (BC-3912).</p>
+        <p>Fine: 30.00 TL, unpaid.</p>
+        
+        <p>Put the copy back on the open shelf.</p>
+    </div>
+
+    <form action="/librarian/desk/return" method="post"><input type="hidden" name="_csrf" value="tlZbiMKNCoZnoXqqAfQVlv60ME7dA_WvJzhD4ifVITlZ-hT0hWRqu6e0a-JKw0zOONkh8MjWHS_qYMKCHw4l0BK2ElhqzSGX"/>
+        <label for="return-barcode">Copy barcode</label>
+        <input id="return-barcode" name="barcode" required value="" autofocus="autofocus">
+        <button type="submit">Record return</button>
+    </form>
+</section>
+
+<section aria-labelledby="withdraw-heading">
+    <h2 id="withdraw-heading">Withdraw a copy</h2>
+
+    
+
+    
+
+    <form action="/librarian/desk/withdraw" method="post"><input type="hidden" name="_csrf" value="tlZbiMKNCoZnoXqqAfQVlv60ME7dA_WvJzhD4ifVITlZ-hT0hWRqu6e0a-JKw0zOONkh8MjWHS_qYMKCHw4l0BK2ElhqzSGX"/>
+        <label for="withdraw-barcode">Copy barcode</label>
+        <input id="withdraw-barcode" name="barcode" required value="">
+        <label for="withdraw-reason">Reason</label>
+        <select id="withdraw-reason" name="reason" required>
+            <option value="">Choose a reason</option>
+            <option value="LOST">Lost</option>
+            <option value="DAMAGED">Damaged</option>
+            <option value="OUTDATED">Outdated</option>
+            <option value="OTHER">Other</option>
+        </select>
+        <button type="submit">Withdraw</button>
+    </form>
+</section>
+<section aria-labelledby="fines-heading">
+    <h2 id="fines-heading">Clear a fine</h2>
+
+    
+    
+
+    
+
+    
+
+    <form action="/librarian/desk/fines" method="post"><input type="hidden" name="_csrf" value="tlZbiMKNCoZnoXqqAfQVlv60ME7dA_WvJzhD4ifVITlZ-hT0hWRqu6e0a-JKw0zOONkh8MjWHS_qYMKCHw4l0BK2ElhqzSGX"/>
+        <label for="fines-username">Member username</label>
+        <input id="fines-username" name="username" required value="">
+        <button type="submit">Show unpaid fines</button>
+    </form>
+</section>
+<script>
+    // After a refusal the barcode stays in the focused field; select it so the next scan replaces it.
+    const focused = document.querySelector('input[autofocus]');
+    if (focused) { focused.focus(); focused.select(); }
+</script>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 12, Failures: 5, Errors: 0, Skipped: 0, Time elapsed: 0.717 s <<< FAILURE! -- in com.team35.library.web.DeskPageIT
+[ERROR] com.team35.library.web.DeskPageIT.reloadingAfterASuccessfulLendSendsNothingAgainAndShowsNoRefusal -- Time elapsed: 0.021 s <<< FAILURE!
+java.lang.AssertionError: Redirected URL expected:</librarian/desk> but was:<null>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.MockMvcResultMatchers.lambda$redirectedUrl$2(MockMvcResultMatchers.java:130)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.DeskPageIT.reloadingAfterASuccessfulLendSendsNothingAgainAndShowsNoRefusal(DeskPageIT.java:254)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.DeskPageIT.aLateReturnWithNobodyWaitingShowsTheFineAndTheOpenShelf -- Time elapsed: 0.018 s <<< FAILURE!
+java.lang.AssertionError: Redirected URL expected:</librarian/desk> but was:<null>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.MockMvcResultMatchers.lambda$redirectedUrl$2(MockMvcResultMatchers.java:130)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.DeskPageIT.aLateReturnWithNobodyWaitingShowsTheFineAndTheOpenShelf(DeskPageIT.java:210)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.DeskPageIT.aReturnWithAnEligibleWaiterTellsTheLibrarianToUseTheHoldShelf -- Time elapsed: 0.022 s <<< FAILURE!
+java.lang.AssertionError: Redirected URL expected:</librarian/desk> but was:<null>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.MockMvcResultMatchers.lambda$redirectedUrl$2(MockMvcResultMatchers.java:130)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.DeskPageIT.aReturnWithAnEligibleWaiterTellsTheLibrarianToUseTheHoldShelf(DeskPageIT.java:227)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.DeskPageIT.confirmingTheLoanLendsTheCopyAndShowsTheDueDate -- Time elapsed: 0.012 s <<< FAILURE!
+java.lang.AssertionError: Redirected URL expected:</librarian/desk> but was:<null>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.MockMvcResultMatchers.lambda$redirectedUrl$2(MockMvcResultMatchers.java:130)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.DeskPageIT.confirmingTheLoanLendsTheCopyAndShowsTheDueDate(DeskPageIT.java:167)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.DeskPageIT.reloadingAfterASuccessfulReturnSendsNothingAgainAndShowsNoRefusal -- Time elapsed: 0.014 s <<< FAILURE!
+java.lang.AssertionError: Redirected URL expected:</librarian/desk> but was:<null>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.MockMvcResultMatchers.lambda$redirectedUrl$2(MockMvcResultMatchers.java:130)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.DeskPageIT.reloadingAfterASuccessfulReturnSendsNothingAgainAndShowsNoRefusal(DeskPageIT.java:273)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   DeskFinesPageIT.afterTheLastFineIsClearedTheMemberCanBorrowAgain:229 Redirected URL expected:</librarian/desk> but was:<null>
+[ERROR]   DeskPageIT.aLateReturnWithNobodyWaitingShowsTheFineAndTheOpenShelf:210 Redirected URL expected:</librarian/desk> but was:<null>
+[ERROR]   DeskPageIT.aReturnWithAnEligibleWaiterTellsTheLibrarianToUseTheHoldShelf:227 Redirected URL expected:</librarian/desk> but was:<null>
+[ERROR]   DeskPageIT.confirmingTheLoanLendsTheCopyAndShowsTheDueDate:167 Redirected URL expected:</librarian/desk> but was:<null>
+[ERROR]   DeskPageIT.reloadingAfterASuccessfulLendSendsNothingAgainAndShowsNoRefusal:254 Redirected URL expected:</librarian/desk> but was:<null>
+[ERROR]   DeskPageIT.reloadingAfterASuccessfulReturnSendsNothingAgainAndShowsNoRefusal:273 Redirected URL expected:</librarian/desk> but was:<null>
+[INFO] 
+[ERROR] Tests run: 22, Failures: 6, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.12:merge (merge) @ library-site ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- failsafe:3.2.5:verify (default) @ library-site ---
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  7.599 s
+[INFO] Finished at: 2026-12-09T14:14:55+03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-failsafe-plugin:3.2.5:verify (default) on project library-site: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /Users/yagizgokay/Desktop/SWEng Project Team35/target/failsafe-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
