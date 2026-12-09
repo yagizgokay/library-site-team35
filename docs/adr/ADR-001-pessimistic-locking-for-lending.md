@@ -1,7 +1,7 @@
 # ADR-001: Pessimistic row locks on member and copy when lending
 
 - Date: 2026-12-06 · Status: accepted (PR #29, reviewed by Emir Furkan Oymak)
-- Related requirements: UR-09, SR-15, BR-01, BR-02, BR-08; S1-Q26, S1-Q27; risk R-02; LIB-31, LIB-66 (returns)
+- Related requirements: UR-09, SR-15, BR-01, BR-02, BR-08; S1-Q26, S1-Q27; risk R-02; LIB-31, LIB-66 (returns, reservations, withdrawals; also SR-16, BR-12, BR-13, BR-18)
 
 ## Context
 Two desks can work at the same moment (S1-Q01). `LoanService.lend` reads the copy state and counts the member's ACTIVE loans, then saves the loan. Under READ COMMITTED (the default of PostgreSQL and H2), a second desk does not see the first desk's uncommitted loan, so:
@@ -52,3 +52,11 @@ A second desk that lends the same copy or to the same member waits until the fir
 
 - Member first, as in lending and returning.
 - Before the change, `ConcurrentReservationIT` showed 6 open reservations and two open reservations of one title (`docs/evidence/tdd/LIB-66-c2-red.txt`). It passes repeatedly on H2 and PostgreSQL 16 (`docs/evidence/docker/LIB-66-c2-postgres-verify.txt`).
+
+## Extension to withdrawals (LIB-66 cycle 3, 2026-12-10)
+`WithdrawalService.withdraw` locks the title's **item** row before the copy row, and `ReservationService.reserve` locks the item row after the member row. A withdrawal and a reservation of the same title, or two withdrawals of copies of the same title, now run one after the other, so the last-copy check (BR-18) always sees the other one's result.
+
+- Two desks withdrawing the last two copies of a title: the second waits for the first one's commit, sees that its copy is the last one and cancels the waiting reservations with the reason "title withdrawn" (SR-16, BR-18).
+- A reservation while the last copy is withdrawn: it waits for the withdrawal and is then refused with "All copies of this title are withdrawn; it cannot be reserved."; if the reservation commits first, the withdrawal sees it and cancels it. No WAITING reservation is left for a withdrawn title.
+- One lock order for all desk actions: **member, then item, then copy**. Lending and returning take member and copy, reserving takes member and item, withdrawing takes item and copy; none takes them the other way round.
+- Before the change, `ConcurrentWithdrawalIT` showed the reservation still WAITING after both withdrawals and the reservation refused as if a copy were on the shelf (`docs/evidence/tdd/LIB-66-c3-red.txt`). It passes repeatedly on H2 and PostgreSQL 16 (`docs/evidence/docker/LIB-66-c3-postgres-verify.txt`).
