@@ -1,6 +1,6 @@
 # Software Requirements Specification — Library Site
 
-Version: 0.5.16 (first baseline 0.2 of 2026-12-02) · Owner: İsmet Özkan (requirements coordination) · Change history: §15 · Changes after the baseline: [change-log.md](change-log.md)
+Version: 0.5.18 (first baseline 0.2 of 2026-12-02) · Owner: İsmet Özkan (requirements coordination) · Change history: §15 · Changes after the baseline: [change-log.md](change-log.md)
 
 > Educational SRS adapted from Sommerville Ch. 4 / ISO/IEC/IEEE 29148 principles. Requirements evolve iteratively; update this file, do not copy it.
 
@@ -317,4 +317,4 @@ Review of SRS v0.2.3 on 2026-12-06 by Darya Leven, an agreed role-player from ou
 | 0.5.12 | 2026-12-08 | Emir Furkan Oymak | LIB-64 review (Yağız Gökay): OQ-12 also covers the reservation refusal for an overdue loan or unpaid fines (BR-05), with the team's working wording; the loan refusal for both reasons keeps the client's wording from S1-Q29 (FS-01). SR-04 verification and the §13 rows for UR-01 and UR-07 name `UnpaidFineBlockIT` and `UnpaidFineThresholdIT`; the threshold is the configuration value `library.unpaid-fine-blocking-threshold` (0 TL, BR-20), checked by `UnpaidFineBlockPolicyConfigIT` (SR-17, PR #50 review); no requirement or business rule changed, so no change request |
 | 0.5.13 | 2026-12-09 | Emir Furkan Oymak | LIB-63 clearing a fine: SR-14 and SR-18 verification and the §13 rows for UR-07 and UR-08 name `FineClearingIT`; OQ-14 records the team's working wording for the two clearing refusals; a desk page for clearing is still open; no requirement or business rule changed, so no change request |
 | 0.5.14 | 2026-12-09 | İbrahim Yağız Gökay | LIB-74 clearing a fine at the desk: SR-14 and SR-18 verification and the section 13 rows for UR-07 and UR-08 name `DeskFineServiceIT` and `DeskFinesPageIT`; OQ-14 adds the team's working wording for an unknown fine; no requirement or business rule changed, so no change request |
-| 0.5.16 | 2026-12-09 | Emir Furkan Oymak | LIB-66 cycle 2: SR-10 verification and the §13 row for UR-04 name `ConcurrentReservationIT` (two reservations for one member at once, H2 and PostgreSQL 16); ADR-001 extended to reservations; numbered after 0.5.14 (LIB-74, PR #58) and 0.5.15 (LIB-66 cycle 1, PR #54, open); no requirement or business rule changed, so no change request |
+| 0.5.18 | 2026-12-09 | Emir Furkan Oymak | LIB-66 cycle 2: SR-10 verification and the §13 row for UR-04 name `ConcurrentReservationIT` (two reservations for one member at once, H2 and PostgreSQL 16); ADR-001 extended to reservations; numbered after 0.5.14 (LIB-74, PR #58), 0.5.15 (LIB-70, PR #56), 0.5.16 (LIB-72, PR #57) and 0.5.17 (LIB-66 cycle 1, PR #54) on open branches; no requirement or business rule changed, so no change request |
