@@ -5,7 +5,7 @@ Participants: İbrahim Yağız Gökay (notes), Emir Furkan Oymak, İsmet Özkan
 Around 15:00, in front of block C of the Faculty of Engineering, after the Software Engineering lecture. A short meeting; the notes below are all that was recorded. Work item: LIB-16.
 
 ## Data reviewed
-The table in [flow-metrics.md](../kanban/flow-metrics.md) on `main` was still empty at the meeting, so no figures were discussed. (The figures for weeks 1–3 were on the LIB-16 branch, commit 2d91f2a, not yet on `main`.)
+The table in [flow-metrics.md](../kanban/flow-metrics.md) on `main` was still empty at the meeting, so no figures were discussed.
 
 ## What went well
 Not recorded.
