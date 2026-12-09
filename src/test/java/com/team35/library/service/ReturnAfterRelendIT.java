@@ -117,8 +117,10 @@ class ReturnAfterRelendIT {
         Future<?> desk1AndDesk3 = desks.submit(() -> {
             try {
                 desk2HasReadTheLoan.await(10, TimeUnit.SECONDS);
-                desk1ReturnedAt.set(loanService.returnCopy("BC-6603").getReturnedAt());
+                long firstLoan = loanService.returnCopy("BC-6603").getId();
                 loanService.lend("BC-6603", "next.borrower");
+                // The time as stored: the database keeps microseconds, the clock on Linux gives nanoseconds.
+                desk1ReturnedAt.set(loans.findById(firstLoan).orElseThrow().getReturnedAt());
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
             } finally {
