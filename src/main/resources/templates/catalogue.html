@@ -13,6 +13,9 @@
     <button type="submit">Search</button>
 </form>
 
+<p th:if="${reserved}" role="status" th:text="${reserved}">You are number 1 in the queue for Title.</p>
+<p th:if="${reserveError}" role="alert" th:text="${reserveError}">Refusal reason</p>
+
 <p th:if="${message != null}" th:text="${message}">Enter a title, author or ISBN to search.</p>
 
 <table th:unless="${rows.isEmpty()}">
@@ -34,6 +37,11 @@
             <span th:text="${row.available()} + ' of ' + ${row.total()} + ' available'">2 of 3 available</span>
             <span th:if="${row.earliestDueDate() != null}"
                   th:text="'Earliest due date: ' + ${row.earliestDueDate()}">Earliest due date: 2026-12-12</span>
+            <form th:if="${row.reservable()}" th:action="@{/catalogue/reserve}" method="post">
+                <input type="hidden" name="isbn" th:value="${row.isbn()}">
+                <input type="hidden" name="q" th:value="${query}">
+                <button type="submit" th:attr="aria-label='Reserve ' + ${row.title()}">Reserve</button>
+            </form>
         </td>
     </tr>
     </tbody>
