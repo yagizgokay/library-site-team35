@@ -35,13 +35,17 @@ public class MemberFineService {
         return new MemberFines(unpaid, total);
     }
 
-    /** Days late are counted as in {@code FinePolicy}: calendar days in library time from the due day to the return day. */
     private MemberFine toMemberFine(Fine fine) {
         Loan loan = fine.getLoan();
-        long daysLate = ChronoUnit.DAYS.between(
+        return new MemberFine(fine.getId(), loan.getCopy().getItem().getTitle(), loan.getCopy().getBarcode(),
+                daysLate(fine), fine.getAmount());
+    }
+
+    /** Days late are counted as in {@code FinePolicy}: calendar days in library time from the due day to the return day. */
+    long daysLate(Fine fine) {
+        Loan loan = fine.getLoan();
+        return ChronoUnit.DAYS.between(
                 LocalDate.ofInstant(loan.getDueAt(), clock.getZone()),
                 LocalDate.ofInstant(loan.getReturnedAt(), clock.getZone()));
-        return new MemberFine(0L, loan.getCopy().getItem().getTitle(), loan.getCopy().getBarcode(), daysLate,
-                fine.getAmount());
     }
 }
