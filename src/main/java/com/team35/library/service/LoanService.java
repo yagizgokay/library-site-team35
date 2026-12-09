@@ -104,6 +104,9 @@ public class LoanService {
         if (copy.getState() != CopyState.LOANED) {
             throw new CopyNotOnLoanException(copy.getState());
         }
+        // The loan was read before the locks: another desk may have returned it and lent the copy again meanwhile.
+        // Read it again, so Loan.returnCopy refuses a loan that is no longer ACTIVE (PR #54 review).
+        entityManager.refresh(loan);
         Instant now = clock.instant();
         loan.returnCopy(now);
         BigDecimal amount = finePolicy.fineFor(loan.getMember().getCategory(), loan.getDueAt(), now);
