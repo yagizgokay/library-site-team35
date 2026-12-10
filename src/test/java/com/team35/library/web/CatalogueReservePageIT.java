@@ -177,6 +177,14 @@ class CatalogueReservePageIT {
     }
 
     @Test
+    void reservingFromALaterPageOfTheListReturnsToThatPage() throws Exception {
+        // LIB-77: the list has pages, so the member comes back to the page they reserved from.
+        mvc.perform(post("/catalogue/reserve").with(csrf()).param("isbn", "9780000007102").param("q", "")
+                        .param("page", "2"))
+                .andExpect(redirectedUrl("/catalogue?q=&page=2"));
+    }
+
+    @Test
     void aMemberBehindAnotherSeesTheirNumberButNeverWhoIsAhead() throws Exception {
         Member ahead = members.save(new Member("res.ahead", "Earlier Waiter Name", MemberCategory.ACADEMIC,
                 Role.MEMBER));

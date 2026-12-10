@@ -1,0 +1,1835 @@
+LIB-77 RED - catalogue lists all titles, 20 per page (CR-02)
+Command: ./mvnw -B verify -Dit.test='CatalogueServiceIT,CataloguePageIT,CatalogueReservePageIT' -Dtest=NoSuchTest -Dsurefire.failIfNoSpecifiedTests=false -Djacoco.skip=true
+
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.team35.library.web.CatalogueReservePageIT
+17:51:51.584 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.web.CatalogueReservePageIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-10T17:51:51.769+03:00  INFO 5974 --- [library-site] [           main] c.t.library.web.CatalogueReservePageIT   : Starting CatalogueReservePageIT using Java 22.0.2 with PID 5974 (started by yagizgokay in /Users/yagizgokay/Desktop/İsmet Özkan SWE Library Project /library-site-team35)
+2026-12-10T17:51:51.770+03:00  INFO 5974 --- [library-site] [           main] c.t.library.web.CatalogueReservePageIT   : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T17:51:52.149+03:00  INFO 5974 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-10T17:51:52.179+03:00  INFO 5974 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 26 ms. Found 6 JPA repository interfaces.
+2026-12-10T17:51:52.554+03:00  INFO 5974 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-10T17:51:52.628+03:00  INFO 5974 --- [library-site] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:library user=SA
+2026-12-10T17:51:52.628+03:00  INFO 5974 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-10T17:51:52.649+03:00  INFO 5974 --- [library-site] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:library (H2 2.2)
+2026-12-10T17:51:52.654+03:00  WARN 5974 --- [library-site] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-12-10T17:51:52.664+03:00  INFO 5974 --- [library-site] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-12-10T17:51:52.665+03:00  INFO 5974 --- [library-site] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.006s)
+2026-12-10T17:51:52.668+03:00  INFO 5974 --- [library-site] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-12-10T17:51:52.690+03:00  INFO 5974 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-12-10T17:51:52.693+03:00  INFO 5974 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - items copies members"
+2026-12-10T17:51:52.704+03:00  INFO 5974 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - loans"
+2026-12-10T17:51:52.710+03:00  INFO 5974 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - reservations"
+2026-12-10T17:51:52.714+03:00  INFO 5974 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - loan returns"
+2026-12-10T17:51:52.720+03:00  INFO 5974 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - member passwords"
+2026-12-10T17:51:52.725+03:00  INFO 5974 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - reservation holds"
+2026-12-10T17:51:52.734+03:00  INFO 5974 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - fines"
+2026-12-10T17:51:52.738+03:00  INFO 5974 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - reservation expiry"
+2026-12-10T17:51:52.742+03:00  INFO 5974 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - reservation cancel"
+2026-12-10T17:51:52.745+03:00  INFO 5974 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - copy withdrawal"
+2026-12-10T17:51:52.754+03:00  INFO 5974 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - fine clearing"
+2026-12-10T17:51:52.763+03:00  INFO 5974 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 11 migrations to schema "PUBLIC", now at version v11 (execution time 00:00.040s)
+2026-12-10T17:51:52.809+03:00  INFO 5974 --- [library-site] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-10T17:51:52.829+03:00  INFO 5974 --- [library-site] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-10T17:51:52.842+03:00  INFO 5974 --- [library-site] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-10T17:51:52.947+03:00  INFO 5974 --- [library-site] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-10T17:51:53.372+03:00  INFO 5974 --- [library-site] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-10T17:51:53.382+03:00  INFO 5974 --- [library-site] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-10T17:51:53.542+03:00  INFO 5974 --- [library-site] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-10T17:51:53.954+03:00  INFO 5974 --- [library-site] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name memberUserDetailsService
+2026-12-10T17:51:54.153+03:00  INFO 5974 --- [library-site] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-10T17:51:54.471+03:00  INFO 5974 --- [library-site] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-10T17:51:54.471+03:00  INFO 5974 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-10T17:51:54.472+03:00  INFO 5974 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-10T17:51:54.715+03:00  INFO 5974 --- [library-site] [           main] c.t.library.web.CatalogueReservePageIT   : Started CatalogueReservePageIT in 3.082 seconds (process running for 3.518)
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/yagizgokay/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.19/byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /catalogue/reserve
+       Parameters = {isbn=[9780000007102], q=[], page=[2], _csrf=[7G6rhBKLA-NNiLpqAGYzYXj9pGQ7zNxG8oqRGWXy8Iu45L2J2lnNtnC5ZtpgvokPNUsHUR6fiQYP_-Rry-ioKlfKk7mBhtm_]}
+          Headers = []
+             Body = null
+    Session Attrs = {org.springframework.web.servlet.support.SessionFlashMapManager.FLASH_MAPS=[FlashMap [attributes={reserved=You are number 1 in the queue for Synthetic Reserve Queue.}, targetRequestPath=/catalogue, targetRequestParams={}]], SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=res.member, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_MEMBER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_MEMBER]]]}
+
+Handler:
+             Type = com.team35.library.web.CatalogueController
+           Method = com.team35.library.web.CatalogueController#reserve(String, String, Principal, RedirectAttributes)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = redirect:/catalogue
+             View = null
+        Attribute = q
+            value = 
+
+FlashMap:
+        Attribute = reserved
+            value = You are number 1 in the queue for Synthetic Reserve Queue.
+
+MockHttpServletResponse:
+           Status = 302
+    Error message = null
+          Headers = [Content-Language:"en", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Location:"/catalogue?q="]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = /catalogue?q=
+          Cookies = []
+[ERROR] Tests run: 10, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 4.308 s <<< FAILURE! -- in com.team35.library.web.CatalogueReservePageIT
+[ERROR] com.team35.library.web.CatalogueReservePageIT.reservingFromALaterPageOfTheListReturnsToThatPage -- Time elapsed: 0.038 s <<< FAILURE!
+java.lang.AssertionError: Redirected URL expected:</catalogue?q=&page=2> but was:</catalogue?q=>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.MockMvcResultMatchers.lambda$redirectedUrl$2(MockMvcResultMatchers.java:130)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.CatalogueReservePageIT.reservingFromALaterPageOfTheListReturnsToThatPage(CatalogueReservePageIT.java:184)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[INFO] Running com.team35.library.web.CataloguePageIT
+2026-12-10T17:51:55.766+03:00  INFO 5974 --- [library-site] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.web.CataloguePageIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-10T17:51:55.785+03:00  INFO 5974 --- [library-site] [           main] com.team35.library.web.CataloguePageIT   : Starting CataloguePageIT using Java 22.0.2 with PID 5974 (started by yagizgokay in /Users/yagizgokay/Desktop/İsmet Özkan SWE Library Project /library-site-team35)
+2026-12-10T17:51:55.785+03:00  INFO 5974 --- [library-site] [           main] com.team35.library.web.CataloguePageIT   : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T17:51:55.890+03:00  INFO 5974 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-10T17:51:55.897+03:00  INFO 5974 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 6 ms. Found 6 JPA repository interfaces.
+2026-12-10T17:51:55.950+03:00  INFO 5974 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-10T17:51:55.951+03:00  INFO 5974 --- [library-site] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:library user=SA
+2026-12-10T17:51:55.951+03:00  INFO 5974 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-10T17:51:55.952+03:00  INFO 5974 --- [library-site] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:library (H2 2.2)
+2026-12-10T17:51:55.952+03:00  WARN 5974 --- [library-site] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-12-10T17:51:55.955+03:00  INFO 5974 --- [library-site] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.002s)
+2026-12-10T17:51:55.957+03:00  INFO 5974 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": 11
+2026-12-10T17:51:55.957+03:00  INFO 5974 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Schema "PUBLIC" is up to date. No migration necessary.
+2026-12-10T17:51:55.968+03:00  INFO 5974 --- [library-site] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-10T17:51:55.969+03:00  INFO 5974 --- [library-site] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-10T17:51:55.973+03:00  INFO 5974 --- [library-site] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-10T17:51:56.019+03:00  INFO 5974 --- [library-site] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-10T17:51:56.020+03:00  INFO 5974 --- [library-site] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-10T17:51:56.113+03:00  INFO 5974 --- [library-site] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name memberUserDetailsService
+2026-12-10T17:51:56.179+03:00  INFO 5974 --- [library-site] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-10T17:51:56.292+03:00  INFO 5974 --- [library-site] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-10T17:51:56.292+03:00  INFO 5974 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-10T17:51:56.292+03:00  INFO 5974 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-10T17:51:56.303+03:00  INFO 5974 --- [library-site] [           main] com.team35.library.web.CataloguePageIT   : Started CataloguePageIT in 0.534 seconds (process running for 5.105)
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /catalogue
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository.CSRF_TOKEN=org.springframework.security.web.csrf.DefaultCsrfToken@94e90c0, SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=cat.member, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_MEMBER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_MEMBER]]]}
+
+Handler:
+             Type = com.team35.library.web.CatalogueController
+           Method = com.team35.library.web.CatalogueController#catalogue(String, Model)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = catalogue
+             View = null
+        Attribute = navUser
+            value = cat.member
+        Attribute = navLibrarian
+            value = false
+        Attribute = navPath
+            value = /catalogue
+        Attribute = query
+            value = 
+        Attribute = rows
+            value = []
+        Attribute = message
+            value = Enter a title, author or ISBN to search.
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogue</title>
+    
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+    
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#library"></use></svg> Library Site</a>
+    
+        <nav class="topnav" aria-label="Main">
+            <a href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#home"></use></svg> Home</a>
+            <a href="/catalogue" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Catalogue</a>
+            <a href="/my/loans"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg> My loans</a>
+            
+        </nav>
+        <div class="account">
+            <span class="account-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#user"></use></svg> <span>cat.member</span></span>
+            <form action="/logout" method="post"><input type="hidden" name="_csrf" value="G1nUaL0Zy_iseqnVdPHjkAyjO79WUXk_vAmOU2JXqcBAZS8HIjvgWd4v_ZmBHpuxF9zX9DySFoYzYksSiWi-NldlmfMkBExi"/>
+                <button type="submit" class="button button-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#log-out"></use></svg> Log out</button>
+            </form>
+        </div>
+    
+</header>
+<main class="container">
+    <div class="page-head member">
+        <span class="tile"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg></span>
+        <div class="head-text">
+            <h1>Catalogue</h1>
+            <p class="lead">Search by title, author or ISBN and see what is on the shelf.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <form action="/catalogue" method="get" role="search">
+                <label for="q">Title, author or ISBN</label>
+                <div class="search-row">
+                    <input id="q" name="q" type="search" value="" autofocus>
+                    <button type="submit"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Search</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    
+    
+
+    <p class="alert alert-info">Enter a title, author or ISBN to search.</p>
+
+    
+
+    <a class="back-link" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#arrow-left"></use></svg> Back to the start page</a>
+</main>
+<footer class="site-footer">
+    <p>&copy; 2026 &middot; Library Automation Project</p>
+</footer>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /catalogue
+       Parameters = {q=[paged]}
+          Headers = []
+             Body = null
+    Session Attrs = {org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository.CSRF_TOKEN=org.springframework.security.web.csrf.DefaultCsrfToken@8595c32, SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=cat.member, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_MEMBER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_MEMBER]]]}
+
+Handler:
+             Type = com.team35.library.web.CatalogueController
+           Method = com.team35.library.web.CatalogueController#catalogue(String, Model)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = catalogue
+             View = null
+        Attribute = navUser
+            value = cat.member
+        Attribute = navLibrarian
+            value = false
+        Attribute = navPath
+            value = /catalogue
+        Attribute = query
+            value = paged
+        Attribute = rows
+            value = [CatalogueRow[isbn=9780000007301, title=Synthetic Paged Title 01, author=Pat Pager, available=0, total=0, earliestDueDate=null, reservable=false], CatalogueRow[isbn=9780000007302, title=Synthetic Paged Title 02, author=Pat Pager, available=0, total=0, earliestDueDate=null, reservable=false], CatalogueRow[isbn=9780000007303, title=Synthetic Paged Title 03, author=Pat Pager, available=0, total=0, earliestDueDate=null, reservable=false], CatalogueRow[isbn=9780000007304, title=Synthetic Paged Title 04, author=Pat Pager, available=0, total=0, earliestDueDate=null, reservable=false], CatalogueRow[isbn=9780000007305, title=Synthetic Paged Title 05, author=Pat Pager, available=0, total=0, earliestDueDate=null, reservable=false], CatalogueRow[isbn=9780000007306, title=Synthetic Paged Title 06, author=Pat Pager, available=0, total=0, earliestDueDate=null, reservable=false], CatalogueRow[isbn=9780000007307, title=Synthetic Paged Title 07, author=Pat Pager, available=0, total=0, earliestDueDate=null, reservable=false], CatalogueRow[isbn=9780000007308, title=Synthetic Paged Title 08, author=Pat Pager, available=0, total=0, earliestDueDate=null, reservable=false], CatalogueRow[isbn=9780000007309, title=Synthetic Paged Title 09, author=Pat Pager, available=0, total=0, earliestDueDate=null, reservable=false], CatalogueRow[isbn=9780000007310, title=Synthetic Paged Title 10, author=Pat Pager, available=0, total=0, earliestDueDate=null, reservable=false], CatalogueRow[isbn=9780000007311, title=Synthetic Paged Title 11, author=Pat Pager, available=0, total=0, earliestDueDate=null, reservable=false], CatalogueRow[isbn=9780000007312, title=Synthetic Paged Title 12, author=Pat Pager, available=0, total=0, earliestDueDate=null, reservable=false], CatalogueRow[isbn=9780000007313, title=Synthetic Paged Title 13, author=Pat Pager, available=0, total=0, earliestDueDate=null, reservable=false], CatalogueRow[isbn=9780000007314, title=Synthetic Paged Title 14, author=Pat Pager, available=0, total=0, earliestDueDate=null, reservable=false], CatalogueRow[isbn=9780000007315, title=Synthetic Paged Title 15, author=Pat Pager, available=0, total=0, earliestDueDate=null, reservable=false], CatalogueRow[isbn=9780000007316, title=Synthetic Paged Title 16, author=Pat Pager, available=0, total=0, earliestDueDate=null, reservable=false], CatalogueRow[isbn=9780000007317, title=Synthetic Paged Title 17, author=Pat Pager, available=0, total=0, earliestDueDate=null, reservable=false], CatalogueRow[isbn=9780000007318, title=Synthetic Paged Title 18, author=Pat Pager, available=0, total=0, earliestDueDate=null, reservable=false], CatalogueRow[isbn=9780000007319, title=Synthetic Paged Title 19, author=Pat Pager, available=0, total=0, earliestDueDate=null, reservable=false], CatalogueRow[isbn=9780000007320, title=Synthetic Paged Title 20, author=Pat Pager, available=0, total=0, earliestDueDate=null, reservable=false], CatalogueRow[isbn=9780000007321, title=Synthetic Paged Title 21, author=Pat Pager, available=0, total=0, earliestDueDate=null, reservable=false], CatalogueRow[isbn=9780000007322, title=Synthetic Paged Title 22, author=Pat Pager, available=0, total=0, earliestDueDate=null, reservable=false], CatalogueRow[isbn=9780000007323, title=Synthetic Paged Title 23, author=Pat Pager, available=0, total=0, earliestDueDate=null, reservable=false], CatalogueRow[isbn=9780000007324, title=Synthetic Paged Title 24, author=Pat Pager, available=0, total=0, earliestDueDate=null, reservable=false], CatalogueRow[isbn=9780000007325, title=Synthetic Paged Title 25, author=Pat Pager, available=0, total=0, earliestDueDate=null, reservable=false]]
+        Attribute = message
+            value = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogue</title>
+    
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+    
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#library"></use></svg> Library Site</a>
+    
+        <nav class="topnav" aria-label="Main">
+            <a href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#home"></use></svg> Home</a>
+            <a href="/catalogue" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Catalogue</a>
+            <a href="/my/loans"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg> My loans</a>
+            
+        </nav>
+        <div class="account">
+            <span class="account-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#user"></use></svg> <span>cat.member</span></span>
+            <form action="/logout" method="post"><input type="hidden" name="_csrf" value="jlKjHhUgwtKSeDKvdgPae37LmzeNS78Pp0wPgrRIhpTWmMXNu2GReCJCo7e_QAvKRi7uSx_8tlXvft0ilnw54dYt5Pfkrfb8"/>
+                <button type="submit" class="button button-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#log-out"></use></svg> Log out</button>
+            </form>
+        </div>
+    
+</header>
+<main class="container">
+    <div class="page-head member">
+        <span class="tile"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg></span>
+        <div class="head-text">
+            <h1>Catalogue</h1>
+            <p class="lead">Search by title, author or ISBN and see what is on the shelf.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <form action="/catalogue" method="get" role="search">
+                <label for="q">Title, author or ISBN</label>
+                <div class="search-row">
+                    <input id="q" name="q" type="search" value="paged" autofocus>
+                    <button type="submit"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Search</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    
+    
+
+    
+
+    <div class="card">
+        <div class="table-wrap">
+            <table class="blue">
+                <caption>Titles that match your search. A title with no copy on the shelf shows when the first copy is due back.</caption>
+                <thead>
+                <tr>
+                    <th scope="col">Title</th>
+                    <th scope="col">Author</th>
+                    <th scope="col">ISBN</th>
+                    <th scope="col">Availability</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr data-isbn="9780000007301">
+                    <td class="title">Synthetic Paged Title 01</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007301</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007302">
+                    <td class="title">Synthetic Paged Title 02</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007302</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007303">
+                    <td class="title">Synthetic Paged Title 03</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007303</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007304">
+                    <td class="title">Synthetic Paged Title 04</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007304</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007305">
+                    <td class="title">Synthetic Paged Title 05</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007305</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007306">
+                    <td class="title">Synthetic Paged Title 06</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007306</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007307">
+                    <td class="title">Synthetic Paged Title 07</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007307</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007308">
+                    <td class="title">Synthetic Paged Title 08</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007308</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007309">
+                    <td class="title">Synthetic Paged Title 09</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007309</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007310">
+                    <td class="title">Synthetic Paged Title 10</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007310</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007311">
+                    <td class="title">Synthetic Paged Title 11</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007311</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007312">
+                    <td class="title">Synthetic Paged Title 12</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007312</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007313">
+                    <td class="title">Synthetic Paged Title 13</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007313</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007314">
+                    <td class="title">Synthetic Paged Title 14</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007314</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007315">
+                    <td class="title">Synthetic Paged Title 15</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007315</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007316">
+                    <td class="title">Synthetic Paged Title 16</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007316</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007317">
+                    <td class="title">Synthetic Paged Title 17</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007317</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007318">
+                    <td class="title">Synthetic Paged Title 18</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007318</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007319">
+                    <td class="title">Synthetic Paged Title 19</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007319</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007320">
+                    <td class="title">Synthetic Paged Title 20</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007320</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007321">
+                    <td class="title">Synthetic Paged Title 21</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007321</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007322">
+                    <td class="title">Synthetic Paged Title 22</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007322</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007323">
+                    <td class="title">Synthetic Paged Title 23</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007323</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007324">
+                    <td class="title">Synthetic Paged Title 24</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007324</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007325">
+                    <td class="title">Synthetic Paged Title 25</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007325</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <a class="back-link" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#arrow-left"></use></svg> Back to the start page</a>
+</main>
+<footer class="site-footer">
+    <p>&copy; 2026 &middot; Library Automation Project</p>
+</footer>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /catalogue
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository.CSRF_TOKEN=org.springframework.security.web.csrf.DefaultCsrfToken@7025cd74, SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=cat.member, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_MEMBER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_MEMBER]]]}
+
+Handler:
+             Type = com.team35.library.web.CatalogueController
+           Method = com.team35.library.web.CatalogueController#catalogue(String, Model)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = catalogue
+             View = null
+        Attribute = navUser
+            value = cat.member
+        Attribute = navLibrarian
+            value = false
+        Attribute = navPath
+            value = /catalogue
+        Attribute = query
+            value = 
+        Attribute = rows
+            value = []
+        Attribute = message
+            value = Enter a title, author or ISBN to search.
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogue</title>
+    
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+    
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#library"></use></svg> Library Site</a>
+    
+        <nav class="topnav" aria-label="Main">
+            <a href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#home"></use></svg> Home</a>
+            <a href="/catalogue" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Catalogue</a>
+            <a href="/my/loans"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg> My loans</a>
+            
+        </nav>
+        <div class="account">
+            <span class="account-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#user"></use></svg> <span>cat.member</span></span>
+            <form action="/logout" method="post"><input type="hidden" name="_csrf" value="WJexCc4b60fSFLT0Ytj28j9vFKZ05wmnp9-lPU-tQNkaqUgOYPSDMap523__coDBUvXCy1xXOZ5N1DCKkO7GXHvMdbh8mnw_"/>
+                <button type="submit" class="button button-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#log-out"></use></svg> Log out</button>
+            </form>
+        </div>
+    
+</header>
+<main class="container">
+    <div class="page-head member">
+        <span class="tile"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg></span>
+        <div class="head-text">
+            <h1>Catalogue</h1>
+            <p class="lead">Search by title, author or ISBN and see what is on the shelf.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <form action="/catalogue" method="get" role="search">
+                <label for="q">Title, author or ISBN</label>
+                <div class="search-row">
+                    <input id="q" name="q" type="search" value="" autofocus>
+                    <button type="submit"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Search</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    
+    
+
+    <p class="alert alert-info">Enter a title, author or ISBN to search.</p>
+
+    
+
+    <a class="back-link" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#arrow-left"></use></svg> Back to the start page</a>
+</main>
+<footer class="site-footer">
+    <p>&copy; 2026 &middot; Library Automation Project</p>
+</footer>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 13, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 0.870 s <<< FAILURE! -- in com.team35.library.web.CataloguePageIT
+[ERROR] com.team35.library.web.CataloguePageIT.theFullListHasPagesTooAndAPagePastTheEndShowsTheLastPage -- Time elapsed: 0.028 s <<< FAILURE!
+java.lang.AssertionError: 
+Response content
+Expected: (a string containing "Titles 1–20 of 27" and a string containing "href=\"/catalogue?page=2\" rel=\"next\"")
+     but: a string containing "Titles 1–20 of 27" was "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogue</title>
+    
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+    
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#library"></use></svg> Library Site</a>
+    
+        <nav class="topnav" aria-label="Main">
+            <a href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#home"></use></svg> Home</a>
+            <a href="/catalogue" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Catalogue</a>
+            <a href="/my/loans"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg> My loans</a>
+            
+        </nav>
+        <div class="account">
+            <span class="account-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#user"></use></svg> <span>cat.member</span></span>
+            <form action="/logout" method="post"><input type="hidden" name="_csrf" value="G1nUaL0Zy_iseqnVdPHjkAyjO79WUXk_vAmOU2JXqcBAZS8HIjvgWd4v_ZmBHpuxF9zX9DySFoYzYksSiWi-NldlmfMkBExi"/>
+                <button type="submit" class="button button-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#log-out"></use></svg> Log out</button>
+            </form>
+        </div>
+    
+</header>
+<main class="container">
+    <div class="page-head member">
+        <span class="tile"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg></span>
+        <div class="head-text">
+            <h1>Catalogue</h1>
+            <p class="lead">Search by title, author or ISBN and see what is on the shelf.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <form action="/catalogue" method="get" role="search">
+                <label for="q">Title, author or ISBN</label>
+                <div class="search-row">
+                    <input id="q" name="q" type="search" value="" autofocus>
+                    <button type="submit"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Search</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    
+    
+
+    <p class="alert alert-info">Enter a title, author or ISBN to search.</p>
+
+    
+
+    <a class="back-link" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#arrow-left"></use></svg> Back to the start page</a>
+</main>
+<footer class="site-footer">
+    <p>&copy; 2026 &middot; Library Automation Project</p>
+</footer>
+</body>
+</html>
+"
+	at org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)
+	at org.springframework.test.web.servlet.result.ContentResultMatchers.lambda$string$3(ContentResultMatchers.java:141)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.CataloguePageIT.theFullListHasPagesTooAndAPagePastTheEndShowsTheLastPage(CataloguePageIT.java:266)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.CataloguePageIT.nextAndPreviousLinksMoveBetweenPagesAndKeepTheSearch -- Time elapsed: 0.075 s <<< FAILURE!
+java.lang.AssertionError: 
+Response content
+Expected: (a string containing "Titles 1–20 of 25" and a string containing "Synthetic Paged Title 20" and not a string containing "Synthetic Paged Title 21" and a string containing "href=\"/catalogue?q=paged&amp;page=2\" rel=\"next\"" and not a string containing "rel=\"prev\"")
+     but: a string containing "Titles 1–20 of 25" was "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogue</title>
+    
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+    
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#library"></use></svg> Library Site</a>
+    
+        <nav class="topnav" aria-label="Main">
+            <a href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#home"></use></svg> Home</a>
+            <a href="/catalogue" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Catalogue</a>
+            <a href="/my/loans"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg> My loans</a>
+            
+        </nav>
+        <div class="account">
+            <span class="account-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#user"></use></svg> <span>cat.member</span></span>
+            <form action="/logout" method="post"><input type="hidden" name="_csrf" value="jlKjHhUgwtKSeDKvdgPae37LmzeNS78Pp0wPgrRIhpTWmMXNu2GReCJCo7e_QAvKRi7uSx_8tlXvft0ilnw54dYt5Pfkrfb8"/>
+                <button type="submit" class="button button-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#log-out"></use></svg> Log out</button>
+            </form>
+        </div>
+    
+</header>
+<main class="container">
+    <div class="page-head member">
+        <span class="tile"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg></span>
+        <div class="head-text">
+            <h1>Catalogue</h1>
+            <p class="lead">Search by title, author or ISBN and see what is on the shelf.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <form action="/catalogue" method="get" role="search">
+                <label for="q">Title, author or ISBN</label>
+                <div class="search-row">
+                    <input id="q" name="q" type="search" value="paged" autofocus>
+                    <button type="submit"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Search</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    
+    
+
+    
+
+    <div class="card">
+        <div class="table-wrap">
+            <table class="blue">
+                <caption>Titles that match your search. A title with no copy on the shelf shows when the first copy is due back.</caption>
+                <thead>
+                <tr>
+                    <th scope="col">Title</th>
+                    <th scope="col">Author</th>
+                    <th scope="col">ISBN</th>
+                    <th scope="col">Availability</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr data-isbn="9780000007301">
+                    <td class="title">Synthetic Paged Title 01</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007301</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007302">
+                    <td class="title">Synthetic Paged Title 02</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007302</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007303">
+                    <td class="title">Synthetic Paged Title 03</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007303</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007304">
+                    <td class="title">Synthetic Paged Title 04</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007304</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007305">
+                    <td class="title">Synthetic Paged Title 05</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007305</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007306">
+                    <td class="title">Synthetic Paged Title 06</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007306</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007307">
+                    <td class="title">Synthetic Paged Title 07</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007307</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007308">
+                    <td class="title">Synthetic Paged Title 08</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007308</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007309">
+                    <td class="title">Synthetic Paged Title 09</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007309</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007310">
+                    <td class="title">Synthetic Paged Title 10</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007310</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007311">
+                    <td class="title">Synthetic Paged Title 11</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007311</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007312">
+                    <td class="title">Synthetic Paged Title 12</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007312</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007313">
+                    <td class="title">Synthetic Paged Title 13</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007313</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007314">
+                    <td class="title">Synthetic Paged Title 14</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007314</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007315">
+                    <td class="title">Synthetic Paged Title 15</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007315</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007316">
+                    <td class="title">Synthetic Paged Title 16</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007316</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007317">
+                    <td class="title">Synthetic Paged Title 17</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007317</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007318">
+                    <td class="title">Synthetic Paged Title 18</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007318</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007319">
+                    <td class="title">Synthetic Paged Title 19</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007319</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007320">
+                    <td class="title">Synthetic Paged Title 20</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007320</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007321">
+                    <td class="title">Synthetic Paged Title 21</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007321</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007322">
+                    <td class="title">Synthetic Paged Title 22</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007322</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007323">
+                    <td class="title">Synthetic Paged Title 23</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007323</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007324">
+                    <td class="title">Synthetic Paged Title 24</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007324</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007325">
+                    <td class="title">Synthetic Paged Title 25</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007325</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <a class="back-link" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#arrow-left"></use></svg> Back to the start page</a>
+</main>
+<footer class="site-footer">
+    <p>&copy; 2026 &middot; Library Automation Project</p>
+</footer>
+</body>
+</html>
+"
+	at org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)
+	at org.springframework.test.web.servlet.result.ContentResultMatchers.lambda$string$3(ContentResultMatchers.java:141)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.CataloguePageIT.nextAndPreviousLinksMoveBetweenPagesAndKeepTheSearch(CataloguePageIT.java:244)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.CataloguePageIT.openingTheCatalogueListsEveryTitleWithItsAvailability -- Time elapsed: 0.012 s <<< FAILURE!
+java.lang.AssertionError: 
+Response content
+Expected: (a string containing "name=\"q\"" and a string containing "Synthetic Catalogue Compilers" and a string containing "Synthetic Catalogue Patterns" and a string containing "2 of 3 available" and a string containing "0 of 2 available" and a string containing "Earliest due date: 2026-12-12" and a string containing "Titles 1–2 of 2" and not a string containing "Enter a title, author or ISBN to search." and not a string containing "Catalogue Borrower Name" and not a string containing "cat.borrower" and not a string containing "CC-0001")
+     but: a string containing "Synthetic Catalogue Compilers" was "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogue</title>
+    
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+    
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#library"></use></svg> Library Site</a>
+    
+        <nav class="topnav" aria-label="Main">
+            <a href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#home"></use></svg> Home</a>
+            <a href="/catalogue" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Catalogue</a>
+            <a href="/my/loans"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg> My loans</a>
+            
+        </nav>
+        <div class="account">
+            <span class="account-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#user"></use></svg> <span>cat.member</span></span>
+            <form action="/logout" method="post"><input type="hidden" name="_csrf" value="WJexCc4b60fSFLT0Ytj28j9vFKZ05wmnp9-lPU-tQNkaqUgOYPSDMap523__coDBUvXCy1xXOZ5N1DCKkO7GXHvMdbh8mnw_"/>
+                <button type="submit" class="button button-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#log-out"></use></svg> Log out</button>
+            </form>
+        </div>
+    
+</header>
+<main class="container">
+    <div class="page-head member">
+        <span class="tile"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg></span>
+        <div class="head-text">
+            <h1>Catalogue</h1>
+            <p class="lead">Search by title, author or ISBN and see what is on the shelf.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <form action="/catalogue" method="get" role="search">
+                <label for="q">Title, author or ISBN</label>
+                <div class="search-row">
+                    <input id="q" name="q" type="search" value="" autofocus>
+                    <button type="submit"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Search</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    
+    
+
+    <p class="alert alert-info">Enter a title, author or ISBN to search.</p>
+
+    
+
+    <a class="back-link" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#arrow-left"></use></svg> Back to the start page</a>
+</main>
+<footer class="site-footer">
+    <p>&copy; 2026 &middot; Library Automation Project</p>
+</footer>
+</body>
+</html>
+"
+	at org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)
+	at org.springframework.test.web.servlet.result.ContentResultMatchers.lambda$string$3(ContentResultMatchers.java:141)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.CataloguePageIT.openingTheCatalogueListsEveryTitleWithItsAvailability(CataloguePageIT.java:217)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[INFO] Running com.team35.library.service.CatalogueServiceIT
+2026-12-10T17:51:56.644+03:00  INFO 5974 --- [library-site] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.service.CatalogueServiceIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-10T17:51:56.655+03:00  INFO 5974 --- [library-site] [           main] c.t.library.service.CatalogueServiceIT   : Starting CatalogueServiceIT using Java 22.0.2 with PID 5974 (started by yagizgokay in /Users/yagizgokay/Desktop/İsmet Özkan SWE Library Project /library-site-team35)
+2026-12-10T17:51:56.655+03:00  INFO 5974 --- [library-site] [           main] c.t.library.service.CatalogueServiceIT   : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T17:51:56.737+03:00  INFO 5974 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-10T17:51:56.744+03:00  INFO 5974 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 7 ms. Found 6 JPA repository interfaces.
+2026-12-10T17:51:56.783+03:00  INFO 5974 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-10T17:51:56.784+03:00  INFO 5974 --- [library-site] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection conn20: url=jdbc:h2:mem:library user=SA
+2026-12-10T17:51:56.784+03:00  INFO 5974 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-12-10T17:51:56.784+03:00  INFO 5974 --- [library-site] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:library (H2 2.2)
+2026-12-10T17:51:56.784+03:00  WARN 5974 --- [library-site] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-12-10T17:51:56.787+03:00  INFO 5974 --- [library-site] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.002s)
+2026-12-10T17:51:56.788+03:00  INFO 5974 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": 11
+2026-12-10T17:51:56.788+03:00  INFO 5974 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Schema "PUBLIC" is up to date. No migration necessary.
+2026-12-10T17:51:56.797+03:00  INFO 5974 --- [library-site] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-10T17:51:56.798+03:00  INFO 5974 --- [library-site] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-10T17:51:56.802+03:00  INFO 5974 --- [library-site] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-10T17:51:56.842+03:00  INFO 5974 --- [library-site] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-10T17:51:56.843+03:00  INFO 5974 --- [library-site] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-10T17:51:56.923+03:00  INFO 5974 --- [library-site] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name memberUserDetailsService
+2026-12-10T17:51:56.973+03:00  INFO 5974 --- [library-site] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-10T17:51:57.067+03:00  INFO 5974 --- [library-site] [           main] c.t.library.service.CatalogueServiceIT   : Started CatalogueServiceIT in 0.42 seconds (process running for 5.869)
+[ERROR] Tests run: 13, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 0.584 s <<< FAILURE! -- in com.team35.library.service.CatalogueServiceIT
+[ERROR] com.team35.library.service.CatalogueServiceIT.theListShowsTwentyTitlesPerPageAndAPagePastTheEndShowsTheLastPage -- Time elapsed: 0.013 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expected size: 20 but was: 0 in:
+[]
+	at com.team35.library.service.CatalogueServiceIT.theListShowsTwentyTitlesPerPageAndAPagePastTheEndShowsTheLastPage(CatalogueServiceIT.java:177)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.service.CatalogueServiceIT.aCatalogueWithNoTitlesShowsAMessageInsteadOfAnEmptyList -- Time elapsed: 0.005 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: "The catalogue has no titles yet."
+ but was: "Enter a title, author or ISBN to search."
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at com.team35.library.service.CatalogueServiceIT.aCatalogueWithNoTitlesShowsAMessageInsteadOfAnEmptyList(CatalogueServiceIT.java:215)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.service.CatalogueServiceIT.aSearchIsAlsoSplitIntoPagesOfTwenty -- Time elapsed: 0.032 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: 2
+ but was: 1
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at com.team35.library.service.CatalogueServiceIT.aSearchIsAlsoSplitIntoPagesOfTwenty(CatalogueServiceIT.java:205)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.service.CatalogueServiceIT.anEmptySearchListsEveryTitleByTitle -- Time elapsed: 0.007 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+[every title, by title] 
+Expecting actual:
+  []
+to contain exactly (and in same order):
+  ["Synthetic Alpha", "Synthetic Beta", "Synthetic Gamma"]
+but could not find the following elements:
+  ["Synthetic Alpha", "Synthetic Beta", "Synthetic Gamma"]
+
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at com.team35.library.service.CatalogueServiceIT.anEmptySearchListsEveryTitleByTitle(CatalogueServiceIT.java:162)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   CatalogueServiceIT.aCatalogueWithNoTitlesShowsAMessageInsteadOfAnEmptyList:215 
+expected: "The catalogue has no titles yet."
+ but was: "Enter a title, author or ISBN to search."
+[ERROR]   CatalogueServiceIT.aSearchIsAlsoSplitIntoPagesOfTwenty:205 
+expected: 2
+ but was: 1
+[ERROR]   CatalogueServiceIT.anEmptySearchListsEveryTitleByTitle:162 [every title, by title] 
+Expecting actual:
+  []
+to contain exactly (and in same order):
+  ["Synthetic Alpha", "Synthetic Beta", "Synthetic Gamma"]
+but could not find the following elements:
+  ["Synthetic Alpha", "Synthetic Beta", "Synthetic Gamma"]
+
+[ERROR]   CatalogueServiceIT.theListShowsTwentyTitlesPerPageAndAPagePastTheEndShowsTheLastPage:177 
+Expected size: 20 but was: 0 in:
+[]
+[ERROR]   CataloguePageIT.nextAndPreviousLinksMoveBetweenPagesAndKeepTheSearch:244 Response content
+Expected: (a string containing "Titles 1–20 of 25" and a string containing "Synthetic Paged Title 20" and not a string containing "Synthetic Paged Title 21" and a string containing "href=\"/catalogue?q=paged&amp;page=2\" rel=\"next\"" and not a string containing "rel=\"prev\"")
+     but: a string containing "Titles 1–20 of 25" was "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogue</title>
+    
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+    
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#library"></use></svg> Library Site</a>
+    
+        <nav class="topnav" aria-label="Main">
+            <a href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#home"></use></svg> Home</a>
+            <a href="/catalogue" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Catalogue</a>
+            <a href="/my/loans"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg> My loans</a>
+            
+        </nav>
+        <div class="account">
+            <span class="account-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#user"></use></svg> <span>cat.member</span></span>
+            <form action="/logout" method="post"><input type="hidden" name="_csrf" value="jlKjHhUgwtKSeDKvdgPae37LmzeNS78Pp0wPgrRIhpTWmMXNu2GReCJCo7e_QAvKRi7uSx_8tlXvft0ilnw54dYt5Pfkrfb8"/>
+                <button type="submit" class="button button-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#log-out"></use></svg> Log out</button>
+            </form>
+        </div>
+    
+</header>
+<main class="container">
+    <div class="page-head member">
+        <span class="tile"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg></span>
+        <div class="head-text">
+            <h1>Catalogue</h1>
+            <p class="lead">Search by title, author or ISBN and see what is on the shelf.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <form action="/catalogue" method="get" role="search">
+                <label for="q">Title, author or ISBN</label>
+                <div class="search-row">
+                    <input id="q" name="q" type="search" value="paged" autofocus>
+                    <button type="submit"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Search</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    
+    
+
+    
+
+    <div class="card">
+        <div class="table-wrap">
+            <table class="blue">
+                <caption>Titles that match your search. A title with no copy on the shelf shows when the first copy is due back.</caption>
+                <thead>
+                <tr>
+                    <th scope="col">Title</th>
+                    <th scope="col">Author</th>
+                    <th scope="col">ISBN</th>
+                    <th scope="col">Availability</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr data-isbn="9780000007301">
+                    <td class="title">Synthetic Paged Title 01</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007301</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007302">
+                    <td class="title">Synthetic Paged Title 02</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007302</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007303">
+                    <td class="title">Synthetic Paged Title 03</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007303</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007304">
+                    <td class="title">Synthetic Paged Title 04</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007304</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007305">
+                    <td class="title">Synthetic Paged Title 05</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007305</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007306">
+                    <td class="title">Synthetic Paged Title 06</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007306</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007307">
+                    <td class="title">Synthetic Paged Title 07</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007307</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007308">
+                    <td class="title">Synthetic Paged Title 08</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007308</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007309">
+                    <td class="title">Synthetic Paged Title 09</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007309</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007310">
+                    <td class="title">Synthetic Paged Title 10</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007310</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007311">
+                    <td class="title">Synthetic Paged Title 11</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007311</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007312">
+                    <td class="title">Synthetic Paged Title 12</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007312</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007313">
+                    <td class="title">Synthetic Paged Title 13</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007313</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007314">
+                    <td class="title">Synthetic Paged Title 14</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007314</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007315">
+                    <td class="title">Synthetic Paged Title 15</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007315</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007316">
+                    <td class="title">Synthetic Paged Title 16</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007316</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007317">
+                    <td class="title">Synthetic Paged Title 17</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007317</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007318">
+                    <td class="title">Synthetic Paged Title 18</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007318</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007319">
+                    <td class="title">Synthetic Paged Title 19</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007319</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007320">
+                    <td class="title">Synthetic Paged Title 20</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007320</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007321">
+                    <td class="title">Synthetic Paged Title 21</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007321</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007322">
+                    <td class="title">Synthetic Paged Title 22</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007322</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007323">
+                    <td class="title">Synthetic Paged Title 23</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007323</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007324">
+                    <td class="title">Synthetic Paged Title 24</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007324</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                <tr data-isbn="9780000007325">
+                    <td class="title">Synthetic Paged Title 25</td>
+                    <td>Pat Pager</td>
+                    <td class="mono">9780000007325</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <a class="back-link" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#arrow-left"></use></svg> Back to the start page</a>
+</main>
+<footer class="site-footer">
+    <p>&copy; 2026 &middot; Library Automation Project</p>
+</footer>
+</body>
+</html>
+"
+[ERROR]   CataloguePageIT.openingTheCatalogueListsEveryTitleWithItsAvailability:217 Response content
+Expected: (a string containing "name=\"q\"" and a string containing "Synthetic Catalogue Compilers" and a string containing "Synthetic Catalogue Patterns" and a string containing "2 of 3 available" and a string containing "0 of 2 available" and a string containing "Earliest due date: 2026-12-12" and a string containing "Titles 1–2 of 2" and not a string containing "Enter a title, author or ISBN to search." and not a string containing "Catalogue Borrower Name" and not a string containing "cat.borrower" and not a string containing "CC-0001")
+     but: a string containing "Synthetic Catalogue Compilers" was "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogue</title>
+    
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+    
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#library"></use></svg> Library Site</a>
+    
+        <nav class="topnav" aria-label="Main">
+            <a href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#home"></use></svg> Home</a>
+            <a href="/catalogue" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Catalogue</a>
+            <a href="/my/loans"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg> My loans</a>
+            
+        </nav>
+        <div class="account">
+            <span class="account-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#user"></use></svg> <span>cat.member</span></span>
+            <form action="/logout" method="post"><input type="hidden" name="_csrf" value="WJexCc4b60fSFLT0Ytj28j9vFKZ05wmnp9-lPU-tQNkaqUgOYPSDMap523__coDBUvXCy1xXOZ5N1DCKkO7GXHvMdbh8mnw_"/>
+                <button type="submit" class="button button-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#log-out"></use></svg> Log out</button>
+            </form>
+        </div>
+    
+</header>
+<main class="container">
+    <div class="page-head member">
+        <span class="tile"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg></span>
+        <div class="head-text">
+            <h1>Catalogue</h1>
+            <p class="lead">Search by title, author or ISBN and see what is on the shelf.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <form action="/catalogue" method="get" role="search">
+                <label for="q">Title, author or ISBN</label>
+                <div class="search-row">
+                    <input id="q" name="q" type="search" value="" autofocus>
+                    <button type="submit"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Search</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    
+    
+
+    <p class="alert alert-info">Enter a title, author or ISBN to search.</p>
+
+    
+
+    <a class="back-link" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#arrow-left"></use></svg> Back to the start page</a>
+</main>
+<footer class="site-footer">
+    <p>&copy; 2026 &middot; Library Automation Project</p>
+</footer>
+</body>
+</html>
+"
+[ERROR]   CataloguePageIT.theFullListHasPagesTooAndAPagePastTheEndShowsTheLastPage:266 Response content
+Expected: (a string containing "Titles 1–20 of 27" and a string containing "href=\"/catalogue?page=2\" rel=\"next\"")
+     but: a string containing "Titles 1–20 of 27" was "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogue</title>
+    
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+    
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#library"></use></svg> Library Site</a>
+    
+        <nav class="topnav" aria-label="Main">
+            <a href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#home"></use></svg> Home</a>
+            <a href="/catalogue" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Catalogue</a>
+            <a href="/my/loans"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg> My loans</a>
+            
+        </nav>
+        <div class="account">
+            <span class="account-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#user"></use></svg> <span>cat.member</span></span>
+            <form action="/logout" method="post"><input type="hidden" name="_csrf" value="G1nUaL0Zy_iseqnVdPHjkAyjO79WUXk_vAmOU2JXqcBAZS8HIjvgWd4v_ZmBHpuxF9zX9DySFoYzYksSiWi-NldlmfMkBExi"/>
+                <button type="submit" class="button button-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#log-out"></use></svg> Log out</button>
+            </form>
+        </div>
+    
+</header>
+<main class="container">
+    <div class="page-head member">
+        <span class="tile"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg></span>
+        <div class="head-text">
+            <h1>Catalogue</h1>
+            <p class="lead">Search by title, author or ISBN and see what is on the shelf.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <form action="/catalogue" method="get" role="search">
+                <label for="q">Title, author or ISBN</label>
+                <div class="search-row">
+                    <input id="q" name="q" type="search" value="" autofocus>
+                    <button type="submit"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Search</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    
+    
+
+    <p class="alert alert-info">Enter a title, author or ISBN to search.</p>
+
+    
+
+    <a class="back-link" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#arrow-left"></use></svg> Back to the start page</a>
+</main>
+<footer class="site-footer">
+    <p>&copy; 2026 &middot; Library Automation Project</p>
+</footer>
+</body>
+</html>
+"
+[ERROR]   CatalogueReservePageIT.reservingFromALaterPageOfTheListReturnsToThatPage:184 Redirected URL expected:</catalogue?q=&page=2> but was:</catalogue?q=>
+[INFO] 
+[ERROR] Tests run: 36, Failures: 8, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.12:merge (merge) @ library-site ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- failsafe:3.2.5:verify (default) @ library-site ---
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  9.139 s
+[INFO] Finished at: 2026-12-10T17:51:57+03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-failsafe-plugin:3.2.5:verify (default) on project library-site: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /Users/yagizgokay/Desktop/İsmet Özkan SWE Library Project /library-site-team35/target/failsafe-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

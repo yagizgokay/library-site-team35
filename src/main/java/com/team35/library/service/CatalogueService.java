@@ -27,6 +27,12 @@ public class CatalogueService {
         this.loans = loans;
     }
 
+    /** One page of titles (LIB-77); not built yet. */
+    @Transactional(readOnly = true)
+    public CatalogueSearch search(String query, int page) {
+        return search(query);
+    }
+
     /** Finds titles whose title, author or ISBN contains the query. */
     @Transactional(readOnly = true)
     public CatalogueSearch search(String query) {
