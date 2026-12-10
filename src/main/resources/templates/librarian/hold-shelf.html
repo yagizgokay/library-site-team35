@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Hold shelf</title>
+</head>
+<body>
+<h1>Hold shelf</h1>
+<p><a th:href="@{/librarian/desk}">Back to the circulation desk</a></p>
+
+<p th:if="${holds.isEmpty()}">No copies are on the hold shelf.</p>
+
+<table th:unless="${holds.isEmpty()}">
+    <caption>Copies set aside for members, soonest pickup deadline first.</caption>
+    <thead>
+    <tr>
+        <th scope="col">Barcode</th>
+        <th scope="col">Title</th>
+        <th scope="col">Member</th>
+        <th scope="col">Pick up by</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="hold : ${holds}">
+        <td th:text="${hold.barcode()}">HS-0001</td>
+        <td th:text="${hold.title()}">Title</td>
+        <td th:text="|${hold.memberName()} (${hold.username()})|">Full name (username)</td>
+        <td th:text="${#temporals.format(hold.holdUntil(), 'yyyy-MM-dd HH:mm')}">2026-12-13 10:00</td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
