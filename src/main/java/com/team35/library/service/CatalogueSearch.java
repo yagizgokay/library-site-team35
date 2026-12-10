@@ -9,7 +9,13 @@ import java.util.List;
 public record CatalogueSearch(List<TitleAvailability> titles, String message, int page, int pageCount,
         long totalTitles) {
 
-    public CatalogueSearch(List<TitleAvailability> titles, String message) {
-        this(titles, message, 1, 1, titles.size());
+    /** Number of the first title on this page, counting from 1 (0 when there are none). */
+    public long firstShown() {
+        return titles.isEmpty() ? 0 : (long) (page - 1) * CatalogueService.PAGE_SIZE + 1;
+    }
+
+    /** Number of the last title on this page. */
+    public long lastShown() {
+        return titles.isEmpty() ? 0 : firstShown() + titles.size() - 1;
     }
 }

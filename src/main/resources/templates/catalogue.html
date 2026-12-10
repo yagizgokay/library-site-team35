@@ -12,7 +12,7 @@
         <span class="tile"><svg th:replace="~{fragments/layout :: icon('book')}"></svg></span>
         <div class="head-text">
             <h1>Catalogue</h1>
-            <p class="lead">Search by title, author or ISBN and see what is on the shelf.</p>
+            <p class="lead">Browse every title or search by title, author or ISBN, and see what is on the shelf.</p>
         </div>
     </div>
 
@@ -31,12 +31,12 @@
     <p th:if="${reserved}" role="status" class="alert alert-success" th:text="${reserved}">You are number 1 in the queue for Title.</p>
     <p th:if="${reserveError}" role="alert" class="alert alert-danger" th:text="${reserveError}">Refusal reason</p>
 
-    <p th:if="${message != null}" class="alert alert-info" th:text="${message}">Enter a title, author or ISBN to search.</p>
+    <p th:if="${message != null}" class="alert alert-info" th:text="${message}">No titles match "x".</p>
 
     <div class="card" th:unless="${rows.isEmpty()}">
         <div class="table-wrap">
             <table class="blue">
-                <caption>Titles that match your search. A title with no copy on the shelf shows when the first copy is due back.</caption>
+                <caption><th:block th:text="${query.isEmpty()} ? 'All titles in the library, by title.' : 'Titles that match your search.'">All titles in the library, by title.</th:block> A title with no copy on the shelf shows when the first copy is due back.</caption>
                 <thead>
                 <tr>
                     <th scope="col">Title</th>
@@ -58,6 +58,7 @@
                         <form th:if="${row.reservable()}" th:action="@{/catalogue/reserve}" method="post" class="sub">
                             <input type="hidden" name="isbn" th:value="${row.isbn()}">
                             <input type="hidden" name="q" th:value="${query}">
+                            <input type="hidden" name="page" th:value="${result.page()}">
                             <button type="submit" class="button-small" th:attr="aria-label='Reserve ' + ${row.title()}">Reserve</button>
                         </form>
                     </td>
@@ -65,6 +66,17 @@
                 </tbody>
             </table>
         </div>
+        <nav class="pager" aria-label="Pages"
+             th:with="base=${query.isEmpty()} ? '/catalogue' : '/catalogue?q=' + ${#uris.escapeQueryParam(query)},
+                      sep=${query.isEmpty()} ? '?' : '&amp;'">
+            <a th:if="${result.page() > 1}" class="button button-light button-small"
+               th:href="@{${base + sep + 'page=' + (result.page() - 1)}}" rel="prev"
+               ><svg th:replace="~{fragments/layout :: icon('arrow-left')}"></svg> Previous</a>
+            <p class="pager-status" role="status"
+               th:text="'Titles ' + ${result.firstShown()} + '–' + ${result.lastShown()} + ' of ' + ${result.totalTitles()}">Titles 1–20 of 46</p>
+            <a th:if="${result.page() < result.pageCount()}" class="button button-light button-small"
+               th:href="@{${base + sep + 'page=' + (result.page() + 1)}}" rel="next">Next</a>
+        </nav>
     </div>
 
     <a class="back-link" th:href="@{/}"><svg th:replace="~{fragments/layout :: icon('arrow-left')}"></svg> Back to the start page</a>
