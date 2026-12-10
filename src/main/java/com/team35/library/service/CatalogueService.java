@@ -1,5 +1,6 @@
 package com.team35.library.service;
 
+import com.team35.library.domain.Copy;
 import com.team35.library.domain.CopyState;
 import com.team35.library.domain.Item;
 import com.team35.library.domain.Loan;
@@ -10,7 +11,10 @@ import com.team35.library.repo.LoanRepository;
 import java.time.Instant;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.Optional;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -64,6 +68,25 @@ public class CatalogueService {
         }
         return new CatalogueSearch(titles, message, found.getNumber() + 1, Math.max(found.getTotalPages(), 1),
                 found.getTotalElements());
+    }
+
+    /**
+     * The title page (LIB-79, CR-04, SR-20): the title's availability as in the list, and each copy that is not
+     * WITHDRAWN with its state and, when on loan, when it is due back. No member is named (SR-13). Empty for an unknown
+     * ISBN.
+     */
+    @Transactional(readOnly = true)
+    public Optional<TitleDetails> title(String isbn) {
+        return items.findByIsbn(isbn).map(item -> {
+            Map<Long, Instant> dueAtByCopy = loans.findByCopyItemAndStatus(item, LoanStatus.ACTIVE).stream()
+                    .collect(Collectors.toMap(loan -> loan.getCopy().getId(), Loan::getDueAt));
+            List<TitleDetails.CopyLine> lines = copies
+                    .findByItemAndStateNotOrderByBarcodeAsc(item, CopyState.WITHDRAWN).stream()
+                    .map((Copy copy) -> new TitleDetails.CopyLine(copy.getBarcode(), copy.getState(),
+                            dueAtByCopy.get(copy.getId())))
+                    .toList();
+            return new TitleDetails(availability(item), lines);
+        });
     }
 
     private TitleAvailability availability(Item item) {

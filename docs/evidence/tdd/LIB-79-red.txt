@@ -1,0 +1,640 @@
+LIB-79 RED - title page with its copies (CR-04)
+Command: ./mvnw -B verify -Dit.test=TitlePageIT -Dtest=NoSuchTest -Dsurefire.failIfNoSpecifiedTests=false -Djacoco.skip=true
+
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.team35.library.web.TitlePageIT
+18:57:04.835 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.web.TitlePageIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-10T18:57:05.002+03:00  INFO 11182 --- [library-site] [           main] com.team35.library.web.TitlePageIT       : Starting TitlePageIT using Java 22.0.2 with PID 11182 (started by yagizgokay in /Users/yagizgokay/Desktop/İsmet Özkan SWE Library Project /library-site-team35)
+2026-12-10T18:57:05.002+03:00  INFO 11182 --- [library-site] [           main] com.team35.library.web.TitlePageIT       : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T18:57:05.367+03:00  INFO 11182 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-10T18:57:05.393+03:00  INFO 11182 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 23 ms. Found 6 JPA repository interfaces.
+2026-12-10T18:57:05.692+03:00  INFO 11182 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-10T18:57:05.755+03:00  INFO 11182 --- [library-site] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:library user=SA
+2026-12-10T18:57:05.756+03:00  INFO 11182 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-10T18:57:05.773+03:00  INFO 11182 --- [library-site] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:library (H2 2.2)
+2026-12-10T18:57:05.778+03:00  WARN 11182 --- [library-site] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-12-10T18:57:05.787+03:00  INFO 11182 --- [library-site] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-12-10T18:57:05.788+03:00  INFO 11182 --- [library-site] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.005s)
+2026-12-10T18:57:05.790+03:00  INFO 11182 --- [library-site] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-12-10T18:57:05.809+03:00  INFO 11182 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-12-10T18:57:05.812+03:00  INFO 11182 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - items copies members"
+2026-12-10T18:57:05.822+03:00  INFO 11182 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - loans"
+2026-12-10T18:57:05.827+03:00  INFO 11182 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - reservations"
+2026-12-10T18:57:05.831+03:00  INFO 11182 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - loan returns"
+2026-12-10T18:57:05.838+03:00  INFO 11182 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - member passwords"
+2026-12-10T18:57:05.842+03:00  INFO 11182 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - reservation holds"
+2026-12-10T18:57:05.851+03:00  INFO 11182 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - fines"
+2026-12-10T18:57:05.855+03:00  INFO 11182 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - reservation expiry"
+2026-12-10T18:57:05.858+03:00  INFO 11182 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - reservation cancel"
+2026-12-10T18:57:05.860+03:00  INFO 11182 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - copy withdrawal"
+2026-12-10T18:57:05.869+03:00  INFO 11182 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - fine clearing"
+2026-12-10T18:57:05.877+03:00  INFO 11182 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 11 migrations to schema "PUBLIC", now at version v11 (execution time 00:00.036s)
+2026-12-10T18:57:05.921+03:00  INFO 11182 --- [library-site] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-10T18:57:05.940+03:00  INFO 11182 --- [library-site] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-10T18:57:05.951+03:00  INFO 11182 --- [library-site] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-10T18:57:06.042+03:00  INFO 11182 --- [library-site] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-10T18:57:06.391+03:00  INFO 11182 --- [library-site] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-10T18:57:06.399+03:00  INFO 11182 --- [library-site] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-10T18:57:06.538+03:00  INFO 11182 --- [library-site] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-10T18:57:06.992+03:00  INFO 11182 --- [library-site] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name memberUserDetailsService
+2026-12-10T18:57:07.166+03:00  INFO 11182 --- [library-site] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-10T18:57:07.428+03:00  INFO 11182 --- [library-site] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-10T18:57:07.428+03:00  INFO 11182 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-10T18:57:07.429+03:00  INFO 11182 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-10T18:57:07.662+03:00  INFO 11182 --- [library-site] [           main] com.team35.library.web.TitlePageIT       : Started TitlePageIT in 2.785 seconds (process running for 3.168)
+WARNING: A Java agent has been loaded dynamically (/Users/yagizgokay/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.19/byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /catalogue/reserve
+       Parameters = {isbn=[9780000007904], from=[title], _csrf=[0ovtNmZ0St83Ta4RJgzekLo_JJM0VEsNN5_2waQPdqIVc7VPsL2LAFNGLLkaKZkoFyHqpdkGCasGYi8gBPmS851qFJItStAu]}
+          Headers = []
+             Body = null
+    Session Attrs = {org.springframework.web.servlet.support.SessionFlashMapManager.FLASH_MAPS=[FlashMap [attributes={reserveError=You already have this title on loan.}, targetRequestPath=/catalogue, targetRequestParams={}]], SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=tp.member, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_MEMBER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_MEMBER]]]}
+
+Handler:
+             Type = com.team35.library.web.CatalogueController
+           Method = com.team35.library.web.CatalogueController#reserve(String, String, int, Principal, RedirectAttributes)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = redirect:/catalogue
+             View = null
+        Attribute = q
+            value = 
+
+FlashMap:
+        Attribute = reserveError
+            value = You already have this title on loan.
+
+MockHttpServletResponse:
+           Status = 302
+    Error message = null
+          Headers = [Content-Language:"en", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Location:"/catalogue?q="]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = /catalogue?q=
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /catalogue
+       Parameters = {q=[title page linked]}
+          Headers = []
+             Body = null
+    Session Attrs = {org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository.CSRF_TOKEN=org.springframework.security.web.csrf.DefaultCsrfToken@673f17f9, SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=tp.member, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_MEMBER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_MEMBER]]]}
+
+Handler:
+             Type = com.team35.library.web.CatalogueController
+           Method = com.team35.library.web.CatalogueController#catalogue(String, int, Model)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = catalogue
+             View = null
+        Attribute = navUser
+            value = tp.member
+        Attribute = navLibrarian
+            value = false
+        Attribute = navPath
+            value = /catalogue
+        Attribute = query
+            value = title page linked
+        Attribute = rows
+            value = [CatalogueRow[isbn=9780000007905, title=Synthetic Title Page Linked, author=Ed Writer, available=0, total=0, earliestDueDate=null, reservable=false]]
+        Attribute = message
+            value = null
+        Attribute = result
+            value = CatalogueSearch[titles=[TitleAvailability[isbn=9780000007905, title=Synthetic Title Page Linked, author=Ed Writer, available=0, total=0, earliestDueAt=null, reservable=false]], message=null, page=1, pageCount=1, totalTitles=1]
+           errors = []
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogue</title>
+    
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+    
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#library"></use></svg> Library Site</a>
+    
+        <nav class="topnav" aria-label="Main">
+            <a href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#home"></use></svg> Home</a>
+            <a href="/catalogue" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Catalogue</a>
+            <a href="/my/loans"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg> My loans</a>
+            
+        </nav>
+        <div class="account">
+            <span class="account-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#user"></use></svg> <span>tp.member</span></span>
+            <form action="/logout" method="post"><input type="hidden" name="_csrf" value="aXkSJtxwowUH13tlUyX2qOEfveg6VxLerSr1D4od_5o-H83FUUgrHr1Ik2Mq4U0HagjCkIInkNBeb3PznxuQarwsyK0KKajx"/>
+                <button type="submit" class="button button-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#log-out"></use></svg> Log out</button>
+            </form>
+        </div>
+    
+</header>
+<main class="container">
+    <div class="page-head member">
+        <span class="tile"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg></span>
+        <div class="head-text">
+            <h1>Catalogue</h1>
+            <p class="lead">Browse every title or search by title, author or ISBN, and see what is on the shelf.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <form action="/catalogue" method="get" role="search">
+                <label for="q">Title, author or ISBN</label>
+                <div class="search-row">
+                    <input id="q" name="q" type="search" value="title page linked" autofocus>
+                    <button type="submit"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Search</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    
+    
+
+    
+
+    <div class="card">
+        <div class="table-wrap">
+            <table class="blue">
+                <caption>Titles that match your search. A title with no copy on the shelf shows when the first copy is due back.</caption>
+                <thead>
+                <tr>
+                    <th scope="col">Title</th>
+                    <th scope="col">Author</th>
+                    <th scope="col">ISBN</th>
+                    <th scope="col">Availability</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr data-isbn="9780000007905">
+                    <td class="title">Synthetic Title Page Linked</td>
+                    <td>Ed Writer</td>
+                    <td class="mono">9780000007905</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <nav class="pager" aria-label="Pages">
+            
+            <p class="pager-status" role="status">Titles 1–1 of 1</p>
+            
+        </nav>
+    </div>
+
+    <a class="back-link" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#arrow-left"></use></svg> Back to the start page</a>
+</main>
+<footer class="site-footer">
+    <p>&copy; 2026 &middot; Library Automation Project</p>
+</footer>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /catalogue/9780000007902
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=tp.member, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_MEMBER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_MEMBER]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = No static resource catalogue/9780000007902.
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /catalogue/reserve
+       Parameters = {isbn=[9780000007903], from=[title], _csrf=[L0Fx1pN4Ag3KbiGEB0Lh5ZBwoo59WEF6cNLwBXgvGKoG14YcTiRD4aFIYDnnWkOxNG_V0vUSj7cYOyBXQuCSMUEXIJs047Aq]}
+          Headers = []
+             Body = null
+    Session Attrs = {org.springframework.web.servlet.support.SessionFlashMapManager.FLASH_MAPS=[FlashMap [attributes={reserved=You are number 1 in the queue for Synthetic Title Page Queue.}, targetRequestPath=/catalogue, targetRequestParams={}]], SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=tp.member, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_MEMBER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_MEMBER]]]}
+
+Handler:
+             Type = com.team35.library.web.CatalogueController
+           Method = com.team35.library.web.CatalogueController#reserve(String, String, int, Principal, RedirectAttributes)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = redirect:/catalogue
+             View = null
+        Attribute = q
+            value = 
+
+FlashMap:
+        Attribute = reserved
+            value = You are number 1 in the queue for Synthetic Title Page Queue.
+
+MockHttpServletResponse:
+           Status = 302
+    Error message = null
+          Headers = [Content-Language:"en", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Location:"/catalogue?q="]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = /catalogue?q=
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /catalogue/9780000007901
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=tp.member, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_MEMBER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_MEMBER]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = No static resource catalogue/9780000007901.
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 6, Failures: 5, Errors: 0, Skipped: 0, Time elapsed: 3.667 s <<< FAILURE! -- in com.team35.library.web.TitlePageIT
+[ERROR] com.team35.library.web.TitlePageIT.aRefusedReservationIsShownOnTheTitlePageInPlainWords -- Time elapsed: 0.400 s <<< FAILURE!
+java.lang.AssertionError: Redirected URL expected:</catalogue/9780000007904> but was:</catalogue?q=>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.MockMvcResultMatchers.lambda$redirectedUrl$2(MockMvcResultMatchers.java:130)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.TitlePageIT.aRefusedReservationIsShownOnTheTitlePageInPlainWords(TitlePageIT.java:180)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.TitlePageIT.eachTitleInTheCatalogueListLinksToItsPage -- Time elapsed: 0.181 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting actual:
+  "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogue</title>
+    
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+    
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#library"></use></svg> Library Site</a>
+    
+        <nav class="topnav" aria-label="Main">
+            <a href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#home"></use></svg> Home</a>
+            <a href="/catalogue" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Catalogue</a>
+            <a href="/my/loans"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg> My loans</a>
+            
+        </nav>
+        <div class="account">
+            <span class="account-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#user"></use></svg> <span>tp.member</span></span>
+            <form action="/logout" method="post"><input type="hidden" name="_csrf" value="aXkSJtxwowUH13tlUyX2qOEfveg6VxLerSr1D4od_5o-H83FUUgrHr1Ik2Mq4U0HagjCkIInkNBeb3PznxuQarwsyK0KKajx"/>
+                <button type="submit" class="button button-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#log-out"></use></svg> Log out</button>
+            </form>
+        </div>
+    
+</header>
+<main class="container">
+    <div class="page-head member">
+        <span class="tile"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg></span>
+        <div class="head-text">
+            <h1>Catalogue</h1>
+            <p class="lead">Browse every title or search by title, author or ISBN, and see what is on the shelf.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <form action="/catalogue" method="get" role="search">
+                <label for="q">Title, author or ISBN</label>
+                <div class="search-row">
+                    <input id="q" name="q" type="search" value="title page linked" autofocus>
+                    <button type="submit"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Search</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    
+    
+
+    
+
+    <div class="card">
+        <div class="table-wrap">
+            <table class="blue">
+                <caption>Titles that match your search. A title with no copy on the shelf shows when the first copy is due back.</caption>
+                <thead>
+                <tr>
+                    <th scope="col">Title</th>
+                    <th scope="col">Author</th>
+                    <th scope="col">ISBN</th>
+                    <th scope="col">Availability</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr data-isbn="9780000007905">
+                    <td class="title">Synthetic Title Page Linked</td>
+                    <td>Ed Writer</td>
+                    <td class="mono">9780000007905</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <nav class="pager" aria-label="Pages">
+            
+            <p class="pager-status" role="status">Titles 1–1 of 1</p>
+            
+        </nav>
+    </div>
+
+    <a class="back-link" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#arrow-left"></use></svg> Back to the start page</a>
+</main>
+<footer class="site-footer">
+    <p>&copy; 2026 &middot; Library Automation Project</p>
+</footer>
+</body>
+</html>
+"
+to contain:
+  "href="/catalogue/9780000007905"" 
+	at com.team35.library.web.TitlePageIT.eachTitleInTheCatalogueListLinksToItsPage(TitlePageIT.java:198)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.TitlePageIT.withNoCopyOnTheShelfThePageShowsTheNextDueDateAndAReserveButton -- Time elapsed: 0.013 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<404>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:637)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.TitlePageIT.page(TitlePageIT.java:113)
+	at com.team35.library.web.TitlePageIT.withNoCopyOnTheShelfThePageShowsTheNextDueDateAndAReserveButton(TitlePageIT.java:151)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.TitlePageIT.reservingFromTheTitlePageReturnsToItWithTheQueuePosition -- Time elapsed: 0.031 s <<< FAILURE!
+java.lang.AssertionError: Redirected URL expected:</catalogue/9780000007903> but was:</catalogue?q=>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.MockMvcResultMatchers.lambda$redirectedUrl$2(MockMvcResultMatchers.java:130)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.TitlePageIT.reservingFromTheTitlePageReturnsToItWithTheQueuePosition(TitlePageIT.java:164)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.TitlePageIT.showsTheTitleAndEachCopyThatIsNotWithdrawnWithItsStateAndDueDate -- Time elapsed: 0.015 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<404>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:637)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.TitlePageIT.page(TitlePageIT.java:113)
+	at com.team35.library.web.TitlePageIT.showsTheTitleAndEachCopyThatIsNotWithdrawnWithItsStateAndDueDate(TitlePageIT.java:131)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   TitlePageIT.aRefusedReservationIsShownOnTheTitlePageInPlainWords:180 Redirected URL expected:</catalogue/9780000007904> but was:</catalogue?q=>
+[ERROR]   TitlePageIT.eachTitleInTheCatalogueListLinksToItsPage:198 
+Expecting actual:
+  "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogue</title>
+    
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+    
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#library"></use></svg> Library Site</a>
+    
+        <nav class="topnav" aria-label="Main">
+            <a href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#home"></use></svg> Home</a>
+            <a href="/catalogue" aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Catalogue</a>
+            <a href="/my/loans"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg> My loans</a>
+            
+        </nav>
+        <div class="account">
+            <span class="account-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#user"></use></svg> <span>tp.member</span></span>
+            <form action="/logout" method="post"><input type="hidden" name="_csrf" value="aXkSJtxwowUH13tlUyX2qOEfveg6VxLerSr1D4od_5o-H83FUUgrHr1Ik2Mq4U0HagjCkIInkNBeb3PznxuQarwsyK0KKajx"/>
+                <button type="submit" class="button button-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#log-out"></use></svg> Log out</button>
+            </form>
+        </div>
+    
+</header>
+<main class="container">
+    <div class="page-head member">
+        <span class="tile"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg></span>
+        <div class="head-text">
+            <h1>Catalogue</h1>
+            <p class="lead">Browse every title or search by title, author or ISBN, and see what is on the shelf.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <form action="/catalogue" method="get" role="search">
+                <label for="q">Title, author or ISBN</label>
+                <div class="search-row">
+                    <input id="q" name="q" type="search" value="title page linked" autofocus>
+                    <button type="submit"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Search</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    
+    
+
+    
+
+    <div class="card">
+        <div class="table-wrap">
+            <table class="blue">
+                <caption>Titles that match your search. A title with no copy on the shelf shows when the first copy is due back.</caption>
+                <thead>
+                <tr>
+                    <th scope="col">Title</th>
+                    <th scope="col">Author</th>
+                    <th scope="col">ISBN</th>
+                    <th scope="col">Availability</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr data-isbn="9780000007905">
+                    <td class="title">Synthetic Title Page Linked</td>
+                    <td>Ed Writer</td>
+                    <td class="mono">9780000007905</td>
+                    <td>
+                        <span class="label state-none">0 of 0 available</span>
+                        
+                        
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <nav class="pager" aria-label="Pages">
+            
+            <p class="pager-status" role="status">Titles 1–1 of 1</p>
+            
+        </nav>
+    </div>
+
+    <a class="back-link" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#arrow-left"></use></svg> Back to the start page</a>
+</main>
+<footer class="site-footer">
+    <p>&copy; 2026 &middot; Library Automation Project</p>
+</footer>
+</body>
+</html>
+"
+to contain:
+  "href="/catalogue/9780000007905"" 
+[ERROR]   TitlePageIT.reservingFromTheTitlePageReturnsToItWithTheQueuePosition:164 Redirected URL expected:</catalogue/9780000007903> but was:</catalogue?q=>
+[ERROR]   TitlePageIT.showsTheTitleAndEachCopyThatIsNotWithdrawnWithItsStateAndDueDate:131->page:113 Status expected:<200> but was:<404>
+[ERROR]   TitlePageIT.withNoCopyOnTheShelfThePageShowsTheNextDueDateAndAReserveButton:151->page:113 Status expected:<200> but was:<404>
+[INFO] 
+[ERROR] Tests run: 6, Failures: 5, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.12:merge (merge) @ library-site ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- failsafe:3.2.5:verify (default) @ library-site ---
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.680 s
+[INFO] Finished at: 2026-12-10T18:57:08+03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-failsafe-plugin:3.2.5:verify (default) on project library-site: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /Users/yagizgokay/Desktop/İsmet Özkan SWE Library Project /library-site-team35/target/failsafe-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

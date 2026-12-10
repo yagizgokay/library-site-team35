@@ -1,0 +1,70 @@
+23-catalogue-title-links 1366x768: sideways=false lowest=5.91 below4.5=0 | 375x812: sideways=false lowest=5.91 below4.5=0
+24-title-page-on-shelf 1366x768: sideways=false lowest=6.13 below4.5=0 | 375x812: sideways=false lowest=6.13 below4.5=0
+25-title-page-reserve 1366x768: sideways=false lowest=6.13 below4.5=0 | 375x812: sideways=false lowest=6.13 below4.5=0
+26-title-page-reserved 1366x768: sideways=false lowest=6.13 below4.5=0 | 375x812: sideways=false lowest=6.13 below4.5=0
+27-title-page-unknown 1366x768: sideways=false lowest=6.44 below4.5=0 | 375x812: sideways=false lowest=6.44 below4.5=0
+{
+  "catalogueLinks": [
+    "/catalogue/9780000001003",
+    "/catalogue/9780000001004",
+    "/catalogue/9780000001002",
+    "/catalogue/9780000001006",
+    "/catalogue/9780000001005",
+    "/catalogue/9780000001001"
+  ],
+  "pages": {
+    "someOnShelf": {
+      "path": "/catalogue/9780000001001",
+      "heading": "Synthetic Software Engineering",
+      "facts": [
+        "ISBN 9780000001001",
+        "COPIES 3",
+        "STATUS 2 of 3 available"
+      ],
+      "copies": [
+        "SEED-0001 On loan 2026-12-22",
+        "SEED-0002 Available –",
+        "SEED-0003 Available –"
+      ],
+      "reserveButton": false,
+      "status": null
+    },
+    "noneOnShelf": {
+      "heading": "Synthetic Discrete Mathematics",
+      "facts": [
+        "ISBN 9780000001006",
+        "COPIES 1",
+        "STATUS 0 of 1 available",
+        "NEXT DUE 2026-12-04"
+      ],
+      "copies": [
+        "SEED-0011 On loan 2026-12-04"
+      ],
+      "reserveButton": true,
+      "status": null
+    },
+    "afterReserve": {
+      "path": "/catalogue/9780000001006",
+      "heading": "Synthetic Discrete Mathematics",
+      "facts": [
+        "ISBN 9780000001006",
+        "COPIES 1",
+        "STATUS 0 of 1 available",
+        "NEXT DUE 2026-12-04"
+      ],
+      "copies": [
+        "SEED-0011 On loan 2026-12-04"
+      ],
+      "reserveButton": true,
+      "status": "You are number 1 in the queue for Synthetic Discrete Mathematics."
+    },
+    "unknown": {
+      "heading": "Page not found"
+    }
+  },
+  "views": 5,
+  "screenshots": 10,
+  "anyPageScrollsSideways": false,
+  "textsBelow45": 0,
+  "lowestContrast": 5.91
+}
