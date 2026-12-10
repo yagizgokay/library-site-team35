@@ -1,0 +1,740 @@
+LIB-78 RED - active loans list for librarians (CR-03)
+Command: ./mvnw -B verify -Dit.test=ActiveLoansPageIT -Dtest=NoSuchTest -Dsurefire.failIfNoSpecifiedTests=false -Djacoco.skip=true
+
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.team35.library.web.ActiveLoansPageIT
+18:28:18.833 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.web.ActiveLoansPageIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-10T18:28:19.011+03:00  INFO 8784 --- [library-site] [           main] c.team35.library.web.ActiveLoansPageIT   : Starting ActiveLoansPageIT using Java 22.0.2 with PID 8784 (started by yagizgokay in /Users/yagizgokay/Desktop/İsmet Özkan SWE Library Project /library-site-team35)
+2026-12-10T18:28:19.012+03:00  INFO 8784 --- [library-site] [           main] c.team35.library.web.ActiveLoansPageIT   : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T18:28:19.360+03:00  INFO 8784 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-10T18:28:19.384+03:00  INFO 8784 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 22 ms. Found 6 JPA repository interfaces.
+2026-12-10T18:28:19.688+03:00  INFO 8784 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-10T18:28:19.754+03:00  INFO 8784 --- [library-site] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:library user=SA
+2026-12-10T18:28:19.754+03:00  INFO 8784 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-10T18:28:19.775+03:00  INFO 8784 --- [library-site] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:library (H2 2.2)
+2026-12-10T18:28:19.780+03:00  WARN 8784 --- [library-site] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-12-10T18:28:19.789+03:00  INFO 8784 --- [library-site] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-12-10T18:28:19.790+03:00  INFO 8784 --- [library-site] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.005s)
+2026-12-10T18:28:19.792+03:00  INFO 8784 --- [library-site] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-12-10T18:28:19.810+03:00  INFO 8784 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-12-10T18:28:19.813+03:00  INFO 8784 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - items copies members"
+2026-12-10T18:28:19.822+03:00  INFO 8784 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - loans"
+2026-12-10T18:28:19.827+03:00  INFO 8784 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - reservations"
+2026-12-10T18:28:19.830+03:00  INFO 8784 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - loan returns"
+2026-12-10T18:28:19.836+03:00  INFO 8784 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - member passwords"
+2026-12-10T18:28:19.840+03:00  INFO 8784 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - reservation holds"
+2026-12-10T18:28:19.848+03:00  INFO 8784 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - fines"
+2026-12-10T18:28:19.851+03:00  INFO 8784 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - reservation expiry"
+2026-12-10T18:28:19.854+03:00  INFO 8784 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - reservation cancel"
+2026-12-10T18:28:19.856+03:00  INFO 8784 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - copy withdrawal"
+2026-12-10T18:28:19.864+03:00  INFO 8784 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - fine clearing"
+2026-12-10T18:28:19.872+03:00  INFO 8784 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 11 migrations to schema "PUBLIC", now at version v11 (execution time 00:00.030s)
+2026-12-10T18:28:19.913+03:00  INFO 8784 --- [library-site] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-10T18:28:19.933+03:00  INFO 8784 --- [library-site] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-10T18:28:19.943+03:00  INFO 8784 --- [library-site] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-10T18:28:20.053+03:00  INFO 8784 --- [library-site] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-10T18:28:20.424+03:00  INFO 8784 --- [library-site] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-10T18:28:20.433+03:00  INFO 8784 --- [library-site] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-10T18:28:20.579+03:00  INFO 8784 --- [library-site] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-10T18:28:21.017+03:00  INFO 8784 --- [library-site] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name memberUserDetailsService
+2026-12-10T18:28:21.198+03:00  INFO 8784 --- [library-site] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-10T18:28:21.476+03:00  INFO 8784 --- [library-site] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-10T18:28:21.476+03:00  INFO 8784 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-10T18:28:21.477+03:00  INFO 8784 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-10T18:28:21.707+03:00  INFO 8784 --- [library-site] [           main] c.team35.library.web.ActiveLoansPageIT   : Started ActiveLoansPageIT in 2.827 seconds (process running for 3.314)
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/yagizgokay/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.19/byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /librarian/loans
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=loans.librarian, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_LIBRARIAN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_LIBRARIAN]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = No static resource librarian/loans.
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /librarian/desk
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository.CSRF_TOKEN=org.springframework.security.web.csrf.DefaultCsrfToken@5046ad1c, SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=loans.librarian, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_LIBRARIAN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_LIBRARIAN]]]}
+
+Handler:
+             Type = com.team35.library.web.LibrarianDeskController
+           Method = com.team35.library.web.LibrarianDeskController#desk()
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = librarian/desk
+             View = null
+        Attribute = navUser
+            value = loans.librarian
+        Attribute = navLibrarian
+            value = true
+        Attribute = navPath
+            value = /librarian/desk
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Circulation desk</title>
+    
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+    
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#library"></use></svg> Library Site</a>
+    
+        <nav class="topnav" aria-label="Main">
+            <a href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#home"></use></svg> Home</a>
+            <a href="/catalogue"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Catalogue</a>
+            <a href="/my/loans"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg> My loans</a>
+            <a class="desk-link" href="/librarian/desk"
+               aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#clipboard"></use></svg> Circulation desk</a>
+        </nav>
+        <div class="account">
+            <span class="account-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#user"></use></svg> <span>loans.librarian</span></span>
+            <form action="/logout" method="post"><input type="hidden" name="_csrf" value="b4tH6p7Ici778ckR7yJSS1gLrQzssy36wiQc-fVNhGtizzVCC7pzifr8FxbWyawk3A9me2pvgDXa10vX90UrmJN9sw1R_1R0"/>
+                <button type="submit" class="button button-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#log-out"></use></svg> Log out</button>
+            </form>
+        </div>
+    
+</header>
+<main class="container">
+<div class="page-head">
+    <span class="head-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#clipboard"></use></svg></span>
+    <div class="head-text">
+        <h1>Circulation desk</h1>
+        <p class="lead">Lend, return and withdraw copies, clear fines and keep an eye on the hold shelf.</p>
+    </div>
+    <div class="head-actions">
+        <a class="button button-success" href="/librarian/hold-shelf"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#inbox"></use></svg> Hold shelf</a>
+    </div>
+</div>
+
+<div class="desk-grid">
+<div>
+<section class="card" aria-labelledby="lend-heading">
+    <h2 id="lend-heading" class="card-head primary"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#box"></use></svg> Lend a copy</h2>
+    <div class="card-body">
+
+    
+
+    
+
+    
+
+    <form action="/librarian/desk/lend/preview" method="post"><input type="hidden" name="_csrf" value="b4tH6p7Ici778ckR7yJSS1gLrQzssy36wiQc-fVNhGtizzVCC7pzifr8FxbWyawk3A9me2pvgDXa10vX90UrmJN9sw1R_1R0"/>
+        <div class="field">
+            <label for="lend-barcode">Copy barcode</label>
+            <input id="lend-barcode" name="barcode" required value="" autofocus="autofocus">
+        </div>
+        <div class="field">
+            <label for="lend-username">Member username</label>
+            <input id="lend-username" name="username" required value="">
+        </div>
+        <button type="submit" class="button-success button-block">Preview</button>
+    </form>
+    </div>
+</section>
+
+<section class="card" aria-labelledby="fines-heading">
+    <h2 id="fines-heading" class="card-head success"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#receipt"></use></svg> Clear a fine</h2>
+    <div class="card-body">
+
+    
+    
+
+    
+
+    
+
+    <form action="/librarian/desk/fines" method="post"><input type="hidden" name="_csrf" value="b4tH6p7Ici778ckR7yJSS1gLrQzssy36wiQc-fVNhGtizzVCC7pzifr8FxbWyawk3A9me2pvgDXa10vX90UrmJN9sw1R_1R0"/>
+        <div class="field">
+            <label for="fines-username">Member username</label>
+            <input id="fines-username" name="username" required value="">
+        </div>
+        <button type="submit" class="button-success button-block">Show unpaid fines</button>
+    </form>
+    </div>
+</section>
+</div>
+
+<div>
+<section class="card" aria-labelledby="return-heading">
+    <h2 id="return-heading" class="card-head dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#return"></use></svg> Record a return</h2>
+    <div class="card-body">
+
+    
+
+    
+
+    <form action="/librarian/desk/return" method="post"><input type="hidden" name="_csrf" value="b4tH6p7Ici778ckR7yJSS1gLrQzssy36wiQc-fVNhGtizzVCC7pzifr8FxbWyawk3A9me2pvgDXa10vX90UrmJN9sw1R_1R0"/>
+        <div class="field">
+            <label for="return-barcode">Copy barcode</label>
+            <input id="return-barcode" name="barcode" required value="">
+        </div>
+        <button type="submit" class="button-block">Record return</button>
+    </form>
+    </div>
+</section>
+
+<section class="card" aria-labelledby="withdraw-heading">
+    <h2 id="withdraw-heading" class="card-head danger"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#archive"></use></svg> Withdraw a copy</h2>
+    <div class="card-body">
+
+    
+
+    
+
+    <form action="/librarian/desk/withdraw" method="post"><input type="hidden" name="_csrf" value="b4tH6p7Ici778ckR7yJSS1gLrQzssy36wiQc-fVNhGtizzVCC7pzifr8FxbWyawk3A9me2pvgDXa10vX90UrmJN9sw1R_1R0"/>
+        <div class="field">
+            <label for="withdraw-barcode">Copy barcode</label>
+            <input id="withdraw-barcode" name="barcode" required value="">
+        </div>
+        <div class="field">
+            <label for="withdraw-reason">Reason</label>
+            <select id="withdraw-reason" name="reason" required>
+                <option value="">Choose a reason</option>
+                <option value="LOST">Lost</option>
+                <option value="DAMAGED">Damaged</option>
+                <option value="OUTDATED">Outdated</option>
+                <option value="OTHER">Other</option>
+            </select>
+        </div>
+        <button type="submit" class="button-outline-danger button-block"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#archive"></use></svg> Withdraw</button>
+    </form>
+    </div>
+</section>
+</div>
+</div>
+</main>
+<footer class="site-footer">
+    <p>&copy; 2026 &middot; Library Automation Project</p>
+</footer>
+<script>
+    // After a refusal the barcode stays in the focused field; select it so the next scan replaces it.
+    const focused = document.querySelector('input[autofocus]');
+    if (focused) { focused.focus(); focused.select(); }
+</script>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /librarian/loans
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=loans.librarian, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_LIBRARIAN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_LIBRARIAN]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = No static resource librarian/loans.
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /librarian/loans
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=loans.librarian, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_LIBRARIAN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_LIBRARIAN]]]}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = No static resource librarian/loans.
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 5, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 3.928 s <<< FAILURE! -- in com.team35.library.web.ActiveLoansPageIT
+[ERROR] com.team35.library.web.ActiveLoansPageIT.listsEveryActiveLoanOverdueFirstThenByDueDateWithALabelThatSaysIt -- Time elapsed: 0.414 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<404>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:637)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.ActiveLoansPageIT.page(ActiveLoansPageIT.java:103)
+	at com.team35.library.web.ActiveLoansPageIT.listsEveryActiveLoanOverdueFirstThenByDueDateWithALabelThatSaysIt(ActiveLoansPageIT.java:114)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.ActiveLoansPageIT.theDeskLinksToTheActiveLoansList -- Time elapsed: 0.223 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting actual:
+  "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Circulation desk</title>
+    
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+    
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#library"></use></svg> Library Site</a>
+    
+        <nav class="topnav" aria-label="Main">
+            <a href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#home"></use></svg> Home</a>
+            <a href="/catalogue"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Catalogue</a>
+            <a href="/my/loans"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg> My loans</a>
+            <a class="desk-link" href="/librarian/desk"
+               aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#clipboard"></use></svg> Circulation desk</a>
+        </nav>
+        <div class="account">
+            <span class="account-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#user"></use></svg> <span>loans.librarian</span></span>
+            <form action="/logout" method="post"><input type="hidden" name="_csrf" value="b4tH6p7Ici778ckR7yJSS1gLrQzssy36wiQc-fVNhGtizzVCC7pzifr8FxbWyawk3A9me2pvgDXa10vX90UrmJN9sw1R_1R0"/>
+                <button type="submit" class="button button-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#log-out"></use></svg> Log out</button>
+            </form>
+        </div>
+    
+</header>
+<main class="container">
+<div class="page-head">
+    <span class="head-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#clipboard"></use></svg></span>
+    <div class="head-text">
+        <h1>Circulation desk</h1>
+        <p class="lead">Lend, return and withdraw copies, clear fines and keep an eye on the hold shelf.</p>
+    </div>
+    <div class="head-actions">
+        <a class="button button-success" href="/librarian/hold-shelf"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#inbox"></use></svg> Hold shelf</a>
+    </div>
+</div>
+
+<div class="desk-grid">
+<div>
+<section class="card" aria-labelledby="lend-heading">
+    <h2 id="lend-heading" class="card-head primary"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#box"></use></svg> Lend a copy</h2>
+    <div class="card-body">
+
+    
+
+    
+
+    
+
+    <form action="/librarian/desk/lend/preview" method="post"><input type="hidden" name="_csrf" value="b4tH6p7Ici778ckR7yJSS1gLrQzssy36wiQc-fVNhGtizzVCC7pzifr8FxbWyawk3A9me2pvgDXa10vX90UrmJN9sw1R_1R0"/>
+        <div class="field">
+            <label for="lend-barcode">Copy barcode</label>
+            <input id="lend-barcode" name="barcode" required value="" autofocus="autofocus">
+        </div>
+        <div class="field">
+            <label for="lend-username">Member username</label>
+            <input id="lend-username" name="username" required value="">
+        </div>
+        <button type="submit" class="button-success button-block">Preview</button>
+    </form>
+    </div>
+</section>
+
+<section class="card" aria-labelledby="fines-heading">
+    <h2 id="fines-heading" class="card-head success"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#receipt"></use></svg> Clear a fine</h2>
+    <div class="card-body">
+
+    
+    
+
+    
+
+    
+
+    <form action="/librarian/desk/fines" method="post"><input type="hidden" name="_csrf" value="b4tH6p7Ici778ckR7yJSS1gLrQzssy36wiQc-fVNhGtizzVCC7pzifr8FxbWyawk3A9me2pvgDXa10vX90UrmJN9sw1R_1R0"/>
+        <div class="field">
+            <label for="fines-username">Member username</label>
+            <input id="fines-username" name="username" required value="">
+        </div>
+        <button type="submit" class="button-success button-block">Show unpaid fines</button>
+    </form>
+    </div>
+</section>
+</div>
+
+<div>
+<section class="card" aria-labelledby="return-heading">
+    <h2 id="return-heading" class="card-head dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#return"></use></svg> Record a return</h2>
+    <div class="card-body">
+
+    
+
+    
+
+    <form action="/librarian/desk/return" method="post"><input type="hidden" name="_csrf" value="b4tH6p7Ici778ckR7yJSS1gLrQzssy36wiQc-fVNhGtizzVCC7pzifr8FxbWyawk3A9me2pvgDXa10vX90UrmJN9sw1R_1R0"/>
+        <div class="field">
+            <label for="return-barcode">Copy barcode</label>
+            <input id="return-barcode" name="barcode" required value="">
+        </div>
+        <button type="submit" class="button-block">Record return</button>
+    </form>
+    </div>
+</section>
+
+<section class="card" aria-labelledby="withdraw-heading">
+    <h2 id="withdraw-heading" class="card-head danger"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#archive"></use></svg> Withdraw a copy</h2>
+    <div class="card-body">
+
+    
+
+    
+
+    <form action="/librarian/desk/withdraw" method="post"><input type="hidden" name="_csrf" value="b4tH6p7Ici778ckR7yJSS1gLrQzssy36wiQc-fVNhGtizzVCC7pzifr8FxbWyawk3A9me2pvgDXa10vX90UrmJN9sw1R_1R0"/>
+        <div class="field">
+            <label for="withdraw-barcode">Copy barcode</label>
+            <input id="withdraw-barcode" name="barcode" required value="">
+        </div>
+        <div class="field">
+            <label for="withdraw-reason">Reason</label>
+            <select id="withdraw-reason" name="reason" required>
+                <option value="">Choose a reason</option>
+                <option value="LOST">Lost</option>
+                <option value="DAMAGED">Damaged</option>
+                <option value="OUTDATED">Outdated</option>
+                <option value="OTHER">Other</option>
+            </select>
+        </div>
+        <button type="submit" class="button-outline-danger button-block"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#archive"></use></svg> Withdraw</button>
+    </form>
+    </div>
+</section>
+</div>
+</div>
+</main>
+<footer class="site-footer">
+    <p>&copy; 2026 &middot; Library Automation Project</p>
+</footer>
+<script>
+    // After a refusal the barcode stays in the focused field; select it so the next scan replaces it.
+    const focused = document.querySelector('input[autofocus]');
+    if (focused) { focused.focus(); focused.select(); }
+</script>
+</body>
+</html>
+"
+to contain:
+  "href="/librarian/loans"" 
+	at com.team35.library.web.ActiveLoansPageIT.theDeskLinksToTheActiveLoansList(ActiveLoansPageIT.java:172)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.ActiveLoansPageIT.aReturnedLoanIsNotListed -- Time elapsed: 0.017 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<404>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:637)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.ActiveLoansPageIT.page(ActiveLoansPageIT.java:103)
+	at com.team35.library.web.ActiveLoansPageIT.aReturnedLoanIsNotListed(ActiveLoansPageIT.java:139)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.ActiveLoansPageIT.theListShowsTwentyLoansPerPageAndAPagePastTheEndShowsTheLastPage -- Time elapsed: 0.067 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<404>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:637)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.ActiveLoansPageIT.page(ActiveLoansPageIT.java:103)
+	at com.team35.library.web.ActiveLoansPageIT.theListShowsTwentyLoansPerPageAndAPagePastTheEndShowsTheLastPage(ActiveLoansPageIT.java:150)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   ActiveLoansPageIT.aReturnedLoanIsNotListed:139->page:103 Status expected:<200> but was:<404>
+[ERROR]   ActiveLoansPageIT.listsEveryActiveLoanOverdueFirstThenByDueDateWithALabelThatSaysIt:114->page:103 Status expected:<200> but was:<404>
+[ERROR]   ActiveLoansPageIT.theDeskLinksToTheActiveLoansList:172 
+Expecting actual:
+  "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Circulation desk</title>
+    
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+    
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#library"></use></svg> Library Site</a>
+    
+        <nav class="topnav" aria-label="Main">
+            <a href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#home"></use></svg> Home</a>
+            <a href="/catalogue"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Catalogue</a>
+            <a href="/my/loans"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg> My loans</a>
+            <a class="desk-link" href="/librarian/desk"
+               aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#clipboard"></use></svg> Circulation desk</a>
+        </nav>
+        <div class="account">
+            <span class="account-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#user"></use></svg> <span>loans.librarian</span></span>
+            <form action="/logout" method="post"><input type="hidden" name="_csrf" value="b4tH6p7Ici778ckR7yJSS1gLrQzssy36wiQc-fVNhGtizzVCC7pzifr8FxbWyawk3A9me2pvgDXa10vX90UrmJN9sw1R_1R0"/>
+                <button type="submit" class="button button-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#log-out"></use></svg> Log out</button>
+            </form>
+        </div>
+    
+</header>
+<main class="container">
+<div class="page-head">
+    <span class="head-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#clipboard"></use></svg></span>
+    <div class="head-text">
+        <h1>Circulation desk</h1>
+        <p class="lead">Lend, return and withdraw copies, clear fines and keep an eye on the hold shelf.</p>
+    </div>
+    <div class="head-actions">
+        <a class="button button-success" href="/librarian/hold-shelf"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#inbox"></use></svg> Hold shelf</a>
+    </div>
+</div>
+
+<div class="desk-grid">
+<div>
+<section class="card" aria-labelledby="lend-heading">
+    <h2 id="lend-heading" class="card-head primary"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#box"></use></svg> Lend a copy</h2>
+    <div class="card-body">
+
+    
+
+    
+
+    
+
+    <form action="/librarian/desk/lend/preview" method="post"><input type="hidden" name="_csrf" value="b4tH6p7Ici778ckR7yJSS1gLrQzssy36wiQc-fVNhGtizzVCC7pzifr8FxbWyawk3A9me2pvgDXa10vX90UrmJN9sw1R_1R0"/>
+        <div class="field">
+            <label for="lend-barcode">Copy barcode</label>
+            <input id="lend-barcode" name="barcode" required value="" autofocus="autofocus">
+        </div>
+        <div class="field">
+            <label for="lend-username">Member username</label>
+            <input id="lend-username" name="username" required value="">
+        </div>
+        <button type="submit" class="button-success button-block">Preview</button>
+    </form>
+    </div>
+</section>
+
+<section class="card" aria-labelledby="fines-heading">
+    <h2 id="fines-heading" class="card-head success"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#receipt"></use></svg> Clear a fine</h2>
+    <div class="card-body">
+
+    
+    
+
+    
+
+    
+
+    <form action="/librarian/desk/fines" method="post"><input type="hidden" name="_csrf" value="b4tH6p7Ici778ckR7yJSS1gLrQzssy36wiQc-fVNhGtizzVCC7pzifr8FxbWyawk3A9me2pvgDXa10vX90UrmJN9sw1R_1R0"/>
+        <div class="field">
+            <label for="fines-username">Member username</label>
+            <input id="fines-username" name="username" required value="">
+        </div>
+        <button type="submit" class="button-success button-block">Show unpaid fines</button>
+    </form>
+    </div>
+</section>
+</div>
+
+<div>
+<section class="card" aria-labelledby="return-heading">
+    <h2 id="return-heading" class="card-head dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#return"></use></svg> Record a return</h2>
+    <div class="card-body">
+
+    
+
+    
+
+    <form action="/librarian/desk/return" method="post"><input type="hidden" name="_csrf" value="b4tH6p7Ici778ckR7yJSS1gLrQzssy36wiQc-fVNhGtizzVCC7pzifr8FxbWyawk3A9me2pvgDXa10vX90UrmJN9sw1R_1R0"/>
+        <div class="field">
+            <label for="return-barcode">Copy barcode</label>
+            <input id="return-barcode" name="barcode" required value="">
+        </div>
+        <button type="submit" class="button-block">Record return</button>
+    </form>
+    </div>
+</section>
+
+<section class="card" aria-labelledby="withdraw-heading">
+    <h2 id="withdraw-heading" class="card-head danger"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#archive"></use></svg> Withdraw a copy</h2>
+    <div class="card-body">
+
+    
+
+    
+
+    <form action="/librarian/desk/withdraw" method="post"><input type="hidden" name="_csrf" value="b4tH6p7Ici778ckR7yJSS1gLrQzssy36wiQc-fVNhGtizzVCC7pzifr8FxbWyawk3A9me2pvgDXa10vX90UrmJN9sw1R_1R0"/>
+        <div class="field">
+            <label for="withdraw-barcode">Copy barcode</label>
+            <input id="withdraw-barcode" name="barcode" required value="">
+        </div>
+        <div class="field">
+            <label for="withdraw-reason">Reason</label>
+            <select id="withdraw-reason" name="reason" required>
+                <option value="">Choose a reason</option>
+                <option value="LOST">Lost</option>
+                <option value="DAMAGED">Damaged</option>
+                <option value="OUTDATED">Outdated</option>
+                <option value="OTHER">Other</option>
+            </select>
+        </div>
+        <button type="submit" class="button-outline-danger button-block"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#archive"></use></svg> Withdraw</button>
+    </form>
+    </div>
+</section>
+</div>
+</div>
+</main>
+<footer class="site-footer">
+    <p>&copy; 2026 &middot; Library Automation Project</p>
+</footer>
+<script>
+    // After a refusal the barcode stays in the focused field; select it so the next scan replaces it.
+    const focused = document.querySelector('input[autofocus]');
+    if (focused) { focused.focus(); focused.select(); }
+</script>
+</body>
+</html>
+"
+to contain:
+  "href="/librarian/loans"" 
+[ERROR]   ActiveLoansPageIT.theListShowsTwentyLoansPerPageAndAPagePastTheEndShowsTheLastPage:150->page:103 Status expected:<200> but was:<404>
+[INFO] 
+[ERROR] Tests run: 5, Failures: 4, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.12:merge (merge) @ library-site ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- failsafe:3.2.5:verify (default) @ library-site ---
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  7.469 s
+[INFO] Finished at: 2026-12-10T18:28:22+03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-failsafe-plugin:3.2.5:verify (default) on project library-site: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /Users/yagizgokay/Desktop/İsmet Özkan SWE Library Project /library-site-team35/target/failsafe-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

@@ -1,0 +1,192 @@
+LIB-78 GREEN - active loans list for librarians (CR-03)
+Command: ./mvnw -B verify -Dit.test='ActiveLoansPageIT,DeskPageIT,HoldShelfPageIT,SiteLayoutIT' -Dtest=NoSuchTest -Dsurefire.failIfNoSpecifiedTests=false -Djacoco.skip=true
+
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.team35.library.web.DeskPageIT
+18:29:43.287 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.web.DeskPageIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-10T18:29:43.462+03:00  INFO 9132 --- [library-site] [           main] com.team35.library.web.DeskPageIT        : Starting DeskPageIT using Java 22.0.2 with PID 9132 (started by yagizgokay in /Users/yagizgokay/Desktop/İsmet Özkan SWE Library Project /library-site-team35)
+2026-12-10T18:29:43.463+03:00  INFO 9132 --- [library-site] [           main] com.team35.library.web.DeskPageIT        : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T18:29:44.180+03:00  INFO 9132 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-10T18:29:44.229+03:00  INFO 9132 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 44 ms. Found 6 JPA repository interfaces.
+2026-12-10T18:29:44.648+03:00  INFO 9132 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-10T18:29:44.813+03:00  INFO 9132 --- [library-site] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:library user=SA
+2026-12-10T18:29:44.814+03:00  INFO 9132 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-10T18:29:44.837+03:00  INFO 9132 --- [library-site] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:library (H2 2.2)
+2026-12-10T18:29:44.843+03:00  WARN 9132 --- [library-site] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-12-10T18:29:44.855+03:00  INFO 9132 --- [library-site] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-12-10T18:29:44.856+03:00  INFO 9132 --- [library-site] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.008s)
+2026-12-10T18:29:44.860+03:00  INFO 9132 --- [library-site] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-12-10T18:29:44.885+03:00  INFO 9132 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-12-10T18:29:44.890+03:00  INFO 9132 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - items copies members"
+2026-12-10T18:29:44.906+03:00  INFO 9132 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - loans"
+2026-12-10T18:29:44.912+03:00  INFO 9132 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - reservations"
+2026-12-10T18:29:44.916+03:00  INFO 9132 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - loan returns"
+2026-12-10T18:29:44.923+03:00  INFO 9132 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - member passwords"
+2026-12-10T18:29:44.928+03:00  INFO 9132 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - reservation holds"
+2026-12-10T18:29:44.938+03:00  INFO 9132 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - fines"
+2026-12-10T18:29:44.942+03:00  INFO 9132 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - reservation expiry"
+2026-12-10T18:29:44.945+03:00  INFO 9132 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - reservation cancel"
+2026-12-10T18:29:44.949+03:00  INFO 9132 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - copy withdrawal"
+2026-12-10T18:29:44.959+03:00  INFO 9132 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - fine clearing"
+2026-12-10T18:29:44.968+03:00  INFO 9132 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 11 migrations to schema "PUBLIC", now at version v11 (execution time 00:00.044s)
+2026-12-10T18:29:45.027+03:00  INFO 9132 --- [library-site] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-10T18:29:45.048+03:00  INFO 9132 --- [library-site] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-10T18:29:45.061+03:00  INFO 9132 --- [library-site] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-10T18:29:45.168+03:00  INFO 9132 --- [library-site] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-10T18:29:45.582+03:00  INFO 9132 --- [library-site] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-10T18:29:45.590+03:00  INFO 9132 --- [library-site] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-10T18:29:45.739+03:00  INFO 9132 --- [library-site] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-10T18:29:46.187+03:00  INFO 9132 --- [library-site] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name memberUserDetailsService
+2026-12-10T18:29:46.369+03:00  INFO 9132 --- [library-site] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-10T18:29:46.656+03:00  INFO 9132 --- [library-site] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-10T18:29:46.656+03:00  INFO 9132 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-10T18:29:46.657+03:00  INFO 9132 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-10T18:29:46.899+03:00  INFO 9132 --- [library-site] [           main] com.team35.library.web.DeskPageIT        : Started DeskPageIT in 3.565 seconds (process running for 4.051)
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/yagizgokay/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.19/byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.683 s -- in com.team35.library.web.DeskPageIT
+[INFO] Running com.team35.library.web.SiteLayoutIT
+2026-12-10T18:29:47.838+03:00  INFO 9132 --- [library-site] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.team35.library.web.SiteLayoutIT]: SiteLayoutIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T18:29:47.839+03:00  INFO 9132 --- [library-site] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.web.SiteLayoutIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-10T18:29:47.852+03:00  INFO 9132 --- [library-site] [           main] com.team35.library.web.SiteLayoutIT      : Starting SiteLayoutIT using Java 22.0.2 with PID 9132 (started by yagizgokay in /Users/yagizgokay/Desktop/İsmet Özkan SWE Library Project /library-site-team35)
+2026-12-10T18:29:47.852+03:00  INFO 9132 --- [library-site] [           main] com.team35.library.web.SiteLayoutIT      : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T18:29:47.944+03:00  INFO 9132 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-10T18:29:47.950+03:00  INFO 9132 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 6 ms. Found 6 JPA repository interfaces.
+2026-12-10T18:29:47.996+03:00  INFO 9132 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-10T18:29:47.996+03:00  INFO 9132 --- [library-site] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:library user=SA
+2026-12-10T18:29:47.996+03:00  INFO 9132 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-10T18:29:47.997+03:00  INFO 9132 --- [library-site] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:library (H2 2.2)
+2026-12-10T18:29:47.998+03:00  WARN 9132 --- [library-site] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-12-10T18:29:48.001+03:00  INFO 9132 --- [library-site] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.002s)
+2026-12-10T18:29:48.002+03:00  INFO 9132 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": 11
+2026-12-10T18:29:48.002+03:00  INFO 9132 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Schema "PUBLIC" is up to date. No migration necessary.
+2026-12-10T18:29:48.015+03:00  INFO 9132 --- [library-site] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-10T18:29:48.016+03:00  INFO 9132 --- [library-site] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-10T18:29:48.020+03:00  INFO 9132 --- [library-site] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-10T18:29:48.063+03:00  INFO 9132 --- [library-site] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-10T18:29:48.064+03:00  INFO 9132 --- [library-site] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-10T18:29:48.161+03:00  INFO 9132 --- [library-site] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name memberUserDetailsService
+2026-12-10T18:29:48.229+03:00  INFO 9132 --- [library-site] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-10T18:29:48.353+03:00  INFO 9132 --- [library-site] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-10T18:29:48.353+03:00  INFO 9132 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-10T18:29:48.353+03:00  INFO 9132 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-10T18:29:48.364+03:00  INFO 9132 --- [library-site] [           main] com.team35.library.web.SiteLayoutIT      : Started SiteLayoutIT in 0.523 seconds (process running for 5.516)
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.652 s -- in com.team35.library.web.SiteLayoutIT
+[INFO] Running com.team35.library.web.HoldShelfPageIT
+2026-12-10T18:29:48.493+03:00  INFO 9132 --- [library-site] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.web.HoldShelfPageIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-10T18:29:48.509+03:00  INFO 9132 --- [library-site] [           main] com.team35.library.web.HoldShelfPageIT   : Starting HoldShelfPageIT using Java 22.0.2 with PID 9132 (started by yagizgokay in /Users/yagizgokay/Desktop/İsmet Özkan SWE Library Project /library-site-team35)
+2026-12-10T18:29:48.509+03:00  INFO 9132 --- [library-site] [           main] com.team35.library.web.HoldShelfPageIT   : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T18:29:48.623+03:00  INFO 9132 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-10T18:29:48.630+03:00  INFO 9132 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 6 ms. Found 6 JPA repository interfaces.
+2026-12-10T18:29:48.674+03:00  INFO 9132 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-10T18:29:48.674+03:00  INFO 9132 --- [library-site] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection conn20: url=jdbc:h2:mem:library user=SA
+2026-12-10T18:29:48.674+03:00  INFO 9132 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-12-10T18:29:48.675+03:00  INFO 9132 --- [library-site] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:library (H2 2.2)
+2026-12-10T18:29:48.675+03:00  WARN 9132 --- [library-site] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-12-10T18:29:48.677+03:00  INFO 9132 --- [library-site] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.001s)
+2026-12-10T18:29:48.678+03:00  INFO 9132 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": 11
+2026-12-10T18:29:48.678+03:00  INFO 9132 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Schema "PUBLIC" is up to date. No migration necessary.
+2026-12-10T18:29:48.688+03:00  INFO 9132 --- [library-site] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-10T18:29:48.689+03:00  INFO 9132 --- [library-site] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-10T18:29:48.692+03:00  INFO 9132 --- [library-site] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-10T18:29:48.738+03:00  INFO 9132 --- [library-site] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-10T18:29:48.739+03:00  INFO 9132 --- [library-site] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-10T18:29:48.824+03:00  INFO 9132 --- [library-site] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name memberUserDetailsService
+2026-12-10T18:29:48.882+03:00  INFO 9132 --- [library-site] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-10T18:29:48.967+03:00  INFO 9132 --- [library-site] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-10T18:29:48.967+03:00  INFO 9132 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-10T18:29:48.967+03:00  INFO 9132 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-10T18:29:48.976+03:00  INFO 9132 --- [library-site] [           main] com.team35.library.web.HoldShelfPageIT   : Started HoldShelfPageIT in 0.481 seconds (process running for 6.128)
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.562 s -- in com.team35.library.web.HoldShelfPageIT
+[INFO] Running com.team35.library.web.ActiveLoansPageIT
+2026-12-10T18:29:49.060+03:00  INFO 9132 --- [library-site] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.web.ActiveLoansPageIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-10T18:29:49.072+03:00  INFO 9132 --- [library-site] [           main] c.team35.library.web.ActiveLoansPageIT   : Starting ActiveLoansPageIT using Java 22.0.2 with PID 9132 (started by yagizgokay in /Users/yagizgokay/Desktop/İsmet Özkan SWE Library Project /library-site-team35)
+2026-12-10T18:29:49.072+03:00  INFO 9132 --- [library-site] [           main] c.team35.library.web.ActiveLoansPageIT   : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T18:29:49.148+03:00  INFO 9132 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-10T18:29:49.157+03:00  INFO 9132 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 8 ms. Found 6 JPA repository interfaces.
+2026-12-10T18:29:49.206+03:00  INFO 9132 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Starting...
+2026-12-10T18:29:49.206+03:00  INFO 9132 --- [library-site] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-4 - Added connection conn30: url=jdbc:h2:mem:library user=SA
+2026-12-10T18:29:49.206+03:00  INFO 9132 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Start completed.
+2026-12-10T18:29:49.207+03:00  INFO 9132 --- [library-site] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:library (H2 2.2)
+2026-12-10T18:29:49.207+03:00  WARN 9132 --- [library-site] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-12-10T18:29:49.209+03:00  INFO 9132 --- [library-site] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.001s)
+2026-12-10T18:29:49.210+03:00  INFO 9132 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": 11
+2026-12-10T18:29:49.210+03:00  INFO 9132 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Schema "PUBLIC" is up to date. No migration necessary.
+2026-12-10T18:29:49.222+03:00  INFO 9132 --- [library-site] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-10T18:29:49.223+03:00  INFO 9132 --- [library-site] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-10T18:29:49.226+03:00  INFO 9132 --- [library-site] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-10T18:29:49.264+03:00  INFO 9132 --- [library-site] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-10T18:29:49.265+03:00  INFO 9132 --- [library-site] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-10T18:29:49.341+03:00  INFO 9132 --- [library-site] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name memberUserDetailsService
+2026-12-10T18:29:49.395+03:00  INFO 9132 --- [library-site] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-10T18:29:49.494+03:00  INFO 9132 --- [library-site] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-10T18:29:49.494+03:00  INFO 9132 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-10T18:29:49.494+03:00  INFO 9132 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-10T18:29:49.503+03:00  INFO 9132 --- [library-site] [           main] c.team35.library.web.ActiveLoansPageIT   : Started ActiveLoansPageIT in 0.442 seconds (process running for 6.655)
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.577 s -- in com.team35.library.web.ActiveLoansPageIT
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 27, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.12:merge (merge) @ library-site ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- failsafe:3.2.5:verify (default) @ library-site ---
+[INFO] 
+[INFO] --- jacoco:0.8.12:report (report) @ library-site ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- jacoco:0.8.12:check (check-core) @ library-site ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.186 s
+[INFO] Finished at: 2026-12-10T18:29:49+03:00
+[INFO] ------------------------------------------------------------------------

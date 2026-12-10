@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Active loans</title>
+    <th:block th:replace="~{fragments/layout :: headLinks}"></th:block>
+</head>
+<body>
+<header th:replace="~{fragments/layout :: topbar}"></header>
+<main class="container">
+    <a class="back-link" th:href="@{/librarian/desk}"><svg th:replace="~{fragments/layout :: icon('arrow-left')}"></svg> Back to the circulation desk</a>
+
+    <div class="page-head">
+        <span class="head-icon"><svg th:replace="~{fragments/layout :: icon('list')}"></svg></span>
+        <div class="head-text">
+            <h1>Active loans</h1>
+            <p class="lead">Every copy currently out, overdue loans first, then by due date.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 class="card-head"><svg th:replace="~{fragments/layout :: icon('list')}"></svg> Loan list</h2>
+
+        <p th:if="${result.loans().isEmpty()}" class="card-note">No copies are on loan.</p>
+
+        <div class="table-wrap" th:unless="${result.loans().isEmpty()}">
+            <table>
+                <caption>Copies out on loan, soonest due date first. A loan is overdue after the end of its due day.</caption>
+                <thead>
+                <tr>
+                    <th scope="col">Due</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Title</th>
+                    <th scope="col">Barcode</th>
+                    <th scope="col">Member</th>
+                    <th scope="col">Borrowed</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="loan : ${result.loans()}">
+                    <td th:text="${loan.dueDate()}">2026-12-04</td>
+                    <td th:switch="${loan.overdue()}">
+                        <span th:case="true" class="label state-overdue">Overdue</span>
+                        <span th:case="*" class="label state-on-time">On time</span>
+                    </td>
+                    <td class="title" th:text="${loan.title()}">Title</td>
+                    <td class="mono" th:text="${loan.barcode()}">AL-0001</td>
+                    <td th:text="|${loan.memberName()} (${loan.username()})|">Full name (username)</td>
+                    <td th:text="${loan.borrowedOn()}">2026-11-20</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <nav class="pager" aria-label="Pages" th:unless="${result.loans().isEmpty()}">
+            <a th:if="${result.page() > 1}" class="button button-light button-small"
+               th:href="@{/librarian/loans(page=${result.page() - 1})}" rel="prev"
+               ><svg th:replace="~{fragments/layout :: icon('arrow-left')}"></svg> Previous</a>
+            <p class="pager-status" role="status"
+               th:text="'Loans ' + ${result.firstShown()} + '–' + ${result.lastShown()} + ' of ' + ${result.totalLoans()}">Loans 1–20 of 46</p>
+            <a th:if="${result.page() < result.pageCount()}" class="button button-light button-small"
+               th:href="@{/librarian/loans(page=${result.page() + 1})}" rel="next">Next</a>
+        </nav>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

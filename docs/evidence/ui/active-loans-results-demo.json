@@ -1,0 +1,61 @@
+{
+  "baseUrl": "http://localhost:18078",
+  "checkedAt": "2026-12-10T15:30:41.048Z",
+  "views": [
+    {
+      "name": "20-active-loans",
+      "description": "Active loans, session 2 demo data: one overdue loan first (LIB-78, Figure 15)",
+      "path": "/librarian/loans",
+      "sizes": {
+        "1366x768": {
+          "screenshot": "screenshots/20-active-loans-1366x768.png",
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "scrollsSideways": false,
+          "textsChecked": 44,
+          "lowestContrast": {
+            "text": "Back to the circulation desk",
+            "color": "#555d65",
+            "background": "#f4f5f8",
+            "ratio": 6.13
+          },
+          "below45": []
+        },
+        "375x812": {
+          "screenshot": "screenshots/20-active-loans-375x812.png",
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "scrollsSideways": false,
+          "textsChecked": 44,
+          "lowestContrast": {
+            "text": "Back to the circulation desk",
+            "color": "#555d65",
+            "background": "#f4f5f8",
+            "ratio": 6.13
+          },
+          "below45": []
+        }
+      }
+    }
+  ],
+  "stage": "demo",
+  "pages": {
+    "demo": {
+      "status": "Loans 1–4 of 4",
+      "rows": 4,
+      "overdue": 1,
+      "onTime": 3,
+      "firstRow": "2026-12-04 Overdue Synthetic Discrete Mathematics SEED-0011 Synthetic Student Two (student2) 2026-11-20",
+      "next": null,
+      "prev": null
+    }
+  },
+  "deskLinksToList": true,
+  "summary": {
+    "views": 1,
+    "screenshots": 2,
+    "anyPageScrollsSideways": false,
+    "textsBelow45": 0,
+    "lowestContrast": 6.13
+  }
+}

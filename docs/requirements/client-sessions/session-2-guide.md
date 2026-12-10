@@ -85,6 +85,7 @@ The current working assumption is shown so the client can confirm it or change i
 | S2-Q12 | After using the prototype, is there anything you want to work differently? For each request: who asks for it, why, and how urgent it is. | Change log |
 | S2-Q13 | Session 1 named three priorities (S1-Q36). Are they still the same after seeing the prototype? | Backlog order |
 | S2-Q15 | The team changed the catalogue so that it opens with a list of all titles, 20 per page, instead of an empty search box (CR-02). Is that what members need, and is 20 per page right? | Change log (CR-02) |
+| S2-Q16 | The team added a list of all copies out on loan for librarians, overdue loans first (CR-03). Is it useful at the desk, and is anything missing (for example a way to contact the member)? | Change log (CR-03) |
 
 Any change the client asks for is recorded in the session record **and** in the [change log](../change-log.md) with requester, reason and decision. The team does not decide on the change during the session; it is assessed afterwards.
 

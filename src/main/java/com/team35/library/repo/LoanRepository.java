@@ -8,8 +8,12 @@ import com.team35.library.domain.Member;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 public interface LoanRepository extends JpaRepository<Loan, Long> {
 
@@ -38,4 +42,15 @@ public interface LoanRepository extends JpaRepository<Loan, Long> {
 
     /** The loan in this status of any copy of the item that is due first, for the search result (S1-Q08). */
     Optional<Loan> findFirstByCopyItemAndStatusOrderByDueAtAsc(Item item, LoanStatus status);
+
+    /**
+     * One page of the loans in this status with copy, title and member, soonest due date first, so overdue loans come
+     * first (LIB-78, SR-19).
+     */
+    @Query(value = """
+            SELECT l FROM Loan l JOIN FETCH l.copy c JOIN FETCH c.item JOIN FETCH l.member
+            WHERE l.status = :status
+            ORDER BY l.dueAt, c.barcode
+            """, countQuery = "SELECT COUNT(l) FROM Loan l WHERE l.status = :status")
+    Page<Loan> findPageByStatus(@Param("status") LoanStatus status, Pageable page);
 }
