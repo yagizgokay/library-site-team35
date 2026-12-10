@@ -100,6 +100,10 @@ public class LoanService {
         // them again. A second desk returning the same copy waits for the first one's commit, then sees the copy is
         // no longer LOANED and gets the BR-08 refusal; a return and a lend can never wait on each other in a circle.
         entityManager.refresh(loan.getMember(), LockModeType.PESSIMISTIC_WRITE);
+        // LIB-75 (ADR-001): then lock the title's item row, as a reservation does, so a reservation of the same title
+        // at this moment either commits first and gets the returned copy below, or waits and then sees the copy on
+        // the shelf and is refused. Member, then item, then copy.
+        entityManager.refresh(copy.getItem(), LockModeType.PESSIMISTIC_WRITE);
         entityManager.refresh(copy, LockModeType.PESSIMISTIC_WRITE);
         if (copy.getState() != CopyState.LOANED) {
             throw new CopyNotOnLoanException(copy.getState());
