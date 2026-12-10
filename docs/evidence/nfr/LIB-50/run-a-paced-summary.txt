@@ -1,0 +1,20 @@
+start 2026-12-10T11:22:32Z
+warm-up 30 s (not counted), measured 600 s; 4 librarian sessions with 5 s pause before each step, 40 member sessions with 1 s pause
+| Request | Count | Failed | Median ms | 95th pct ms | Max ms |
+|---|---|---|---|---|---|
+| lend confirm (NFR-01) | 156 | 0 | 12 | 687 | 1912 |
+| lend preview | 156 | 0 | 6 | 734 | 2235 |
+| member page / | 6563 | 0 | 4 | 18 | 143 |
+| member page /my/loans | 6562 | 0 | 8 | 978 | 4537 |
+| return confirm (NFR-01) | 155 | 0 | 14 | 742 | 2284 |
+| search author (NFR-02) | 1640 | 0 | 15 | 41 | 2034 |
+| search broad (NFR-02) | 1622 | 0 | 1522 | 3660 | 5289 |
+| search isbn (NFR-02) | 1647 | 0 | 15 | 930 | 3963 |
+| search title (NFR-02) | 1642 | 0 | 13 | 39 | 4135 |
+exit=0
+end 2026-12-10T11:33:12Z
+
+Combined (computed from the request file after the run):
+NFR-01 lend and return confirm: count 311, p95 742 ms, above 2000 ms: 3, max 2284 ms
+NFR-02 all searches: count 6551, p95 2599 ms, above 3000 ms: 204, max 5289 ms
+NFR-02 without broad: count 4929, p95 329 ms, above 3000 ms: 4, max 4135 ms
