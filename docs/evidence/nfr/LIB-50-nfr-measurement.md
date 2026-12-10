@@ -7,7 +7,7 @@ Measurement of the non-functional requirements NFR-01 to NFR-06 ([SRS section 7]
 | NFR-01 desk confirmation | p95 ≤ 2 s | p95 0.74 s and 0.83 s (two paced runs), 9 ms (stress run) | **Met** in all three runs |
 | NFR-02 catalogue search | p95 ≤ 3 s | p95 of all searches 2.60 s and 1.84 s (paced), 1.35 s (stress); searches that match every title: p95 3.66 s and 2.55 s (paced) | **Met** for the search mix below; **not met** in one of two paced runs for searches that match all 5,000 titles |
 | NFR-03 learning time | ≤ 30 min | not measured | Needs participants: [test plan](LIB-50/nfr-03-usability-test-plan.md) |
-| NFR-04 steps and keyboard | ≤ 3 steps, Tab and Enter | 3 steps for a loan; lend, return and withdraw reachable with Tab and Enter | **Met**, except choosing a withdraw reason with the keyboard, which needs a check by a person |
+| NFR-04 steps and keyboard | ≤ 3 steps, Tab and Enter | 3 steps for a loan; lend, return and withdraw reachable with Tab and Enter; a withdraw reason chosen by typing its first letter (recheck below) | **Met**; the arrow keys in the reason list were not confirmed |
 | NFR-05 no horizontal scrolling | none at 1366×768 | none on 21 pages and states | **Met** for the pages and states checked |
 | NFR-06 availability | ≥ 99.5 % in desk hours | not measured | Needs monitoring over desk hours: [health_monitor.py](LIB-50/health_monitor.py) |
 
@@ -90,6 +90,7 @@ Inspected by Claude Code (AI tool used by İbrahim Yağız Gökay, see [ai-usage
 
 - **Return:** Tab 3 times to the return form's **Copy barcode**, typed `REF-C09001`, Enter: "Returned Synthetic Reference Title 4007 (REF-C09001). Put the copy back on the open shelf." The focus stayed in the return field.
 - **Withdraw:** Tab twice to the withdraw form's **Copy barcode**, typed `REF-C09002`, Tab to **Reason**. Pressing the Down arrow did not change the selection in this browser, the same as in LIB-53. The reason was then set with the browser tool's form input, Tab to **Withdraw**, Enter: "Withdrew Synthetic Reference Title 4008 (REF-C09002): damaged." Choosing a reason with the keyboard still needs a check by a person in a normal browser; it is not counted as a failure.
+- **Withdraw, recheck (2026-12-10, evening):** repeated by the same AI tool in the same built-in browser, on `main` at `f06c4d1` (after the LIB-73 layout and LIB-77 to LIB-79), image `library-site:lib50-main-f06c4d1` built the same way as above, same database. Focus in the withdraw form's **Copy barcode**, typed `REF-C09003`, Tab to **Reason**. Down arrow (twice), and Space followed by Down and Enter, did not change the selection. Typing `d` selected **Damaged**. Tab to **Withdraw**, Enter: "Withdrew Synthetic Reference Title 4009 (REF-C09003): damaged." A reason can therefore be chosen with the keyboard only. Whether the arrow keys work in a normal browser was not checked; the failure may come from how the browser tool sends key presses to the list. The pane was narrower than 1366 px in this recheck.
 - Tab order on the desk page: Hold shelf link, lend barcode, member, Preview, return barcode, Record return, withdraw barcode, reason, Withdraw, fines member, Show unpaid fines.
 
 ## NFR-05: no horizontal scrolling at 1366×768
