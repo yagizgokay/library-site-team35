@@ -1,0 +1,61 @@
+pr,title,created_at,first_commit_authored_at,first_review_at,merged_at
+1,"Add CLAUDE.md shared assistant guide",2026-11-30T19:00:46Z,2026-11-30T19:00:41Z,2026-12-02T17:19:43Z,2026-12-03T19:56:35Z
+2,"LIB-20: Document analysis of library circulation regulations",2026-11-30T20:15:46Z,2026-11-30T20:15:42Z,2026-12-02T17:28:19Z,2026-12-02T17:52:10Z
+3,"LIB-19: Client session 1 — interview guide and record",2026-12-01T15:37:52Z,2026-12-01T15:37:47Z,2026-12-02T17:32:27Z,2026-12-02T17:49:25Z
+4,"LIB-26: Flyway V1 schema for items, copies and members",2026-12-01T18:52:25Z,2026-12-01T18:50:18Z,2026-12-02T17:54:42Z,2026-12-02T17:57:03Z
+5,"LIB-12: Kickoff meeting record and In Progress WIP limit 4",2026-12-02T18:31:19Z,2026-12-01T19:00:03Z,2026-12-02T18:41:01Z,2026-12-02T18:41:34Z
+6,"LIB-12: Set working agreement, workflow policies and DoD to v1.0 (A1)",2026-12-02T18:44:17Z,2026-12-02T18:43:54Z,2026-12-02T20:31:36Z,2026-12-02T21:15:08Z
+7,"LIB-18: Simulated client profile and stakeholder analysis",2026-12-02T18:58:55Z,2026-12-02T18:58:33Z,2026-12-02T21:16:25Z,2026-12-03T20:06:41Z
+8,"LIB-29: Lend an available copy to a member",2026-12-02T20:48:41Z,2026-12-02T18:03:40Z,2026-12-02T20:54:49Z,2026-12-03T18:26:32Z
+9,"LIB-21: First requirements baseline (SRS v0.2)",2026-12-02T20:58:08Z,2026-12-02T20:57:43Z,2026-12-03T19:10:54Z,2026-12-03T19:13:24Z
+10,"LIB-15: Create the initial risk register",2026-12-03T18:23:16Z,2026-12-03T18:23:12Z,2026-12-03T18:38:57Z,2026-12-03T18:39:34Z
+11,"LIB-30: Reject a loan when the member has reached the borrowing limit",2026-12-03T18:31:43Z,2026-12-03T18:29:11Z,2026-12-03T18:35:46Z,2026-12-03T18:37:09Z
+12,"LIB-13: Review WIP limit 2 → 4",2026-12-03T19:05:05Z,2026-12-03T19:05:00Z,2026-12-03T19:09:20Z,2026-12-03T19:10:59Z
+13,"LIB-21: Record OQ-07 working assumption and link TDD evidence to BR IDs",2026-12-03T19:17:41Z,2026-12-03T19:16:43Z,2026-12-03T19:20:08Z,2026-12-03T19:20:46Z
+14,"LIB-35: Reserve a title when no copy is available",2026-12-03T19:33:17Z,2026-12-03T19:23:33Z,2026-12-03T19:36:59Z,2026-12-03T19:40:32Z
+15,"LIB-42: Upgrade GitHub Actions to current major versions",2026-12-03T19:45:05Z,2026-12-03T19:45:00Z,2026-12-03T19:48:24Z,2026-12-03T19:49:04Z
+16,"LIB-33: Record the return of a loaned copy",2026-12-05T11:46:49Z,2026-12-05T11:43:52Z,2026-12-05T20:40:33Z,2026-12-05T20:43:04Z
+17,"LIB-27: Search the catalogue and see availability per title",2026-12-05T11:58:13Z,2026-12-05T11:53:57Z,2026-12-05T20:31:13Z,2026-12-05T20:34:37Z
+18,"LIB-38: Sign in with member and librarian roles",2026-12-05T12:05:12Z,2026-12-05T12:00:05Z,2026-12-05T20:54:44Z,2026-12-05T20:56:23Z
+19,"LIB-58: TDD evidence log and core coverage report",2026-12-05T20:04:16Z,2026-12-05T13:14:21Z,2026-12-05T20:31:15Z,2026-12-05T21:54:13Z
+20,"LIB-34: Allocate a returned copy to the first eligible reservation",2026-12-05T21:00:10Z,2026-12-05T20:51:55Z,2026-12-05T21:03:51Z,2026-12-05T21:04:44Z
+21,"LIB-34: Skip a waiter who already has the title on loan (PR #20 review)",2026-12-05T21:09:29Z,2026-12-05T21:07:56Z,2026-12-05T21:12:06Z,2026-12-05T21:12:31Z
+22,"LIB-18: Record the independent requirement reviewer (SH-01)",2026-12-05T21:32:49Z,2026-12-05T21:32:44Z,2026-12-05T21:48:48Z,2026-12-05T22:06:51Z
+23,"LIB-24: independent SRS review recorded, SRS v0.3",2026-12-05T21:37:06Z,2026-12-05T21:36:56Z,2026-12-05T21:47:54Z,2026-12-05T22:09:31Z
+24,"LIB-22: system requirements, measurable NFRs and organizational requirements",2026-12-05T22:11:02Z,2026-12-05T22:10:07Z,2026-12-05T22:15:25Z,2026-12-05T22:15:57Z
+25,"LIB-55: form-based specifications and scenarios (SRS v0.4)",2026-12-05T22:15:06Z,2026-12-05T22:15:02Z,2026-12-05T22:18:06Z,2026-12-05T22:21:38Z
+26,"LIB-22: SR version column and NFR-01 workload (PR #24 review notes)",2026-12-05T22:24:36Z,2026-12-05T22:24:32Z,2026-12-05T22:26:12Z,2026-12-05T22:26:43Z
+27,"LIB-28: Synthetic seed data and repeatable reset procedure",2026-12-05T22:43:31Z,2026-12-05T22:43:16Z,2026-12-06T14:31:38Z,2026-12-06T14:34:03Z
+28,"LIB-61: Calculate an overdue fine when a copy is returned",2026-12-06T14:39:23Z,2026-12-06T14:34:07Z,2026-12-06T14:43:24Z,2026-12-06T14:43:42Z
+29,"LIB-31: Handle competing loan requests safely",2026-12-06T14:59:14Z,2026-12-06T14:51:12Z,2026-12-06T15:04:49Z,2026-12-06T15:05:41Z
+30,"LIB-23: UML models (use case, class, two sequence and state diagrams)",2026-12-06T15:14:04Z,2026-12-06T15:12:58Z,2026-12-06T15:18:07Z,2026-12-06T15:20:34Z
+31,"LIB-23: Clarify Item-Copy multiplicity and missing web pages (PR #30 review)",2026-12-06T15:23:47Z,2026-12-06T15:23:23Z,2026-12-06T15:24:35Z,2026-12-06T15:25:07Z
+32,"LIB-11: Final project proposal as PDF (repository copy)",2026-12-06T15:33:35Z,2026-12-06T15:33:31Z,2026-12-07T07:54:00Z,2026-12-08T12:45:41Z
+33,"LIB-39: circulation desk page for lending and returns",2026-12-06T16:00:01Z,2026-12-06T15:43:11Z,2026-12-06T16:06:50Z,2026-12-06T16:08:07Z
+34,"LIB-37: Expire uncollected holds after the hold window",2026-12-06T16:26:52Z,2026-12-06T16:15:57Z,2026-12-08T13:20:54Z,2026-12-08T13:21:39Z
+35,"LIB-44: First test deployment with Docker Compose on PostgreSQL",2026-12-08T12:54:31Z,2026-12-08T12:54:21Z,2026-12-08T13:02:18Z,2026-12-08T13:08:34Z
+36,"LIB-49: Acceptance tests for the main circulation workflow",2026-12-08T13:07:39Z,2026-12-08T13:07:25Z,2026-12-08T13:11:40Z,2026-12-08T13:16:31Z
+37,"LIB-45: Versioned releases from tags on main",2026-12-08T13:15:48Z,2026-12-08T13:15:35Z,2026-12-08T13:53:45Z,2026-12-08T13:54:18Z
+38,"LIB-25: Complete the requirements traceability matrix (SRS 0.5.6)",2026-12-08T13:19:08Z,2026-12-08T13:18:54Z,2026-12-08T13:34:09Z,2026-12-08T13:40:08Z
+39,"LIB-32: Member views own loans and due dates",2026-12-08T13:48:33Z,2026-12-08T13:43:34Z,2026-12-08T14:09:19Z,2026-12-08T14:09:46Z
+40,"LIB-46: Deployment rollback rehearsal",2026-12-08T15:43:36Z,2026-12-08T15:43:31Z,2026-12-08T16:09:53Z,2026-12-08T17:44:59Z
+41,"LIB-69: Run the clock in library time (Europe/Istanbul), not the container's UTC",2026-12-08T15:49:17Z,2026-12-08T15:46:37Z,2026-12-08T17:47:57Z,2026-12-08T17:48:26Z
+42,"LIB-36: Cancel a reservation",2026-12-08T16:00:29Z,2026-12-08T15:56:29Z,2026-12-08T16:14:13Z,2026-12-08T18:21:38Z
+43,"LIB-40: Withdraw a copy with a reason",2026-12-08T16:12:22Z,2026-12-08T16:07:47Z,2026-12-08T18:26:02Z,2026-12-08T18:27:11Z
+44,"LIB-43: Record a CI failure and its diagnosis",2026-12-08T18:00:52Z,2026-12-08T18:00:32Z,2026-12-08T18:03:28Z,2026-12-08T18:09:37Z
+45,"LIB-62: Show unpaid fines to the member and in the loan preview",2026-12-08T18:09:02Z,2026-12-08T18:03:39Z,2026-12-08T18:11:49Z,2026-12-08T18:12:34Z
+46,"LIB-53: week 3 progress report and initial NFR check",2026-12-08T18:42:28Z,2026-12-08T18:42:02Z,2026-12-08T18:48:21Z,2026-12-08T18:48:55Z
+47,"LIB-56: client session 2 guide",2026-12-08T18:45:57Z,2026-12-08T18:45:53Z,2026-12-08T18:55:41Z,2026-12-08T18:56:15Z
+48,"LIB-43: record the second genuine CI failure",2026-12-08T19:00:19Z,2026-12-08T19:00:14Z,2026-12-08T19:02:19Z,2026-12-08T19:02:54Z
+49,"LIB-53: report review fixes (R-08, week of the PR #34 race)",2026-12-08T19:10:13Z,2026-12-08T19:10:09Z,2026-12-08T22:53:58Z,2026-12-08T22:54:59Z
+50,"LIB-64: block borrowing and reserving for members with unpaid fines",2026-12-08T22:51:03Z,2026-12-08T19:13:20Z,2026-12-08T22:58:03Z,2026-12-08T22:58:37Z
+51,"LIB-53: Emir's review of the week 3 report",2026-12-08T23:04:35Z,2026-12-08T23:04:31Z,2026-12-08T23:08:12Z,2026-12-08T23:09:47Z
+52,"LIB-53: weekly reports are not submitted separately",2026-12-08T23:15:01Z,2026-12-08T23:14:58Z,2026-12-08T23:17:07Z,2026-12-08T23:17:38Z
+53,"LIB-63: a librarian clears a fine after payment at the desk",2026-12-08T23:26:29Z,2026-12-08T23:23:44Z,2026-12-08T23:29:11Z,2026-12-08T23:34:23Z
+54,"LIB-66: two desks returning the same copy at once (cycle 1)",2026-12-08T23:42:59Z,2026-12-08T23:39:41Z,2026-12-09T11:12:52Z,2026-12-09T21:36:23Z
+55,"LIB-66: two reservations for one member at once (cycle 2)",2026-12-08T23:46:40Z,2026-12-08T23:44:16Z,2026-12-09T21:51:47Z,2026-12-09T21:52:38Z
+56,"LIB-70: Catalogue search page for members",2026-12-08T23:49:32Z,2026-12-08T23:46:48Z,2026-12-09T11:04:28Z,2026-12-09T11:10:11Z
+58,"LIB-74: Clear a fine from the desk page with preview and confirm",2026-12-09T10:56:22Z,2026-12-09T00:01:21Z,2026-12-09T10:57:17Z,2026-12-09T10:58:15Z
+59,"LIB-68: Redirect after a successful lend or return at the desk",2026-12-09T11:17:38Z,2026-12-09T11:15:16Z,2026-12-09T21:40:08Z,2026-12-09T21:43:55Z
+60,"LIB-71: Reserve a title from the catalogue page and see the queue position",2026-12-09T22:00:59Z,2026-12-09T21:56:40Z,2026-12-09T22:05:37Z,2026-12-09T22:07:40Z
+61,"LIB-66: withdrawals at the same moment as another withdrawal or a reservation (cycle 3)",2026-12-09T22:01:12Z,2026-12-09T21:57:38Z,2026-12-09T22:20:07Z,2026-12-09T22:22:56Z
