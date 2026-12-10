@@ -1,0 +1,114 @@
+{
+  "baseUrl": "http://localhost:18078",
+  "checkedAt": "2026-12-10T15:30:52.957Z",
+  "views": [
+    {
+      "name": "21-active-loans-reference",
+      "description": "Active loans with the reference data: page 1 of 3,004 loans (LIB-78)",
+      "path": "/librarian/loans",
+      "sizes": {
+        "1366x768": {
+          "screenshot": "screenshots/21-active-loans-reference-1366x768.png",
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "scrollsSideways": false,
+          "textsChecked": 141,
+          "lowestContrast": {
+            "text": "Back to the circulation desk",
+            "color": "#555d65",
+            "background": "#f4f5f8",
+            "ratio": 6.13
+          },
+          "below45": []
+        },
+        "375x812": {
+          "screenshot": "screenshots/21-active-loans-reference-375x812.png",
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "scrollsSideways": false,
+          "textsChecked": 141,
+          "lowestContrast": {
+            "text": "Back to the circulation desk",
+            "color": "#555d65",
+            "background": "#f4f5f8",
+            "ratio": 6.13
+          },
+          "below45": []
+        }
+      }
+    },
+    {
+      "name": "22-active-loans-last-page",
+      "description": "A page number past the end shows the last page (LIB-78)",
+      "path": "/librarian/loans?page=9999",
+      "sizes": {
+        "1366x768": {
+          "screenshot": "screenshots/22-active-loans-last-page-1366x768.png",
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "scrollsSideways": false,
+          "textsChecked": 45,
+          "lowestContrast": {
+            "text": "Back to the circulation desk",
+            "color": "#555d65",
+            "background": "#f4f5f8",
+            "ratio": 6.13
+          },
+          "below45": []
+        },
+        "375x812": {
+          "screenshot": "screenshots/22-active-loans-last-page-375x812.png",
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "scrollsSideways": false,
+          "textsChecked": 45,
+          "lowestContrast": {
+            "text": "Back to the circulation desk",
+            "color": "#555d65",
+            "background": "#f4f5f8",
+            "ratio": 6.13
+          },
+          "below45": []
+        }
+      }
+    }
+  ],
+  "stage": "reference",
+  "pages": {
+    "first": {
+      "status": "Loans 1–20 of 3004",
+      "rows": 20,
+      "overdue": 1,
+      "onTime": 19,
+      "firstRow": "2026-12-04 Overdue Synthetic Discrete Mathematics SEED-0011 Synthetic Student Two (student2) 2026-11-20",
+      "next": "/librarian/loans?page=2",
+      "prev": null
+    },
+    "afterNext": {
+      "path": "/librarian/loans?page=2",
+      "status": "Loans 21–40 of 3004",
+      "rows": 20,
+      "overdue": 0,
+      "onTime": 20,
+      "firstRow": "2026-12-19 On time Synthetic Reference Title 20 REF-C00020 Synthetic Member 58 (ref.m0058) 2026-12-05",
+      "next": "/librarian/loans?page=3",
+      "prev": "/librarian/loans?page=1"
+    },
+    "pastTheEnd": {
+      "status": "Loans 3001–3004 of 3004",
+      "rows": 4,
+      "overdue": 0,
+      "onTime": 4,
+      "firstRow": "2026-12-19 On time Synthetic Reference Title 1000 REF-C10988 Synthetic Member 1006 (ref.m1006) 2026-12-05",
+      "next": null,
+      "prev": "/librarian/loans?page=150"
+    }
+  },
+  "summary": {
+    "views": 2,
+    "screenshots": 4,
+    "anyPageScrollsSideways": false,
+    "textsBelow45": 0,
+    "lowestContrast": 6.13
+  }
+}
