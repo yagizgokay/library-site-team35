@@ -22,6 +22,7 @@ import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneId;
+import java.util.Locale;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -159,5 +160,21 @@ class StatusLabelsIT {
                 .param("barcode", "LB-0007").param("username", "lbl.student"));
 
         assertThat(html).contains("LB-0007 (<span class=\"label state-available\">AVAILABLE</span>)");
+    }
+
+    /**
+     * Found by the LIB-73 UI check: with a Turkish browser the state was lower-cased by the request
+     * locale, giving the class "state-avaılable" (dotless ı), so the label lost its colour.
+     */
+    @Test
+    void theCopyStateLabelKeepsItsColourForATurkishBrowser() throws Exception {
+        copies.save(new Copy(title("9780000007318", "Synthetic Label Turkish"), "LB-0008"));
+
+        String html = page(post("/librarian/desk/lend/preview").with(csrf())
+                .with(user("lbl.librarian").roles("LIBRARIAN"))
+                .locale(Locale.forLanguageTag("tr-TR")).header("Accept-Language", "tr-TR")
+                .param("barcode", "LB-0008").param("username", "lbl.student"));
+
+        assertThat(html).contains("LB-0008 (<span class=\"label state-available\">AVAILABLE</span>)");
     }
 }
