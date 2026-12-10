@@ -56,7 +56,7 @@
                 th:text="'Pick up by ' + ${#temporals.format(reservation.pickupBy(), 'yyyy-MM-dd HH:mm')}">Pick up by 2026-12-11 10:00</td>
             <td>
                 <form th:action="@{/my/reservations/{id}/cancel(id=${reservation.id()})}" method="post">
-                    <button type="submit">Cancel</button>
+                    <button type="submit" th:attr="aria-label='Cancel reservation of ' + ${reservation.title()}">Cancel</button>
                 </form>
             </td>
         </tr>
