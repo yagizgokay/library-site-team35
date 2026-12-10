@@ -47,8 +47,9 @@
             <dt>Title</dt>
             <dd th:text="${preview.title}">Title</dd>
             <dt>Copy</dt>
-            <dd>[[${preview.barcode}]] (<span th:class="'label state-' + ${#strings.toLowerCase(preview.copyState.name())}"
-                    th:text="${preview.copyState}">AVAILABLE</span>)</dd>
+            <!--/* Fixed class names: lower-casing by the request locale gave "state-avaılable" in Turkish. */-->
+            <dd th:with="stateClass=${ {'AVAILABLE':'available', 'LOANED':'loaned', 'RESERVED':'reserved', 'WITHDRAWN':'withdrawn'}[preview.copyState.name()] }"
+                >[[${preview.barcode}]] (<span th:class="'label state-' + ${stateClass}" th:text="${preview.copyState}">AVAILABLE</span>)</dd>
             <th:block th:if="${preview.refusal == null}">
                 <dt>Due date if lent now</dt>
                 <dd th:text="${preview.dueDate}">Due date</dd>

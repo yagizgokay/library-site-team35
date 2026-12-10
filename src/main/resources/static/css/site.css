@@ -289,7 +289,7 @@ td form { margin: 0; }
 .state-available, .state-ready, .state-on-loan { color: #0f5132; background: #d1e7dd; border-color: #a3cfbb; }
 .state-overdue, .state-withdrawn { color: #842029; background: #f8d7da; border-color: #f1aeb5; }
 .state-waiting, .state-loaned { color: #084298; background: #cfe2ff; border-color: #9ec5fe; }
-.state-none, .state-on_hold, .state-hold { color: #664d03; background: #fff3cd; border-color: #ffda6a; }
+.state-none, .state-reserved { color: #664d03; background: #fff3cd; border-color: #ffda6a; }
 
 /* ---- messages --------------------------------------------------------------------------- */
 
