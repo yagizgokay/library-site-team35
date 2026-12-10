@@ -1,0 +1,246 @@
+{
+  "baseUrl": "http://localhost:18079",
+  "checkedAt": "2026-12-10T15:59:22.984Z",
+  "views": [
+    {
+      "name": "23-catalogue-title-links",
+      "description": "Catalogue list: each title links to its page (LIB-79)",
+      "path": "/catalogue",
+      "sizes": {
+        "1366x768": {
+          "screenshot": "screenshots/23-catalogue-title-links-1366x768.png",
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "scrollsSideways": false,
+          "textsChecked": 44,
+          "lowestContrast": {
+            "text": "Catalogue",
+            "color": "#0a58ca",
+            "background": "#f4f5f8",
+            "ratio": 5.91
+          },
+          "below45": []
+        },
+        "375x812": {
+          "screenshot": "screenshots/23-catalogue-title-links-375x812.png",
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "scrollsSideways": false,
+          "textsChecked": 44,
+          "lowestContrast": {
+            "text": "Catalogue",
+            "color": "#0a58ca",
+            "background": "#f4f5f8",
+            "ratio": 5.91
+          },
+          "below45": []
+        }
+      }
+    },
+    {
+      "name": "24-title-page-on-shelf",
+      "description": "Title page: one copy on loan, two on the shelf (LIB-79, Figure 11)",
+      "path": "/catalogue/9780000001001",
+      "sizes": {
+        "1366x768": {
+          "screenshot": "screenshots/24-title-page-on-shelf-1366x768.png",
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "scrollsSideways": false,
+          "textsChecked": 31,
+          "lowestContrast": {
+            "text": "Back to the catalogue",
+            "color": "#555d65",
+            "background": "#f4f5f8",
+            "ratio": 6.13
+          },
+          "below45": []
+        },
+        "375x812": {
+          "screenshot": "screenshots/24-title-page-on-shelf-375x812.png",
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "scrollsSideways": false,
+          "textsChecked": 31,
+          "lowestContrast": {
+            "text": "Back to the catalogue",
+            "color": "#555d65",
+            "background": "#f4f5f8",
+            "ratio": 6.13
+          },
+          "below45": []
+        }
+      }
+    },
+    {
+      "name": "25-title-page-reserve",
+      "description": "Title page: no copy on the shelf, next due date and Reserve (LIB-79, Figure 11)",
+      "path": "/catalogue/9780000001006",
+      "sizes": {
+        "1366x768": {
+          "screenshot": "screenshots/25-title-page-reserve-1366x768.png",
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "scrollsSideways": false,
+          "textsChecked": 29,
+          "lowestContrast": {
+            "text": "Back to the catalogue",
+            "color": "#555d65",
+            "background": "#f4f5f8",
+            "ratio": 6.13
+          },
+          "below45": []
+        },
+        "375x812": {
+          "screenshot": "screenshots/25-title-page-reserve-375x812.png",
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "scrollsSideways": false,
+          "textsChecked": 29,
+          "lowestContrast": {
+            "text": "Back to the catalogue",
+            "color": "#555d65",
+            "background": "#f4f5f8",
+            "ratio": 6.13
+          },
+          "below45": []
+        }
+      }
+    },
+    {
+      "name": "26-title-page-reserved",
+      "description": "Reserving from the title page returns to it with the queue position (LIB-79)",
+      "path": "/catalogue/9780000001006",
+      "sizes": {
+        "1366x768": {
+          "screenshot": "screenshots/26-title-page-reserved-1366x768.png",
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "scrollsSideways": false,
+          "textsChecked": 30,
+          "lowestContrast": {
+            "text": "Back to the catalogue",
+            "color": "#555d65",
+            "background": "#f4f5f8",
+            "ratio": 6.13
+          },
+          "below45": []
+        },
+        "375x812": {
+          "screenshot": "screenshots/26-title-page-reserved-375x812.png",
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "scrollsSideways": false,
+          "textsChecked": 30,
+          "lowestContrast": {
+            "text": "Back to the catalogue",
+            "color": "#555d65",
+            "background": "#f4f5f8",
+            "ratio": 6.13
+          },
+          "below45": []
+        }
+      }
+    },
+    {
+      "name": "27-title-page-unknown",
+      "description": "An unknown ISBN shows the 404 page (LIB-79)",
+      "path": "/catalogue/9780000009999",
+      "sizes": {
+        "1366x768": {
+          "screenshot": "screenshots/27-title-page-unknown-1366x768.png",
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "scrollsSideways": false,
+          "textsChecked": 10,
+          "lowestContrast": {
+            "text": "Go to the start page",
+            "color": "#ffffff",
+            "background": "#0a58ca",
+            "ratio": 6.44
+          },
+          "below45": []
+        },
+        "375x812": {
+          "screenshot": "screenshots/27-title-page-unknown-375x812.png",
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "scrollsSideways": false,
+          "textsChecked": 10,
+          "lowestContrast": {
+            "text": "Go to the start page",
+            "color": "#ffffff",
+            "background": "#0a58ca",
+            "ratio": 6.44
+          },
+          "below45": []
+        }
+      }
+    }
+  ],
+  "pages": {
+    "someOnShelf": {
+      "path": "/catalogue/9780000001001",
+      "heading": "Synthetic Software Engineering",
+      "facts": [
+        "ISBN 9780000001001",
+        "COPIES 3",
+        "STATUS 2 of 3 available"
+      ],
+      "copies": [
+        "SEED-0001 On loan 2026-12-22",
+        "SEED-0002 Available –",
+        "SEED-0003 Available –"
+      ],
+      "reserveButton": false,
+      "status": null
+    },
+    "noneOnShelf": {
+      "heading": "Synthetic Discrete Mathematics",
+      "facts": [
+        "ISBN 9780000001006",
+        "COPIES 1",
+        "STATUS 0 of 1 available",
+        "NEXT DUE 2026-12-04"
+      ],
+      "copies": [
+        "SEED-0011 On loan 2026-12-04"
+      ],
+      "reserveButton": true,
+      "status": null
+    },
+    "afterReserve": {
+      "path": "/catalogue/9780000001006",
+      "heading": "Synthetic Discrete Mathematics",
+      "facts": [
+        "ISBN 9780000001006",
+        "COPIES 1",
+        "STATUS 0 of 1 available",
+        "NEXT DUE 2026-12-04"
+      ],
+      "copies": [
+        "SEED-0011 On loan 2026-12-04"
+      ],
+      "reserveButton": true,
+      "status": "You are number 1 in the queue for Synthetic Discrete Mathematics."
+    },
+    "unknown": {
+      "heading": "Page not found"
+    }
+  },
+  "catalogueLinks": [
+    "/catalogue/9780000001003",
+    "/catalogue/9780000001004",
+    "/catalogue/9780000001002",
+    "/catalogue/9780000001006",
+    "/catalogue/9780000001005",
+    "/catalogue/9780000001001"
+  ],
+  "summary": {
+    "views": 5,
+    "screenshots": 10,
+    "anyPageScrollsSideways": false,
+    "textsBelow45": 0,
+    "lowestContrast": 5.91
+  }
+}
