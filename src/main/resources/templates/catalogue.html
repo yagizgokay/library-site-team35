@@ -47,7 +47,7 @@
                 </thead>
                 <tbody>
                 <tr th:each="row : ${rows}" th:attr="data-isbn=${row.isbn()}">
-                    <td class="title" th:text="${row.title()}">Title</td>
+                    <td class="title"><a th:href="@{/catalogue/{isbn}(isbn=${row.isbn()})}" th:text="${row.title()}">Title</a></td>
                     <td th:text="${row.author()}">Author</td>
                     <td class="mono" th:text="${row.isbn()}">9780000000000</td>
                     <td>

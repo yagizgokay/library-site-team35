@@ -53,4 +53,7 @@ public interface LoanRepository extends JpaRepository<Loan, Long> {
             ORDER BY l.dueAt, c.barcode
             """, countQuery = "SELECT COUNT(l) FROM Loan l WHERE l.status = :status")
     Page<Loan> findPageByStatus(@Param("status") LoanStatus status, Pageable page);
+
+    /** The loans in this status of the copies of one title (LIB-79: when each copy on loan is due back). */
+    List<Loan> findByCopyItemAndStatus(Item item, LoanStatus status);
 }

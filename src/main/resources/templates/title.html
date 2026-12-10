@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${row.title()}">Title</title>
+    <th:block th:replace="~{fragments/layout :: headLinks}"></th:block>
+</head>
+<body>
+<header th:replace="~{fragments/layout :: topbar}"></header>
+<main class="container">
+    <a class="back-link" th:href="@{/catalogue}"><svg th:replace="~{fragments/layout :: icon('arrow-left')}"></svg> Back to the catalogue</a>
+
+    <p th:if="${reserved}" role="status" class="alert alert-success" th:text="${reserved}">You are number 1 in the queue for Title.</p>
+    <p th:if="${reserveError}" role="alert" class="alert alert-danger" th:text="${reserveError}">Refusal reason</p>
+
+    <section class="card title-card" aria-labelledby="title-heading">
+        <div class="title-cover" aria-hidden="true"><svg th:replace="~{fragments/layout :: icon('book')}"></svg></div>
+        <div class="title-body">
+            <h1 id="title-heading" th:text="${row.title()}">Title</h1>
+            <p class="title-author">by <strong th:text="${row.author()}">Author</strong></p>
+            <dl class="title-facts">
+                <div>
+                    <dt>ISBN</dt>
+                    <dd class="mono" th:text="${row.isbn()}">9780000000000</dd>
+                </div>
+                <div>
+                    <dt>Copies</dt>
+                    <dd th:text="${row.total()}">1</dd>
+                </div>
+                <div>
+                    <dt>Status</dt>
+                    <dd><span th:class="${row.available() > 0} ? 'label state-available' : 'label state-none'"
+                              th:text="${row.available()} + ' of ' + ${row.total()} + ' available'">0 of 1 available</span></dd>
+                </div>
+                <div th:if="${row.earliestDueDate() != null}">
+                    <dt>Next due</dt>
+                    <dd th:text="${row.earliestDueDate()}">2026-12-05</dd>
+                </div>
+            </dl>
+            <th:block th:if="${row.reservable()}">
+                <p>No copy is on the shelf right now. Reserve it and the next free copy will be set aside for you.</p>
+                <form th:action="@{/catalogue/reserve}" method="post">
+                    <input type="hidden" name="isbn" th:value="${row.isbn()}">
+                    <input type="hidden" name="from" value="title">
+                    <button type="submit">Reserve</button>
+                </form>
+            </th:block>
+            <p th:if="${row.total() == 0}">This title has no copies in the library.</p>
+        </div>
+    </section>
+
+    <div class="card" th:unless="${copies.isEmpty()}">
+        <h2 class="card-head"><svg th:replace="~{fragments/layout :: icon('list')}"></svg> Copies</h2>
+        <div class="table-wrap">
+            <table>
+                <caption>Each copy of this title in the library. A copy on loan shows the day it is due back.</caption>
+                <thead>
+                <tr>
+                    <th scope="col">Barcode</th>
+                    <th scope="col">State</th>
+                    <th scope="col">Due back</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="copy : ${copies}">
+                    <td class="mono" th:text="${copy.barcode()}">C-0059</td>
+                    <td><span th:class="'label ' + ${copy.labelClass()}" th:text="${copy.label()}">On loan</span></td>
+                    <td th:text="${copy.dueBack() != null} ? ${copy.dueBack()} : '–'">2026-12-05</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
