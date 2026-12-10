@@ -16,7 +16,7 @@ Final assessment revision: release tag `v?.?.?`, commit `<sha>`.
 | Risk register | docs/risk-register.md |
 | TDD evidence | docs/tdd-evidence.md, docs/evidence/tdd/, tags `tdd/*` |
 | Test reports and coverage | CI run artifacts, docs/evidence/coverage/core-coverage.md |
-| Fault injection | docs/evidence/ |
+| Fault injection | docs/evidence/fault-injection.md, docs/evidence/fault-injection/ (13 faults, 12 detected by existing tests, one new test for the undetected fault; LIB-51) |
 | NFR measurements | docs/evidence/nfr/ |
 | CI history and failure diagnosis | GitHub Actions runs, docs/evidence/ci/LIB-43-ci-failure-record.md (one genuine failure, one controlled exercise; tag `ci/LIB-43-broken`) |
 | Deployment, rollback | docs/evidence/docker/, docs/setup-guide.md |

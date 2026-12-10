@@ -1,0 +1,264 @@
+# F01: BR-09 queue order reversed: the newest waiter gets the returned copy
+diff --git a/src/main/java/com/team35/library/repo/ReservationRepository.java b/src/main/java/com/team35/library/repo/ReservationRepository.java
+index af5af07..ebfcdda 100644
+--- a/src/main/java/com/team35/library/repo/ReservationRepository.java
++++ b/src/main/java/com/team35/library/repo/ReservationRepository.java
+@@ -29,7 +29,7 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long>
+ 
+     /** The title's reservations in this status in queue order: reservation time, then id for equal times (BR-09, BR-10). */
+     @EntityGraph(attributePaths = {"member"})
+-    List<Reservation> findByItemAndStatusOrderByReservedAtAscIdAsc(Item item, ReservationStatus status);
++    List<Reservation> findByItemAndStatusOrderByReservedAtDescIdAsc(Item item, ReservationStatus status);
+ 
+     /** Reservations in this status whose hold deadline is strictly before the given moment (BR-14: valid at the deadline). */
+     @EntityGraph(attributePaths = {"copy", "copy.item"})
+diff --git a/src/main/java/com/team35/library/service/ReservationService.java b/src/main/java/com/team35/library/service/ReservationService.java
+index d961a09..ec8ed29 100644
+--- a/src/main/java/com/team35/library/service/ReservationService.java
++++ b/src/main/java/com/team35/library/service/ReservationService.java
+@@ -150,7 +150,7 @@ public class ReservationService {
+      */
+     @Transactional
+     public void allocate(Copy returned) {
+-        reservations.findByItemAndStatusOrderByReservedAtAscIdAsc(returned.getItem(), ReservationStatus.WAITING)
++        reservations.findByItemAndStatusOrderByReservedAtDescIdAsc(returned.getItem(), ReservationStatus.WAITING)
+                 .stream()
+                 .filter(waiting -> canBorrowNow(waiting.getMember())
+                         && !loans.existsByMemberAndCopyItemAndStatus(waiting.getMember(), returned.getItem(), LoanStatus.ACTIVE))
+diff --git a/src/main/java/com/team35/library/service/WithdrawalService.java b/src/main/java/com/team35/library/service/WithdrawalService.java
+index 7fa1eaf..18ef1a6 100644
+--- a/src/main/java/com/team35/library/service/WithdrawalService.java
++++ b/src/main/java/com/team35/library/service/WithdrawalService.java
+@@ -52,7 +52,7 @@ public class WithdrawalService {
+ 
+         int cancelled = 0;
+         if (!copies.existsByItemAndStateNot(copy.getItem(), CopyState.WITHDRAWN)) {
+-            List<Reservation> waiting = reservations.findByItemAndStatusOrderByReservedAtAscIdAsc(
++            List<Reservation> waiting = reservations.findByItemAndStatusOrderByReservedAtDescIdAsc(
+                     copy.getItem(), ReservationStatus.WAITING);
+             waiting.forEach(Reservation::cancelBecauseTitleWithdrawn);
+             cancelled = waiting.size();
+
+# F02: BR-10 tie-break reversed: of two reservations made at the same moment, the later id goes first
+diff --git a/src/main/java/com/team35/library/repo/ReservationRepository.java b/src/main/java/com/team35/library/repo/ReservationRepository.java
+index af5af07..5453782 100644
+--- a/src/main/java/com/team35/library/repo/ReservationRepository.java
++++ b/src/main/java/com/team35/library/repo/ReservationRepository.java
+@@ -29,7 +29,7 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long>
+ 
+     /** The title's reservations in this status in queue order: reservation time, then id for equal times (BR-09, BR-10). */
+     @EntityGraph(attributePaths = {"member"})
+-    List<Reservation> findByItemAndStatusOrderByReservedAtAscIdAsc(Item item, ReservationStatus status);
++    List<Reservation> findByItemAndStatusOrderByReservedAtAscIdDesc(Item item, ReservationStatus status);
+ 
+     /** Reservations in this status whose hold deadline is strictly before the given moment (BR-14: valid at the deadline). */
+     @EntityGraph(attributePaths = {"copy", "copy.item"})
+diff --git a/src/main/java/com/team35/library/service/ReservationService.java b/src/main/java/com/team35/library/service/ReservationService.java
+index d961a09..56846b4 100644
+--- a/src/main/java/com/team35/library/service/ReservationService.java
++++ b/src/main/java/com/team35/library/service/ReservationService.java
+@@ -150,7 +150,7 @@ public class ReservationService {
+      */
+     @Transactional
+     public void allocate(Copy returned) {
+-        reservations.findByItemAndStatusOrderByReservedAtAscIdAsc(returned.getItem(), ReservationStatus.WAITING)
++        reservations.findByItemAndStatusOrderByReservedAtAscIdDesc(returned.getItem(), ReservationStatus.WAITING)
+                 .stream()
+                 .filter(waiting -> canBorrowNow(waiting.getMember())
+                         && !loans.existsByMemberAndCopyItemAndStatus(waiting.getMember(), returned.getItem(), LoanStatus.ACTIVE))
+diff --git a/src/main/java/com/team35/library/service/WithdrawalService.java b/src/main/java/com/team35/library/service/WithdrawalService.java
+index 7fa1eaf..2b38365 100644
+--- a/src/main/java/com/team35/library/service/WithdrawalService.java
++++ b/src/main/java/com/team35/library/service/WithdrawalService.java
+@@ -52,7 +52,7 @@ public class WithdrawalService {
+ 
+         int cancelled = 0;
+         if (!copies.existsByItemAndStateNot(copy.getItem(), CopyState.WITHDRAWN)) {
+-            List<Reservation> waiting = reservations.findByItemAndStatusOrderByReservedAtAscIdAsc(
++            List<Reservation> waiting = reservations.findByItemAndStatusOrderByReservedAtAscIdDesc(
+                     copy.getItem(), ReservationStatus.WAITING);
+             waiting.forEach(Reservation::cancelBecauseTitleWithdrawn);
+             cancelled = waiting.size();
+
+# F03: BR-02 borrowing limit off by one at the desk: a member at the limit can borrow one more
+diff --git a/src/main/java/com/team35/library/service/LoanService.java b/src/main/java/com/team35/library/service/LoanService.java
+index 58362bf..ffc4263 100644
+--- a/src/main/java/com/team35/library/service/LoanService.java
++++ b/src/main/java/com/team35/library/service/LoanService.java
+@@ -185,7 +185,7 @@ public class LoanService {
+         }
+         long active = loans.countByMemberAndStatus(member, LoanStatus.ACTIVE);
+         int limit = limits.limitFor(member);
+-        if (active >= limit) {
++        if (active > limit) {
+             throw new MemberNotEligibleException(
+                     member.getUsername() + " already has " + active + " items on loan (limit " + limit + ").");
+         }
+
+# F04: S1-Q17 limit off by one for a waiter: a waiter already at the limit still gets the returned copy
+diff --git a/src/main/java/com/team35/library/service/ReservationService.java b/src/main/java/com/team35/library/service/ReservationService.java
+index d961a09..13e2d66 100644
+--- a/src/main/java/com/team35/library/service/ReservationService.java
++++ b/src/main/java/com/team35/library/service/ReservationService.java
+@@ -170,7 +170,7 @@ public class ReservationService {
+         return member.isActive()
+                 && !loans.existsByMemberAndStatusAndDueAtBefore(member, LoanStatus.ACTIVE, clock.instant())
+                 && !hasBlockingFines(member)
+-                && loans.countByMemberAndStatus(member, LoanStatus.ACTIVE) < limits.limitFor(member);
++                && loans.countByMemberAndStatus(member, LoanStatus.ACTIVE) <= limits.limitFor(member);
+     }
+ 
+     /** True if the member's unpaid fines are above the blocking threshold (BR-05, SR-04). */
+
+# F05: BR-14 hold no longer valid exactly at the deadline: expiry also takes holds whose deadline is now
+diff --git a/src/main/java/com/team35/library/repo/ReservationRepository.java b/src/main/java/com/team35/library/repo/ReservationRepository.java
+index af5af07..e5b3229 100644
+--- a/src/main/java/com/team35/library/repo/ReservationRepository.java
++++ b/src/main/java/com/team35/library/repo/ReservationRepository.java
+@@ -33,7 +33,7 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long>
+ 
+     /** Reservations in this status whose hold deadline is strictly before the given moment (BR-14: valid at the deadline). */
+     @EntityGraph(attributePaths = {"copy", "copy.item"})
+-    List<Reservation> findByStatusAndHoldUntilBefore(ReservationStatus status, Instant moment);
++    List<Reservation> findByStatusAndHoldUntilLessThanEqual(ReservationStatus status, Instant moment);
+ 
+     /** A member's reservations in these statuses with their titles, oldest first, for the member's own page (LIB-72). */
+     @EntityGraph(attributePaths = {"item"})
+diff --git a/src/main/java/com/team35/library/service/ReservationService.java b/src/main/java/com/team35/library/service/ReservationService.java
+index d961a09..9594053 100644
+--- a/src/main/java/com/team35/library/service/ReservationService.java
++++ b/src/main/java/com/team35/library/service/ReservationService.java
+@@ -77,13 +77,13 @@ public class ReservationService {
+     public int expireHolds() {
+         int expired = 0;
+         Instant now = clock.instant();
+-        for (Reservation hold : reservations.findByStatusAndHoldUntilBefore(ReservationStatus.READY, now)) {
++        for (Reservation hold : reservations.findByStatusAndHoldUntilLessThanEqual(ReservationStatus.READY, now)) {
+             // Lock the copy row as a desk lend does (ADR-001), then read the hold again: if the holder collected it
+             // in the meantime, the committed loan wins and the hold is left alone. No member row is locked here, so
+             // this cannot deadlock with a lend (member, then copy).
+             entityManager.refresh(hold.getCopy(), LockModeType.PESSIMISTIC_WRITE);
+             entityManager.refresh(hold);
+-            if (hold.getStatus() != ReservationStatus.READY || !hold.getHoldUntil().isBefore(now)) {
++            if (hold.getStatus() != ReservationStatus.READY || hold.getHoldUntil().isAfter(now)) {
+                 continue;
+             }
+             allocate(hold.expire());
+
+# F06: BR-14 exam period off by one: the last day of an exam period counts as outside it
+diff --git a/src/main/java/com/team35/library/domain/ExamPeriod.java b/src/main/java/com/team35/library/domain/ExamPeriod.java
+index d84ca1c..bc7d6f1 100644
+--- a/src/main/java/com/team35/library/domain/ExamPeriod.java
++++ b/src/main/java/com/team35/library/domain/ExamPeriod.java
+@@ -12,6 +12,6 @@ public record ExamPeriod(LocalDate from, LocalDate to) {
+     }
+ 
+     boolean contains(LocalDate day) {
+-        return !day.isBefore(from) && !day.isAfter(to);
++        return !day.isBefore(from) && day.isBefore(to);
+     }
+ }
+
+# F07: BR-14 hold windows swapped: 48 hours outside exams, 72 hours inside
+diff --git a/src/main/java/com/team35/library/domain/HoldWindowPolicy.java b/src/main/java/com/team35/library/domain/HoldWindowPolicy.java
+index e3877e2..d56376e 100644
+--- a/src/main/java/com/team35/library/domain/HoldWindowPolicy.java
++++ b/src/main/java/com/team35/library/domain/HoldWindowPolicy.java
+@@ -29,6 +29,6 @@ public class HoldWindowPolicy {
+     public Instant holdUntil(Instant setAsideAt) {
+         LocalDate day = LocalDate.ofInstant(setAsideAt, zone);
+         boolean inExams = examPeriods.stream().anyMatch(period -> period.contains(day));
+-        return setAsideAt.plus(inExams ? examPeriod : normal);
++        return setAsideAt.plus(inExams ? normal : examPeriod);
+     }
+ }
+
+# F08: S1-Q15 reservation ceiling off by one: a member with 5 open reservations can open a sixth
+diff --git a/src/main/java/com/team35/library/service/ReservationService.java b/src/main/java/com/team35/library/service/ReservationService.java
+index d961a09..d235f27 100644
+--- a/src/main/java/com/team35/library/service/ReservationService.java
++++ b/src/main/java/com/team35/library/service/ReservationService.java
+@@ -130,7 +130,7 @@ public class ReservationService {
+             throw new ReservationNotAllowedException("You have already reserved this title.");
+         }
+         long open = reservations.countByMemberAndStatusIn(member, OPEN);
+-        if (open >= MAX_OPEN_RESERVATIONS) {
++        if (open > MAX_OPEN_RESERVATIONS) {
+             throw new ReservationNotAllowedException(
+                     "You already have " + open + " open reservations (limit " + MAX_OPEN_RESERVATIONS + ").");
+         }
+
+# F09: BR-11 grace period off by one: one day more is charged
+diff --git a/src/main/java/com/team35/library/domain/FinePolicy.java b/src/main/java/com/team35/library/domain/FinePolicy.java
+index 47bac94..f10c299 100644
+--- a/src/main/java/com/team35/library/domain/FinePolicy.java
++++ b/src/main/java/com/team35/library/domain/FinePolicy.java
+@@ -37,7 +37,7 @@ public class FinePolicy {
+     public BigDecimal fineFor(MemberCategory category, Instant dueAt, Instant returnedAt) {
+         Tariff tariff = tariffs.get(category);
+         long daysLate = ChronoUnit.DAYS.between(LocalDate.ofInstant(dueAt, zone), LocalDate.ofInstant(returnedAt, zone));
+-        long chargedDays = daysLate - tariff.graceDays();
++        long chargedDays = daysLate - tariff.graceDays() + 1;
+         if (chargedDays <= 0) {
+             return BigDecimal.ZERO;
+         }
+
+# F10: BR-11 cap per item ignored
+diff --git a/src/main/java/com/team35/library/domain/FinePolicy.java b/src/main/java/com/team35/library/domain/FinePolicy.java
+index 47bac94..21b20d1 100644
+--- a/src/main/java/com/team35/library/domain/FinePolicy.java
++++ b/src/main/java/com/team35/library/domain/FinePolicy.java
+@@ -41,6 +41,6 @@ public class FinePolicy {
+         if (chargedDays <= 0) {
+             return BigDecimal.ZERO;
+         }
+-        return tariff.dailyRate().multiply(BigDecimal.valueOf(chargedDays)).min(tariff.cap());
++        return tariff.dailyRate().multiply(BigDecimal.valueOf(chargedDays));
+     }
+ }
+
+# F11: BR-05 unpaid-fine threshold off by one: a balance equal to the threshold (0 TL) blocks
+diff --git a/src/main/java/com/team35/library/domain/UnpaidFineBlockPolicy.java b/src/main/java/com/team35/library/domain/UnpaidFineBlockPolicy.java
+index 518dacf..33fd409 100644
+--- a/src/main/java/com/team35/library/domain/UnpaidFineBlockPolicy.java
++++ b/src/main/java/com/team35/library/domain/UnpaidFineBlockPolicy.java
+@@ -16,6 +16,6 @@ public class UnpaidFineBlockPolicy {
+ 
+     /** True if unpaid fines of this total block the member. */
+     public boolean blocks(BigDecimal unpaidFines) {
+-        return unpaidFines.compareTo(threshold) > 0;
++        return unpaidFines.compareTo(threshold) >= 0;
+     }
+ }
+
+# F12: S1-Q35 only one closed day skipped: a due day on a Sunday followed by a holiday stays on the holiday
+diff --git a/src/main/java/com/team35/library/domain/LoanPeriodPolicy.java b/src/main/java/com/team35/library/domain/LoanPeriodPolicy.java
+index c1491cd..13c0cd8 100644
+--- a/src/main/java/com/team35/library/domain/LoanPeriodPolicy.java
++++ b/src/main/java/com/team35/library/domain/LoanPeriodPolicy.java
+@@ -45,7 +45,7 @@ public class LoanPeriodPolicy {
+      */
+     public Instant dueAt(MemberCategory category, Instant loanedAt) {
+         LocalDate dueDay = loanedAt.atZone(zone).toLocalDate().plusDays(loanDaysByCategory.get(category));
+-        while (isClosed(dueDay)) {
++        if (isClosed(dueDay)) {
+             dueDay = dueDay.plusDays(1);
+         }
+         return dueDay.atTime(END_OF_DUE_DAY).atZone(zone).toInstant();
+
+# F13: LIB-34 waiter who already has the title on loan is no longer skipped
+diff --git a/src/main/java/com/team35/library/service/ReservationService.java b/src/main/java/com/team35/library/service/ReservationService.java
+index d961a09..5407191 100644
+--- a/src/main/java/com/team35/library/service/ReservationService.java
++++ b/src/main/java/com/team35/library/service/ReservationService.java
+@@ -152,8 +152,7 @@ public class ReservationService {
+     public void allocate(Copy returned) {
+         reservations.findByItemAndStatusOrderByReservedAtAscIdAsc(returned.getItem(), ReservationStatus.WAITING)
+                 .stream()
+-                .filter(waiting -> canBorrowNow(waiting.getMember())
+-                        && !loans.existsByMemberAndCopyItemAndStatus(waiting.getMember(), returned.getItem(), LoanStatus.ACTIVE))
++                .filter(waiting -> canBorrowNow(waiting.getMember()))
+                 .filter(this::stillWaitingAfterLock)
+                 .findFirst()
+                 .ifPresent(first -> first.setAside(returned, holdWindow.holdUntil(clock.instant())));
+

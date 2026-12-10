@@ -126,11 +126,36 @@ class ReturnAllocationIT {
 
     @Test
     void aWaiterAtTheBorrowingLimitIsSkippedAndKeepsTheirPlace() {
+        // The three loans are copies of the reserved title, so the LIB-34 rule (title already on loan) also skips this
+        // waiter; aWaiterAtTheBorrowingLimitWithOtherTitlesIsSkipped checks the limit on its own (LIB-51).
         Reservation first = waiting("first.waiter", 48);
         Reservation second = waiting("second.waiter", 24);
         lendCopy("BC-0101", "first.waiter");
         lendCopy("BC-0102", "first.waiter");
         lendCopy("BC-0103", "first.waiter");
+
+        loanService.returnCopy("BC-0001");
+
+        assertThat(reload(second).getStatus()).isEqualTo(ReservationStatus.READY);
+        assertThat(reload(first).getStatus()).isEqualTo(ReservationStatus.WAITING);
+        assertThat(reservationService.queuePosition(first.getId())).isEqualTo(1);
+    }
+
+    /**
+     * LIB-51 (fault F04 in docs/evidence/fault-injection.md): a waiter whose three loans are of other titles is at the
+     * borrowing limit (S1-Q17), so the returned copy goes to the next waiter.
+     */
+    @Test
+    void aWaiterAtTheBorrowingLimitWithOtherTitlesIsSkipped() {
+        Reservation first = waiting("first.waiter", 48);
+        Reservation second = waiting("second.waiter", 24);
+        Member firstWaiter = members.findByUsername("first.waiter").orElseThrow();
+        for (int n = 1; n <= 3; n++) {
+            Copy other = copies.save(new Copy(items.save(new Item("978000000051" + n, "Synthetic Other " + n,
+                    "Test Author")), "BC-051" + n));
+            loans.save(other.lendTo(firstWaiter, NOW.minus(Duration.ofDays(3)), policy));
+            copies.save(other);
+        }
 
         loanService.returnCopy("BC-0001");
 
