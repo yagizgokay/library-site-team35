@@ -10,10 +10,14 @@ import com.team35.library.repo.LoanRepository;
 import java.time.Instant;
 import java.util.List;
 import java.util.Locale;
+import java.util.function.Function;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** Catalogue search for members: titles with their availability (LIB-27, UR-03). */
+/** Catalogue search for members: titles with their availability (LIB-27, UR-03), 20 per page (LIB-77). */
 @Service
 public class CatalogueService {
 
@@ -27,20 +31,39 @@ public class CatalogueService {
         this.loans = loans;
     }
 
-    /** Finds titles whose title, author or ISBN contains the query. */
+    /** Titles shown on one page of the list or of the results (LIB-77, CR-02). */
+    public static final int PAGE_SIZE = 20;
+
+    /** The first page of {@link #search(String, int)}. */
     @Transactional(readOnly = true)
     public CatalogueSearch search(String query) {
+        return search(query, 1);
+    }
+
+    /**
+     * One page of titles: every title by title when the query is empty (CR-02), otherwise the titles whose title,
+     * author or ISBN contains the query. Pages count from 1; a page before the first or past the last shows the
+     * first or the last page.
+     */
+    @Transactional(readOnly = true)
+    public CatalogueSearch search(String query, int page) {
         String text = query == null ? "" : query.strip();
-        if (text.isEmpty()) {
-            return new CatalogueSearch(List.of(), "Enter a title, author or ISBN to search.");
+        Function<Pageable, Page<Item>> find = text.isEmpty()
+                ? items::listAll
+                : pageable -> items.search(text.toLowerCase(Locale.ROOT), pageable);
+
+        Page<Item> found = find.apply(PageRequest.of(Math.max(page, 1) - 1, PAGE_SIZE));
+        if (found.getTotalPages() > 0 && found.getNumber() >= found.getTotalPages()) {
+            found = find.apply(PageRequest.of(found.getTotalPages() - 1, PAGE_SIZE));
         }
-        List<TitleAvailability> titles = items.search(text.toLowerCase(Locale.ROOT)).stream()
-                .map(this::availability)
-                .toList();
+        List<TitleAvailability> titles = found.getContent().stream().map(this::availability).toList();
+
+        String message = null;
         if (titles.isEmpty()) {
-            return new CatalogueSearch(titles, "No titles match \"" + text + "\".");
+            message = text.isEmpty() ? "The catalogue has no titles yet." : "No titles match \"" + text + "\".";
         }
-        return new CatalogueSearch(titles, null);
+        return new CatalogueSearch(titles, message, found.getNumber() + 1, Math.max(found.getTotalPages(), 1),
+                found.getTotalElements());
     }
 
     private TitleAvailability availability(Item item) {

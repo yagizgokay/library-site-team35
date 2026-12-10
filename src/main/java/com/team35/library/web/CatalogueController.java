@@ -20,7 +20,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 /**
- * Catalogue search page for signed-in members and librarians (LIB-70, UR-03).
+ * Catalogue search page for signed-in members and librarians (LIB-70, UR-03). Without a search it lists every
+ * title, 20 per page (LIB-77, CR-02).
  *
  * <p>Each row carries only title data and copy counts, never who holds a copy (UR-08, BR-19).
  */
@@ -43,12 +44,14 @@ public class CatalogueController {
     }
 
     @GetMapping("/catalogue")
-    public String catalogue(@RequestParam(name = "q", required = false) String query, Model model) {
-        CatalogueSearch result = catalogue.search(query);
+    public String catalogue(@RequestParam(name = "q", required = false) String query,
+            @RequestParam(name = "page", defaultValue = "1") int page, Model model) {
+        CatalogueSearch result = catalogue.search(query, page);
         List<CatalogueRow> rows = result.titles().stream().map(this::toRow).toList();
         model.addAttribute("query", query == null ? "" : query.strip());
         model.addAttribute("rows", rows);
         model.addAttribute("message", result.message());
+        model.addAttribute("result", result);
         return "catalogue";
     }
 
@@ -63,10 +66,11 @@ public class CatalogueController {
      * LIB-71 (UR-04, SR-10): the signed-in member reserves a title for themselves and is sent back to the same search
      * (Post/Redirect/Get, so a reload never reserves again). The queue position is read after the reservation is
      * saved; the member never sees who is ahead (S1-Q05). Every refusal is shown in plain words and changes nothing.
+     * The member returns to the same page of the list (LIB-77).
      */
     @PostMapping("/catalogue/reserve")
     public String reserve(@RequestParam String isbn, @RequestParam(name = "q", required = false) String query,
-            Principal principal, RedirectAttributes next) {
+            @RequestParam(name = "page", defaultValue = "1") int page, Principal principal, RedirectAttributes next) {
         try {
             Reservation reservation = reservations.reserve(isbn.strip(), principal.getName());
             int position = reservations.queuePosition(reservation.getId());
@@ -76,6 +80,9 @@ public class CatalogueController {
             next.addFlashAttribute("reserveError", refused.getMessage());
         }
         next.addAttribute("q", query == null ? "" : query.strip());
+        if (page > 1) {
+            next.addAttribute("page", page);
+        }
         return "redirect:/catalogue";
     }
 }

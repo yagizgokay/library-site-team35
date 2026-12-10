@@ -150,15 +150,69 @@ class CatalogueServiceIT {
     }
 
     @Test
-    void anEmptySearchShowsAMessageInsteadOfAnError() {
-        Item item = items.save(new Item("9780000000006", "Synthetic Title", "Test Author"));
-        copies.save(new Copy(item, "BC-0501"));
+    void anEmptySearchListsEveryTitleByTitle() {
+        // CR-02 (LIB-77): opening the catalogue without a search lists the whole catalogue instead of a hint.
+        copies.save(new Copy(items.save(new Item("9780000000063", "Synthetic Gamma", "Test Author")), "BC-0503"));
+        copies.save(new Copy(items.save(new Item("9780000000061", "Synthetic Alpha", "Test Author")), "BC-0501"));
+        copies.save(new Copy(items.save(new Item("9780000000062", "Synthetic Beta", "Test Author")), "BC-0502"));
 
         for (String empty : new String[] {null, "", "   "}) {
             CatalogueSearch result = service.search(empty);
-            assertThat(result.titles()).as("no titles for an empty search").isEmpty();
-            assertThat(result.message()).isEqualTo("Enter a title, author or ISBN to search.");
+            assertThat(result.titles()).extracting(TitleAvailability::title).as("every title, by title")
+                    .containsExactly("Synthetic Alpha", "Synthetic Beta", "Synthetic Gamma");
+            assertThat(result.message()).as("no hint when titles are listed").isNull();
+            assertThat(result.totalTitles()).isEqualTo(3);
+            assertThat(result.titles().get(0).available()).as("availability is shown in the list too").isEqualTo(1);
         }
+    }
+
+    @Test
+    void theListShowsTwentyTitlesPerPageAndAPagePastTheEndShowsTheLastPage() {
+        for (int n = 1; n <= 45; n++) {
+            items.save(new Item(String.format("97800000081%02d", n), String.format("Synthetic Paged %02d", n),
+                    "Test Author"));
+        }
+
+        CatalogueSearch first = service.search("", 1);
+        assertThat(first.titles()).hasSize(20);
+        assertThat(first.titles().get(0).title()).isEqualTo("Synthetic Paged 01");
+        assertThat(first.page()).isEqualTo(1);
+        assertThat(first.pageCount()).isEqualTo(3);
+        assertThat(first.totalTitles()).isEqualTo(45);
+
+        CatalogueSearch last = service.search("", 3);
+        assertThat(last.titles()).extracting(TitleAvailability::title).as("titles 41 to 45")
+                .containsExactly("Synthetic Paged 41", "Synthetic Paged 42", "Synthetic Paged 43",
+                        "Synthetic Paged 44", "Synthetic Paged 45");
+
+        CatalogueSearch pastTheEnd = service.search("", 9);
+        assertThat(pastTheEnd.page()).as("a page past the end shows the last page").isEqualTo(3);
+        assertThat(pastTheEnd.titles()).hasSize(5);
+        assertThat(service.search("", 0).page()).as("a page before the first shows the first").isEqualTo(1);
+    }
+
+    @Test
+    void aSearchIsAlsoSplitIntoPagesOfTwenty() {
+        for (int n = 1; n <= 25; n++) {
+            items.save(new Item(String.format("97800000082%02d", n), String.format("Synthetic Match %02d", n),
+                    "Test Author"));
+        }
+        items.save(new Item("9780000008299", "Synthetic Other", "Test Author"));
+
+        CatalogueSearch second = service.search("synthetic match", 2);
+
+        assertThat(second.totalTitles()).as("only matching titles are counted").isEqualTo(25);
+        assertThat(second.pageCount()).isEqualTo(2);
+        assertThat(second.titles()).hasSize(5);
+        assertThat(second.titles().get(0).title()).isEqualTo("Synthetic Match 21");
+    }
+
+    @Test
+    void aCatalogueWithNoTitlesShowsAMessageInsteadOfAnEmptyList() {
+        CatalogueSearch result = service.search(null);
+
+        assertThat(result.titles()).isEmpty();
+        assertThat(result.message()).isEqualTo("The catalogue has no titles yet.");
     }
 
     @Test

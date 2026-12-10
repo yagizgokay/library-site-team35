@@ -210,13 +210,69 @@ class CataloguePageIT {
     }
 
     @Test
-    void thePageWithoutASearchShowsTheSearchFormAndAHint() throws Exception {
+    void openingTheCatalogueListsEveryTitleWithItsAvailability() throws Exception {
+        // CR-02 (LIB-77): members see which titles the library has without knowing what to search for.
         mvc.perform(get("/catalogue"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(allOf(
                         containsString("name=\"q\""),
-                        containsString("Enter a title, author or ISBN to search."),
-                        not(containsString("<table")))));
+                        containsString("Synthetic Catalogue Compilers"),
+                        containsString("Synthetic Catalogue Patterns"),
+                        containsString("2 of 3 available"),
+                        containsString("0 of 2 available"),
+                        containsString("Earliest due date: 2026-12-12"),
+                        containsString("Titles 1–2 of 2"),
+                        not(containsString("Enter a title, author or ISBN to search.")),
+                        not(containsString("Catalogue Borrower Name")),
+                        not(containsString("cat.borrower")),
+                        not(containsString("CC-0001")))));
+    }
+
+    private void addPagedTitles(int count) {
+        for (int n = 1; n <= count; n++) {
+            items.save(new Item(String.format("97800000073%02d", n), String.format("Synthetic Paged Title %02d", n),
+                    "Pat Pager"));
+        }
+    }
+
+    @Test
+    void nextAndPreviousLinksMoveBetweenPagesAndKeepTheSearch() throws Exception {
+        addPagedTitles(25);
+
+        mvc.perform(get("/catalogue").param("q", "paged"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(allOf(
+                        containsString("Titles 1–20 of 25"),
+                        containsString("Synthetic Paged Title 20"),
+                        not(containsString("Synthetic Paged Title 21")),
+                        containsString("href=\"/catalogue?q=paged&amp;page=2\" rel=\"next\""),
+                        not(containsString("rel=\"prev\"")))));
+
+        mvc.perform(get("/catalogue").param("q", "paged").param("page", "2"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(allOf(
+                        containsString("Titles 21–25 of 25"),
+                        containsString("Synthetic Paged Title 21"),
+                        not(containsString("Synthetic Paged Title 20<")),
+                        containsString("href=\"/catalogue?q=paged&amp;page=1\" rel=\"prev\""),
+                        not(containsString("rel=\"next\"")))));
+    }
+
+    @Test
+    void theFullListHasPagesTooAndAPagePastTheEndShowsTheLastPage() throws Exception {
+        addPagedTitles(25);
+
+        mvc.perform(get("/catalogue"))
+                .andExpect(content().string(allOf(
+                        containsString("Titles 1–20 of 27"),
+                        containsString("href=\"/catalogue?page=2\" rel=\"next\""))));
+
+        mvc.perform(get("/catalogue").param("page", "99"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(allOf(
+                        containsString("Titles 21–27 of 27"),
+                        containsString("href=\"/catalogue?page=1\" rel=\"prev\""),
+                        not(containsString("rel=\"next\"")))));
     }
 
     @Test
