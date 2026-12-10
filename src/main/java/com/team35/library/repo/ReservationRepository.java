@@ -40,6 +40,10 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
     List<Reservation> findByMemberUsernameAndStatusInOrderByReservedAtAscIdAsc(String username,
             Collection<ReservationStatus> statuses);
 
+    /** Reservations in this status with their copy, title and member, soonest hold deadline first (LIB-41). */
+    @EntityGraph(attributePaths = {"copy", "item", "member"})
+    List<Reservation> findByStatusOrderByHoldUntilAscIdAsc(ReservationStatus status);
+
     /** The reservation that holds this copy in the given status, for example READY on the hold shelf. */
     @EntityGraph(attributePaths = {"member"})
     Optional<Reservation> findByCopyAndStatus(Copy copy, ReservationStatus status);
