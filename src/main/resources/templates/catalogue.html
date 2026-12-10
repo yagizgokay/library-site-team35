@@ -3,50 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <title>Catalogue</title>
+    <th:block th:replace="~{fragments/layout :: headLinks}"></th:block>
 </head>
 <body>
-<h1>Catalogue</h1>
+<header th:replace="~{fragments/layout :: topbar}"></header>
+<main class="container">
+    <div class="page-head member">
+        <span class="tile"><svg th:replace="~{fragments/layout :: icon('book')}"></svg></span>
+        <div class="head-text">
+            <h1>Catalogue</h1>
+            <p class="lead">Search by title, author or ISBN and see what is on the shelf.</p>
+        </div>
+    </div>
 
-<form th:action="@{/catalogue}" method="get" role="search">
-    <label for="q">Title, author or ISBN</label>
-    <input id="q" name="q" type="search" th:value="${query}" autofocus>
-    <button type="submit">Search</button>
-</form>
-
-<p th:if="${reserved}" role="status" th:text="${reserved}">You are number 1 in the queue for Title.</p>
-<p th:if="${reserveError}" role="alert" th:text="${reserveError}">Refusal reason</p>
-
-<p th:if="${message != null}" th:text="${message}">Enter a title, author or ISBN to search.</p>
-
-<table th:unless="${rows.isEmpty()}">
-    <caption>Titles that match your search. A title with no copy on the shelf shows when the first copy is due back.</caption>
-    <thead>
-    <tr>
-        <th scope="col">Title</th>
-        <th scope="col">Author</th>
-        <th scope="col">ISBN</th>
-        <th scope="col">Availability</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="row : ${rows}" th:attr="data-isbn=${row.isbn()}">
-        <td th:text="${row.title()}">Title</td>
-        <td th:text="${row.author()}">Author</td>
-        <td th:text="${row.isbn()}">9780000000000</td>
-        <td>
-            <span th:text="${row.available()} + ' of ' + ${row.total()} + ' available'">2 of 3 available</span>
-            <span th:if="${row.earliestDueDate() != null}"
-                  th:text="'Earliest due date: ' + ${row.earliestDueDate()}">Earliest due date: 2026-12-12</span>
-            <form th:if="${row.reservable()}" th:action="@{/catalogue/reserve}" method="post">
-                <input type="hidden" name="isbn" th:value="${row.isbn()}">
-                <input type="hidden" name="q" th:value="${query}">
-                <button type="submit" th:attr="aria-label='Reserve ' + ${row.title()}">Reserve</button>
+    <div class="card">
+        <div class="card-body">
+            <form th:action="@{/catalogue}" method="get" role="search">
+                <label for="q">Title, author or ISBN</label>
+                <div class="search-row">
+                    <input id="q" name="q" type="search" th:value="${query}" autofocus>
+                    <button type="submit"><svg th:replace="~{fragments/layout :: icon('search')}"></svg> Search</button>
+                </div>
             </form>
-        </td>
-    </tr>
-    </tbody>
-</table>
+        </div>
+    </div>
 
-<p><a th:href="@{/}">Back to the start page</a></p>
+    <p th:if="${reserved}" role="status" class="alert alert-success" th:text="${reserved}">You are number 1 in the queue for Title.</p>
+    <p th:if="${reserveError}" role="alert" class="alert alert-danger" th:text="${reserveError}">Refusal reason</p>
+
+    <p th:if="${message != null}" class="alert alert-info" th:text="${message}">Enter a title, author or ISBN to search.</p>
+
+    <div class="card" th:unless="${rows.isEmpty()}">
+        <div class="table-wrap">
+            <table class="blue">
+                <caption>Titles that match your search. A title with no copy on the shelf shows when the first copy is due back.</caption>
+                <thead>
+                <tr>
+                    <th scope="col">Title</th>
+                    <th scope="col">Author</th>
+                    <th scope="col">ISBN</th>
+                    <th scope="col">Availability</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="row : ${rows}" th:attr="data-isbn=${row.isbn()}">
+                    <td class="title" th:text="${row.title()}">Title</td>
+                    <td th:text="${row.author()}">Author</td>
+                    <td class="mono" th:text="${row.isbn()}">9780000000000</td>
+                    <td>
+                        <span th:class="${row.available() > 0} ? 'label state-available' : 'label state-none'"
+                              th:text="${row.available()} + ' of ' + ${row.total()} + ' available'">2 of 3 available</span>
+                        <span th:if="${row.earliestDueDate() != null}" class="sub"
+                              th:text="'Earliest due date: ' + ${row.earliestDueDate()}">Earliest due date: 2026-12-12</span>
+                        <form th:if="${row.reservable()}" th:action="@{/catalogue/reserve}" method="post" class="sub">
+                            <input type="hidden" name="isbn" th:value="${row.isbn()}">
+                            <input type="hidden" name="q" th:value="${query}">
+                            <button type="submit" class="button-small" th:attr="aria-label='Reserve ' + ${row.title()}">Reserve</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <a class="back-link" th:href="@{/}"><svg th:replace="~{fragments/layout :: icon('arrow-left')}"></svg> Back to the start page</a>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>

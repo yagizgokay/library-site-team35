@@ -3,98 +3,121 @@
 <head>
     <meta charset="UTF-8">
     <title>My loans</title>
+    <th:block th:replace="~{fragments/layout :: headLinks}"></th:block>
 </head>
 <body>
-<h1>My loans</h1>
+<header th:replace="~{fragments/layout :: topbar}"></header>
+<main class="container">
+    <div class="page-head member">
+        <span class="tile"><svg th:replace="~{fragments/layout :: icon('book')}"></svg></span>
+        <div class="head-text">
+            <h1>My loans</h1>
+            <p class="lead">Track your loans, due dates, reservations and fines.</p>
+        </div>
+    </div>
 
-<p th:if="${loans.isEmpty()}">You have no items on loan.</p>
+    <div class="card">
+        <h2 class="card-head"><svg th:replace="~{fragments/layout :: icon('list')}"></svg> Items on loan</h2>
 
-<table th:unless="${loans.isEmpty()}">
-    <caption>Items you have on loan, soonest due date first. An item is due at the end of its due date.</caption>
-    <thead>
-    <tr>
-        <th scope="col">Title</th>
-        <th scope="col">Barcode</th>
-        <th scope="col">Due date</th>
-        <th scope="col">Status</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="loan : ${loans}" th:attr="data-barcode=${loan.barcode},data-overdue=${loan.overdue}">
-        <td th:text="${loan.title}">Title</td>
-        <td th:text="${loan.barcode}">Barcode</td>
-        <td th:text="${loan.dueDate}">2026-12-21</td>
-        <td th:if="${loan.overdue}"><strong>Overdue</strong></td>
-        <td th:unless="${loan.overdue}">On loan</td>
-    </tr>
-    </tbody>
-</table>
+        <p th:if="${loans.isEmpty()}" class="card-note">You have no items on loan.</p>
 
-<section id="reservations" aria-labelledby="reservations-heading">
-    <h2 id="reservations-heading">Reservations</h2>
+        <div class="table-wrap" th:unless="${loans.isEmpty()}">
+            <table>
+                <caption>Items you have on loan, soonest due date first. An item is due at the end of its due date.</caption>
+                <thead>
+                <tr>
+                    <th scope="col">Title</th>
+                    <th scope="col">Barcode</th>
+                    <th scope="col">Due date</th>
+                    <th scope="col">Status</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="loan : ${loans}" th:attr="data-barcode=${loan.barcode},data-overdue=${loan.overdue}">
+                    <td class="title" th:text="${loan.title}">Title</td>
+                    <td class="mono" th:text="${loan.barcode}">Barcode</td>
+                    <td th:text="${loan.dueDate}">2026-12-21</td>
+                    <td th:if="${loan.overdue}"><span class="label state-overdue">Overdue</span></td>
+                    <td th:unless="${loan.overdue}"><span class="label state-on-loan">On loan</span></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
 
-    <p th:if="${reservations.isEmpty()}">You have no open reservations.</p>
+    <section id="reservations" class="card" aria-labelledby="reservations-heading">
+        <h2 id="reservations-heading" class="card-head"><svg th:replace="~{fragments/layout :: icon('bookmark')}"></svg> Reservations</h2>
 
-    <table th:unless="${reservations.isEmpty()}">
-        <caption>Your open reservations, oldest first. A copy that is ready stays on the hold shelf until the time shown.</caption>
-        <thead>
-        <tr>
-            <th scope="col">Title</th>
-            <th scope="col">Status</th>
-            <th scope="col">Queue or pickup</th>
-            <th scope="col">Action</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="reservation : ${reservations}" th:attr="data-status=${reservation.status()}">
-            <td th:text="${reservation.title()}">Title</td>
-            <td th:if="${reservation.queuePosition() != null}">Waiting</td>
-            <td th:if="${reservation.queuePosition() != null}"
-                th:text="'Number ' + ${reservation.queuePosition()} + ' in the queue'">Number 2 in the queue</td>
-            <td th:if="${reservation.pickupBy() != null}"><strong>Ready for pickup</strong></td>
-            <td th:if="${reservation.pickupBy() != null}"
-                th:text="'Pick up by ' + ${#temporals.format(reservation.pickupBy(), 'yyyy-MM-dd HH:mm')}">Pick up by 2026-12-11 10:00</td>
-            <td>
-                <form th:action="@{/my/reservations/{id}/cancel(id=${reservation.id()})}" method="post">
-                    <button type="submit" th:attr="aria-label='Cancel reservation of ' + ${reservation.title()}">Cancel</button>
-                </form>
-            </td>
-        </tr>
-        </tbody>
-    </table>
-</section>
+        <p th:if="${reservations.isEmpty()}" class="card-note">You have no open reservations.</p>
 
-<section id="fines" aria-labelledby="fines-heading">
-    <h2 id="fines-heading">Unpaid fines</h2>
+        <div class="table-wrap" th:unless="${reservations.isEmpty()}">
+            <table>
+                <caption>Your open reservations, oldest first. A copy that is ready stays on the hold shelf until the time shown.</caption>
+                <thead>
+                <tr>
+                    <th scope="col">Title</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Queue or pickup</th>
+                    <th scope="col">Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="reservation : ${reservations}" th:attr="data-status=${reservation.status()}">
+                    <td class="title" th:text="${reservation.title()}">Title</td>
+                    <td th:if="${reservation.queuePosition() != null}"><span class="label state-waiting">Waiting</span></td>
+                    <td th:if="${reservation.queuePosition() != null}"
+                        th:text="'Number ' + ${reservation.queuePosition()} + ' in the queue'">Number 2 in the queue</td>
+                    <td th:if="${reservation.pickupBy() != null}"><span class="label state-ready">Ready for pickup</span></td>
+                    <td th:if="${reservation.pickupBy() != null}"
+                        th:text="'Pick up by ' + ${#temporals.format(reservation.pickupBy(), 'yyyy-MM-dd HH:mm')}">Pick up by 2026-12-11 10:00</td>
+                    <td>
+                        <form th:action="@{/my/reservations/{id}/cancel(id=${reservation.id()})}" method="post">
+                            <button type="submit" th:attr="aria-label='Cancel reservation of ' + ${reservation.title()}">Cancel</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
 
-    <p th:if="${fines.fines().isEmpty()}">You have no unpaid fines.</p>
+    <section id="fines" class="card" aria-labelledby="fines-heading">
+        <h2 id="fines-heading" class="card-head"><svg th:replace="~{fragments/layout :: icon('receipt')}"></svg> Unpaid fines</h2>
 
-    <table th:unless="${fines.fines().isEmpty()}">
-        <caption>Fines for items returned late, oldest first.</caption>
-        <thead>
-        <tr>
-            <th scope="col">Title</th>
-            <th scope="col">Barcode</th>
-            <th scope="col">Days late</th>
-            <th scope="col">Amount</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="fine : ${fines.fines()}">
-            <td th:text="${fine.title()}">Title</td>
-            <td th:text="${fine.barcode()}">Barcode</td>
-            <td th:text="${fine.daysLate() == 1 ? '1 day late' : fine.daysLate() + ' days late'}">3 days late</td>
-            <td th:text="${#numbers.formatDecimal(fine.amount(), 1, 2, 'POINT')} + ' TL'">20.00 TL</td>
-        </tr>
-        </tbody>
-    </table>
+        <p th:if="${fines.fines().isEmpty()}" class="card-note">You have no unpaid fines.</p>
 
-    <p th:unless="${fines.fines().isEmpty()}"><strong
-            th:text="'Total owed: ' + ${#numbers.formatDecimal(fines.total(), 1, 2, 'POINT')} + ' TL'">Total owed: 50.00 TL</strong></p>
+        <div class="table-wrap" th:unless="${fines.fines().isEmpty()}">
+            <table>
+                <caption>Fines for items returned late, oldest first.</caption>
+                <thead>
+                <tr>
+                    <th scope="col">Title</th>
+                    <th scope="col">Barcode</th>
+                    <th scope="col">Days late</th>
+                    <th scope="col">Amount</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="fine : ${fines.fines()}">
+                    <td class="title" th:text="${fine.title()}">Title</td>
+                    <td class="mono" th:text="${fine.barcode()}">Barcode</td>
+                    <td th:text="${fine.daysLate() == 1 ? '1 day late' : fine.daysLate() + ' days late'}">3 days late</td>
+                    <td th:text="${#numbers.formatDecimal(fine.amount(), 1, 2, 'POINT')} + ' TL'">20.00 TL</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
 
-    <p>Fines are paid at the circulation desk.</p>
-</section>
+        <div class="card-body">
+            <p th:unless="${fines.fines().isEmpty()}" class="total"><strong
+                    th:text="'Total owed: ' + ${#numbers.formatDecimal(fines.total(), 1, 2, 'POINT')} + ' TL'">Total owed: 50.00 TL</strong></p>
 
-<p><a th:href="@{/}">Back to the start page</a></p>
+            <p class="muted">Fines are paid at the circulation desk.</p>
+        </div>
+    </section>
+
+    <a class="back-link" th:href="@{/}"><svg th:replace="~{fragments/layout :: icon('arrow-left')}"></svg> Back to the start page</a>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>

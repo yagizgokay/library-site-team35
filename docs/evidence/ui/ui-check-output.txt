@@ -1,0 +1,25 @@
+01-sign-in 1366x768: sideways=false lowest=6.45 below4.5=0 | 375x812: sideways=false lowest=6.45 below4.5=0
+02-sign-in-error 1366x768: sideways=false lowest=6.45 below4.5=0 | 375x812: sideways=false lowest=6.45 below4.5=0
+04-home-librarian 1366x768: sideways=false lowest=5.91 below4.5=0 | 375x812: sideways=false lowest=5.91 below4.5=0
+05-catalogue-reserved 1366x768: sideways=false lowest=5.91 below4.5=0 | 375x812: sideways=false lowest=5.91 below4.5=0
+03-home-member 1366x768: sideways=false lowest=5.91 below4.5=0 | 375x812: sideways=false lowest=5.91 below4.5=0
+06-catalogue-search 1366x768: sideways=false lowest=5.91 below4.5=0 | 375x812: sideways=false lowest=5.91 below4.5=0
+09-desk-return 1366x768: sideways=false lowest=6.13 below4.5=0 | 375x812: sideways=false lowest=6.13 below4.5=0
+07-my-loans-on-loan 1366x768: sideways=false lowest=5.91 below4.5=0 | 375x812: sideways=false lowest=5.91 below4.5=0
+13-forbidden-403 1366x768: sideways=false lowest=6.44 below4.5=0 | 375x812: sideways=false lowest=6.44 below4.5=0
+14-not-found-404 1366x768: sideways=false lowest=6.44 below4.5=0 | 375x812: sideways=false lowest=6.44 below4.5=0
+08-my-loans-reservations 1366x768: sideways=false lowest=5.91 below4.5=0 | 375x812: sideways=false lowest=5.91 below4.5=0
+10-desk-refused 1366x768: sideways=false lowest=6.13 below4.5=0 | 375x812: sideways=false lowest=6.13 below4.5=0
+12-hold-shelf 1366x768: sideways=false lowest=6.13 below4.5=0 | 375x812: sideways=false lowest=6.13 below4.5=0
+11-desk-preview 1366x768: sideways=false lowest=6.13 below4.5=0 | 375x812: sideways=false lowest=6.13 below4.5=0
+keyboard loan: Lent Synthetic Software Engineering (SEED-0001) to Synthetic Graduate One. Due back on 2026-12-24.
+tab stops: 17 all visible: true
+{
+  "views": 14,
+  "screenshots": 29,
+  "anyPageScrollsSideways": false,
+  "textsBelow45": 0,
+  "lowestContrast": 5.91,
+  "keyboardLoanSucceeded": true,
+  "everyDeskTabStopHasVisibleFocus": true
+}

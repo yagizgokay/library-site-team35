@@ -3,25 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <title>Circulation desk</title>
+    <th:block th:replace="~{fragments/layout :: headLinks}"></th:block>
 </head>
 <body>
-<h1>Circulation desk</h1>
-<p><a th:href="@{/librarian/hold-shelf}">Hold shelf</a></p>
+<header th:replace="~{fragments/layout :: topbar}"></header>
+<main class="container">
+<div class="page-head">
+    <span class="head-icon"><svg th:replace="~{fragments/layout :: icon('clipboard')}"></svg></span>
+    <div class="head-text">
+        <h1>Circulation desk</h1>
+        <p class="lead">Lend, return and withdraw copies, clear fines and keep an eye on the hold shelf.</p>
+    </div>
+    <div class="head-actions">
+        <a class="button button-success" th:href="@{/librarian/hold-shelf}"><svg th:replace="~{fragments/layout :: icon('inbox')}"></svg> Hold shelf</a>
+    </div>
+</div>
 
-<section aria-labelledby="lend-heading">
-    <h2 id="lend-heading">Lend a copy</h2>
+<div class="desk-grid">
+<div>
+<section class="card" aria-labelledby="lend-heading">
+    <h2 id="lend-heading" class="card-head primary"><svg th:replace="~{fragments/layout :: icon('box')}"></svg> Lend a copy</h2>
+    <div class="card-body">
 
-    <p th:if="${lendError}" role="alert" th:text="${lendError}">Refusal reason</p>
+    <p th:if="${lendError}" role="alert" class="alert alert-danger" th:text="${lendError}">Refusal reason</p>
 
-    <div th:if="${lent}" role="status">
-        <p th:text="${lent}">Lent title (barcode) to member.</p>
-        <p th:text="|Due back on ${dueDate}.|">Due back on date.</p>
+    <div th:if="${lent}" role="status" class="alert alert-success">
+        <div>
+            <p th:text="${lent}">Lent title (barcode) to member.</p>
+            <p th:text="|Due back on ${dueDate}.|">Due back on date.</p>
+        </div>
     </div>
 
     <div th:if="${preview}">
         <h3 th:text="${preview.refusal == null} ? 'Check before confirming' : 'This loan would be refused'">Check before confirming</h3>
-        <p th:if="${preview.refusal}" role="alert" th:text="${preview.refusal}">Refusal reason</p>
-        <dl>
+        <p th:if="${preview.refusal}" role="alert" class="alert alert-danger" th:text="${preview.refusal}">Refusal reason</p>
+        <dl class="facts">
             <dt>Member</dt>
             <dd th:text="|${preview.fullName} (${preview.category})|">Full name (category)</dd>
             <dt>Items on loan</dt>
@@ -31,87 +47,48 @@
             <dt>Title</dt>
             <dd th:text="${preview.title}">Title</dd>
             <dt>Copy</dt>
-            <dd th:text="|${preview.barcode} (${preview.copyState})|">Barcode (state)</dd>
+            <!--/* Fixed class names: lower-casing by the request locale gave "state-avaılable" in Turkish. */-->
+            <dd th:with="stateClass=${ {'AVAILABLE':'available', 'LOANED':'loaned', 'RESERVED':'reserved', 'WITHDRAWN':'withdrawn'}[preview.copyState.name()] }"
+                >[[${preview.barcode}]] (<span th:class="'label state-' + ${stateClass}" th:text="${preview.copyState}">AVAILABLE</span>)</dd>
             <th:block th:if="${preview.refusal == null}">
                 <dt>Due date if lent now</dt>
                 <dd th:text="${preview.dueDate}">Due date</dd>
             </th:block>
         </dl>
-        <form th:if="${preview.refusal == null}" th:action="@{/librarian/desk/lend}" method="post">
+        <form th:if="${preview.refusal == null}" th:action="@{/librarian/desk/lend}" method="post" class="actions">
             <input type="hidden" name="barcode" th:value="${barcode}">
             <input type="hidden" name="username" th:value="${username}">
-            <button type="submit" autofocus>Confirm loan</button>
-            <a th:href="@{/librarian/desk}">Cancel</a>
+            <button type="submit" class="button-success button-block" autofocus>Confirm loan</button>
+            <a class="button button-secondary button-block" th:href="@{/librarian/desk}">Cancel</a>
         </form>
     </div>
 
     <form th:if="${preview == null or preview.refusal != null}" th:action="@{/librarian/desk/lend/preview}" method="post">
-        <label for="lend-barcode">Copy barcode</label>
-        <input id="lend-barcode" name="barcode" required th:value="${barcode}"
-               th:autofocus="${receipt == null and returnError == null and withdrawn == null and withdrawError == null
-                              and finesUsername == null and fineError == null and fineToClear == null}">
-        <label for="lend-username">Member username</label>
-        <input id="lend-username" name="username" required th:value="${username}">
-        <button type="submit">Preview</button>
+        <div class="field">
+            <label for="lend-barcode">Copy barcode</label>
+            <input id="lend-barcode" name="barcode" required th:value="${barcode}"
+                   th:autofocus="${receipt == null and returnError == null and withdrawn == null and withdrawError == null
+                                  and finesUsername == null and fineError == null and fineToClear == null}">
+        </div>
+        <div class="field">
+            <label for="lend-username">Member username</label>
+            <input id="lend-username" name="username" required th:value="${username}">
+        </div>
+        <button type="submit" class="button-success button-block">Preview</button>
     </form>
-</section>
-
-<section aria-labelledby="return-heading">
-    <h2 id="return-heading">Record a return</h2>
-
-    <p th:if="${returnError}" role="alert" th:text="${returnError}">Refusal reason</p>
-
-    <div th:if="${receipt}" role="status">
-        <p th:text="|Returned ${receipt.title} (${receipt.barcode}).|">Returned title (barcode).</p>
-        <p th:if="${receipt.fine.signum() > 0}"
-           th:text="|Fine: ${#numbers.formatDecimal(receipt.fine, 1, 2, 'POINT')} TL, unpaid.|">Fine: 0.00 TL, unpaid.</p>
-        <p th:if="${receipt.heldFor}"
-           th:text="|Place the copy on the hold shelf for ${receipt.heldFor} until ${receipt.heldUntil}.|">Hold shelf</p>
-        <p th:unless="${receipt.heldFor}">Put the copy back on the open shelf.</p>
     </div>
-
-    <form th:action="@{/librarian/desk/return}" method="post">
-        <label for="return-barcode">Copy barcode</label>
-        <input id="return-barcode" name="barcode" required th:value="${returnBarcode}"
-               th:autofocus="${receipt != null or returnError != null}">
-        <button type="submit">Record return</button>
-    </form>
 </section>
 
-<section aria-labelledby="withdraw-heading">
-    <h2 id="withdraw-heading">Withdraw a copy</h2>
+<section class="card" aria-labelledby="fines-heading">
+    <h2 id="fines-heading" class="card-head success"><svg th:replace="~{fragments/layout :: icon('receipt')}"></svg> Clear a fine</h2>
+    <div class="card-body">
 
-    <p th:if="${withdrawError}" role="alert" th:text="${withdrawError}">Refusal reason</p>
-
-    <div th:if="${withdrawn}" role="status">
-        <p th:text="${withdrawn}">Withdrew title (barcode): reason.</p>
-        <p th:if="${withdrawnCancelled}" th:text="${withdrawnCancelled}">Cancelled reservations.</p>
-    </div>
-
-    <form th:action="@{/librarian/desk/withdraw}" method="post">
-        <label for="withdraw-barcode">Copy barcode</label>
-        <input id="withdraw-barcode" name="barcode" required th:value="${withdrawBarcode}"
-               th:autofocus="${withdrawn != null or withdrawError != null}">
-        <label for="withdraw-reason">Reason</label>
-        <select id="withdraw-reason" name="reason" required>
-            <option value="">Choose a reason</option>
-            <option value="LOST">Lost</option>
-            <option value="DAMAGED">Damaged</option>
-            <option value="OUTDATED">Outdated</option>
-            <option value="OTHER">Other</option>
-        </select>
-        <button type="submit">Withdraw</button>
-    </form>
-</section>
-<section aria-labelledby="fines-heading">
-    <h2 id="fines-heading">Clear a fine</h2>
-
-    <p th:if="${fineError}" role="alert" th:text="${fineError}">Refusal reason</p>
-    <p th:if="${fineCleared}" role="status" th:text="${fineCleared}">Cleared the fine.</p>
+    <p th:if="${fineError}" role="alert" class="alert alert-danger" th:text="${fineError}">Refusal reason</p>
+    <p th:if="${fineCleared}" role="status" class="alert alert-success" th:text="${fineCleared}">Cleared the fine.</p>
 
     <div th:if="${fineToClear}">
         <h3>Check before clearing</h3>
-        <dl>
+        <dl class="facts">
             <dt>Member</dt>
             <dd th:text="|${fineToClear.fullName} (${fineToClear.username})|">Full name (username)</dd>
             <dt>Item</dt>
@@ -121,16 +98,17 @@
             <dt>Amount paid at the desk</dt>
             <dd th:text="|${#numbers.formatDecimal(fineToClear.amount, 1, 2, 'POINT')} TL|">0.00 TL</dd>
         </dl>
-        <form th:action="@{/librarian/desk/fines/clear}" method="post">
+        <form th:action="@{/librarian/desk/fines/clear}" method="post" class="actions">
             <input type="hidden" name="fineId" th:value="${fineToClear.fineId}">
-            <button type="submit" autofocus>Confirm payment and clear</button>
-            <a th:href="@{/librarian/desk}">Cancel</a>
+            <button type="submit" class="button-success button-block" autofocus>Confirm payment and clear</button>
+            <a class="button button-secondary button-block" th:href="@{/librarian/desk}">Cancel</a>
         </form>
     </div>
 
     <div th:if="${deskFines}">
-        <p th:if="${deskFines.unpaid.fines.isEmpty()}" th:text="|${deskFines.username} has no unpaid fines.|">No unpaid fines.</p>
+        <p th:if="${deskFines.unpaid.fines.isEmpty()}" class="alert alert-info" th:text="|${deskFines.username} has no unpaid fines.|">No unpaid fines.</p>
         <th:block th:unless="${deskFines.unpaid.fines.isEmpty()}">
+            <div class="table-wrap">
             <table>
                 <caption th:text="|Unpaid fines of ${deskFines.fullName} (${deskFines.username})|">Unpaid fines</caption>
                 <thead>
@@ -144,30 +122,102 @@
                 </thead>
                 <tbody>
                 <tr th:each="fine : ${deskFines.unpaid.fines}">
-                    <td th:text="${fine.title}">Title</td>
-                    <td th:text="${fine.barcode}">Barcode</td>
+                    <td class="title" th:text="${fine.title}">Title</td>
+                    <td class="mono" th:text="${fine.barcode}">Barcode</td>
                     <td th:text="${fine.daysLate}">0</td>
                     <td th:text="|${#numbers.formatDecimal(fine.amount, 1, 2, 'POINT')} TL|">0.00 TL</td>
                     <td>
                         <form th:action="@{/librarian/desk/fines/preview}" method="post">
                             <input type="hidden" name="fineId" th:value="${fine.fineId}">
-                            <button type="submit" th:attr="aria-label=|Clear the fine for ${fine.barcode}|">Clear</button>
+                            <button type="submit" class="button-small" th:attr="aria-label=|Clear the fine for ${fine.barcode}|">Clear</button>
                         </form>
                     </td>
                 </tr>
                 </tbody>
             </table>
-            <p th:text="|Total unpaid: ${#numbers.formatDecimal(deskFines.unpaid.total, 1, 2, 'POINT')} TL|">Total unpaid: 0.00 TL</p>
+            </div>
+            <p class="total" th:text="|Total unpaid: ${#numbers.formatDecimal(deskFines.unpaid.total, 1, 2, 'POINT')} TL|">Total unpaid: 0.00 TL</p>
         </th:block>
     </div>
 
     <form th:if="${fineToClear == null}" th:action="@{/librarian/desk/fines}" method="post">
-        <label for="fines-username">Member username</label>
-        <input id="fines-username" name="username" required th:value="${finesUsername}"
-               th:autofocus="${finesUsername != null or fineError != null}">
-        <button type="submit">Show unpaid fines</button>
+        <div class="field">
+            <label for="fines-username">Member username</label>
+            <input id="fines-username" name="username" required th:value="${finesUsername}"
+                   th:autofocus="${finesUsername != null or fineError != null}">
+        </div>
+        <button type="submit" class="button-success button-block">Show unpaid fines</button>
     </form>
+    </div>
 </section>
+</div>
+
+<div>
+<section class="card" aria-labelledby="return-heading">
+    <h2 id="return-heading" class="card-head dark"><svg th:replace="~{fragments/layout :: icon('return')}"></svg> Record a return</h2>
+    <div class="card-body">
+
+    <p th:if="${returnError}" role="alert" class="alert alert-danger" th:text="${returnError}">Refusal reason</p>
+
+    <div th:if="${receipt}" role="status" class="alert alert-success">
+        <div>
+            <p th:text="|Returned ${receipt.title} (${receipt.barcode}).|">Returned title (barcode).</p>
+            <p th:if="${receipt.fine.signum() > 0}"
+               th:text="|Fine: ${#numbers.formatDecimal(receipt.fine, 1, 2, 'POINT')} TL, unpaid.|">Fine: 0.00 TL, unpaid.</p>
+            <p th:if="${receipt.heldFor}"
+               th:text="|Place the copy on the hold shelf for ${receipt.heldFor} until ${receipt.heldUntil}.|">Hold shelf</p>
+            <p th:unless="${receipt.heldFor}">Put the copy back on the open shelf.</p>
+        </div>
+    </div>
+
+    <form th:action="@{/librarian/desk/return}" method="post">
+        <div class="field">
+            <label for="return-barcode">Copy barcode</label>
+            <input id="return-barcode" name="barcode" required th:value="${returnBarcode}"
+                   th:autofocus="${receipt != null or returnError != null}">
+        </div>
+        <button type="submit" class="button-block">Record return</button>
+    </form>
+    </div>
+</section>
+
+<section class="card" aria-labelledby="withdraw-heading">
+    <h2 id="withdraw-heading" class="card-head danger"><svg th:replace="~{fragments/layout :: icon('archive')}"></svg> Withdraw a copy</h2>
+    <div class="card-body">
+
+    <p th:if="${withdrawError}" role="alert" class="alert alert-danger" th:text="${withdrawError}">Refusal reason</p>
+
+    <div th:if="${withdrawn}" role="status" class="alert alert-success">
+        <div>
+            <p th:text="${withdrawn}">Withdrew title (barcode): reason.</p>
+            <p th:if="${withdrawnCancelled}" th:text="${withdrawnCancelled}">Cancelled reservations.</p>
+        </div>
+    </div>
+
+    <form th:action="@{/librarian/desk/withdraw}" method="post">
+        <div class="field">
+            <label for="withdraw-barcode">Copy barcode</label>
+            <input id="withdraw-barcode" name="barcode" required th:value="${withdrawBarcode}"
+                   th:autofocus="${withdrawn != null or withdrawError != null}">
+        </div>
+        <div class="field">
+            <label for="withdraw-reason">Reason</label>
+            <select id="withdraw-reason" name="reason" required>
+                <option value="">Choose a reason</option>
+                <option value="LOST">Lost</option>
+                <option value="DAMAGED">Damaged</option>
+                <option value="OUTDATED">Outdated</option>
+                <option value="OTHER">Other</option>
+            </select>
+        </div>
+        <button type="submit" class="button-outline-danger button-block"><svg th:replace="~{fragments/layout :: icon('archive')}"></svg> Withdraw</button>
+    </form>
+    </div>
+</section>
+</div>
+</div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 <script>
     // After a refusal the barcode stays in the focused field; select it so the next scan replaces it.
     const focused = document.querySelector('input[autofocus]');

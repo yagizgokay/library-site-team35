@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<!-- LIB-73: shown for any error without its own page (error/403.html, error/404.html). -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Something went wrong - Library Site</title>
+    <th:block th:replace="~{fragments/layout :: headLinks}"></th:block>
+</head>
+<body>
+<header th:replace="~{fragments/layout :: topbar}"></header>
+<main class="container">
+    <div class="card message-card">
+        <span class="tile red"><svg th:replace="~{fragments/layout :: icon('alert')}"></svg></span>
+        <h1>Something went wrong</h1>
+        <p>The page could not be shown. Please try again, or ask at the circulation desk if it keeps happening.</p>
+        <a class="button" th:href="@{/}"><svg th:replace="~{fragments/layout :: icon('arrow-left')}"></svg> Go to the start page</a>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

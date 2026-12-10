@@ -1,0 +1,2017 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< com.team35:library-site >-----------------------
+[INFO] Building Library Site 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ library-site ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] argLine set to empty
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ library-site ---
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] Copying 20 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ library-site ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ library-site ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ library-site ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 58 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ library-site ---
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ library-site ---
+[INFO] 
+[INFO] --- spring-boot:3.3.5:repackage (repackage) @ library-site ---
+[INFO] Replacing main artifact /Users/yagizgokay/Desktop/İsmet Özkan SWE Library Project /library-site-team35/target/library-site-0.1.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /Users/yagizgokay/Desktop/İsmet Özkan SWE Library Project /library-site-team35/target/library-site-0.1.0-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent-integration (prepare-agent-it) @ library-site ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- failsafe:3.2.5:integration-test (default) @ library-site ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.team35.library.web.StatusLabelsIT
+15:26:27.495 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.web.StatusLabelsIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-10T15:26:27.667+03:00  INFO 1262 --- [library-site] [           main] com.team35.library.web.StatusLabelsIT    : Starting StatusLabelsIT using Java 22.0.2 with PID 1262 (started by yagizgokay in /Users/yagizgokay/Desktop/İsmet Özkan SWE Library Project /library-site-team35)
+2026-12-10T15:26:27.668+03:00  INFO 1262 --- [library-site] [           main] com.team35.library.web.StatusLabelsIT    : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T15:26:28.021+03:00  INFO 1262 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-10T15:26:28.045+03:00  INFO 1262 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 21 ms. Found 6 JPA repository interfaces.
+2026-12-10T15:26:28.340+03:00  INFO 1262 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-10T15:26:28.411+03:00  INFO 1262 --- [library-site] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:library user=SA
+2026-12-10T15:26:28.412+03:00  INFO 1262 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-10T15:26:28.430+03:00  INFO 1262 --- [library-site] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:library (H2 2.2)
+2026-12-10T15:26:28.435+03:00  WARN 1262 --- [library-site] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-12-10T15:26:28.445+03:00  INFO 1262 --- [library-site] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-12-10T15:26:28.446+03:00  INFO 1262 --- [library-site] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.006s)
+2026-12-10T15:26:28.448+03:00  INFO 1262 --- [library-site] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-12-10T15:26:28.465+03:00  INFO 1262 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-12-10T15:26:28.468+03:00  INFO 1262 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - items copies members"
+2026-12-10T15:26:28.477+03:00  INFO 1262 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - loans"
+2026-12-10T15:26:28.482+03:00  INFO 1262 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - reservations"
+2026-12-10T15:26:28.486+03:00  INFO 1262 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - loan returns"
+2026-12-10T15:26:28.491+03:00  INFO 1262 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - member passwords"
+2026-12-10T15:26:28.496+03:00  INFO 1262 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - reservation holds"
+2026-12-10T15:26:28.504+03:00  INFO 1262 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - fines"
+2026-12-10T15:26:28.507+03:00  INFO 1262 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - reservation expiry"
+2026-12-10T15:26:28.510+03:00  INFO 1262 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - reservation cancel"
+2026-12-10T15:26:28.512+03:00  INFO 1262 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - copy withdrawal"
+2026-12-10T15:26:28.522+03:00  INFO 1262 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - fine clearing"
+2026-12-10T15:26:28.532+03:00  INFO 1262 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 11 migrations to schema "PUBLIC", now at version v11 (execution time 00:00.035s)
+2026-12-10T15:26:28.573+03:00  INFO 1262 --- [library-site] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-10T15:26:28.599+03:00  INFO 1262 --- [library-site] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-10T15:26:28.612+03:00  INFO 1262 --- [library-site] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-10T15:26:28.716+03:00  INFO 1262 --- [library-site] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-10T15:26:29.082+03:00  INFO 1262 --- [library-site] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-10T15:26:29.090+03:00  INFO 1262 --- [library-site] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-10T15:26:29.235+03:00  INFO 1262 --- [library-site] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-10T15:26:29.596+03:00  INFO 1262 --- [library-site] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name memberUserDetailsService
+2026-12-10T15:26:29.754+03:00  INFO 1262 --- [library-site] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-10T15:26:30.003+03:00  INFO 1262 --- [library-site] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-10T15:26:30.003+03:00  INFO 1262 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-10T15:26:30.004+03:00  INFO 1262 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-10T15:26:30.219+03:00  INFO 1262 --- [library-site] [           main] com.team35.library.web.StatusLabelsIT    : Started StatusLabelsIT in 2.674 seconds (process running for 3.058)
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/yagizgokay/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.19/byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /catalogue
+       Parameters = {q=[Synthetic Label]}
+          Headers = []
+             Body = null
+    Session Attrs = {org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository.CSRF_TOKEN=org.springframework.security.web.csrf.DefaultCsrfToken@33ffbde5, SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=lbl.other, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_MEMBER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_MEMBER]]]}
+
+Handler:
+             Type = com.team35.library.web.CatalogueController
+           Method = com.team35.library.web.CatalogueController#catalogue(String, Model)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = catalogue
+             View = null
+        Attribute = query
+            value = Synthetic Label
+        Attribute = rows
+            value = [CatalogueRow[isbn=9780000007316, title=Synthetic Label Gone, author=Test Author, available=0, total=1, earliestDueDate=2026-12-21, reservable=true], CatalogueRow[isbn=9780000007315, title=Synthetic Label Shelf, author=Test Author, available=1, total=1, earliestDueDate=null, reservable=false]]
+        Attribute = message
+            value = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogue</title>
+</head>
+<body>
+<h1>Catalogue</h1>
+
+<form action="/catalogue" method="get" role="search">
+    <label for="q">Title, author or ISBN</label>
+    <input id="q" name="q" type="search" value="Synthetic Label" autofocus>
+    <button type="submit">Search</button>
+</form>
+
+
+
+
+
+
+<table>
+    <caption>Titles that match your search. A title with no copy on the shelf shows when the first copy is due back.</caption>
+    <thead>
+    <tr>
+        <th scope="col">Title</th>
+        <th scope="col">Author</th>
+        <th scope="col">ISBN</th>
+        <th scope="col">Availability</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr data-isbn="9780000007316">
+        <td>Synthetic Label Gone</td>
+        <td>Test Author</td>
+        <td>9780000007316</td>
+        <td>
+            <span>0 of 1 available</span>
+            <span>Earliest due date: 2026-12-21</span>
+            <form action="/catalogue/reserve" method="post"><input type="hidden" name="_csrf" value="q0qmF7CexcRIKyUVYElnwld5k7R_Z2_w4f_3UEy_1Z8i8NYcynrDddaq8qBlGBcnUmRT9TJLvo1HXwvd0caUYXuG7agWwuco"/>
+                <input type="hidden" name="isbn" value="9780000007316">
+                <input type="hidden" name="q" value="Synthetic Label">
+                <button type="submit" aria-label="Reserve Synthetic Label Gone">Reserve</button>
+            </form>
+        </td>
+    </tr>
+    <tr data-isbn="9780000007315">
+        <td>Synthetic Label Shelf</td>
+        <td>Test Author</td>
+        <td>9780000007315</td>
+        <td>
+            <span>1 of 1 available</span>
+            
+            
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<p><a href="/">Back to the start page</a></p>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /my/loans
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository.CSRF_TOKEN=org.springframework.security.web.csrf.DefaultCsrfToken@525cb986, SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=lbl.student, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_MEMBER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_MEMBER]]]}
+
+Handler:
+             Type = com.team35.library.web.MyLoansController
+           Method = com.team35.library.web.MyLoansController#myLoans(Principal, Model)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = my/loans
+             View = null
+        Attribute = loans
+            value = []
+        Attribute = reservations
+            value = [MemberReservation[id=2, title=Synthetic Label Hold, status=READY, queuePosition=null, pickupBy=2026-12-11T10:00], MemberReservation[id=1, title=Synthetic Label Queue, status=WAITING, queuePosition=1, pickupBy=null]]
+        Attribute = fines
+            value = MemberFines[fines=[], total=0]
+           errors = []
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My loans</title>
+</head>
+<body>
+<h1>My loans</h1>
+
+<p>You have no items on loan.</p>
+
+
+
+<section id="reservations" aria-labelledby="reservations-heading">
+    <h2 id="reservations-heading">Reservations</h2>
+
+    
+
+    <table>
+        <caption>Your open reservations, oldest first. A copy that is ready stays on the hold shelf until the time shown.</caption>
+        <thead>
+        <tr>
+            <th scope="col">Title</th>
+            <th scope="col">Status</th>
+            <th scope="col">Queue or pickup</th>
+            <th scope="col">Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr data-status="READY">
+            <td>Synthetic Label Hold</td>
+            
+            
+            <td><strong>Ready for pickup</strong></td>
+            <td>Pick up by 2026-12-11 10:00</td>
+            <td>
+                <form action="/my/reservations/2/cancel" method="post"><input type="hidden" name="_csrf" value="39AC4RI777uVVpaCq4DIaKy4pcrmc5Ht2J4IQbf3fF7jeZd1vOAygiZa3dm4YKPnkq38UZuIiKjSF6XA6K04coDDRWvRTqRH"/>
+                    <button type="submit" aria-label="Cancel reservation of Synthetic Label Hold">Cancel</button>
+                </form>
+            </td>
+        </tr>
+        <tr data-status="WAITING">
+            <td>Synthetic Label Queue</td>
+            <td>Waiting</td>
+            <td>Number 1 in the queue</td>
+            
+            
+            <td>
+                <form action="/my/reservations/1/cancel" method="post"><input type="hidden" name="_csrf" value="39AC4RI777uVVpaCq4DIaKy4pcrmc5Ht2J4IQbf3fF7jeZd1vOAygiZa3dm4YKPnkq38UZuIiKjSF6XA6K04coDDRWvRTqRH"/>
+                    <button type="submit" aria-label="Cancel reservation of Synthetic Label Queue">Cancel</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</section>
+
+<section id="fines" aria-labelledby="fines-heading">
+    <h2 id="fines-heading">Unpaid fines</h2>
+
+    <p>You have no unpaid fines.</p>
+
+    
+
+    
+
+    <p>Fines are paid at the circulation desk.</p>
+</section>
+
+<p><a href="/">Back to the start page</a></p>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /librarian/desk/lend/preview
+       Parameters = {barcode=[LB-0007], username=[lbl.student], _csrf=[e8zcF8reuHSF0QfBGINHYhq0uUZ6TuK2dX1Dnrc5Bx-hUoYPSfy9da7pjUWotWXxIK5zBC-ElCcbL4CbFkxwrtFYYyrAY7Q2]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=lbl.librarian, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_LIBRARIAN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_LIBRARIAN]]]}
+
+Handler:
+             Type = com.team35.library.web.LibrarianDeskController
+           Method = com.team35.library.web.LibrarianDeskController#preview(String, String, Model)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = librarian/desk
+             View = null
+        Attribute = barcode
+            value = LB-0007
+        Attribute = username
+            value = lbl.student
+        Attribute = preview
+            value = LoanPreview[fullName=Synthetic Label Student, category=UNDERGRADUATE, activeLoans=0, limit=3, unpaidFines=0, title=Synthetic Label Desk, barcode=LB-0007, copyState=AVAILABLE, dueDate=2026-12-22, refusal=null]
+           errors = []
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Circulation desk</title>
+</head>
+<body>
+<h1>Circulation desk</h1>
+<p><a href="/librarian/hold-shelf">Hold shelf</a></p>
+
+<section aria-labelledby="lend-heading">
+    <h2 id="lend-heading">Lend a copy</h2>
+
+    
+
+    
+
+    <div>
+        <h3>Check before confirming</h3>
+        
+        <dl>
+            <dt>Member</dt>
+            <dd>Synthetic Label Student (UNDERGRADUATE)</dd>
+            <dt>Items on loan</dt>
+            <dd>0 of 3</dd>
+            <dt>Unpaid fines</dt>
+            <dd>0.00 TL</dd>
+            <dt>Title</dt>
+            <dd>Synthetic Label Desk</dd>
+            <dt>Copy</dt>
+            <dd>LB-0007 (AVAILABLE)</dd>
+            
+                <dt>Due date if lent now</dt>
+                <dd>2026-12-22</dd>
+            
+        </dl>
+        <form action="/librarian/desk/lend" method="post"><input type="hidden" name="_csrf" value="_Lgv51yXJnyVuKn30TfOtuOUesqLjqe3Qqx6IaX6YRoSlxL9zohOhTigE0243MvH6Rr60NakV6vq78WaIZ1JEcObBS9zpiDE"/>
+            <input type="hidden" name="barcode" value="LB-0007">
+            <input type="hidden" name="username" value="lbl.student">
+            <button type="submit" autofocus>Confirm loan</button>
+            <a href="/librarian/desk">Cancel</a>
+        </form>
+    </div>
+
+    
+</section>
+
+<section aria-labelledby="return-heading">
+    <h2 id="return-heading">Record a return</h2>
+
+    
+
+    
+
+    <form action="/librarian/desk/return" method="post"><input type="hidden" name="_csrf" value="_Lgv51yXJnyVuKn30TfOtuOUesqLjqe3Qqx6IaX6YRoSlxL9zohOhTigE0243MvH6Rr60NakV6vq78WaIZ1JEcObBS9zpiDE"/>
+        <label for="return-barcode">Copy barcode</label>
+        <input id="return-barcode" name="barcode" required value="">
+        <button type="submit">Record return</button>
+    </form>
+</section>
+
+<section aria-labelledby="withdraw-heading">
+    <h2 id="withdraw-heading">Withdraw a copy</h2>
+
+    
+
+    
+
+    <form action="/librarian/desk/withdraw" method="post"><input type="hidden" name="_csrf" value="_Lgv51yXJnyVuKn30TfOtuOUesqLjqe3Qqx6IaX6YRoSlxL9zohOhTigE0243MvH6Rr60NakV6vq78WaIZ1JEcObBS9zpiDE"/>
+        <label for="withdraw-barcode">Copy barcode</label>
+        <input id="withdraw-barcode" name="barcode" required value="">
+        <label for="withdraw-reason">Reason</label>
+        <select id="withdraw-reason" name="reason" required>
+            <option value="">Choose a reason</option>
+            <option value="LOST">Lost</option>
+            <option value="DAMAGED">Damaged</option>
+            <option value="OUTDATED">Outdated</option>
+            <option value="OTHER">Other</option>
+        </select>
+        <button type="submit">Withdraw</button>
+    </form>
+</section>
+<section aria-labelledby="fines-heading">
+    <h2 id="fines-heading">Clear a fine</h2>
+
+    
+    
+
+    
+
+    
+
+    <form action="/librarian/desk/fines" method="post"><input type="hidden" name="_csrf" value="_Lgv51yXJnyVuKn30TfOtuOUesqLjqe3Qqx6IaX6YRoSlxL9zohOhTigE0243MvH6Rr60NakV6vq78WaIZ1JEcObBS9zpiDE"/>
+        <label for="fines-username">Member username</label>
+        <input id="fines-username" name="username" required value="">
+        <button type="submit">Show unpaid fines</button>
+    </form>
+</section>
+<script>
+    // After a refusal the barcode stays in the focused field; select it so the next scan replaces it.
+    const focused = document.querySelector('input[autofocus]');
+    if (focused) { focused.focus(); focused.select(); }
+</script>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /my/loans
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=lbl.student, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_MEMBER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_MEMBER]]]}
+
+Handler:
+             Type = com.team35.library.web.MyLoansController
+           Method = com.team35.library.web.MyLoansController#myLoans(Principal, Model)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = my/loans
+             View = null
+        Attribute = loans
+            value = [MemberLoan[title=Synthetic Label Late, barcode=LB-0002, dueDate=2026-12-02, overdue=true], MemberLoan[title=Synthetic Label On Time, barcode=LB-0001, dueDate=2026-12-21, overdue=false]]
+        Attribute = reservations
+            value = []
+        Attribute = fines
+            value = MemberFines[fines=[], total=0]
+           errors = []
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My loans</title>
+</head>
+<body>
+<h1>My loans</h1>
+
+
+
+<table>
+    <caption>Items you have on loan, soonest due date first. An item is due at the end of its due date.</caption>
+    <thead>
+    <tr>
+        <th scope="col">Title</th>
+        <th scope="col">Barcode</th>
+        <th scope="col">Due date</th>
+        <th scope="col">Status</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr data-barcode="LB-0002" data-overdue="true">
+        <td>Synthetic Label Late</td>
+        <td>LB-0002</td>
+        <td>2026-12-02</td>
+        <td><strong>Overdue</strong></td>
+        
+    </tr>
+    <tr data-barcode="LB-0001" data-overdue="false">
+        <td>Synthetic Label On Time</td>
+        <td>LB-0001</td>
+        <td>2026-12-21</td>
+        
+        <td>On loan</td>
+    </tr>
+    </tbody>
+</table>
+
+<section id="reservations" aria-labelledby="reservations-heading">
+    <h2 id="reservations-heading">Reservations</h2>
+
+    <p>You have no open reservations.</p>
+
+    
+</section>
+
+<section id="fines" aria-labelledby="fines-heading">
+    <h2 id="fines-heading">Unpaid fines</h2>
+
+    <p>You have no unpaid fines.</p>
+
+    
+
+    
+
+    <p>Fines are paid at the circulation desk.</p>
+</section>
+
+<p><a href="/">Back to the start page</a></p>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 4, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 3.543 s <<< FAILURE! -- in com.team35.library.web.StatusLabelsIT
+[ERROR] com.team35.library.web.StatusLabelsIT.catalogueAvailabilityIsLabelledWithTheCountAsText -- Time elapsed: 0.539 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting actual:
+  "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogue</title>
+</head>
+<body>
+<h1>Catalogue</h1>
+
+<form action="/catalogue" method="get" role="search">
+    <label for="q">Title, author or ISBN</label>
+    <input id="q" name="q" type="search" value="Synthetic Label" autofocus>
+    <button type="submit">Search</button>
+</form>
+
+
+
+
+
+
+<table>
+    <caption>Titles that match your search. A title with no copy on the shelf shows when the first copy is due back.</caption>
+    <thead>
+    <tr>
+        <th scope="col">Title</th>
+        <th scope="col">Author</th>
+        <th scope="col">ISBN</th>
+        <th scope="col">Availability</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr data-isbn="9780000007316">
+        <td>Synthetic Label Gone</td>
+        <td>Test Author</td>
+        <td>9780000007316</td>
+        <td>
+            <span>0 of 1 available</span>
+            <span>Earliest due date: 2026-12-21</span>
+            <form action="/catalogue/reserve" method="post"><input type="hidden" name="_csrf" value="q0qmF7CexcRIKyUVYElnwld5k7R_Z2_w4f_3UEy_1Z8i8NYcynrDddaq8qBlGBcnUmRT9TJLvo1HXwvd0caUYXuG7agWwuco"/>
+                <input type="hidden" name="isbn" value="9780000007316">
+                <input type="hidden" name="q" value="Synthetic Label">
+                <button type="submit" aria-label="Reserve Synthetic Label Gone">Reserve</button>
+            </form>
+        </td>
+    </tr>
+    <tr data-isbn="9780000007315">
+        <td>Synthetic Label Shelf</td>
+        <td>Test Author</td>
+        <td>9780000007315</td>
+        <td>
+            <span>1 of 1 available</span>
+            
+            
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<p><a href="/">Back to the start page</a></p>
+</body>
+</html>
+"
+to contain:
+  ["<span class="label state-available">1 of 1 available</span>",
+    "<span class="label state-none">0 of 1 available</span>"]
+but could not find:
+  ["<span class="label state-available">1 of 1 available</span>",
+    "<span class="label state-none">0 of 1 available</span>"]
+ 
+	at com.team35.library.web.StatusLabelsIT.catalogueAvailabilityIsLabelledWithTheCountAsText(StatusLabelsIT.java:148)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.StatusLabelsIT.waitingAndReadyReservationsAreLabelled -- Time elapsed: 0.055 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting actual:
+  "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My loans</title>
+</head>
+<body>
+<h1>My loans</h1>
+
+<p>You have no items on loan.</p>
+
+
+
+<section id="reservations" aria-labelledby="reservations-heading">
+    <h2 id="reservations-heading">Reservations</h2>
+
+    
+
+    <table>
+        <caption>Your open reservations, oldest first. A copy that is ready stays on the hold shelf until the time shown.</caption>
+        <thead>
+        <tr>
+            <th scope="col">Title</th>
+            <th scope="col">Status</th>
+            <th scope="col">Queue or pickup</th>
+            <th scope="col">Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr data-status="READY">
+            <td>Synthetic Label Hold</td>
+            
+            
+            <td><strong>Ready for pickup</strong></td>
+            <td>Pick up by 2026-12-11 10:00</td>
+            <td>
+                <form action="/my/reservations/2/cancel" method="post"><input type="hidden" name="_csrf" value="39AC4RI777uVVpaCq4DIaKy4pcrmc5Ht2J4IQbf3fF7jeZd1vOAygiZa3dm4YKPnkq38UZuIiKjSF6XA6K04coDDRWvRTqRH"/>
+                    <button type="submit" aria-label="Cancel reservation of Synthetic Label Hold">Cancel</button>
+                </form>
+            </td>
+        </tr>
+        <tr data-status="WAITING">
+            <td>Synthetic Label Queue</td>
+            <td>Waiting</td>
+            <td>Number 1 in the queue</td>
+            
+            
+            <td>
+                <form action="/my/reservations/1/cancel" method="post"><input type="hidden" name="_csrf" value="39AC4RI777uVVpaCq4DIaKy4pcrmc5Ht2J4IQbf3fF7jeZd1vOAygiZa3dm4YKPnkq38UZuIiKjSF6XA6K04coDDRWvRTqRH"/>
+                    <button type="submit" aria-label="Cancel reservation of Synthetic Label Queue">Cancel</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</section>
+
+<section id="fines" aria-labelledby="fines-heading">
+    <h2 id="fines-heading">Unpaid fines</h2>
+
+    <p>You have no unpaid fines.</p>
+
+    
+
+    
+
+    <p>Fines are paid at the circulation desk.</p>
+</section>
+
+<p><a href="/">Back to the start page</a></p>
+</body>
+</html>
+"
+to contain:
+  ["<span class="label state-waiting">Waiting</span>",
+    "<span class="label state-ready">Ready for pickup</span>"]
+but could not find:
+  ["<span class="label state-waiting">Waiting</span>",
+    "<span class="label state-ready">Ready for pickup</span>"]
+ 
+	at com.team35.library.web.StatusLabelsIT.waitingAndReadyReservationsAreLabelled(StatusLabelsIT.java:135)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.StatusLabelsIT.theDeskPreviewLabelsTheCopyStateAndKeepsItsText -- Time elapsed: 0.029 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting actual:
+  "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Circulation desk</title>
+</head>
+<body>
+<h1>Circulation desk</h1>
+<p><a href="/librarian/hold-shelf">Hold shelf</a></p>
+
+<section aria-labelledby="lend-heading">
+    <h2 id="lend-heading">Lend a copy</h2>
+
+    
+
+    
+
+    <div>
+        <h3>Check before confirming</h3>
+        
+        <dl>
+            <dt>Member</dt>
+            <dd>Synthetic Label Student (UNDERGRADUATE)</dd>
+            <dt>Items on loan</dt>
+            <dd>0 of 3</dd>
+            <dt>Unpaid fines</dt>
+            <dd>0.00 TL</dd>
+            <dt>Title</dt>
+            <dd>Synthetic Label Desk</dd>
+            <dt>Copy</dt>
+            <dd>LB-0007 (AVAILABLE)</dd>
+            
+                <dt>Due date if lent now</dt>
+                <dd>2026-12-22</dd>
+            
+        </dl>
+        <form action="/librarian/desk/lend" method="post"><input type="hidden" name="_csrf" value="_Lgv51yXJnyVuKn30TfOtuOUesqLjqe3Qqx6IaX6YRoSlxL9zohOhTigE0243MvH6Rr60NakV6vq78WaIZ1JEcObBS9zpiDE"/>
+            <input type="hidden" name="barcode" value="LB-0007">
+            <input type="hidden" name="username" value="lbl.student">
+            <button type="submit" autofocus>Confirm loan</button>
+            <a href="/librarian/desk">Cancel</a>
+        </form>
+    </div>
+
+    
+</section>
+
+<section aria-labelledby="return-heading">
+    <h2 id="return-heading">Record a return</h2>
+
+    
+
+    
+
+    <form action="/librarian/desk/return" method="post"><input type="hidden" name="_csrf" value="_Lgv51yXJnyVuKn30TfOtuOUesqLjqe3Qqx6IaX6YRoSlxL9zohOhTigE0243MvH6Rr60NakV6vq78WaIZ1JEcObBS9zpiDE"/>
+        <label for="return-barcode">Copy barcode</label>
+        <input id="return-barcode" name="barcode" required value="">
+        <button type="submit">Record return</button>
+    </form>
+</section>
+
+<section aria-labelledby="withdraw-heading">
+    <h2 id="withdraw-heading">Withdraw a copy</h2>
+
+    
+
+    
+
+    <form action="/librarian/desk/withdraw" method="post"><input type="hidden" name="_csrf" value="_Lgv51yXJnyVuKn30TfOtuOUesqLjqe3Qqx6IaX6YRoSlxL9zohOhTigE0243MvH6Rr60NakV6vq78WaIZ1JEcObBS9zpiDE"/>
+        <label for="withdraw-barcode">Copy barcode</label>
+        <input id="withdraw-barcode" name="barcode" required value="">
+        <label for="withdraw-reason">Reason</label>
+        <select id="withdraw-reason" name="reason" required>
+            <option value="">Choose a reason</option>
+            <option value="LOST">Lost</option>
+            <option value="DAMAGED">Damaged</option>
+            <option value="OUTDATED">Outdated</option>
+            <option value="OTHER">Other</option>
+        </select>
+        <button type="submit">Withdraw</button>
+    </form>
+</section>
+<section aria-labelledby="fines-heading">
+    <h2 id="fines-heading">Clear a fine</h2>
+
+    
+    
+
+    
+
+    
+
+    <form action="/librarian/desk/fines" method="post"><input type="hidden" name="_csrf" value="_Lgv51yXJnyVuKn30TfOtuOUesqLjqe3Qqx6IaX6YRoSlxL9zohOhTigE0243MvH6Rr60NakV6vq78WaIZ1JEcObBS9zpiDE"/>
+        <label for="fines-username">Member username</label>
+        <input id="fines-username" name="username" required value="">
+        <button type="submit">Show unpaid fines</button>
+    </form>
+</section>
+<script>
+    // After a refusal the barcode stays in the focused field; select it so the next scan replaces it.
+    const focused = document.querySelector('input[autofocus]');
+    if (focused) { focused.focus(); focused.select(); }
+</script>
+</body>
+</html>
+"
+to contain:
+  "LB-0007 (<span class="label state-available">AVAILABLE</span>)" 
+	at com.team35.library.web.StatusLabelsIT.theDeskPreviewLabelsTheCopyStateAndKeepsItsText(StatusLabelsIT.java:161)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.StatusLabelsIT.loansOnTimeAndOverdueAreLabelled -- Time elapsed: 0.019 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting actual:
+  "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My loans</title>
+</head>
+<body>
+<h1>My loans</h1>
+
+
+
+<table>
+    <caption>Items you have on loan, soonest due date first. An item is due at the end of its due date.</caption>
+    <thead>
+    <tr>
+        <th scope="col">Title</th>
+        <th scope="col">Barcode</th>
+        <th scope="col">Due date</th>
+        <th scope="col">Status</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr data-barcode="LB-0002" data-overdue="true">
+        <td>Synthetic Label Late</td>
+        <td>LB-0002</td>
+        <td>2026-12-02</td>
+        <td><strong>Overdue</strong></td>
+        
+    </tr>
+    <tr data-barcode="LB-0001" data-overdue="false">
+        <td>Synthetic Label On Time</td>
+        <td>LB-0001</td>
+        <td>2026-12-21</td>
+        
+        <td>On loan</td>
+    </tr>
+    </tbody>
+</table>
+
+<section id="reservations" aria-labelledby="reservations-heading">
+    <h2 id="reservations-heading">Reservations</h2>
+
+    <p>You have no open reservations.</p>
+
+    
+</section>
+
+<section id="fines" aria-labelledby="fines-heading">
+    <h2 id="fines-heading">Unpaid fines</h2>
+
+    <p>You have no unpaid fines.</p>
+
+    
+
+    
+
+    <p>Fines are paid at the circulation desk.</p>
+</section>
+
+<p><a href="/">Back to the start page</a></p>
+</body>
+</html>
+"
+to contain:
+  ["<span class="label state-on-loan">On loan</span>",
+    "<span class="label state-overdue">Overdue</span>"]
+but could not find:
+  ["<span class="label state-on-loan">On loan</span>",
+    "<span class="label state-overdue">Overdue</span>"]
+ 
+	at com.team35.library.web.StatusLabelsIT.loansOnTimeAndOverdueAreLabelled(StatusLabelsIT.java:116)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[INFO] Running com.team35.library.web.ErrorPagesIT
+2026-12-10T15:26:30.910+03:00  INFO 1262 --- [library-site] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.team35.library.web.ErrorPagesIT]: ErrorPagesIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:26:30.910+03:00  INFO 1262 --- [library-site] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.web.ErrorPagesIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-10T15:26:30.923+03:00  INFO 1262 --- [library-site] [           main] com.team35.library.web.ErrorPagesIT      : Starting ErrorPagesIT using Java 22.0.2 with PID 1262 (started by yagizgokay in /Users/yagizgokay/Desktop/İsmet Özkan SWE Library Project /library-site-team35)
+2026-12-10T15:26:30.923+03:00  INFO 1262 --- [library-site] [           main] com.team35.library.web.ErrorPagesIT      : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T15:26:31.013+03:00  INFO 1262 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-10T15:26:31.020+03:00  INFO 1262 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 6 ms. Found 6 JPA repository interfaces.
+2026-12-10T15:26:31.104+03:00  INFO 1262 --- [library-site] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-10T15:26:31.110+03:00  INFO 1262 --- [library-site] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-10T15:26:31.110+03:00  INFO 1262 --- [library-site] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-10T15:26:31.130+03:00  INFO 1262 --- [library-site] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-10T15:26:31.130+03:00  INFO 1262 --- [library-site] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 207 ms
+2026-12-10T15:26:31.183+03:00  INFO 1262 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-10T15:26:31.183+03:00  INFO 1262 --- [library-site] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:library user=SA
+2026-12-10T15:26:31.183+03:00  INFO 1262 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-10T15:26:31.184+03:00  INFO 1262 --- [library-site] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:library (H2 2.2)
+2026-12-10T15:26:31.184+03:00  WARN 1262 --- [library-site] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-12-10T15:26:31.187+03:00  INFO 1262 --- [library-site] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.002s)
+2026-12-10T15:26:31.188+03:00  INFO 1262 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": 11
+2026-12-10T15:26:31.188+03:00  INFO 1262 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Schema "PUBLIC" is up to date. No migration necessary.
+2026-12-10T15:26:31.198+03:00  INFO 1262 --- [library-site] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-10T15:26:31.199+03:00  INFO 1262 --- [library-site] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-10T15:26:31.202+03:00  INFO 1262 --- [library-site] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-10T15:26:31.246+03:00  INFO 1262 --- [library-site] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-10T15:26:31.247+03:00  INFO 1262 --- [library-site] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-10T15:26:31.315+03:00  INFO 1262 --- [library-site] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name memberUserDetailsService
+2026-12-10T15:26:31.366+03:00  INFO 1262 --- [library-site] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-10T15:26:31.475+03:00  INFO 1262 --- [library-site] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 50315 (http) with context path '/'
+2026-12-10T15:26:31.477+03:00  INFO 1262 --- [library-site] [           main] com.team35.library.web.ErrorPagesIT      : Started ErrorPagesIT in 0.565 seconds (process running for 4.317)
+2026-12-10T15:26:31.689+03:00  INFO 1262 --- [library-site] [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-10T15:26:31.689+03:00  INFO 1262 --- [library-site] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-10T15:26:31.689+03:00  INFO 1262 --- [library-site] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-12-10T15:26:31.973+03:00  INFO 1262 --- [library-site] [           main] c.gargoylesoftware.htmlunit.WebClient    : statusCode=[403] contentType=[text/html]
+2026-12-10T15:26:31.977+03:00  INFO 1262 --- [library-site] [           main] c.gargoylesoftware.htmlunit.WebClient    : <html><body><h1>Whitelabel Error Page</h1><p>This application has no explicit mapping for /error, so you are seeing this as a fallback.</p><div id='created'>Thu Dec 10 15:26:31 TRT 2026</div><div>There was an unexpected error (type=Forbidden, status=403).</div></body></html>
+2026-12-10T15:26:32.141+03:00  INFO 1262 --- [library-site] [           main] c.gargoylesoftware.htmlunit.WebClient    : statusCode=[404] contentType=[text/html]
+2026-12-10T15:26:32.141+03:00  INFO 1262 --- [library-site] [           main] c.gargoylesoftware.htmlunit.WebClient    : <html><body><h1>Whitelabel Error Page</h1><p>This application has no explicit mapping for /error, so you are seeing this as a fallback.</p><div id='created'>Thu Dec 10 15:26:32 TRT 2026</div><div>There was an unexpected error (type=Not Found, status=404).</div></body></html>
+[ERROR] Tests run: 2, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 1.239 s <<< FAILURE! -- in com.team35.library.web.ErrorPagesIT
+[ERROR] com.team35.library.web.ErrorPagesIT.aMemberOpeningTheDeskGetsAStyled403PageWithALinkHome -- Time elapsed: 0.510 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting actual:
+  "<?xml version="1.0" encoding="UTF-8"?>
+<html>
+  <head/>
+  <body>
+    <h1>
+      Whitelabel Error Page
+    </h1>
+    <p>
+      This application has no explicit mapping for /error, so you are seeing this as a fallback.
+    </p>
+    <div id="created">
+      Thu Dec 10 15:26:31 TRT 2026
+    </div>
+    <div>
+      There was an unexpected error (type=Forbidden, status=403).
+    </div>
+  </body>
+</html>
+"
+to contain:
+  ["href="/css/site.css"", "class="topbar"", "class="site-footer""]
+but could not find:
+  ["href="/css/site.css"", "class="topbar"", "class="site-footer""]
+ 
+	at com.team35.library.web.ErrorPagesIT.open(ErrorPagesIT.java:91)
+	at com.team35.library.web.ErrorPagesIT.aMemberOpeningTheDeskGetsAStyled403PageWithALinkHome(ErrorPagesIT.java:68)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.ErrorPagesIT.anUnknownAddressGetsAStyled404PageWithALinkHome -- Time elapsed: 0.160 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting actual:
+  "<?xml version="1.0" encoding="UTF-8"?>
+<html>
+  <head/>
+  <body>
+    <h1>
+      Whitelabel Error Page
+    </h1>
+    <p>
+      This application has no explicit mapping for /error, so you are seeing this as a fallback.
+    </p>
+    <div id="created">
+      Thu Dec 10 15:26:32 TRT 2026
+    </div>
+    <div>
+      There was an unexpected error (type=Not Found, status=404).
+    </div>
+  </body>
+</html>
+"
+to contain:
+  ["href="/css/site.css"", "class="topbar"", "class="site-footer""]
+but could not find:
+  ["href="/css/site.css"", "class="topbar"", "class="site-footer""]
+ 
+	at com.team35.library.web.ErrorPagesIT.open(ErrorPagesIT.java:91)
+	at com.team35.library.web.ErrorPagesIT.anUnknownAddressGetsAStyled404PageWithALinkHome(ErrorPagesIT.java:79)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[INFO] Running com.team35.library.web.SiteLayoutIT
+2026-12-10T15:26:32.149+03:00  INFO 1262 --- [library-site] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.team35.library.web.SiteLayoutIT]: SiteLayoutIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-10T15:26:32.151+03:00  INFO 1262 --- [library-site] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.web.SiteLayoutIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-10T15:26:32.160+03:00  INFO 1262 --- [library-site] [           main] com.team35.library.web.SiteLayoutIT      : Starting SiteLayoutIT using Java 22.0.2 with PID 1262 (started by yagizgokay in /Users/yagizgokay/Desktop/İsmet Özkan SWE Library Project /library-site-team35)
+2026-12-10T15:26:32.160+03:00  INFO 1262 --- [library-site] [           main] com.team35.library.web.SiteLayoutIT      : No active profile set, falling back to 1 default profile: "default"
+2026-12-10T15:26:32.234+03:00  INFO 1262 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-10T15:26:32.241+03:00  INFO 1262 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 6 ms. Found 6 JPA repository interfaces.
+2026-12-10T15:26:32.279+03:00  INFO 1262 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-10T15:26:32.280+03:00  INFO 1262 --- [library-site] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection conn20: url=jdbc:h2:mem:library user=SA
+2026-12-10T15:26:32.280+03:00  INFO 1262 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-12-10T15:26:32.280+03:00  INFO 1262 --- [library-site] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:library (H2 2.2)
+2026-12-10T15:26:32.280+03:00  WARN 1262 --- [library-site] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-12-10T15:26:32.283+03:00  INFO 1262 --- [library-site] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.001s)
+2026-12-10T15:26:32.283+03:00  INFO 1262 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": 11
+2026-12-10T15:26:32.283+03:00  INFO 1262 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Schema "PUBLIC" is up to date. No migration necessary.
+2026-12-10T15:26:32.292+03:00  INFO 1262 --- [library-site] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-10T15:26:32.293+03:00  INFO 1262 --- [library-site] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-10T15:26:32.296+03:00  INFO 1262 --- [library-site] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-10T15:26:32.331+03:00  INFO 1262 --- [library-site] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-10T15:26:32.332+03:00  INFO 1262 --- [library-site] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-10T15:26:32.394+03:00  INFO 1262 --- [library-site] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name memberUserDetailsService
+2026-12-10T15:26:32.446+03:00  INFO 1262 --- [library-site] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-10T15:26:32.524+03:00  INFO 1262 --- [library-site] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-10T15:26:32.524+03:00  INFO 1262 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-10T15:26:32.524+03:00  INFO 1262 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-10T15:26:32.532+03:00  INFO 1262 --- [library-site] [           main] com.team35.library.web.SiteLayoutIT      : Started SiteLayoutIT in 0.38 seconds (process running for 5.372)
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /catalogue
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=lay.member, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_MEMBER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_MEMBER]]]}
+
+Handler:
+             Type = com.team35.library.web.CatalogueController
+           Method = com.team35.library.web.CatalogueController#catalogue(String, Model)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = catalogue
+             View = null
+        Attribute = query
+            value = 
+        Attribute = rows
+            value = []
+        Attribute = message
+            value = Enter a title, author or ISBN to search.
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogue</title>
+</head>
+<body>
+<h1>Catalogue</h1>
+
+<form action="/catalogue" method="get" role="search">
+    <label for="q">Title, author or ISBN</label>
+    <input id="q" name="q" type="search" value="" autofocus>
+    <button type="submit">Search</button>
+</form>
+
+
+
+
+<p>Enter a title, author or ISBN to search.</p>
+
+
+
+<p><a href="/">Back to the start page</a></p>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /my/loans
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=lay.member, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_MEMBER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_MEMBER]]]}
+
+Handler:
+             Type = com.team35.library.web.MyLoansController
+           Method = com.team35.library.web.MyLoansController#myLoans(Principal, Model)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = my/loans
+             View = null
+        Attribute = loans
+            value = []
+        Attribute = reservations
+            value = []
+        Attribute = fines
+            value = MemberFines[fines=[], total=0]
+           errors = []
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My loans</title>
+</head>
+<body>
+<h1>My loans</h1>
+
+<p>You have no items on loan.</p>
+
+
+
+<section id="reservations" aria-labelledby="reservations-heading">
+    <h2 id="reservations-heading">Reservations</h2>
+
+    <p>You have no open reservations.</p>
+
+    
+</section>
+
+<section id="fines" aria-labelledby="fines-heading">
+    <h2 id="fines-heading">Unpaid fines</h2>
+
+    <p>You have no unpaid fines.</p>
+
+    
+
+    
+
+    <p>Fines are paid at the circulation desk.</p>
+</section>
+
+<p><a href="/">Back to the start page</a></p>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /login
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository.CSRF_TOKEN=org.springframework.security.web.csrf.DefaultCsrfToken@5b36d706}
+
+Handler:
+             Type = com.team35.library.web.LoginController
+           Method = com.team35.library.web.LoginController#login()
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = login
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign in - Library Site</title>
+</head>
+<body>
+<h1>Sign in</h1>
+
+
+<form action="/login" method="post"><input type="hidden" name="_csrf" value="Zbt-LCK_mNKiVJ1VDLSLkpV9csz8LUINffalhJJpJyFaia4WV4gfSEaOoeOPYa5iapm_8PQbX66YGiYgHJSXtPdZHxY4sZgn"/>
+    <label for="username">Username</label>
+    <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button type="submit">Sign in</button>
+</form>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /css/site.css
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_SAVED_REQUEST=DefaultSavedRequest [http://localhost/css/site.css?continue]}
+
+Handler:
+             Type = null
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 302
+    Error message = null
+          Headers = [X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Location:"http://localhost/login"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = http://localhost/login
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /login
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository.CSRF_TOKEN=org.springframework.security.web.csrf.DefaultCsrfToken@4f58822a}
+
+Handler:
+             Type = com.team35.library.web.LoginController
+           Method = com.team35.library.web.LoginController#login()
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = login
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign in - Library Site</title>
+</head>
+<body>
+<h1>Sign in</h1>
+
+
+<form action="/login" method="post"><input type="hidden" name="_csrf" value="yDkceFfN1FUZUWFqqUjXdm6m6AdYz1bXCKyIUpwS42ChXJ9m_Q8qG2D_tWY0NABbymXjEF-WxWVh-Tf6bcm9MP4igVOWPvxU"/>
+    <label for="username">Username</label>
+    <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button type="submit">Sign in</button>
+</form>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository.CSRF_TOKEN=org.springframework.security.web.csrf.DefaultCsrfToken@13f7b0d1, SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=lay.librarian, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_LIBRARIAN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_LIBRARIAN]]]}
+
+Handler:
+             Type = com.team35.library.web.HomeController
+           Method = com.team35.library.web.HomeController#home(Principal, Model)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = home
+             View = null
+        Attribute = username
+            value = lay.librarian
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Library Site</title>
+</head>
+<body>
+<h1>Library Site</h1>
+<p>Signed in as <strong>lay.librarian</strong>.</p>
+<p><a href="/catalogue">Catalogue</a></p>
+<p><a href="/my/loans">My loans</a></p>
+<form action="/logout" method="post"><input type="hidden" name="_csrf" value="B30qW4Ip05YE0CdnTtRtld5sctpbzcXUD4Riby2HtOeqZuOsP08eaOYQsaIp50VRf_lZp-9YX-Nqr_D5a7RVWBmx1dLJVtWc"/>
+    <button type="submit">Sign out</button>
+</form>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 6, Failures: 6, Errors: 0, Skipped: 0, Time elapsed: 0.422 s <<< FAILURE! -- in com.team35.library.web.SiteLayoutIT
+[ERROR] com.team35.library.web.SiteLayoutIT.aMembersTopBarShowsTheirPagesTheirNameAndLogOutButNotTheDesk -- Time elapsed: 0.013 s <<< FAILURE!
+java.lang.AssertionError: 
+[the page has a top bar] 
+Expecting actual:
+  -1
+to be greater than or equal to:
+  0
+
+	at com.team35.library.web.SiteLayoutIT.topBar(SiteLayoutIT.java:103)
+	at com.team35.library.web.SiteLayoutIT.aMembersTopBarShowsTheirPagesTheirNameAndLogOutButNotTheDesk(SiteLayoutIT.java:60)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.SiteLayoutIT.theCurrentPageIsMarkedInTheTopBar -- Time elapsed: 0.009 s <<< FAILURE!
+java.lang.AssertionError: 
+[the page has a top bar] 
+Expecting actual:
+  -1
+to be greater than or equal to:
+  0
+
+	at com.team35.library.web.SiteLayoutIT.topBar(SiteLayoutIT.java:103)
+	at com.team35.library.web.SiteLayoutIT.theCurrentPageIsMarkedInTheTopBar(SiteLayoutIT.java:84)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.SiteLayoutIT.everyPageUsesTheSharedStylesheetTopBarAndFooter -- Time elapsed: 0.004 s <<< FAILURE!
+java.lang.AssertionError: 
+[org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder@29607281] 
+Expecting actual:
+  "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign in - Library Site</title>
+</head>
+<body>
+<h1>Sign in</h1>
+
+
+<form action="/login" method="post"><input type="hidden" name="_csrf" value="Zbt-LCK_mNKiVJ1VDLSLkpV9csz8LUINffalhJJpJyFaia4WV4gfSEaOoeOPYa5iapm_8PQbX66YGiYgHJSXtPdZHxY4sZgn"/>
+    <label for="username">Username</label>
+    <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button type="submit">Sign in</button>
+</form>
+</body>
+</html>
+"
+to contain:
+  ["<meta name="viewport"",
+    "href="/css/site.css"",
+    "<header class="topbar">",
+    "<footer class="site-footer">",
+    "<main class="container""]
+but could not find:
+  ["<meta name="viewport"",
+    "href="/css/site.css"",
+    "<header class="topbar">",
+    "<footer class="site-footer">",
+    "<main class="container""]
+ 
+	at com.team35.library.web.SiteLayoutIT.everyPageUsesTheSharedStylesheetTopBarAndFooter(SiteLayoutIT.java:50)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.SiteLayoutIT.theStylesheetAndIconsLoadBeforeSignIn -- Time elapsed: 0.005 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<302>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:637)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.SiteLayoutIT.theStylesheetAndIconsLoadBeforeSignIn(SiteLayoutIT.java:93)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.SiteLayoutIT.theSignInTopBarHasNoPageLinksAndNoLogOut -- Time elapsed: 0.003 s <<< FAILURE!
+java.lang.AssertionError: 
+[the page has a top bar] 
+Expecting actual:
+  -1
+to be greater than or equal to:
+  0
+
+	at com.team35.library.web.SiteLayoutIT.topBar(SiteLayoutIT.java:103)
+	at com.team35.library.web.SiteLayoutIT.theSignInTopBarHasNoPageLinksAndNoLogOut(SiteLayoutIT.java:76)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.SiteLayoutIT.aLibrariansTopBarAlsoShowsTheCirculationDesk -- Time elapsed: 0.003 s <<< FAILURE!
+java.lang.AssertionError: 
+[the page has a top bar] 
+Expecting actual:
+  -1
+to be greater than or equal to:
+  0
+
+	at com.team35.library.web.SiteLayoutIT.topBar(SiteLayoutIT.java:103)
+	at com.team35.library.web.SiteLayoutIT.aLibrariansTopBarAlsoShowsTheCirculationDesk(SiteLayoutIT.java:69)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   ErrorPagesIT.aMemberOpeningTheDeskGetsAStyled403PageWithALinkHome:68->open:91 
+Expecting actual:
+  "<?xml version="1.0" encoding="UTF-8"?>
+<html>
+  <head/>
+  <body>
+    <h1>
+      Whitelabel Error Page
+    </h1>
+    <p>
+      This application has no explicit mapping for /error, so you are seeing this as a fallback.
+    </p>
+    <div id="created">
+      Thu Dec 10 15:26:31 TRT 2026
+    </div>
+    <div>
+      There was an unexpected error (type=Forbidden, status=403).
+    </div>
+  </body>
+</html>
+"
+to contain:
+  ["href="/css/site.css"", "class="topbar"", "class="site-footer""]
+but could not find:
+  ["href="/css/site.css"", "class="topbar"", "class="site-footer""]
+ 
+[ERROR]   ErrorPagesIT.anUnknownAddressGetsAStyled404PageWithALinkHome:79->open:91 
+Expecting actual:
+  "<?xml version="1.0" encoding="UTF-8"?>
+<html>
+  <head/>
+  <body>
+    <h1>
+      Whitelabel Error Page
+    </h1>
+    <p>
+      This application has no explicit mapping for /error, so you are seeing this as a fallback.
+    </p>
+    <div id="created">
+      Thu Dec 10 15:26:32 TRT 2026
+    </div>
+    <div>
+      There was an unexpected error (type=Not Found, status=404).
+    </div>
+  </body>
+</html>
+"
+to contain:
+  ["href="/css/site.css"", "class="topbar"", "class="site-footer""]
+but could not find:
+  ["href="/css/site.css"", "class="topbar"", "class="site-footer""]
+ 
+[ERROR]   SiteLayoutIT.aLibrariansTopBarAlsoShowsTheCirculationDesk:69->topBar:103 [the page has a top bar] 
+Expecting actual:
+  -1
+to be greater than or equal to:
+  0
+
+[ERROR]   SiteLayoutIT.aMembersTopBarShowsTheirPagesTheirNameAndLogOutButNotTheDesk:60->topBar:103 [the page has a top bar] 
+Expecting actual:
+  -1
+to be greater than or equal to:
+  0
+
+[ERROR]   SiteLayoutIT.everyPageUsesTheSharedStylesheetTopBarAndFooter:50 [org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder@29607281] 
+Expecting actual:
+  "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign in - Library Site</title>
+</head>
+<body>
+<h1>Sign in</h1>
+
+
+<form action="/login" method="post"><input type="hidden" name="_csrf" value="Zbt-LCK_mNKiVJ1VDLSLkpV9csz8LUINffalhJJpJyFaia4WV4gfSEaOoeOPYa5iapm_8PQbX66YGiYgHJSXtPdZHxY4sZgn"/>
+    <label for="username">Username</label>
+    <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" required>
+    <button type="submit">Sign in</button>
+</form>
+</body>
+</html>
+"
+to contain:
+  ["<meta name="viewport"",
+    "href="/css/site.css"",
+    "<header class="topbar">",
+    "<footer class="site-footer">",
+    "<main class="container""]
+but could not find:
+  ["<meta name="viewport"",
+    "href="/css/site.css"",
+    "<header class="topbar">",
+    "<footer class="site-footer">",
+    "<main class="container""]
+ 
+[ERROR]   SiteLayoutIT.theCurrentPageIsMarkedInTheTopBar:84->topBar:103 [the page has a top bar] 
+Expecting actual:
+  -1
+to be greater than or equal to:
+  0
+
+[ERROR]   SiteLayoutIT.theSignInTopBarHasNoPageLinksAndNoLogOut:76->topBar:103 [the page has a top bar] 
+Expecting actual:
+  -1
+to be greater than or equal to:
+  0
+
+[ERROR]   SiteLayoutIT.theStylesheetAndIconsLoadBeforeSignIn:93 Status expected:<200> but was:<302>
+[ERROR]   StatusLabelsIT.catalogueAvailabilityIsLabelledWithTheCountAsText:148 
+Expecting actual:
+  "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogue</title>
+</head>
+<body>
+<h1>Catalogue</h1>
+
+<form action="/catalogue" method="get" role="search">
+    <label for="q">Title, author or ISBN</label>
+    <input id="q" name="q" type="search" value="Synthetic Label" autofocus>
+    <button type="submit">Search</button>
+</form>
+
+
+
+
+
+
+<table>
+    <caption>Titles that match your search. A title with no copy on the shelf shows when the first copy is due back.</caption>
+    <thead>
+    <tr>
+        <th scope="col">Title</th>
+        <th scope="col">Author</th>
+        <th scope="col">ISBN</th>
+        <th scope="col">Availability</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr data-isbn="9780000007316">
+        <td>Synthetic Label Gone</td>
+        <td>Test Author</td>
+        <td>9780000007316</td>
+        <td>
+            <span>0 of 1 available</span>
+            <span>Earliest due date: 2026-12-21</span>
+            <form action="/catalogue/reserve" method="post"><input type="hidden" name="_csrf" value="q0qmF7CexcRIKyUVYElnwld5k7R_Z2_w4f_3UEy_1Z8i8NYcynrDddaq8qBlGBcnUmRT9TJLvo1HXwvd0caUYXuG7agWwuco"/>
+                <input type="hidden" name="isbn" value="9780000007316">
+                <input type="hidden" name="q" value="Synthetic Label">
+                <button type="submit" aria-label="Reserve Synthetic Label Gone">Reserve</button>
+            </form>
+        </td>
+    </tr>
+    <tr data-isbn="9780000007315">
+        <td>Synthetic Label Shelf</td>
+        <td>Test Author</td>
+        <td>9780000007315</td>
+        <td>
+            <span>1 of 1 available</span>
+            
+            
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<p><a href="/">Back to the start page</a></p>
+</body>
+</html>
+"
+to contain:
+  ["<span class="label state-available">1 of 1 available</span>",
+    "<span class="label state-none">0 of 1 available</span>"]
+but could not find:
+  ["<span class="label state-available">1 of 1 available</span>",
+    "<span class="label state-none">0 of 1 available</span>"]
+ 
+[ERROR]   StatusLabelsIT.loansOnTimeAndOverdueAreLabelled:116 
+Expecting actual:
+  "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My loans</title>
+</head>
+<body>
+<h1>My loans</h1>
+
+
+
+<table>
+    <caption>Items you have on loan, soonest due date first. An item is due at the end of its due date.</caption>
+    <thead>
+    <tr>
+        <th scope="col">Title</th>
+        <th scope="col">Barcode</th>
+        <th scope="col">Due date</th>
+        <th scope="col">Status</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr data-barcode="LB-0002" data-overdue="true">
+        <td>Synthetic Label Late</td>
+        <td>LB-0002</td>
+        <td>2026-12-02</td>
+        <td><strong>Overdue</strong></td>
+        
+    </tr>
+    <tr data-barcode="LB-0001" data-overdue="false">
+        <td>Synthetic Label On Time</td>
+        <td>LB-0001</td>
+        <td>2026-12-21</td>
+        
+        <td>On loan</td>
+    </tr>
+    </tbody>
+</table>
+
+<section id="reservations" aria-labelledby="reservations-heading">
+    <h2 id="reservations-heading">Reservations</h2>
+
+    <p>You have no open reservations.</p>
+
+    
+</section>
+
+<section id="fines" aria-labelledby="fines-heading">
+    <h2 id="fines-heading">Unpaid fines</h2>
+
+    <p>You have no unpaid fines.</p>
+
+    
+
+    
+
+    <p>Fines are paid at the circulation desk.</p>
+</section>
+
+<p><a href="/">Back to the start page</a></p>
+</body>
+</html>
+"
+to contain:
+  ["<span class="label state-on-loan">On loan</span>",
+    "<span class="label state-overdue">Overdue</span>"]
+but could not find:
+  ["<span class="label state-on-loan">On loan</span>",
+    "<span class="label state-overdue">Overdue</span>"]
+ 
+[ERROR]   StatusLabelsIT.theDeskPreviewLabelsTheCopyStateAndKeepsItsText:161 
+Expecting actual:
+  "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Circulation desk</title>
+</head>
+<body>
+<h1>Circulation desk</h1>
+<p><a href="/librarian/hold-shelf">Hold shelf</a></p>
+
+<section aria-labelledby="lend-heading">
+    <h2 id="lend-heading">Lend a copy</h2>
+
+    
+
+    
+
+    <div>
+        <h3>Check before confirming</h3>
+        
+        <dl>
+            <dt>Member</dt>
+            <dd>Synthetic Label Student (UNDERGRADUATE)</dd>
+            <dt>Items on loan</dt>
+            <dd>0 of 3</dd>
+            <dt>Unpaid fines</dt>
+            <dd>0.00 TL</dd>
+            <dt>Title</dt>
+            <dd>Synthetic Label Desk</dd>
+            <dt>Copy</dt>
+            <dd>LB-0007 (AVAILABLE)</dd>
+            
+                <dt>Due date if lent now</dt>
+                <dd>2026-12-22</dd>
+            
+        </dl>
+        <form action="/librarian/desk/lend" method="post"><input type="hidden" name="_csrf" value="_Lgv51yXJnyVuKn30TfOtuOUesqLjqe3Qqx6IaX6YRoSlxL9zohOhTigE0243MvH6Rr60NakV6vq78WaIZ1JEcObBS9zpiDE"/>
+            <input type="hidden" name="barcode" value="LB-0007">
+            <input type="hidden" name="username" value="lbl.student">
+            <button type="submit" autofocus>Confirm loan</button>
+            <a href="/librarian/desk">Cancel</a>
+        </form>
+    </div>
+
+    
+</section>
+
+<section aria-labelledby="return-heading">
+    <h2 id="return-heading">Record a return</h2>
+
+    
+
+    
+
+    <form action="/librarian/desk/return" method="post"><input type="hidden" name="_csrf" value="_Lgv51yXJnyVuKn30TfOtuOUesqLjqe3Qqx6IaX6YRoSlxL9zohOhTigE0243MvH6Rr60NakV6vq78WaIZ1JEcObBS9zpiDE"/>
+        <label for="return-barcode">Copy barcode</label>
+        <input id="return-barcode" name="barcode" required value="">
+        <button type="submit">Record return</button>
+    </form>
+</section>
+
+<section aria-labelledby="withdraw-heading">
+    <h2 id="withdraw-heading">Withdraw a copy</h2>
+
+    
+
+    
+
+    <form action="/librarian/desk/withdraw" method="post"><input type="hidden" name="_csrf" value="_Lgv51yXJnyVuKn30TfOtuOUesqLjqe3Qqx6IaX6YRoSlxL9zohOhTigE0243MvH6Rr60NakV6vq78WaIZ1JEcObBS9zpiDE"/>
+        <label for="withdraw-barcode">Copy barcode</label>
+        <input id="withdraw-barcode" name="barcode" required value="">
+        <label for="withdraw-reason">Reason</label>
+        <select id="withdraw-reason" name="reason" required>
+            <option value="">Choose a reason</option>
+            <option value="LOST">Lost</option>
+            <option value="DAMAGED">Damaged</option>
+            <option value="OUTDATED">Outdated</option>
+            <option value="OTHER">Other</option>
+        </select>
+        <button type="submit">Withdraw</button>
+    </form>
+</section>
+<section aria-labelledby="fines-heading">
+    <h2 id="fines-heading">Clear a fine</h2>
+
+    
+    
+
+    
+
+    
+
+    <form action="/librarian/desk/fines" method="post"><input type="hidden" name="_csrf" value="_Lgv51yXJnyVuKn30TfOtuOUesqLjqe3Qqx6IaX6YRoSlxL9zohOhTigE0243MvH6Rr60NakV6vq78WaIZ1JEcObBS9zpiDE"/>
+        <label for="fines-username">Member username</label>
+        <input id="fines-username" name="username" required value="">
+        <button type="submit">Show unpaid fines</button>
+    </form>
+</section>
+<script>
+    // After a refusal the barcode stays in the focused field; select it so the next scan replaces it.
+    const focused = document.querySelector('input[autofocus]');
+    if (focused) { focused.focus(); focused.select(); }
+</script>
+</body>
+</html>
+"
+to contain:
+  "LB-0007 (<span class="label state-available">AVAILABLE</span>)" 
+[ERROR]   StatusLabelsIT.waitingAndReadyReservationsAreLabelled:135 
+Expecting actual:
+  "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My loans</title>
+</head>
+<body>
+<h1>My loans</h1>
+
+<p>You have no items on loan.</p>
+
+
+
+<section id="reservations" aria-labelledby="reservations-heading">
+    <h2 id="reservations-heading">Reservations</h2>
+
+    
+
+    <table>
+        <caption>Your open reservations, oldest first. A copy that is ready stays on the hold shelf until the time shown.</caption>
+        <thead>
+        <tr>
+            <th scope="col">Title</th>
+            <th scope="col">Status</th>
+            <th scope="col">Queue or pickup</th>
+            <th scope="col">Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr data-status="READY">
+            <td>Synthetic Label Hold</td>
+            
+            
+            <td><strong>Ready for pickup</strong></td>
+            <td>Pick up by 2026-12-11 10:00</td>
+            <td>
+                <form action="/my/reservations/2/cancel" method="post"><input type="hidden" name="_csrf" value="39AC4RI777uVVpaCq4DIaKy4pcrmc5Ht2J4IQbf3fF7jeZd1vOAygiZa3dm4YKPnkq38UZuIiKjSF6XA6K04coDDRWvRTqRH"/>
+                    <button type="submit" aria-label="Cancel reservation of Synthetic Label Hold">Cancel</button>
+                </form>
+            </td>
+        </tr>
+        <tr data-status="WAITING">
+            <td>Synthetic Label Queue</td>
+            <td>Waiting</td>
+            <td>Number 1 in the queue</td>
+            
+            
+            <td>
+                <form action="/my/reservations/1/cancel" method="post"><input type="hidden" name="_csrf" value="39AC4RI777uVVpaCq4DIaKy4pcrmc5Ht2J4IQbf3fF7jeZd1vOAygiZa3dm4YKPnkq38UZuIiKjSF6XA6K04coDDRWvRTqRH"/>
+                    <button type="submit" aria-label="Cancel reservation of Synthetic Label Queue">Cancel</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</section>
+
+<section id="fines" aria-labelledby="fines-heading">
+    <h2 id="fines-heading">Unpaid fines</h2>
+
+    <p>You have no unpaid fines.</p>
+
+    
+
+    
+
+    <p>Fines are paid at the circulation desk.</p>
+</section>
+
+<p><a href="/">Back to the start page</a></p>
+</body>
+</html>
+"
+to contain:
+  ["<span class="label state-waiting">Waiting</span>",
+    "<span class="label state-ready">Ready for pickup</span>"]
+but could not find:
+  ["<span class="label state-waiting">Waiting</span>",
+    "<span class="label state-ready">Ready for pickup</span>"]
+ 
+[INFO] 
+[ERROR] Tests run: 12, Failures: 12, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.12:merge (merge) @ library-site ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- failsafe:3.2.5:verify (default) @ library-site ---
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  7.846 s
+[INFO] Finished at: 2026-12-10T15:26:32+03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-failsafe-plugin:3.2.5:verify (default) on project library-site: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /Users/yagizgokay/Desktop/İsmet Özkan SWE Library Project /library-site-team35/target/failsafe-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

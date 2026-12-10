@@ -3,17 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <title>Cancel a reservation</title>
+    <th:block th:replace="~{fragments/layout :: headLinks}"></th:block>
 </head>
 <body>
-<h1>Cancel a reservation</h1>
+<header th:replace="~{fragments/layout :: topbar}"></header>
+<main class="container">
+<div class="narrow">
+    <div class="page-head member">
+        <span class="tile"><svg th:replace="~{fragments/layout :: icon('bookmark')}"></svg></span>
+        <div class="head-text">
+            <h1>Cancel a reservation</h1>
+        </div>
+    </div>
 
-<p th:if="${error}" role="alert" th:text="${error}">Refusal reason</p>
+    <div class="card">
+        <div class="card-body">
+            <p th:if="${error}" role="alert" class="alert alert-danger" th:text="${error}">Refusal reason</p>
 
-<div th:if="${done}" role="status">
-    <p th:text="${done}">Cancelled.</p>
-    <p th:if="${copyNext}" th:text="${copyNext}">Where the copy goes.</p>
+            <div th:if="${done}" role="status" class="alert alert-success">
+                <div>
+                    <p th:text="${done}">Cancelled.</p>
+                    <p th:if="${copyNext}" th:text="${copyNext}">Where the copy goes.</p>
+                </div>
+            </div>
+
+            <a class="button button-light" th:href="@{${back}}"><svg th:replace="~{fragments/layout :: icon('arrow-left')}"></svg> Back</a>
+        </div>
+    </div>
 </div>
-
-<p><a th:href="@{${back}}">Back</a></p>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>
