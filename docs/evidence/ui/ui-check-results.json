@@ -1,0 +1,645 @@
+{
+  "baseUrl": "http://localhost:18073",
+  "checkedAt": "2026-12-10T14:22:40.323Z",
+  "views": [
+    {
+      "name": "01-sign-in",
+      "description": "Sign-in page (Figure 8)",
+      "path": "/login",
+      "sizes": {
+        "1366x768": {
+          "screenshot": "screenshots/01-sign-in-1366x768.png",
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "scrollsSideways": false,
+          "textsChecked": 7,
+          "lowestContrast": {
+            "text": "Sign in",
+            "color": "#ffffff",
+            "background": "#146c43",
+            "ratio": 6.45
+          },
+          "below45": []
+        },
+        "375x812": {
+          "screenshot": "screenshots/01-sign-in-375x812.png",
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "scrollsSideways": false,
+          "textsChecked": 7,
+          "lowestContrast": {
+            "text": "Sign in",
+            "color": "#ffffff",
+            "background": "#146c43",
+            "ratio": 6.45
+          },
+          "below45": []
+        }
+      }
+    },
+    {
+      "name": "02-sign-in-error",
+      "description": "Sign-in page after a wrong password",
+      "path": "/login?error",
+      "sizes": {
+        "1366x768": {
+          "screenshot": "screenshots/02-sign-in-error-1366x768.png",
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "scrollsSideways": false,
+          "textsChecked": 8,
+          "lowestContrast": {
+            "text": "Sign in",
+            "color": "#ffffff",
+            "background": "#146c43",
+            "ratio": 6.45
+          },
+          "below45": []
+        },
+        "375x812": {
+          "screenshot": "screenshots/02-sign-in-error-375x812.png",
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "scrollsSideways": false,
+          "textsChecked": 8,
+          "lowestContrast": {
+            "text": "Sign in",
+            "color": "#ffffff",
+            "background": "#146c43",
+            "ratio": 6.45
+          },
+          "below45": []
+        }
+      }
+    },
+    {
+      "name": "04-home-librarian",
+      "description": "Home page of a librarian: the desk link is added",
+      "path": "/",
+      "sizes": {
+        "1366x768": {
+          "screenshot": "screenshots/04-home-librarian-1366x768.png",
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "scrollsSideways": false,
+          "textsChecked": 17,
+          "lowestContrast": {
+            "text": "Library Site",
+            "color": "#0a58ca",
+            "background": "#f4f5f8",
+            "ratio": 5.91
+          },
+          "below45": []
+        },
+        "375x812": {
+          "screenshot": "screenshots/04-home-librarian-375x812.png",
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "scrollsSideways": false,
+          "textsChecked": 17,
+          "lowestContrast": {
+            "text": "Library Site",
+            "color": "#0a58ca",
+            "background": "#f4f5f8",
+            "ratio": 5.91
+          },
+          "below45": []
+        }
+      }
+    },
+    {
+      "name": "05-catalogue-reserved",
+      "description": "Catalogue after reserving a title that is on loan",
+      "path": "/catalogue?q=Synthetic+Discrete+Mathematics",
+      "sizes": {
+        "1366x768": {
+          "screenshot": "screenshots/05-catalogue-reserved-1366x768.png",
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "scrollsSideways": false,
+          "textsChecked": 24,
+          "lowestContrast": {
+            "text": "Catalogue",
+            "color": "#0a58ca",
+            "background": "#f4f5f8",
+            "ratio": 5.91
+          },
+          "below45": []
+        },
+        "375x812": {
+          "screenshot": "screenshots/05-catalogue-reserved-375x812.png",
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "scrollsSideways": false,
+          "textsChecked": 24,
+          "lowestContrast": {
+            "text": "Catalogue",
+            "color": "#0a58ca",
+            "background": "#f4f5f8",
+            "ratio": 5.91
+          },
+          "below45": []
+        }
+      }
+    },
+    {
+      "name": "03-home-member",
+      "description": "Home page of a member (Figure 9)",
+      "path": "/",
+      "sizes": {
+        "1366x768": {
+          "screenshot": "screenshots/03-home-member-1366x768.png",
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "scrollsSideways": false,
+          "textsChecked": 14,
+          "lowestContrast": {
+            "text": "Library Site",
+            "color": "#0a58ca",
+            "background": "#f4f5f8",
+            "ratio": 5.91
+          },
+          "below45": []
+        },
+        "375x812": {
+          "screenshot": "screenshots/03-home-member-375x812.png",
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "scrollsSideways": false,
+          "textsChecked": 14,
+          "lowestContrast": {
+            "text": "Library Site",
+            "color": "#0a58ca",
+            "background": "#f4f5f8",
+            "ratio": 5.91
+          },
+          "below45": []
+        }
+      }
+    },
+    {
+      "name": "06-catalogue-search",
+      "description": "Catalogue search with availability labels (Figure 10)",
+      "path": "/catalogue?q=Synthetic",
+      "sizes": {
+        "1366x768": {
+          "screenshot": "screenshots/06-catalogue-search-1366x768.png",
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "scrollsSideways": false,
+          "textsChecked": 45,
+          "lowestContrast": {
+            "text": "Catalogue",
+            "color": "#0a58ca",
+            "background": "#f4f5f8",
+            "ratio": 5.91
+          },
+          "below45": []
+        },
+        "375x812": {
+          "screenshot": "screenshots/06-catalogue-search-375x812.png",
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "scrollsSideways": false,
+          "textsChecked": 45,
+          "lowestContrast": {
+            "text": "Catalogue",
+            "color": "#0a58ca",
+            "background": "#f4f5f8",
+            "ratio": 5.91
+          },
+          "below45": []
+        }
+      }
+    },
+    {
+      "name": "09-desk-return",
+      "description": "Desk after a return that puts the copy on the hold shelf",
+      "path": "/librarian/desk",
+      "sizes": {
+        "1366x768": {
+          "screenshot": "screenshots/09-desk-return-1366x768.png",
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "scrollsSideways": false,
+          "textsChecked": 27,
+          "lowestContrast": {
+            "text": "Lend, return and withdraw copies, clear fines and ",
+            "color": "#555d65",
+            "background": "#f4f5f8",
+            "ratio": 6.13
+          },
+          "below45": []
+        },
+        "375x812": {
+          "screenshot": "screenshots/09-desk-return-375x812.png",
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "scrollsSideways": false,
+          "textsChecked": 27,
+          "lowestContrast": {
+            "text": "Lend, return and withdraw copies, clear fines and ",
+            "color": "#555d65",
+            "background": "#f4f5f8",
+            "ratio": 6.13
+          },
+          "below45": []
+        }
+      }
+    },
+    {
+      "name": "07-my-loans-on-loan",
+      "description": "My loans with a loan (Figure 12)",
+      "path": "/my/loans",
+      "sizes": {
+        "1366x768": {
+          "screenshot": "screenshots/07-my-loans-on-loan-1366x768.png",
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "scrollsSideways": false,
+          "textsChecked": 25,
+          "lowestContrast": {
+            "text": "My loans",
+            "color": "#0a58ca",
+            "background": "#f4f5f8",
+            "ratio": 5.91
+          },
+          "below45": []
+        },
+        "375x812": {
+          "screenshot": "screenshots/07-my-loans-on-loan-375x812.png",
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "scrollsSideways": false,
+          "textsChecked": 25,
+          "lowestContrast": {
+            "text": "My loans",
+            "color": "#0a58ca",
+            "background": "#f4f5f8",
+            "ratio": 5.91
+          },
+          "below45": []
+        }
+      }
+    },
+    {
+      "name": "13-forbidden-403",
+      "description": "A member opening the desk gets the 403 page (Figure 17)",
+      "path": "/librarian/desk",
+      "sizes": {
+        "1366x768": {
+          "screenshot": "screenshots/13-forbidden-403-1366x768.png",
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "scrollsSideways": false,
+          "textsChecked": 10,
+          "lowestContrast": {
+            "text": "Go to the start page",
+            "color": "#ffffff",
+            "background": "#0a58ca",
+            "ratio": 6.44
+          },
+          "below45": []
+        },
+        "375x812": {
+          "screenshot": "screenshots/13-forbidden-403-375x812.png",
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "scrollsSideways": false,
+          "textsChecked": 10,
+          "lowestContrast": {
+            "text": "Go to the start page",
+            "color": "#ffffff",
+            "background": "#0a58ca",
+            "ratio": 6.44
+          },
+          "below45": []
+        }
+      }
+    },
+    {
+      "name": "14-not-found-404",
+      "description": "An unknown address gets the 404 page",
+      "path": "/no-such-page",
+      "sizes": {
+        "1366x768": {
+          "screenshot": "screenshots/14-not-found-404-1366x768.png",
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "scrollsSideways": false,
+          "textsChecked": 10,
+          "lowestContrast": {
+            "text": "Go to the start page",
+            "color": "#ffffff",
+            "background": "#0a58ca",
+            "ratio": 6.44
+          },
+          "below45": []
+        },
+        "375x812": {
+          "screenshot": "screenshots/14-not-found-404-375x812.png",
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "scrollsSideways": false,
+          "textsChecked": 10,
+          "lowestContrast": {
+            "text": "Go to the start page",
+            "color": "#ffffff",
+            "background": "#0a58ca",
+            "ratio": 6.44
+          },
+          "below45": []
+        }
+      }
+    },
+    {
+      "name": "08-my-loans-reservations",
+      "description": "My loans with a waiting and a ready reservation (Figure 12)",
+      "path": "/my/loans",
+      "sizes": {
+        "1366x768": {
+          "screenshot": "screenshots/08-my-loans-reservations-1366x768.png",
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "scrollsSideways": false,
+          "textsChecked": 29,
+          "lowestContrast": {
+            "text": "My loans",
+            "color": "#0a58ca",
+            "background": "#f4f5f8",
+            "ratio": 5.91
+          },
+          "below45": []
+        },
+        "375x812": {
+          "screenshot": "screenshots/08-my-loans-reservations-375x812.png",
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "scrollsSideways": false,
+          "textsChecked": 29,
+          "lowestContrast": {
+            "text": "My loans",
+            "color": "#0a58ca",
+            "background": "#f4f5f8",
+            "ratio": 5.91
+          },
+          "below45": []
+        }
+      }
+    },
+    {
+      "name": "10-desk-refused",
+      "description": "Desk: a refused loan with the reason; nothing changes (Figure 14)",
+      "path": "/librarian/desk/lend/preview",
+      "sizes": {
+        "1366x768": {
+          "screenshot": "screenshots/10-desk-refused-1366x768.png",
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "scrollsSideways": false,
+          "textsChecked": 38,
+          "lowestContrast": {
+            "text": "Lend, return and withdraw copies, clear fines and ",
+            "color": "#555d65",
+            "background": "#f4f5f8",
+            "ratio": 6.13
+          },
+          "below45": []
+        },
+        "375x812": {
+          "screenshot": "screenshots/10-desk-refused-375x812.png",
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "scrollsSideways": false,
+          "textsChecked": 38,
+          "lowestContrast": {
+            "text": "Lend, return and withdraw copies, clear fines and ",
+            "color": "#555d65",
+            "background": "#f4f5f8",
+            "ratio": 6.13
+          },
+          "below45": []
+        }
+      }
+    },
+    {
+      "name": "12-hold-shelf",
+      "description": "Hold shelf (Figure 16)",
+      "path": "/librarian/hold-shelf",
+      "sizes": {
+        "1366x768": {
+          "screenshot": "screenshots/12-hold-shelf-1366x768.png",
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "scrollsSideways": false,
+          "textsChecked": 21,
+          "lowestContrast": {
+            "text": "Back to the circulation desk",
+            "color": "#555d65",
+            "background": "#f4f5f8",
+            "ratio": 6.13
+          },
+          "below45": []
+        },
+        "375x812": {
+          "screenshot": "screenshots/12-hold-shelf-375x812.png",
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "scrollsSideways": false,
+          "textsChecked": 21,
+          "lowestContrast": {
+            "text": "Back to the circulation desk",
+            "color": "#555d65",
+            "background": "#f4f5f8",
+            "ratio": 6.13
+          },
+          "below45": []
+        }
+      }
+    },
+    {
+      "name": "11-desk-preview",
+      "description": "Desk: the lend preview shows member, title and copy state (Figure 13)",
+      "path": "/librarian/desk/lend/preview",
+      "sizes": {
+        "1366x768": {
+          "screenshot": "screenshots/11-desk-preview-1366x768.png",
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "scrollsSideways": false,
+          "textsChecked": 38,
+          "lowestContrast": {
+            "text": "Lend, return and withdraw copies, clear fines and ",
+            "color": "#555d65",
+            "background": "#f4f5f8",
+            "ratio": 6.13
+          },
+          "below45": []
+        },
+        "375x812": {
+          "screenshot": "screenshots/11-desk-preview-375x812.png",
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "scrollsSideways": false,
+          "textsChecked": 38,
+          "lowestContrast": {
+            "text": "Lend, return and withdraw copies, clear fines and ",
+            "color": "#555d65",
+            "background": "#f4f5f8",
+            "ratio": 6.13
+          },
+          "below45": []
+        }
+      }
+    }
+  ],
+  "keyboard": {
+    "loanWithKeyboardOnly": [
+      {
+        "step": "page opened",
+        "focus": {
+          "element": "input#lend-barcode",
+          "name": "Copy barcode",
+          "outline": "solid 3px rgb(10, 88, 202)",
+          "visible": true
+        }
+      },
+      {
+        "step": "typed SEED-0001, Tab",
+        "focus": {
+          "element": "input#lend-username",
+          "name": "Member username",
+          "outline": "solid 3px rgb(10, 88, 202)",
+          "visible": true
+        }
+      },
+      {
+        "step": "typed graduate1, Enter",
+        "focus": {
+          "element": "button",
+          "name": "Confirm loan",
+          "outline": "solid 3px rgb(10, 88, 202)",
+          "visible": true
+        }
+      },
+      {
+        "step": "Enter on Confirm loan",
+        "result": "Lent Synthetic Software Engineering (SEED-0001) to Synthetic Graduate One. Due back on 2026-12-24."
+      }
+    ],
+    "deskTabStops": [
+      {
+        "element": "input#lend-username",
+        "name": "Member username",
+        "outline": "solid 3px rgb(10, 88, 202)",
+        "visible": true
+      },
+      {
+        "element": "button",
+        "name": "Preview",
+        "outline": "solid 3px rgb(10, 88, 202)",
+        "visible": true
+      },
+      {
+        "element": "input#fines-username",
+        "name": "Member username",
+        "outline": "solid 3px rgb(10, 88, 202)",
+        "visible": true
+      },
+      {
+        "element": "button",
+        "name": "Show unpaid fines",
+        "outline": "solid 3px rgb(10, 88, 202)",
+        "visible": true
+      },
+      {
+        "element": "input#return-barcode",
+        "name": "Copy barcode",
+        "outline": "solid 3px rgb(10, 88, 202)",
+        "visible": true
+      },
+      {
+        "element": "button",
+        "name": "Record return",
+        "outline": "solid 3px rgb(10, 88, 202)",
+        "visible": true
+      },
+      {
+        "element": "input#withdraw-barcode",
+        "name": "Copy barcode",
+        "outline": "solid 3px rgb(10, 88, 202)",
+        "visible": true
+      },
+      {
+        "element": "select#withdraw-reason",
+        "name": "Choose a reason Lost Damaged Outdated Ot",
+        "outline": "solid 3px rgb(10, 88, 202)",
+        "visible": true
+      },
+      {
+        "element": "button",
+        "name": "Withdraw",
+        "outline": "solid 3px rgb(10, 88, 202)",
+        "visible": true
+      },
+      {
+        "element": "a",
+        "name": "Library Site",
+        "outline": "solid 3px rgb(255, 205, 57)",
+        "visible": true
+      },
+      {
+        "element": "a",
+        "name": "Home",
+        "outline": "solid 3px rgb(255, 205, 57)",
+        "visible": true
+      },
+      {
+        "element": "a",
+        "name": "Catalogue",
+        "outline": "solid 3px rgb(255, 205, 57)",
+        "visible": true
+      },
+      {
+        "element": "a",
+        "name": "My loans",
+        "outline": "solid 3px rgb(255, 205, 57)",
+        "visible": true
+      },
+      {
+        "element": "a",
+        "name": "Circulation desk",
+        "outline": "solid 3px rgb(255, 205, 57)",
+        "visible": true
+      },
+      {
+        "element": "button",
+        "name": "Log out",
+        "outline": "solid 3px rgb(255, 205, 57)",
+        "visible": true
+      },
+      {
+        "element": "a",
+        "name": "Hold shelf",
+        "outline": "solid 3px rgb(10, 88, 202)",
+        "visible": true
+      },
+      {
+        "element": "input#lend-barcode",
+        "name": "Copy barcode",
+        "outline": "solid 3px rgb(10, 88, 202)",
+        "visible": true
+      }
+    ],
+    "everyStopHasVisibleFocus": true
+  },
+  "summary": {
+    "views": 14,
+    "screenshots": 29,
+    "anyPageScrollsSideways": false,
+    "textsBelow45": 0,
+    "lowestContrast": 5.91,
+    "keyboardLoanSucceeded": true,
+    "everyDeskTabStopHasVisibleFocus": true
+  }
+}

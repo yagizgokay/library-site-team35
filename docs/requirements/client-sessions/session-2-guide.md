@@ -35,8 +35,7 @@ This guide is prepared **before** the session. The record of what actually happe
 ## 1. Opening
 
 Tell the client what they will see and what is **not** built yet, so that missing pages are not recorded as findings:
-- Built: sign-in, the circulation desk page (lend with preview, return, withdraw a copy), fines on late return, the member's own loans, reservations and fines page (LIB-72), the catalogue search page (LIB-70), reserving a title from the catalogue with the queue position (LIB-71), clearing a fine at the desk (LIB-63), blocking loans and reservations on unpaid fines (LIB-64), the hold shelf list for librarians (LIB-41).
-- Not built yet: the shared site design (LIB-73); until then the pages are plain, unstyled HTML.
+- Built: sign-in, the circulation desk page (lend with preview, return, withdraw a copy), fines on late return, the member's own loans, reservations and fines page (LIB-72), the catalogue search page (LIB-70), reserving a title from the catalogue with the queue position (LIB-71), clearing a fine at the desk (LIB-63), blocking loans and reservations on unpaid fines (LIB-64), the hold shelf list for librarians (LIB-41), the shared site design with a top bar on every page (LIB-73).
 
 ## 2. Prototype tasks at the desk
 
@@ -50,7 +49,7 @@ Signed in as `librarian1`, desk monitor size (1366×768 if possible). Give the c
 | S2-T04 | Record the return of a copy (on time). | Is the receipt clear about where the copy goes next? | UR-02, LIB-33 |
 | S2-T05 | Record the return of an overdue copy. | Is the fine shown at the desk understandable? | UR-07, BR-11, LIB-61 |
 | S2-T06 | Withdraw a copy as damaged. | Are the reasons right? Is the keyboard enough? | UR-06, LIB-40 |
-| S2-T07 | Go from the desk to another page and back. | The desk page has no link to the start page or to sign out, and the start page has no link to the desk (found in the LIB-53 check). Does the client miss them? | LIB-73 |
+| S2-T07 | Go from the desk to another page and back. | Found in the LIB-53 check: the desk had no link to the start page or to sign out, and the start page none to the desk. LIB-73 added a top bar on every page (Home, Catalogue, My loans, Circulation desk for librarians, Log out). Can the client find their way with it? | LIB-73 |
 
 ## 3. Prototype tasks as a member
 
