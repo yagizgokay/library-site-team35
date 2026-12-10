@@ -1,6 +1,6 @@
 # Software Requirements Specification — Library Site
 
-Version: 0.5.24 (first baseline 0.2 of 2026-12-02) · Owner: İsmet Özkan (requirements coordination) · Change history: §15 · Changes after the baseline: [change-log.md](change-log.md)
+Version: 0.5.26 (first baseline 0.2 of 2026-12-02) · Owner: İsmet Özkan (requirements coordination) · Change history: §15 · Changes after the baseline: [change-log.md](change-log.md)
 
 > Educational SRS adapted from Sommerville Ch. 4 / ISO/IEC/IEEE 29148 principles. Requirements evolve iteratively; update this file, do not copy it.
 
