@@ -1,0 +1,29 @@
+16-catalogue-list 1366x768: sideways=false lowest=5.91 below4.5=0 | 375x812: sideways=false lowest=5.91 below4.5=0
+17-catalogue-list-page-2 1366x768: sideways=false lowest=5.91 below4.5=0 | 375x812: sideways=false lowest=5.91 below4.5=0
+18-catalogue-list-last-page 1366x768: sideways=false lowest=5.91 below4.5=0 | 375x812: sideways=false lowest=5.91 below4.5=0
+19-catalogue-search-page-2 1366x768: sideways=false lowest=5.91 below4.5=0 | 375x812: sideways=false lowest=5.91 below4.5=0
+{
+  "firstPage": {
+    "status": "Titles 1–20 of 5000",
+    "rows": 20,
+    "next": "/catalogue?page=2",
+    "prev": null
+  },
+  "afterNext": {
+    "path": "/catalogue?page=2",
+    "status": "Titles 21–40 of 5000"
+  },
+  "pastTheEnd": {
+    "status": "Titles 4981–5000 of 5000",
+    "next": false
+  },
+  "searchPage2": {
+    "status": "Titles 21–40 of 788",
+    "prev": "/catalogue?q=Synthetic%20Author%201&page=1"
+  },
+  "views": 4,
+  "screenshots": 8,
+  "anyPageScrollsSideways": false,
+  "textsBelow45": 0,
+  "lowestContrast": 5.91
+}

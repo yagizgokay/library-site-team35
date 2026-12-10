@@ -1,0 +1,171 @@
+{
+  "baseUrl": "http://localhost:18077",
+  "checkedAt": "2026-12-10T15:05:30.131Z",
+  "views": [
+    {
+      "name": "16-catalogue-list",
+      "description": "Catalogue opened without a search: every title, 20 per page (LIB-77)",
+      "path": "/catalogue",
+      "sizes": {
+        "1366x768": {
+          "screenshot": "screenshots/16-catalogue-list-1366x768.png",
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "scrollsSideways": false,
+          "textsChecked": 109,
+          "lowestContrast": {
+            "text": "Catalogue",
+            "color": "#0a58ca",
+            "background": "#f4f5f8",
+            "ratio": 5.91
+          },
+          "below45": []
+        },
+        "375x812": {
+          "screenshot": "screenshots/16-catalogue-list-375x812.png",
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "scrollsSideways": false,
+          "textsChecked": 109,
+          "lowestContrast": {
+            "text": "Catalogue",
+            "color": "#0a58ca",
+            "background": "#f4f5f8",
+            "ratio": 5.91
+          },
+          "below45": []
+        }
+      }
+    },
+    {
+      "name": "17-catalogue-list-page-2",
+      "description": "Second page, reached with Next (LIB-77)",
+      "path": "/catalogue?page=2",
+      "sizes": {
+        "1366x768": {
+          "screenshot": "screenshots/17-catalogue-list-page-2-1366x768.png",
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "scrollsSideways": false,
+          "textsChecked": 102,
+          "lowestContrast": {
+            "text": "Catalogue",
+            "color": "#0a58ca",
+            "background": "#f4f5f8",
+            "ratio": 5.91
+          },
+          "below45": []
+        },
+        "375x812": {
+          "screenshot": "screenshots/17-catalogue-list-page-2-375x812.png",
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "scrollsSideways": false,
+          "textsChecked": 102,
+          "lowestContrast": {
+            "text": "Catalogue",
+            "color": "#0a58ca",
+            "background": "#f4f5f8",
+            "ratio": 5.91
+          },
+          "below45": []
+        }
+      }
+    },
+    {
+      "name": "18-catalogue-list-last-page",
+      "description": "A page number past the end shows the last page (LIB-77)",
+      "path": "/catalogue?page=9999",
+      "sizes": {
+        "1366x768": {
+          "screenshot": "screenshots/18-catalogue-list-last-page-1366x768.png",
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "scrollsSideways": false,
+          "textsChecked": 137,
+          "lowestContrast": {
+            "text": "Catalogue",
+            "color": "#0a58ca",
+            "background": "#f4f5f8",
+            "ratio": 5.91
+          },
+          "below45": []
+        },
+        "375x812": {
+          "screenshot": "screenshots/18-catalogue-list-last-page-375x812.png",
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "scrollsSideways": false,
+          "textsChecked": 137,
+          "lowestContrast": {
+            "text": "Catalogue",
+            "color": "#0a58ca",
+            "background": "#f4f5f8",
+            "ratio": 5.91
+          },
+          "below45": []
+        }
+      }
+    },
+    {
+      "name": "19-catalogue-search-page-2",
+      "description": "Second page of a search; Previous keeps the search (LIB-77)",
+      "path": "/catalogue?q=Synthetic%20Author%201&page=2",
+      "sizes": {
+        "1366x768": {
+          "screenshot": "screenshots/19-catalogue-search-page-2-1366x768.png",
+          "scrollWidth": 1366,
+          "clientWidth": 1366,
+          "scrollsSideways": false,
+          "textsChecked": 140,
+          "lowestContrast": {
+            "text": "Catalogue",
+            "color": "#0a58ca",
+            "background": "#f4f5f8",
+            "ratio": 5.91
+          },
+          "below45": []
+        },
+        "375x812": {
+          "screenshot": "screenshots/19-catalogue-search-page-2-375x812.png",
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "scrollsSideways": false,
+          "textsChecked": 140,
+          "lowestContrast": {
+            "text": "Catalogue",
+            "color": "#0a58ca",
+            "background": "#f4f5f8",
+            "ratio": 5.91
+          },
+          "below45": []
+        }
+      }
+    }
+  ],
+  "firstPage": {
+    "status": "Titles 1–20 of 5000",
+    "rows": 20,
+    "next": "/catalogue?page=2",
+    "prev": null
+  },
+  "afterNext": {
+    "path": "/catalogue?page=2",
+    "status": "Titles 21–40 of 5000"
+  },
+  "pastTheEnd": {
+    "status": "Titles 4981–5000 of 5000",
+    "next": false
+  },
+  "searchPage2": {
+    "status": "Titles 21–40 of 788",
+    "prev": "/catalogue?q=Synthetic%20Author%201&page=1"
+  },
+  "summary": {
+    "views": 4,
+    "screenshots": 8,
+    "anyPageScrollsSideways": false,
+    "textsBelow45": 0,
+    "lowestContrast": 5.91
+  }
+}
