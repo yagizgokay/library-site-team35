@@ -35,6 +35,11 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
     @EntityGraph(attributePaths = {"copy", "copy.item"})
     List<Reservation> findByStatusAndHoldUntilBefore(ReservationStatus status, Instant moment);
 
+    /** A member's reservations in these statuses with their titles, oldest first, for the member's own page (LIB-72). */
+    @EntityGraph(attributePaths = {"item"})
+    List<Reservation> findByMemberUsernameAndStatusInOrderByReservedAtAscIdAsc(String username,
+            Collection<ReservationStatus> statuses);
+
     /** The reservation that holds this copy in the given status, for example READY on the hold shelf. */
     @EntityGraph(attributePaths = {"member"})
     Optional<Reservation> findByCopyAndStatus(Copy copy, ReservationStatus status);

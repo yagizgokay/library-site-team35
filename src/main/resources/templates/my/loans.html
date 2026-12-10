@@ -30,6 +30,40 @@
     </tbody>
 </table>
 
+<section id="reservations" aria-labelledby="reservations-heading">
+    <h2 id="reservations-heading">Reservations</h2>
+
+    <p th:if="${reservations.isEmpty()}">You have no open reservations.</p>
+
+    <table th:unless="${reservations.isEmpty()}">
+        <caption>Your open reservations, oldest first. A copy that is ready stays on the hold shelf until the time shown.</caption>
+        <thead>
+        <tr>
+            <th scope="col">Title</th>
+            <th scope="col">Status</th>
+            <th scope="col">Queue or pickup</th>
+            <th scope="col">Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="reservation : ${reservations}" th:attr="data-status=${reservation.status()}">
+            <td th:text="${reservation.title()}">Title</td>
+            <td th:if="${reservation.queuePosition() != null}">Waiting</td>
+            <td th:if="${reservation.queuePosition() != null}"
+                th:text="'Number ' + ${reservation.queuePosition()} + ' in the queue'">Number 2 in the queue</td>
+            <td th:if="${reservation.pickupBy() != null}"><strong>Ready for pickup</strong></td>
+            <td th:if="${reservation.pickupBy() != null}"
+                th:text="'Pick up by ' + ${#temporals.format(reservation.pickupBy(), 'yyyy-MM-dd HH:mm')}">Pick up by 2026-12-11 10:00</td>
+            <td>
+                <form th:action="@{/my/reservations/{id}/cancel(id=${reservation.id()})}" method="post">
+                    <button type="submit">Cancel</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</section>
+
 <section id="fines" aria-labelledby="fines-heading">
     <h2 id="fines-heading">Unpaid fines</h2>
 
