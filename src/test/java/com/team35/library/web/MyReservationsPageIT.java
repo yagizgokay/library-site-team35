@@ -149,6 +149,19 @@ class MyReservationsPageIT {
                 ">Cancel</button>");
     }
 
+    /** LIB-76 (PR #57 review): a screen reader tells the Cancel buttons apart by the title they cancel. */
+    @Test
+    void eachCancelButtonIsNamedAfterTheTitleItCancels() throws Exception {
+        waiting(title("9780000007351", "Synthetic Page First Named"), me, 6);
+        waiting(title("9780000007352", "Synthetic Page Second Named"), me, 5);
+
+        String section = reservationsSection(myPage());
+
+        assertThat(section).contains(
+                "<button type=\"submit\" aria-label=\"Cancel reservation of Synthetic Page First Named\">Cancel</button>",
+                "<button type=\"submit\" aria-label=\"Cancel reservation of Synthetic Page Second Named\">Cancel</button>");
+    }
+
     @Test
     void afterCancellingTheReservationIsNoLongerListed() throws Exception {
         Reservation mine = waiting(title("9780000007321", "Synthetic Page Soon Gone"), me, 5);
