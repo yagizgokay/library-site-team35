@@ -3,14 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <title>Library Site</title>
+    <th:block th:replace="~{fragments/layout :: headLinks}"></th:block>
 </head>
 <body>
-<h1>Library Site</h1>
-<p>Signed in as <strong th:text="${username}">username</strong>.</p>
-<p><a th:href="@{/catalogue}">Catalogue</a></p>
-<p><a th:href="@{/my/loans}">My loans</a></p>
-<form th:action="@{/logout}" method="post">
-    <button type="submit">Sign out</button>
-</form>
+<header th:replace="~{fragments/layout :: topbar}"></header>
+<main class="container">
+    <div class="page-head member">
+        <span class="tile"><svg th:replace="~{fragments/layout :: icon('library')}"></svg></span>
+        <div class="head-text">
+            <h1>Library Site</h1>
+            <p class="lead">Signed in as <strong th:text="${username}">username</strong>.</p>
+        </div>
+    </div>
+
+    <div class="tiles">
+        <a class="link-card" th:href="@{/catalogue}">
+            <span class="tile small"><svg th:replace="~{fragments/layout :: icon('search')}"></svg></span>
+            <h2>Catalogue</h2>
+            <p>Find titles by title, author or ISBN and see what is on the shelf.</p>
+        </a>
+        <a class="link-card" th:href="@{/my/loans}">
+            <span class="tile small green"><svg th:replace="~{fragments/layout :: icon('book')}"></svg></span>
+            <h2>My loans</h2>
+            <p>Your loans, due dates, reservations and fines.</p>
+        </a>
+        <a th:if="${navLibrarian}" class="link-card" th:href="@{/librarian/desk}">
+            <span class="tile small amber"><svg th:replace="~{fragments/layout :: icon('clipboard')}"></svg></span>
+            <h2>Circulation desk</h2>
+            <p>Lend, return and withdraw copies, clear fines and see the hold shelf.</p>
+        </a>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>

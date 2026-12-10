@@ -22,6 +22,8 @@ public class SecurityConfig {
         http
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/login", "/actuator/health/**", "/actuator/info").permitAll()
+                        // LIB-73: the sign-in page needs the stylesheet and icons; error pages show to everyone.
+                        .requestMatchers("/css/**", "/img/**", "/error").permitAll()
                         // UR-08: only librarians lend, record returns, withdraw copies and clear fines.
                         .requestMatchers("/librarian/**").hasRole("LIBRARIAN")
                         .anyRequest().authenticated())

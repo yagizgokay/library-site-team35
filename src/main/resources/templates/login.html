@@ -3,17 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <title>Sign in - Library Site</title>
+    <th:block th:replace="~{fragments/layout :: headLinks}"></th:block>
 </head>
 <body>
-<h1>Sign in</h1>
-<p th:if="${param.error}">Wrong username or password.</p>
-<p th:if="${param.logout}">You have signed out.</p>
-<form th:action="@{/login}" method="post">
-    <label for="username">Username</label>
-    <input id="username" name="username" type="text" autocomplete="username" required autofocus>
-    <label for="password">Password</label>
-    <input id="password" name="password" type="password" autocomplete="current-password" required>
-    <button type="submit">Sign in</button>
-</form>
+<header th:replace="~{fragments/layout :: topbar}"></header>
+<main class="container">
+    <div class="card center-card">
+        <div class="card-head success">
+            <h1><svg th:replace="~{fragments/layout :: icon('log-in')}"></svg> Sign in</h1>
+            <p>Welcome back to the library</p>
+        </div>
+        <div class="card-body">
+            <p th:if="${param.error}" class="alert alert-danger"><svg th:replace="~{fragments/layout :: icon('alert')}"></svg> <span>Wrong username or password.</span></p>
+            <p th:if="${param.logout}" class="alert alert-info"><svg th:replace="~{fragments/layout :: icon('check')}"></svg> <span>You have signed out.</span></p>
+            <form th:action="@{/login}" method="post">
+                <div class="field">
+                    <label for="username">Username</label>
+                    <div class="input-group">
+                        <span class="addon"><svg th:replace="~{fragments/layout :: icon('user')}"></svg></span>
+                        <input id="username" name="username" type="text" autocomplete="username" required autofocus>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <div class="input-group">
+                        <span class="addon"><svg th:replace="~{fragments/layout :: icon('lock')}"></svg></span>
+                        <input id="password" name="password" type="password" autocomplete="current-password" required>
+                    </div>
+                </div>
+                <button type="submit" class="button-success button-block"><svg th:replace="~{fragments/layout :: icon('check')}"></svg> Sign in</button>
+            </form>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>

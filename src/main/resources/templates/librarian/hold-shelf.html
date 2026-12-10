@@ -3,31 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <title>Hold shelf</title>
+    <th:block th:replace="~{fragments/layout :: headLinks}"></th:block>
 </head>
 <body>
-<h1>Hold shelf</h1>
-<p><a th:href="@{/librarian/desk}">Back to the circulation desk</a></p>
+<header th:replace="~{fragments/layout :: topbar}"></header>
+<main class="container">
+    <a class="back-link" th:href="@{/librarian/desk}"><svg th:replace="~{fragments/layout :: icon('arrow-left')}"></svg> Back to the circulation desk</a>
 
-<p th:if="${holds.isEmpty()}">No copies are on the hold shelf.</p>
+    <div class="page-head">
+        <span class="head-icon"><svg th:replace="~{fragments/layout :: icon('inbox')}"></svg></span>
+        <div class="head-text">
+            <h1>Hold shelf</h1>
+            <p class="lead">Copies set aside for members to pick up.</p>
+        </div>
+    </div>
 
-<table th:unless="${holds.isEmpty()}">
-    <caption>Copies set aside for members, soonest pickup deadline first.</caption>
-    <thead>
-    <tr>
-        <th scope="col">Barcode</th>
-        <th scope="col">Title</th>
-        <th scope="col">Member</th>
-        <th scope="col">Pick up by</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="hold : ${holds}">
-        <td th:text="${hold.barcode()}">HS-0001</td>
-        <td th:text="${hold.title()}">Title</td>
-        <td th:text="|${hold.memberName()} (${hold.username()})|">Full name (username)</td>
-        <td th:text="${#temporals.format(hold.holdUntil(), 'yyyy-MM-dd HH:mm')}">2026-12-13 10:00</td>
-    </tr>
-    </tbody>
-</table>
+    <div class="card">
+        <h2 class="card-head"><svg th:replace="~{fragments/layout :: icon('inbox')}"></svg> On the hold shelf</h2>
+
+        <p th:if="${holds.isEmpty()}" class="card-note">No copies are on the hold shelf.</p>
+
+        <div class="table-wrap" th:unless="${holds.isEmpty()}">
+            <table>
+                <caption>Copies set aside for members, soonest pickup deadline first.</caption>
+                <thead>
+                <tr>
+                    <th scope="col">Barcode</th>
+                    <th scope="col">Title</th>
+                    <th scope="col">Member</th>
+                    <th scope="col">Pick up by</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="hold : ${holds}">
+                    <td class="mono" th:text="${hold.barcode()}">HS-0001</td>
+                    <td class="title" th:text="${hold.title()}">Title</td>
+                    <td th:text="|${hold.memberName()} (${hold.username()})|">Full name (username)</td>
+                    <td th:text="${#temporals.format(hold.holdUntil(), 'yyyy-MM-dd HH:mm')}">2026-12-13 10:00</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>

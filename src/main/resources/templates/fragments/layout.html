@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!--
+  LIB-73: the parts every page shares. A page includes
+    the head links:  <th:block th:replace="~{fragments/layout :: headLinks}"></th:block>
+    the top bar:     <header th:replace="~{fragments/layout :: topbar}"></header>
+    the footer:      <footer th:replace="~{fragments/layout :: footer}"></footer>
+    an icon:         <svg th:replace="~{fragments/layout :: icon('book')}"></svg>
+  The top bar reads navUser, navLibrarian and navPath from LayoutModelAdvice.
+-->
+<head>
+    <th:block th:fragment="headLinks">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" th:href="@{/css/site.css}">
+    </th:block>
+</head>
+<body>
+
+<svg th:fragment="icon(name)" class="icon" aria-hidden="true" focusable="false"><use th:href="@{/img/icons.svg} + '#' + ${name}"></use></svg>
+
+<header class="topbar" th:fragment="topbar">
+    <a class="brand" th:href="@{/}"><svg th:replace="~{fragments/layout :: icon('library')}"></svg> Library Site</a>
+    <th:block th:if="${navUser != null}">
+        <nav class="topnav" aria-label="Main">
+            <a th:href="@{/}" th:aria-current="${navPath == '/'} ? 'page'"><svg th:replace="~{fragments/layout :: icon('home')}"></svg> Home</a>
+            <a th:href="@{/catalogue}" th:aria-current="${navPath == '/catalogue'} ? 'page'"><svg th:replace="~{fragments/layout :: icon('search')}"></svg> Catalogue</a>
+            <a th:href="@{/my/loans}" th:aria-current="${navPath == '/my/loans'} ? 'page'"><svg th:replace="~{fragments/layout :: icon('book')}"></svg> My loans</a>
+            <a th:if="${navLibrarian}" class="desk-link" th:href="@{/librarian/desk}"
+               th:aria-current="${#strings.startsWith(navPath, '/librarian/')} ? 'page'"><svg th:replace="~{fragments/layout :: icon('clipboard')}"></svg> Circulation desk</a>
+        </nav>
+        <div class="account">
+            <span class="account-name"><svg th:replace="~{fragments/layout :: icon('user')}"></svg> <span th:text="${navUser}">username</span></span>
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="button button-dark"><svg th:replace="~{fragments/layout :: icon('log-out')}"></svg> Log out</button>
+            </form>
+        </div>
+    </th:block>
+</header>
+
+<footer class="site-footer" th:fragment="footer">
+    <p>&copy; 2026 &middot; Library Automation Project</p>
+</footer>
+
+</body>
+</html>
