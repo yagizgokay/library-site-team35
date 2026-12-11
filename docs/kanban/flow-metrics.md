@@ -21,4 +21,4 @@ Third export, 2026-12-11 19:12 (LIB-17, data for improvement meeting 2): [jira-s
 ## Bottlenecks observed
 | Date | Where | Evidence | Cause | Action taken | Result |
 |---|---|---|---|---|---|
-| 2026-12-10 | Review (waiting for the first review) | `pull-requests-2026-12-10.csv`: PR opened → first review, median 8 min (week 2) and 14 min (week 3), 85th percentile 18.0 h and 11.2 h, longest 46.3 h (#1), 45.2 h (#2), 44.9 h (#34); Review at its limit of 4 in weeks 2 and 3 | To be discussed at improvement meeting 1 (LIB-16) | | |
+| 2026-12-10 | Review (waiting for the first review) | `pull-requests-2026-12-10.csv`: PR opened → first review, median 8 min (week 2) and 14 min (week 3), 85th percentile 18.0 h and 11.2 h, longest 46.3 h (#1), 45.2 h (#2), 44.9 h (#34); Review at its limit of 4 in weeks 2 and 3 | Discussed at improvement meeting 1 (LIB-16) | PI-4: first review within 24 hours of a PR being opened (2026-12-10) | Export of 2026-12-11 19:12: 21 PRs since the meeting, 85th percentile to first review 0.2 h, longest 6.7 h, none over 24 h ([process-improvements.md](process-improvements.md)) |
