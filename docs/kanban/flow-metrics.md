@@ -7,11 +7,13 @@ Raw data for weeks 1–3, exported on 2026-12-10: [jira-status-history-2026-12-1
 
 Newer export, 2026-12-11 02:55 (LIB-17): [jira-status-history-2026-12-11.csv](jira-status-history-2026-12-11.csv) and [pull-requests-2026-12-11.csv](pull-requests-2026-12-11.csv). [flow_report.py](flow_report.py) prints the weekly table and the before/after figures of [process-improvements.md](process-improvements.md) from such a pair of files: `python3 docs/kanban/flow_report.py <jira csv> <pull-requests csv> <time of the export>`. On the 2026-12-10 export it gives the weeks 1–3 figures below.
 
+Third export, 2026-12-11 19:12 (LIB-17, data for improvement meeting 2): [jira-status-history-2026-12-11-1912.csv](jira-status-history-2026-12-11-1912.csv) and [pull-requests-2026-12-11-1912.csv](pull-requests-2026-12-11-1912.csv). The Jira file keeps every status change of the 02:55 export unchanged and adds 26. In the pull-request file the first review is the first review by someone other than the PR author, including a review that a later push dismissed. The 02:55 file did not follow one rule for this (it counted a dismissed review on #70 but not on #4, and the author's own comment on #7), so the first review differs for 4 of its 76 PRs (#7, #16, #63, #70). To be run again one day before the meeting.
+
 | Week | Throughput | Cycle time median | Cycle time 85th pct | Max WIP In Progress | Max WIP Review | Oldest open item (age) |
 |---|---|---|---|---|---|---|
 | 1 | 1 | 14 min | 14 min | 1 | 1 | LIB-20, 0.0 d |
 | 2 | 27 | 4.7 h | 26.8 h | 4 | 4 | LIB-11, 5.1 d |
-| 3 (to 2026-12-10 01:30) | 19 | 2.0 h | 10.7 h | 3 | 4 | LIB-56, 1.2 d |
+| 3 (to 2026-12-11 19:12) | 37 | 0.8 h | 28.6 h | 4 | 4 | LIB-50, 1.2 d |
 | 4 | | | | | | |
 | 5 | | | | | | |
 | 6 | | | | | | |
