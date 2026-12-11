@@ -9,7 +9,7 @@ Measurement of the non-functional requirements NFR-01 to NFR-06 ([SRS section 7]
 | NFR-03 learning time | ≤ 30 min | not measured | Needs participants: [test plan](LIB-50/nfr-03-usability-test-plan.md) |
 | NFR-04 steps and keyboard | ≤ 3 steps, Tab and Enter | 3 steps for a loan; lend, return and withdraw reachable with Tab and Enter; a withdraw reason chosen by typing its first letter (recheck below) | **Met**; the arrow keys in the reason list were not confirmed |
 | NFR-05 no horizontal scrolling | none at 1366×768 | none on 21 pages and states | **Met** for the pages and states checked |
-| NFR-06 availability | ≥ 99.5 % in desk hours | not measured | Needs monitoring over desk hours: [health_monitor.py](LIB-50/health_monitor.py) |
+| NFR-06 availability | ≥ 99.5 % in desk hours | 211 of 211 checks UP (100 %) on Fri 2026-12-11, 08:30–12:00 (run below) | **Met** for this sample; a 3.5-hour run of the test environment, not a full desk day |
 
 ## Environment
 
@@ -123,7 +123,13 @@ For each page or state the document width (`scrollWidth`) was compared with the 
 
 **Result:** no horizontal scrolling on any page or state checked. Not reached: the fine preview and clearing with an unpaid fine (the reference data has no fines) and the hold shelf with ready holds.
 
-## NFR-03 and NFR-06: not measured
+## NFR-03: not measured
 
 - **NFR-03** needs people who have not used the system; the team members built it and cannot take part. The plan, tasks and record sheet are in [LIB-50/nfr-03-usability-test-plan.md](LIB-50/nfr-03-usability-test-plan.md). The number of participants is still open.
-- **NFR-06** needs the test environment to run through desk hours while [LIB-50/health_monitor.py](LIB-50/health_monitor.py) checks `/actuator/health` every minute. Its report counts only checks in desk hours and lists the gaps without a check, because a gap is not evidence of being up.
+
+## NFR-06: availability run (2026-12-11)
+
+- **Set-up:** the Docker Compose test environment (app and PostgreSQL 16) on the laptop, app on port 8090, image `library-site:lib50-main-f06c4d1` built from `main` at `f06c4d1` (no change under `src`, `pom.xml` or the Docker files on `main` since then). [LIB-50/health_monitor.py](LIB-50/health_monitor.py) checked `/actuator/health` every 60 s.
+- **Run:** 03:18–12:00 Istanbul time, 523 checks, all UP, no gap without a check. Only the 211 checks in desk hours (Fri 08:30–12:00) count; the night checks are in the data but not in the result. Neither container restarted during the run.
+- **Result:** 211 of 211 desk-hour checks UP = 100 %, threshold ≥ 99.5 %. Data: [LIB-50/nfr06-2026-12-11.csv](LIB-50/nfr06-2026-12-11.csv); report: [LIB-50/nfr06-2026-12-11-report.txt](LIB-50/nfr06-2026-12-11-report.txt).
+- **Limits:** one 3.5-hour sample of one desk day, not the full desk hours; no users and no load during the run; the health check runs on the same machine, so it shows that the app and its database answer, not that the network to the desk works.
