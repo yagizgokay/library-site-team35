@@ -36,8 +36,12 @@ library:
   # Official holidays (yyyy-mm-dd) on which the library is closed (S1-Q35); a due date on one
   # moves to the next opening day. Which days to list is still open, so the list starts empty.
   holidays: []
-  # S1-Q09: active loans per member, the same for everyone until the Board ratifies category limits (OQ-02, LIB-48).
-  borrowing-limit: 3
+  # S1-Q09: active loans per member category, as ratified by the Library Board (OQ-02, CR-06, LIB-48).
+  borrowing-limits:
+    UNDERGRADUATE: 3
+    GRADUATE: 4
+    ACADEMIC: 5
+    ADMINISTRATIVE: 3
   # S1-Q18: hold window, 3 days normally and 48 hours when the copy is set aside in an exam period.
   hold-days: 3
   exam-hold-hours: 48

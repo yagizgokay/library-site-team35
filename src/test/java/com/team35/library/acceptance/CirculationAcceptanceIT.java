@@ -214,28 +214,28 @@ class CirculationAcceptanceIT {
     @Test
     @DisplayName("AT-03 (UR-01, BR-02): a loan beyond the borrowing limit is refused and changes nothing")
     void aLoanBeyondTheBorrowingLimitIsRefused() throws IOException {
-        // Given an academic member who already has 3 active loans (the limit) and an AVAILABLE copy
-        for (int i = 1; i <= 3; i++) {
+        // Given an academic member who already has 5 active loans (the ACADEMIC limit since CR-06) and an AVAILABLE copy
+        for (int i = 1; i <= 5; i++) {
             Copy copy = copies.save(new Copy(title, "AT-010" + i));
             loans.save(copy.lendTo(academic, NOW, policy));
             copies.save(copy);
         }
         HtmlPage desk = signInAndOpenDesk("at.librarian", LIBRARIAN_PASSWORD);
 
-        // When the librarian asks for a preview of a fourth loan
+        // When the librarian asks for a preview of a sixth loan
         HtmlPage preview = previewLoan(desk, "AT-0001", "at.academic");
 
         // Then the refusal names the member and the limit, no confirm button is offered,
         // and the barcode stays in the form for the next scan
         assertThat(preview.asNormalizedText())
                 .contains("This loan would be refused",
-                        "at.academic already has 3 items on loan (limit 3).",
-                        "3 of 3")
+                        "at.academic already has 5 items on loan (limit 5).",
+                        "5 of 5")
                 .doesNotContain("Confirm loan", "Due date if lent now");
         assertThat(preview.getHtmlElementById("lend-barcode").getAttribute("value")).isEqualTo("AT-0001");
 
         // And nothing changed
-        assertThat(loans.count()).isEqualTo(3);
+        assertThat(loans.count()).isEqualTo(5);
         assertThat(stateOf("AT-0001")).isEqualTo(CopyState.AVAILABLE);
     }
 

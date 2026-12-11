@@ -4,9 +4,9 @@ import com.team35.library.domain.BorrowingLimitPolicy;
 import com.team35.library.domain.ExamPeriod;
 import com.team35.library.domain.FinePolicy;
 import com.team35.library.domain.HoldWindowPolicy;
+import com.team35.library.domain.LimitByCategory;
 import com.team35.library.domain.LoanPeriodPolicy;
 import com.team35.library.domain.MemberCategory;
-import com.team35.library.domain.SameLimitForEveryMember;
 import com.team35.library.domain.UnpaidFineBlockPolicy;
 import java.math.BigDecimal;
 import java.time.Clock;
@@ -27,12 +27,12 @@ class CirculationPolicyConfig {
 
     /**
      * The {@code library.*} values: loan period in days per member category (S1-Q10) and the
-     * official holidays on which the library is closed (S1-Q35), the borrowing limit (S1-Q09) and
+     * official holidays on which the library is closed (S1-Q35), the borrowing limit per member category (S1-Q09, CR-06) and
      * the hold window with the exam periods (S1-Q18) the fine tariff per member category and the unpaid-fine blocking threshold (S1-Q11).
      */
     @ConfigurationProperties(prefix = "library")
     record LibraryProperties(Map<MemberCategory, Integer> loanDays, List<LocalDate> holidays,
-            Integer borrowingLimit, Integer holdDays, Integer examHoldHours, List<ExamPeriod> examPeriods,
+            Map<MemberCategory, Integer> borrowingLimits, Integer holdDays, Integer examHoldHours, List<ExamPeriod> examPeriods,
             Map<MemberCategory, FinePolicy.Tariff> fines, BigDecimal unpaidFineBlockingThreshold) {
     }
 
@@ -44,10 +44,10 @@ class CirculationPolicyConfig {
 
     @Bean
     BorrowingLimitPolicy borrowingLimitPolicy(LibraryProperties properties) {
-        if (properties.borrowingLimit() == null) {
-            throw new IllegalStateException("library.borrowing-limit is not configured");
+        if (properties.borrowingLimits() == null) {
+            throw new IllegalStateException("library.borrowing-limits is not configured");
         }
-        return new SameLimitForEveryMember(properties.borrowingLimit());
+        return new LimitByCategory(properties.borrowingLimits());
     }
 
     @Bean
