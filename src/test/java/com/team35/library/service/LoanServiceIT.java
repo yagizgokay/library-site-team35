@@ -159,7 +159,7 @@ class LoanServiceIT {
         assertThat(loans.count()).isZero();
     }
 
-    // LIB-67: the withdrawn check comes with the other copy checks, before the member checks (S1-Q29).
+    // LIB-67: the withdrawn check comes with the other copy checks, before the member checks (team assumption).
     @Test
     void aWithdrawnCopyIsReportedBeforeTheMembersOverdueLoan() {
         Copy older = copies.save(new Copy(items.findAll().get(0), "BC-0002"));

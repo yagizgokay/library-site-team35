@@ -156,8 +156,9 @@ public class LoanService {
     }
 
     /**
-     * Checks the lending rules in the order the desk reports them (S1-Q29) and returns the member's READY hold on this
-     * copy, if any. Throws the refusal; changes nothing. Shared by {@link #lend} and {@link #preview}.
+     * Checks the lending rules and returns the member's READY hold on this copy, if any. The messages come from S1-Q29;
+     * the copy checks come before the member checks as a team assumption (LIB-67). Throws the refusal; changes nothing.
+     * Shared by {@link #lend} and {@link #preview}.
      */
     private Optional<Reservation> checkCanLend(Copy copy, Member member, Instant now) {
         if (copy.getState() == CopyState.LOANED) {
