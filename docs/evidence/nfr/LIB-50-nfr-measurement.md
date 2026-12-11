@@ -126,6 +126,7 @@ For each page or state the document width (`scrollWidth`) was compared with the 
 ## NFR-03: not measured
 
 - **NFR-03** needs people who have not used the system; the team members built it and cannot take part. The plan, tasks and record sheet are in [LIB-50/nfr-03-usability-test-plan.md](LIB-50/nfr-03-usability-test-plan.md). The number of participants is still open.
+- **Card dry run (2026-12-11):** after LIB-80 (#84), all five cards were tried by a team member as librarian1 on a fresh test environment (`main` at `bf50af4`, with [nfr-03-task-data.sql](LIB-50/nfr-03-task-data.sql)); T1–T5 completed, T3 with the new Cancel button on the hold shelf. This checks the cards and the data, not the learning time.
 
 ## NFR-06: availability run (2026-12-11)
 
