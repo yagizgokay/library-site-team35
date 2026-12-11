@@ -108,6 +108,13 @@ class TitlePageIT {
         copies.save(copy);
     }
 
+    /** The table row of the page that holds this barcode. */
+    private static String rowOf(String page, String barcode) {
+        int at = page.indexOf(barcode);
+        assertThat(at).as("row of " + barcode).isNotNegative();
+        return page.substring(page.lastIndexOf("<tr", at), page.indexOf("</tr>", at));
+    }
+
     private String page(String isbn) throws Exception {
         return mvc.perform(get("/catalogue/" + isbn))
                 .andExpect(status().isOk())
@@ -140,6 +147,23 @@ class TitlePageIT {
                 .doesNotContain("tp.borrower", "Title Page Borrower");
         assertThat(page).as("a copy is on the shelf, so no next due date and no Reserve button")
                 .doesNotContain("Next due", ">Reserve<");
+    }
+
+    /** LIB-59 acceptance review (CR-05): a copy past its due day is labelled Overdue, as on My loans (SR-04). */
+    @Test
+    void aCopyPastItsDueDayIsLabelledOverdue() throws Exception {
+        Item item = items.save(new Item("9780000007906", "Synthetic Title Page Late", "Di Writer"));
+        lend(item, "TP-0051", borrower, LocalDate.of(2026, 11, 20));   // due 2026-12-04, six days ago
+        lend(item, "TP-0052", borrower, LocalDate.of(2026, 11, 26));   // due 2026-12-10, today: not overdue yet
+
+        String page = page("9780000007906");
+
+        // Each label is checked in its own copy's row, so swapped labels would fail.
+        assertThat(rowOf(page, "TP-0051")).contains("<span class=\"label state-overdue\">Overdue</span>", "2026-12-04")
+                .doesNotContain("On loan");
+        assertThat(rowOf(page, "TP-0052")).contains("<span class=\"label state-loaned\">On loan</span>", "2026-12-10")
+                .doesNotContain("Overdue");
+        assertThat(page).as("still no member is named (SR-13)").doesNotContain("Title Page Borrower");
     }
 
     @Test

@@ -166,7 +166,7 @@
             <p th:if="${receipt.fine.signum() > 0}"
                th:text="|Fine: ${#numbers.formatDecimal(receipt.fine, 1, 2, 'POINT')} TL, unpaid.|">Fine: 0.00 TL, unpaid.</p>
             <p th:if="${receipt.heldFor}"
-               th:text="|Place the copy on the hold shelf for ${receipt.heldFor} until ${receipt.heldUntil}.|">Hold shelf</p>
+               th:text="|Place the copy on the hold shelf for ${receipt.heldFor} until ${#temporals.format(receipt.heldUntil, 'yyyy-MM-dd HH:mm')}.|">Hold shelf</p>
             <p th:unless="${receipt.heldFor}">Put the copy back on the open shelf.</p>
         </div>
     </div>

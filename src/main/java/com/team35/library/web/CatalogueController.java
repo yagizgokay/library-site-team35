@@ -78,7 +78,10 @@ public class CatalogueController {
         LocalDate dueBack = copy.dueAt() == null ? null : LocalDate.ofInstant(copy.dueAt(), clock.getZone());
         return switch (copy.state()) {
             case AVAILABLE -> new CopyRow(copy.barcode(), "Available", "state-available", null);
-            case LOANED -> new CopyRow(copy.barcode(), "On loan", "state-loaned", dueBack);
+            // LIB-59 (CR-05): a copy past the end of its due day is overdue, as on My loans (SR-04).
+            case LOANED -> clock.instant().isAfter(copy.dueAt())
+                    ? new CopyRow(copy.barcode(), "Overdue", "state-overdue", dueBack)
+                    : new CopyRow(copy.barcode(), "On loan", "state-loaned", dueBack);
             case RESERVED -> new CopyRow(copy.barcode(), "On the hold shelf", "state-reserved", null);
             case WITHDRAWN -> new CopyRow(copy.barcode(), "Withdrawn", "state-withdrawn", null);
         };

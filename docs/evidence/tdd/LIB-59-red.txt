@@ -1,0 +1,1752 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< com.team35:library-site >-----------------------
+[INFO] Building Library Site 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (prepare-agent) @ library-site ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] argLine set to empty
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ library-site ---
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] Copying 28 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ library-site ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ library-site ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ library-site ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 60 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ library-site ---
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ library-site ---
+[INFO] 
+[INFO] --- spring-boot:3.3.5:repackage (repackage) @ library-site ---
+[INFO] Replacing main artifact /Users/yagizgokay/Desktop/Emir Furkan SWE Library Project/library-site-team35/target/library-site-0.1.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /Users/yagizgokay/Desktop/Emir Furkan SWE Library Project/library-site-team35/target/library-site-0.1.0-SNAPSHOT.jar.original
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent-integration (prepare-agent-it) @ library-site ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- failsafe:3.2.5:integration-test (default) @ library-site ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.team35.library.web.DeskPageIT
+19:04:51.232 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.web.DeskPageIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-11T19:04:51.388+03:00  INFO 52698 --- [library-site] [           main] com.team35.library.web.DeskPageIT        : Starting DeskPageIT using Java 22.0.2 with PID 52698 (started by yagizgokay in /Users/yagizgokay/Desktop/Emir Furkan SWE Library Project/library-site-team35)
+2026-12-11T19:04:51.389+03:00  INFO 52698 --- [library-site] [           main] com.team35.library.web.DeskPageIT        : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T19:04:51.713+03:00  INFO 52698 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-11T19:04:51.737+03:00  INFO 52698 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 22 ms. Found 6 JPA repository interfaces.
+2026-12-11T19:04:52.015+03:00  INFO 52698 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-11T19:04:52.077+03:00  INFO 52698 --- [library-site] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:library user=SA
+2026-12-11T19:04:52.078+03:00  INFO 52698 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-11T19:04:52.097+03:00  INFO 52698 --- [library-site] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:library (H2 2.2)
+2026-12-11T19:04:52.101+03:00  WARN 52698 --- [library-site] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-12-11T19:04:52.111+03:00  INFO 52698 --- [library-site] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "PUBLIC"."flyway_schema_history" does not exist yet
+2026-12-11T19:04:52.112+03:00  INFO 52698 --- [library-site] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.007s)
+2026-12-11T19:04:52.114+03:00  INFO 52698 --- [library-site] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "PUBLIC"."flyway_schema_history" ...
+2026-12-11T19:04:52.127+03:00  INFO 52698 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": << Empty Schema >>
+2026-12-11T19:04:52.135+03:00  INFO 52698 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - items copies members"
+2026-12-11T19:04:52.145+03:00  INFO 52698 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - loans"
+2026-12-11T19:04:52.150+03:00  INFO 52698 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "3 - reservations"
+2026-12-11T19:04:52.154+03:00  INFO 52698 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "4 - loan returns"
+2026-12-11T19:04:52.159+03:00  INFO 52698 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "5 - member passwords"
+2026-12-11T19:04:52.164+03:00  INFO 52698 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "6 - reservation holds"
+2026-12-11T19:04:52.172+03:00  INFO 52698 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "7 - fines"
+2026-12-11T19:04:52.176+03:00  INFO 52698 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "8 - reservation expiry"
+2026-12-11T19:04:52.179+03:00  INFO 52698 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "9 - reservation cancel"
+2026-12-11T19:04:52.181+03:00  INFO 52698 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "10 - copy withdrawal"
+2026-12-11T19:04:52.189+03:00  INFO 52698 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "11 - fine clearing"
+2026-12-11T19:04:52.197+03:00  INFO 52698 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 11 migrations to schema "PUBLIC", now at version v11 (execution time 00:00.033s)
+2026-12-11T19:04:52.233+03:00  INFO 52698 --- [library-site] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-11T19:04:52.249+03:00  INFO 52698 --- [library-site] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-11T19:04:52.258+03:00  INFO 52698 --- [library-site] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-11T19:04:52.341+03:00  INFO 52698 --- [library-site] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-11T19:04:52.668+03:00  INFO 52698 --- [library-site] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-11T19:04:52.676+03:00  INFO 52698 --- [library-site] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-11T19:04:52.824+03:00  INFO 52698 --- [library-site] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-11T19:04:53.257+03:00  INFO 52698 --- [library-site] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name memberUserDetailsService
+2026-12-11T19:04:53.406+03:00  INFO 52698 --- [library-site] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-11T19:04:53.642+03:00  INFO 52698 --- [library-site] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-11T19:04:53.643+03:00  INFO 52698 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-11T19:04:53.643+03:00  INFO 52698 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-11T19:04:53.842+03:00  INFO 52698 --- [library-site] [           main] com.team35.library.web.DeskPageIT        : Started DeskPageIT in 2.57 seconds (process running for 2.938)
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/yagizgokay/.m2/repository/net/bytebuddy/byte-buddy-agent/1.14.19/byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /librarian/desk/return
+       Parameters = {barcode=[BC-3913], _csrf=[LladyE97LBw4toeSZbCZeT-0VeUWEfmJPdGO_XgAMmPyiJJZGmWrri5NSSwVg7CqAZ2tSAyMeNwic8ykDOG_yk85UFrGu6E_]}
+          Headers = []
+             Body = null
+    Session Attrs = {org.springframework.web.servlet.support.SessionFlashMapManager.FLASH_MAPS=[FlashMap [attributes={receipt=ReturnReceipt[title=Synthetic Desk Title, barcode=BC-3913, fine=0, heldFor=Waiting Member, heldUntil=2026-12-10]}, targetRequestPath=/librarian/desk, targetRequestParams={}]], SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=lib.desk, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_LIBRARIAN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_LIBRARIAN]]]}
+
+Handler:
+             Type = com.team35.library.web.LibrarianDeskController
+           Method = com.team35.library.web.LibrarianDeskController#giveBack(String, Model, RedirectAttributes)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = redirect:/librarian/desk
+             View = null
+            Model = null
+
+FlashMap:
+        Attribute = receipt
+            value = ReturnReceipt[title=Synthetic Desk Title, barcode=BC-3913, fine=0, heldFor=Waiting Member, heldUntil=2026-12-10]
+
+MockHttpServletResponse:
+           Status = 302
+    Error message = null
+          Headers = [Content-Language:"en", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Location:"/librarian/desk"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = /librarian/desk
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /librarian/desk
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository.CSRF_TOKEN=org.springframework.security.web.csrf.DefaultCsrfToken@790446ea, SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=lib.desk, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_LIBRARIAN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_LIBRARIAN]]]}
+
+Handler:
+             Type = com.team35.library.web.LibrarianDeskController
+           Method = com.team35.library.web.LibrarianDeskController#desk()
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = librarian/desk
+             View = null
+        Attribute = receipt
+            value = ReturnReceipt[title=Synthetic Desk Title, barcode=BC-3913, fine=0, heldFor=Waiting Member, heldUntil=2026-12-10]
+           errors = []
+        Attribute = navUser
+            value = lib.desk
+        Attribute = navLibrarian
+            value = true
+        Attribute = navPath
+            value = /librarian/desk
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Circulation desk</title>
+    
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+    
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#library"></use></svg> Library Site</a>
+    
+        <nav class="topnav" aria-label="Main">
+            <a href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#home"></use></svg> Home</a>
+            <a href="/catalogue"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Catalogue</a>
+            <a href="/my/loans"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg> My loans</a>
+            <a class="desk-link" href="/librarian/desk"
+               aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#clipboard"></use></svg> Circulation desk</a>
+        </nav>
+        <div class="account">
+            <span class="account-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#user"></use></svg> <span>lib.desk</span></span>
+            <form action="/logout" method="post"><input type="hidden" name="_csrf" value="Gm4unzeMswSaQk6KOtTK266MOn_VrgB4Alr0-5cr-gFqUpgILA0fq1O1hmK3dHazDfn-up69Fx22mDVVNGPDna8ezzhTNPxr"/>
+                <button type="submit" class="button button-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#log-out"></use></svg> Log out</button>
+            </form>
+        </div>
+    
+</header>
+<main class="container">
+<div class="page-head">
+    <span class="head-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#clipboard"></use></svg></span>
+    <div class="head-text">
+        <h1>Circulation desk</h1>
+        <p class="lead">Lend, return and withdraw copies, clear fines and keep an eye on the hold shelf.</p>
+    </div>
+    <div class="head-actions">
+        <a class="button button-success" href="/librarian/hold-shelf"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#inbox"></use></svg> Hold shelf</a>
+        <a class="button button-light" href="/librarian/loans"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#list"></use></svg> Active loans</a>
+    </div>
+</div>
+
+<div class="desk-grid">
+<div>
+<section class="card" aria-labelledby="lend-heading">
+    <h2 id="lend-heading" class="card-head primary"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#box"></use></svg> Lend a copy</h2>
+    <div class="card-body">
+
+    
+
+    
+
+    
+
+    <form action="/librarian/desk/lend/preview" method="post"><input type="hidden" name="_csrf" value="Gm4unzeMswSaQk6KOtTK266MOn_VrgB4Alr0-5cr-gFqUpgILA0fq1O1hmK3dHazDfn-up69Fx22mDVVNGPDna8ezzhTNPxr"/>
+        <div class="field">
+            <label for="lend-barcode">Copy barcode</label>
+            <input id="lend-barcode" name="barcode" required value="">
+        </div>
+        <div class="field">
+            <label for="lend-username">Member username</label>
+            <input id="lend-username" name="username" required value="">
+        </div>
+        <button type="submit" class="button-success button-block">Preview</button>
+    </form>
+    </div>
+</section>
+
+<section class="card" aria-labelledby="fines-heading">
+    <h2 id="fines-heading" class="card-head success"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#receipt"></use></svg> Clear a fine</h2>
+    <div class="card-body">
+
+    
+    
+
+    
+
+    
+
+    <form action="/librarian/desk/fines" method="post"><input type="hidden" name="_csrf" value="Gm4unzeMswSaQk6KOtTK266MOn_VrgB4Alr0-5cr-gFqUpgILA0fq1O1hmK3dHazDfn-up69Fx22mDVVNGPDna8ezzhTNPxr"/>
+        <div class="field">
+            <label for="fines-username">Member username</label>
+            <input id="fines-username" name="username" required value="">
+        </div>
+        <button type="submit" class="button-success button-block">Show unpaid fines</button>
+    </form>
+    </div>
+</section>
+</div>
+
+<div>
+<section class="card" aria-labelledby="return-heading">
+    <h2 id="return-heading" class="card-head dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#return"></use></svg> Record a return</h2>
+    <div class="card-body">
+
+    
+
+    <div role="status" class="alert alert-success">
+        <div>
+            <p>Returned Synthetic Desk Title (BC-3913).</p>
+            
+            <p>Place the copy on the hold shelf for Waiting Member until 2026-12-10.</p>
+            
+        </div>
+    </div>
+
+    <form action="/librarian/desk/return" method="post"><input type="hidden" name="_csrf" value="Gm4unzeMswSaQk6KOtTK266MOn_VrgB4Alr0-5cr-gFqUpgILA0fq1O1hmK3dHazDfn-up69Fx22mDVVNGPDna8ezzhTNPxr"/>
+        <div class="field">
+            <label for="return-barcode">Copy barcode</label>
+            <input id="return-barcode" name="barcode" required value="" autofocus="autofocus">
+        </div>
+        <button type="submit" class="button-block">Record return</button>
+    </form>
+    </div>
+</section>
+
+<section class="card" aria-labelledby="withdraw-heading">
+    <h2 id="withdraw-heading" class="card-head danger"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#archive"></use></svg> Withdraw a copy</h2>
+    <div class="card-body">
+
+    
+
+    
+
+    <form action="/librarian/desk/withdraw" method="post"><input type="hidden" name="_csrf" value="Gm4unzeMswSaQk6KOtTK266MOn_VrgB4Alr0-5cr-gFqUpgILA0fq1O1hmK3dHazDfn-up69Fx22mDVVNGPDna8ezzhTNPxr"/>
+        <div class="field">
+            <label for="withdraw-barcode">Copy barcode</label>
+            <input id="withdraw-barcode" name="barcode" required value="">
+        </div>
+        <div class="field">
+            <label for="withdraw-reason">Reason</label>
+            <select id="withdraw-reason" name="reason" required>
+                <option value="">Choose a reason</option>
+                <option value="LOST">Lost</option>
+                <option value="DAMAGED">Damaged</option>
+                <option value="OUTDATED">Outdated</option>
+                <option value="OTHER">Other</option>
+            </select>
+        </div>
+        <button type="submit" class="button-outline-danger button-block"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#archive"></use></svg> Withdraw</button>
+    </form>
+    </div>
+</section>
+</div>
+</div>
+</main>
+<footer class="site-footer">
+    <p>&copy; 2026 &middot; Library Automation Project</p>
+</footer>
+<script>
+    // After a refusal the barcode stays in the focused field; select it so the next scan replaces it.
+    const focused = document.querySelector('input[autofocus]');
+    if (focused) { focused.focus(); focused.select(); }
+</script>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 12, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 3.532 s <<< FAILURE! -- in com.team35.library.web.DeskPageIT
+[ERROR] com.team35.library.web.DeskPageIT.aReturnWithAnEligibleWaiterTellsTheLibrarianToUseTheHoldShelf -- Time elapsed: 0.026 s <<< FAILURE!
+java.lang.AssertionError: 
+Response content
+Expected: (a string containing "Returned Synthetic Desk Title (BC-3913)." and a string containing "Place the copy on the hold shelf for Waiting Member until 2026-12-10 10:30." and not a string containing "Fine:")
+     but: a string containing "Place the copy on the hold shelf for Waiting Member until 2026-12-10 10:30." was "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Circulation desk</title>
+    
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+    
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#library"></use></svg> Library Site</a>
+    
+        <nav class="topnav" aria-label="Main">
+            <a href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#home"></use></svg> Home</a>
+            <a href="/catalogue"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Catalogue</a>
+            <a href="/my/loans"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg> My loans</a>
+            <a class="desk-link" href="/librarian/desk"
+               aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#clipboard"></use></svg> Circulation desk</a>
+        </nav>
+        <div class="account">
+            <span class="account-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#user"></use></svg> <span>lib.desk</span></span>
+            <form action="/logout" method="post"><input type="hidden" name="_csrf" value="Gm4unzeMswSaQk6KOtTK266MOn_VrgB4Alr0-5cr-gFqUpgILA0fq1O1hmK3dHazDfn-up69Fx22mDVVNGPDna8ezzhTNPxr"/>
+                <button type="submit" class="button button-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#log-out"></use></svg> Log out</button>
+            </form>
+        </div>
+    
+</header>
+<main class="container">
+<div class="page-head">
+    <span class="head-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#clipboard"></use></svg></span>
+    <div class="head-text">
+        <h1>Circulation desk</h1>
+        <p class="lead">Lend, return and withdraw copies, clear fines and keep an eye on the hold shelf.</p>
+    </div>
+    <div class="head-actions">
+        <a class="button button-success" href="/librarian/hold-shelf"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#inbox"></use></svg> Hold shelf</a>
+        <a class="button button-light" href="/librarian/loans"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#list"></use></svg> Active loans</a>
+    </div>
+</div>
+
+<div class="desk-grid">
+<div>
+<section class="card" aria-labelledby="lend-heading">
+    <h2 id="lend-heading" class="card-head primary"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#box"></use></svg> Lend a copy</h2>
+    <div class="card-body">
+
+    
+
+    
+
+    
+
+    <form action="/librarian/desk/lend/preview" method="post"><input type="hidden" name="_csrf" value="Gm4unzeMswSaQk6KOtTK266MOn_VrgB4Alr0-5cr-gFqUpgILA0fq1O1hmK3dHazDfn-up69Fx22mDVVNGPDna8ezzhTNPxr"/>
+        <div class="field">
+            <label for="lend-barcode">Copy barcode</label>
+            <input id="lend-barcode" name="barcode" required value="">
+        </div>
+        <div class="field">
+            <label for="lend-username">Member username</label>
+            <input id="lend-username" name="username" required value="">
+        </div>
+        <button type="submit" class="button-success button-block">Preview</button>
+    </form>
+    </div>
+</section>
+
+<section class="card" aria-labelledby="fines-heading">
+    <h2 id="fines-heading" class="card-head success"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#receipt"></use></svg> Clear a fine</h2>
+    <div class="card-body">
+
+    
+    
+
+    
+
+    
+
+    <form action="/librarian/desk/fines" method="post"><input type="hidden" name="_csrf" value="Gm4unzeMswSaQk6KOtTK266MOn_VrgB4Alr0-5cr-gFqUpgILA0fq1O1hmK3dHazDfn-up69Fx22mDVVNGPDna8ezzhTNPxr"/>
+        <div class="field">
+            <label for="fines-username">Member username</label>
+            <input id="fines-username" name="username" required value="">
+        </div>
+        <button type="submit" class="button-success button-block">Show unpaid fines</button>
+    </form>
+    </div>
+</section>
+</div>
+
+<div>
+<section class="card" aria-labelledby="return-heading">
+    <h2 id="return-heading" class="card-head dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#return"></use></svg> Record a return</h2>
+    <div class="card-body">
+
+    
+
+    <div role="status" class="alert alert-success">
+        <div>
+            <p>Returned Synthetic Desk Title (BC-3913).</p>
+            
+            <p>Place the copy on the hold shelf for Waiting Member until 2026-12-10.</p>
+            
+        </div>
+    </div>
+
+    <form action="/librarian/desk/return" method="post"><input type="hidden" name="_csrf" value="Gm4unzeMswSaQk6KOtTK266MOn_VrgB4Alr0-5cr-gFqUpgILA0fq1O1hmK3dHazDfn-up69Fx22mDVVNGPDna8ezzhTNPxr"/>
+        <div class="field">
+            <label for="return-barcode">Copy barcode</label>
+            <input id="return-barcode" name="barcode" required value="" autofocus="autofocus">
+        </div>
+        <button type="submit" class="button-block">Record return</button>
+    </form>
+    </div>
+</section>
+
+<section class="card" aria-labelledby="withdraw-heading">
+    <h2 id="withdraw-heading" class="card-head danger"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#archive"></use></svg> Withdraw a copy</h2>
+    <div class="card-body">
+
+    
+
+    
+
+    <form action="/librarian/desk/withdraw" method="post"><input type="hidden" name="_csrf" value="Gm4unzeMswSaQk6KOtTK266MOn_VrgB4Alr0-5cr-gFqUpgILA0fq1O1hmK3dHazDfn-up69Fx22mDVVNGPDna8ezzhTNPxr"/>
+        <div class="field">
+            <label for="withdraw-barcode">Copy barcode</label>
+            <input id="withdraw-barcode" name="barcode" required value="">
+        </div>
+        <div class="field">
+            <label for="withdraw-reason">Reason</label>
+            <select id="withdraw-reason" name="reason" required>
+                <option value="">Choose a reason</option>
+                <option value="LOST">Lost</option>
+                <option value="DAMAGED">Damaged</option>
+                <option value="OUTDATED">Outdated</option>
+                <option value="OTHER">Other</option>
+            </select>
+        </div>
+        <button type="submit" class="button-outline-danger button-block"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#archive"></use></svg> Withdraw</button>
+    </form>
+    </div>
+</section>
+</div>
+</div>
+</main>
+<footer class="site-footer">
+    <p>&copy; 2026 &middot; Library Automation Project</p>
+</footer>
+<script>
+    // After a refusal the barcode stays in the focused field; select it so the next scan replaces it.
+    const focused = document.querySelector('input[autofocus]');
+    if (focused) { focused.focus(); focused.select(); }
+</script>
+</body>
+</html>
+"
+	at org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)
+	at org.springframework.test.web.servlet.result.ContentResultMatchers.lambda$string$3(ContentResultMatchers.java:141)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.DeskPageIT.aReturnWithAnEligibleWaiterTellsTheLibrarianToUseTheHoldShelf(DeskPageIT.java:231)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[INFO] Running com.team35.library.web.ReservationCancelPageIT
+2026-12-11T19:04:54.651+03:00  INFO 52698 --- [library-site] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.web.ReservationCancelPageIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-11T19:04:54.663+03:00  INFO 52698 --- [library-site] [           main] c.t.library.web.ReservationCancelPageIT  : Starting ReservationCancelPageIT using Java 22.0.2 with PID 52698 (started by yagizgokay in /Users/yagizgokay/Desktop/Emir Furkan SWE Library Project/library-site-team35)
+2026-12-11T19:04:54.664+03:00  INFO 52698 --- [library-site] [           main] c.t.library.web.ReservationCancelPageIT  : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T19:04:54.748+03:00  INFO 52698 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-11T19:04:54.755+03:00  INFO 52698 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 6 ms. Found 6 JPA repository interfaces.
+2026-12-11T19:04:54.796+03:00  INFO 52698 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-11T19:04:54.797+03:00  INFO 52698 --- [library-site] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:library user=SA
+2026-12-11T19:04:54.797+03:00  INFO 52698 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-11T19:04:54.798+03:00  INFO 52698 --- [library-site] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:library (H2 2.2)
+2026-12-11T19:04:54.798+03:00  WARN 52698 --- [library-site] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-12-11T19:04:54.801+03:00  INFO 52698 --- [library-site] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.002s)
+2026-12-11T19:04:54.802+03:00  INFO 52698 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": 11
+2026-12-11T19:04:54.802+03:00  INFO 52698 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Schema "PUBLIC" is up to date. No migration necessary.
+2026-12-11T19:04:54.811+03:00  INFO 52698 --- [library-site] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-11T19:04:54.812+03:00  INFO 52698 --- [library-site] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-11T19:04:54.814+03:00  INFO 52698 --- [library-site] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-11T19:04:54.852+03:00  INFO 52698 --- [library-site] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-11T19:04:54.853+03:00  INFO 52698 --- [library-site] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-11T19:04:54.933+03:00  INFO 52698 --- [library-site] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name memberUserDetailsService
+2026-12-11T19:04:54.983+03:00  INFO 52698 --- [library-site] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-11T19:04:55.068+03:00  INFO 52698 --- [library-site] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-11T19:04:55.068+03:00  INFO 52698 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-11T19:04:55.068+03:00  INFO 52698 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-11T19:04:55.078+03:00  INFO 52698 --- [library-site] [           main] c.t.library.web.ReservationCancelPageIT  : Started ReservationCancelPageIT in 0.426 seconds (process running for 4.175)
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /my/reservations/3/cancel
+       Parameters = {_csrf=[JXEhXbADDduY3nfR_bWKYKtCcIeaKTfT_Zcx0WIcHOtCmjhxFBNHPNI1bOq1u0HhxJi-UptzXb7_HgX-mKNTtwApftpw_lpF]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=page.owner, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_MEMBER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_MEMBER]]]}
+
+Handler:
+             Type = com.team35.library.web.ReservationCancelController
+           Method = com.team35.library.web.ReservationCancelController#cancelOwn(Long, Principal, Model, HttpServletResponse)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = reservation-cancel
+             View = null
+        Attribute = navUser
+            value = page.owner
+        Attribute = navLibrarian
+            value = false
+        Attribute = navPath
+            value = /my/reservations/3/cancel
+        Attribute = back
+            value = /
+        Attribute = done
+            value = Your reservation of Synthetic Reserved Title is cancelled.
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cancel a reservation</title>
+    
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+    
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#library"></use></svg> Library Site</a>
+    
+        <nav class="topnav" aria-label="Main">
+            <a href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#home"></use></svg> Home</a>
+            <a href="/catalogue"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Catalogue</a>
+            <a href="/my/loans"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg> My loans</a>
+            
+        </nav>
+        <div class="account">
+            <span class="account-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#user"></use></svg> <span>page.owner</span></span>
+            <form action="/logout" method="post"><input type="hidden" name="_csrf" value="TAB2WMvqDKyKS9qJTikyHRVMu9yIV60lta1hx1KL79dsCwqQfWIQOancbZ2nLuy5dwQGLyV9luXtYJ8I0JkDoTC-jeZeb2ik"/>
+                <button type="submit" class="button button-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#log-out"></use></svg> Log out</button>
+            </form>
+        </div>
+    
+</header>
+<main class="container">
+<div class="narrow">
+    <div class="page-head member">
+        <span class="tile"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#bookmark"></use></svg></span>
+        <div class="head-text">
+            <h1>Cancel a reservation</h1>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            
+
+            <div role="status" class="alert alert-success">
+                <div>
+                    <p>Your reservation of Synthetic Reserved Title is cancelled.</p>
+                    
+                </div>
+            </div>
+
+            <a class="button button-light" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#arrow-left"></use></svg> Back</a>
+        </div>
+    </div>
+</div>
+</main>
+<footer class="site-footer">
+    <p>&copy; 2026 &middot; Library Automation Project</p>
+</footer>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /librarian/reservations/4/cancel
+       Parameters = {_csrf=[j-u3tHlEjy9cVSHzsrlByA3ypUA8THD5x8WaMDK8lllLJWTCu46FhBh86xhxNhaVgZR18WnBiCILKkTUovL5CVfdo2ovFFDz]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=page.librarian, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_LIBRARIAN]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_LIBRARIAN]]]}
+
+Handler:
+             Type = com.team35.library.web.ReservationCancelController
+           Method = com.team35.library.web.ReservationCancelController#cancelAny(Long, Model, HttpServletResponse)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = reservation-cancel
+             View = null
+        Attribute = navUser
+            value = page.librarian
+        Attribute = navLibrarian
+            value = true
+        Attribute = navPath
+            value = /librarian/reservations/4/cancel
+        Attribute = back
+            value = /librarian/hold-shelf
+        Attribute = done
+            value = Cancelled the reservation of Synthetic Reserved Title for Page Other.
+        Attribute = copyNext
+            value = Keep copy BC-3623 on the hold shelf for Page Owner until 2026-12-11.
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cancel a reservation</title>
+    
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+    
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#library"></use></svg> Library Site</a>
+    
+        <nav class="topnav" aria-label="Main">
+            <a href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#home"></use></svg> Home</a>
+            <a href="/catalogue"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Catalogue</a>
+            <a href="/my/loans"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg> My loans</a>
+            <a class="desk-link" href="/librarian/desk"
+               aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#clipboard"></use></svg> Circulation desk</a>
+        </nav>
+        <div class="account">
+            <span class="account-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#user"></use></svg> <span>page.librarian</span></span>
+            <form action="/logout" method="post"><input type="hidden" name="_csrf" value="tRbzmomrOyx4jOzRr1xqVxh0KbINvbVhPLuSARgllsF3225cgXPBquiTXxtV79u3nHFebnxHBNA624FMWYzxOH1Eo_IT6lpt"/>
+                <button type="submit" class="button button-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#log-out"></use></svg> Log out</button>
+            </form>
+        </div>
+    
+</header>
+<main class="container">
+<div class="narrow">
+    <div class="page-head member">
+        <span class="tile"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#bookmark"></use></svg></span>
+        <div class="head-text">
+            <h1>Cancel a reservation</h1>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            
+
+            <div role="status" class="alert alert-success">
+                <div>
+                    <p>Cancelled the reservation of Synthetic Reserved Title for Page Other.</p>
+                    <p>Keep copy BC-3623 on the hold shelf for Page Owner until 2026-12-11.</p>
+                </div>
+            </div>
+
+            <a class="button button-light" href="/librarian/hold-shelf"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#arrow-left"></use></svg> Back</a>
+        </div>
+    </div>
+</div>
+</main>
+<footer class="site-footer">
+    <p>&copy; 2026 &middot; Library Automation Project</p>
+</footer>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 7, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.529 s <<< FAILURE! -- in com.team35.library.web.ReservationCancelPageIT
+[ERROR] com.team35.library.web.ReservationCancelPageIT.theMembersReceiptLeadsBackToMyLoans -- Time elapsed: 0.011 s <<< FAILURE!
+java.lang.AssertionError: 
+Response content
+Expected: a string containing "class=\"button button-light\" href=\"/my/loans\""
+     but: was "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cancel a reservation</title>
+    
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+    
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#library"></use></svg> Library Site</a>
+    
+        <nav class="topnav" aria-label="Main">
+            <a href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#home"></use></svg> Home</a>
+            <a href="/catalogue"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Catalogue</a>
+            <a href="/my/loans"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg> My loans</a>
+            
+        </nav>
+        <div class="account">
+            <span class="account-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#user"></use></svg> <span>page.owner</span></span>
+            <form action="/logout" method="post"><input type="hidden" name="_csrf" value="TAB2WMvqDKyKS9qJTikyHRVMu9yIV60lta1hx1KL79dsCwqQfWIQOancbZ2nLuy5dwQGLyV9luXtYJ8I0JkDoTC-jeZeb2ik"/>
+                <button type="submit" class="button button-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#log-out"></use></svg> Log out</button>
+            </form>
+        </div>
+    
+</header>
+<main class="container">
+<div class="narrow">
+    <div class="page-head member">
+        <span class="tile"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#bookmark"></use></svg></span>
+        <div class="head-text">
+            <h1>Cancel a reservation</h1>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            
+
+            <div role="status" class="alert alert-success">
+                <div>
+                    <p>Your reservation of Synthetic Reserved Title is cancelled.</p>
+                    
+                </div>
+            </div>
+
+            <a class="button button-light" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#arrow-left"></use></svg> Back</a>
+        </div>
+    </div>
+</div>
+</main>
+<footer class="site-footer">
+    <p>&copy; 2026 &middot; Library Automation Project</p>
+</footer>
+</body>
+</html>
+"
+	at org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)
+	at org.springframework.test.web.servlet.result.ContentResultMatchers.lambda$string$3(ContentResultMatchers.java:141)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.ReservationCancelPageIT.theMembersReceiptLeadsBackToMyLoans(ReservationCancelPageIT.java:131)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] com.team35.library.web.ReservationCancelPageIT.whenTheCopyGoesToTheNextWaiterTheLibrarianIsToldToKeepItOnTheHoldShelf -- Time elapsed: 0.016 s <<< FAILURE!
+java.lang.AssertionError: 
+Response content
+Expected: a string containing "Keep copy BC-3623 on the hold shelf for Page Owner until 2026-12-11 10:00."
+     but: was "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cancel a reservation</title>
+    
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+    
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#library"></use></svg> Library Site</a>
+    
+        <nav class="topnav" aria-label="Main">
+            <a href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#home"></use></svg> Home</a>
+            <a href="/catalogue"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Catalogue</a>
+            <a href="/my/loans"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg> My loans</a>
+            <a class="desk-link" href="/librarian/desk"
+               aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#clipboard"></use></svg> Circulation desk</a>
+        </nav>
+        <div class="account">
+            <span class="account-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#user"></use></svg> <span>page.librarian</span></span>
+            <form action="/logout" method="post"><input type="hidden" name="_csrf" value="tRbzmomrOyx4jOzRr1xqVxh0KbINvbVhPLuSARgllsF3225cgXPBquiTXxtV79u3nHFebnxHBNA624FMWYzxOH1Eo_IT6lpt"/>
+                <button type="submit" class="button button-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#log-out"></use></svg> Log out</button>
+            </form>
+        </div>
+    
+</header>
+<main class="container">
+<div class="narrow">
+    <div class="page-head member">
+        <span class="tile"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#bookmark"></use></svg></span>
+        <div class="head-text">
+            <h1>Cancel a reservation</h1>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            
+
+            <div role="status" class="alert alert-success">
+                <div>
+                    <p>Cancelled the reservation of Synthetic Reserved Title for Page Other.</p>
+                    <p>Keep copy BC-3623 on the hold shelf for Page Owner until 2026-12-11.</p>
+                </div>
+            </div>
+
+            <a class="button button-light" href="/librarian/hold-shelf"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#arrow-left"></use></svg> Back</a>
+        </div>
+    </div>
+</div>
+</main>
+<footer class="site-footer">
+    <p>&copy; 2026 &middot; Library Automation Project</p>
+</footer>
+</body>
+</html>
+"
+	at org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)
+	at org.springframework.test.web.servlet.result.ContentResultMatchers.lambda$string$3(ContentResultMatchers.java:141)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at com.team35.library.web.ReservationCancelPageIT.whenTheCopyGoesToTheNextWaiterTheLibrarianIsToldToKeepItOnTheHoldShelf(ReservationCancelPageIT.java:179)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[INFO] Running com.team35.library.web.TitlePageIT
+2026-12-11T19:04:55.180+03:00  INFO 52698 --- [library-site] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.web.TitlePageIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-11T19:04:55.189+03:00  INFO 52698 --- [library-site] [           main] com.team35.library.web.TitlePageIT       : Starting TitlePageIT using Java 22.0.2 with PID 52698 (started by yagizgokay in /Users/yagizgokay/Desktop/Emir Furkan SWE Library Project/library-site-team35)
+2026-12-11T19:04:55.189+03:00  INFO 52698 --- [library-site] [           main] com.team35.library.web.TitlePageIT       : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T19:04:55.289+03:00  INFO 52698 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-11T19:04:55.296+03:00  INFO 52698 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 6 ms. Found 6 JPA repository interfaces.
+2026-12-11T19:04:55.334+03:00  INFO 52698 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-11T19:04:55.334+03:00  INFO 52698 --- [library-site] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection conn20: url=jdbc:h2:mem:library user=SA
+2026-12-11T19:04:55.335+03:00  INFO 52698 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-12-11T19:04:55.335+03:00  INFO 52698 --- [library-site] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:library (H2 2.2)
+2026-12-11T19:04:55.335+03:00  WARN 52698 --- [library-site] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-12-11T19:04:55.338+03:00  INFO 52698 --- [library-site] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.001s)
+2026-12-11T19:04:55.338+03:00  INFO 52698 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": 11
+2026-12-11T19:04:55.338+03:00  INFO 52698 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Schema "PUBLIC" is up to date. No migration necessary.
+2026-12-11T19:04:55.347+03:00  INFO 52698 --- [library-site] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-11T19:04:55.348+03:00  INFO 52698 --- [library-site] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-11T19:04:55.351+03:00  INFO 52698 --- [library-site] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-11T19:04:55.387+03:00  INFO 52698 --- [library-site] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-11T19:04:55.388+03:00  INFO 52698 --- [library-site] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-11T19:04:55.458+03:00  INFO 52698 --- [library-site] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name memberUserDetailsService
+2026-12-11T19:04:55.504+03:00  INFO 52698 --- [library-site] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-11T19:04:55.584+03:00  INFO 52698 --- [library-site] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-11T19:04:55.584+03:00  INFO 52698 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-11T19:04:55.584+03:00  INFO 52698 --- [library-site] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-11T19:04:55.592+03:00  INFO 52698 --- [library-site] [           main] com.team35.library.web.TitlePageIT       : Started TitlePageIT in 0.411 seconds (process running for 4.689)
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /catalogue/9780000007906
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {org.springframework.security.web.csrf.HttpSessionCsrfTokenRepository.CSRF_TOKEN=org.springframework.security.web.csrf.DefaultCsrfToken@42fe8be4, SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=tp.member, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_MEMBER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_MEMBER]]]}
+
+Handler:
+             Type = com.team35.library.web.CatalogueController
+           Method = com.team35.library.web.CatalogueController#title(String, Model)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = title
+             View = null
+        Attribute = navUser
+            value = tp.member
+        Attribute = navLibrarian
+            value = false
+        Attribute = navPath
+            value = /catalogue/9780000007906
+        Attribute = row
+            value = CatalogueRow[isbn=9780000007906, title=Synthetic Title Page Late, author=Di Writer, available=0, total=2, earliestDueDate=2026-12-04, reservable=true]
+           errors = []
+        Attribute = copies
+            value = [CopyRow[barcode=TP-0051, label=On loan, labelClass=state-loaned, dueBack=2026-12-04], CopyRow[barcode=TP-0052, label=On loan, labelClass=state-loaned, dueBack=2026-12-10]]
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Synthetic Title Page Late</title>
+    
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+    
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#library"></use></svg> Library Site</a>
+    
+        <nav class="topnav" aria-label="Main">
+            <a href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#home"></use></svg> Home</a>
+            <a href="/catalogue"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Catalogue</a>
+            <a href="/my/loans"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg> My loans</a>
+            
+        </nav>
+        <div class="account">
+            <span class="account-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#user"></use></svg> <span>tp.member</span></span>
+            <form action="/logout" method="post"><input type="hidden" name="_csrf" value="6JPep93o5xi6ce20bcpMS13sw5as28fI35jMqZrOVcZJXgZ7i6Dsk7va1yCXQNiEW-d4KT7d7q-e4qHl6qmoy6v-bPZ7aDFD"/>
+                <button type="submit" class="button button-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#log-out"></use></svg> Log out</button>
+            </form>
+        </div>
+    
+</header>
+<main class="container">
+    <a class="back-link" href="/catalogue"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#arrow-left"></use></svg> Back to the catalogue</a>
+
+    
+    
+
+    <section class="card title-card" aria-labelledby="title-heading">
+        <div class="title-cover" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg></div>
+        <div class="title-body">
+            <h1 id="title-heading">Synthetic Title Page Late</h1>
+            <p class="title-author">by <strong>Di Writer</strong></p>
+            <dl class="title-facts">
+                <div>
+                    <dt>ISBN</dt>
+                    <dd class="mono">9780000007906</dd>
+                </div>
+                <div>
+                    <dt>Copies</dt>
+                    <dd>2</dd>
+                </div>
+                <div>
+                    <dt>Status</dt>
+                    <dd><span class="label state-none">0 of 2 available</span></dd>
+                </div>
+                <div>
+                    <dt>Next due</dt>
+                    <dd>2026-12-04</dd>
+                </div>
+            </dl>
+            
+                <p>No copy is on the shelf right now. Reserve it and the next free copy will be set aside for you.</p>
+                <form action="/catalogue/reserve" method="post"><input type="hidden" name="_csrf" value="6JPep93o5xi6ce20bcpMS13sw5as28fI35jMqZrOVcZJXgZ7i6Dsk7va1yCXQNiEW-d4KT7d7q-e4qHl6qmoy6v-bPZ7aDFD"/>
+                    <input type="hidden" name="isbn" value="9780000007906">
+                    <input type="hidden" name="from" value="title">
+                    <button type="submit">Reserve</button>
+                </form>
+            
+            
+        </div>
+    </section>
+
+    <div class="card">
+        <h2 class="card-head"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#list"></use></svg> Copies</h2>
+        <div class="table-wrap">
+            <table>
+                <caption>Each copy of this title in the library. A copy on loan shows the day it is due back.</caption>
+                <thead>
+                <tr>
+                    <th scope="col">Barcode</th>
+                    <th scope="col">State</th>
+                    <th scope="col">Due back</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td class="mono">TP-0051</td>
+                    <td><span class="label state-loaned">On loan</span></td>
+                    <td>2026-12-04</td>
+                </tr>
+                <tr>
+                    <td class="mono">TP-0052</td>
+                    <td><span class="label state-loaned">On loan</span></td>
+                    <td>2026-12-10</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+<footer class="site-footer">
+    <p>&copy; 2026 &middot; Library Automation Project</p>
+</footer>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 7, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.554 s <<< FAILURE! -- in com.team35.library.web.TitlePageIT
+[ERROR] com.team35.library.web.TitlePageIT.aCopyPastItsDueDayIsLabelledOverdue -- Time elapsed: 0.016 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting actual:
+  "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Synthetic Title Page Late</title>
+    
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+    
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#library"></use></svg> Library Site</a>
+    
+        <nav class="topnav" aria-label="Main">
+            <a href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#home"></use></svg> Home</a>
+            <a href="/catalogue"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Catalogue</a>
+            <a href="/my/loans"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg> My loans</a>
+            
+        </nav>
+        <div class="account">
+            <span class="account-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#user"></use></svg> <span>tp.member</span></span>
+            <form action="/logout" method="post"><input type="hidden" name="_csrf" value="6JPep93o5xi6ce20bcpMS13sw5as28fI35jMqZrOVcZJXgZ7i6Dsk7va1yCXQNiEW-d4KT7d7q-e4qHl6qmoy6v-bPZ7aDFD"/>
+                <button type="submit" class="button button-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#log-out"></use></svg> Log out</button>
+            </form>
+        </div>
+    
+</header>
+<main class="container">
+    <a class="back-link" href="/catalogue"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#arrow-left"></use></svg> Back to the catalogue</a>
+
+    
+    
+
+    <section class="card title-card" aria-labelledby="title-heading">
+        <div class="title-cover" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg></div>
+        <div class="title-body">
+            <h1 id="title-heading">Synthetic Title Page Late</h1>
+            <p class="title-author">by <strong>Di Writer</strong></p>
+            <dl class="title-facts">
+                <div>
+                    <dt>ISBN</dt>
+                    <dd class="mono">9780000007906</dd>
+                </div>
+                <div>
+                    <dt>Copies</dt>
+                    <dd>2</dd>
+                </div>
+                <div>
+                    <dt>Status</dt>
+                    <dd><span class="label state-none">0 of 2 available</span></dd>
+                </div>
+                <div>
+                    <dt>Next due</dt>
+                    <dd>2026-12-04</dd>
+                </div>
+            </dl>
+            
+                <p>No copy is on the shelf right now. Reserve it and the next free copy will be set aside for you.</p>
+                <form action="/catalogue/reserve" method="post"><input type="hidden" name="_csrf" value="6JPep93o5xi6ce20bcpMS13sw5as28fI35jMqZrOVcZJXgZ7i6Dsk7va1yCXQNiEW-d4KT7d7q-e4qHl6qmoy6v-bPZ7aDFD"/>
+                    <input type="hidden" name="isbn" value="9780000007906">
+                    <input type="hidden" name="from" value="title">
+                    <button type="submit">Reserve</button>
+                </form>
+            
+            
+        </div>
+    </section>
+
+    <div class="card">
+        <h2 class="card-head"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#list"></use></svg> Copies</h2>
+        <div class="table-wrap">
+            <table>
+                <caption>Each copy of this title in the library. A copy on loan shows the day it is due back.</caption>
+                <thead>
+                <tr>
+                    <th scope="col">Barcode</th>
+                    <th scope="col">State</th>
+                    <th scope="col">Due back</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td class="mono">TP-0051</td>
+                    <td><span class="label state-loaned">On loan</span></td>
+                    <td>2026-12-04</td>
+                </tr>
+                <tr>
+                    <td class="mono">TP-0052</td>
+                    <td><span class="label state-loaned">On loan</span></td>
+                    <td>2026-12-10</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+<footer class="site-footer">
+    <p>&copy; 2026 &middot; Library Automation Project</p>
+</footer>
+</body>
+</html>
+"
+to contain:
+  ["TP-0051",
+    "<span class="label state-overdue">Overdue</span>",
+    "2026-12-04",
+    "TP-0052",
+    "<span class="label state-loaned">On loan</span>",
+    "2026-12-10"]
+but could not find:
+  ["<span class="label state-overdue">Overdue</span>"]
+ 
+	at com.team35.library.web.TitlePageIT.aCopyPastItsDueDayIsLabelledOverdue(TitlePageIT.java:154)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[INFO] Running com.team35.library.acceptance.CirculationAcceptanceIT
+2026-12-11T19:04:55.740+03:00  INFO 52698 --- [library-site] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.team35.library.LibrarySiteApplication for test class com.team35.library.acceptance.CirculationAcceptanceIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-11T19:04:55.753+03:00  INFO 52698 --- [library-site] [           main] c.t.l.a.CirculationAcceptanceIT          : Starting CirculationAcceptanceIT using Java 22.0.2 with PID 52698 (started by yagizgokay in /Users/yagizgokay/Desktop/Emir Furkan SWE Library Project/library-site-team35)
+2026-12-11T19:04:55.753+03:00  INFO 52698 --- [library-site] [           main] c.t.l.a.CirculationAcceptanceIT          : No active profile set, falling back to 1 default profile: "default"
+2026-12-11T19:04:55.824+03:00  INFO 52698 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-11T19:04:55.830+03:00  INFO 52698 --- [library-site] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 5 ms. Found 6 JPA repository interfaces.
+2026-12-11T19:04:55.900+03:00  INFO 52698 --- [library-site] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-11T19:04:55.906+03:00  INFO 52698 --- [library-site] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-11T19:04:55.906+03:00  INFO 52698 --- [library-site] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-11T19:04:55.929+03:00  INFO 52698 --- [library-site] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-11T19:04:55.929+03:00  INFO 52698 --- [library-site] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 176 ms
+2026-12-11T19:04:55.979+03:00  INFO 52698 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Starting...
+2026-12-11T19:04:55.979+03:00  INFO 52698 --- [library-site] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-4 - Added connection conn30: url=jdbc:h2:mem:library user=SA
+2026-12-11T19:04:55.979+03:00  INFO 52698 --- [library-site] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Start completed.
+2026-12-11T19:04:55.980+03:00  INFO 52698 --- [library-site] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:library (H2 2.2)
+2026-12-11T19:04:55.981+03:00  WARN 52698 --- [library-site] [           main] o.f.c.internal.database.base.Database    : Flyway upgrade recommended: H2 2.2.224 is newer than this version of Flyway and support has not been tested. The latest supported version of H2 is 2.2.220.
+2026-12-11T19:04:55.984+03:00  INFO 52698 --- [library-site] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 11 migrations (execution time 00:00.002s)
+2026-12-11T19:04:55.985+03:00  INFO 52698 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "PUBLIC": 11
+2026-12-11T19:04:55.985+03:00  INFO 52698 --- [library-site] [           main] o.f.core.internal.command.DbMigrate      : Schema "PUBLIC" is up to date. No migration necessary.
+2026-12-11T19:04:55.994+03:00  INFO 52698 --- [library-site] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-11T19:04:55.995+03:00  INFO 52698 --- [library-site] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-11T19:04:55.998+03:00  INFO 52698 --- [library-site] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-11T19:04:56.049+03:00  INFO 52698 --- [library-site] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-11T19:04:56.050+03:00  INFO 52698 --- [library-site] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-11T19:04:56.138+03:00  INFO 52698 --- [library-site] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name memberUserDetailsService
+2026-12-11T19:04:56.187+03:00  INFO 52698 --- [library-site] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-12-11T19:04:56.284+03:00  INFO 52698 --- [library-site] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 54691 (http) with context path '/'
+2026-12-11T19:04:56.286+03:00  INFO 52698 --- [library-site] [           main] c.t.l.a.CirculationAcceptanceIT          : Started CirculationAcceptanceIT in 0.545 seconds (process running for 5.383)
+2026-12-11T19:04:56.533+03:00  INFO 52698 --- [library-site] [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-11T19:04:56.533+03:00  INFO 52698 --- [library-site] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-11T19:04:56.533+03:00  INFO 52698 --- [library-site] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+[ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 1.982 s <<< FAILURE! -- in com.team35.library.acceptance.CirculationAcceptanceIT
+[ERROR] com.team35.library.acceptance.CirculationAcceptanceIT.aReturnedCopyIsHeldForTheWaiterAndOnlyTheWaiterCanBorrowIt -- Time elapsed: 0.289 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting actual:
+  "Circulation desk
+Library Site
+Home
+Catalogue
+My loans
+Circulation desk
+at.librarian
+Log out
+Circulation desk
+Lend, return and withdraw copies, clear fines and keep an eye on the hold shelf.
+Hold shelf
+Active loans
+Lend a copy
+Copy barcode
+Member username
+Preview
+Clear a fine
+Member username
+Show unpaid fines
+Record a return
+Returned Synthetic Software Engineering (AT-0001).
+Place the copy on the hold shelf for Synthetic Graduate until 2026-12-11.
+Copy barcode
+Record return
+Withdraw a copy
+Copy barcode
+Reason Choose a reason
+Withdraw
+© 2026 · Library Automation Project"
+to contain:
+  ["Returned Synthetic Software Engineering (AT-0001).",
+    "Place the copy on the hold shelf for Synthetic Graduate until 2026-12-11 10:00."]
+but could not find:
+  ["Place the copy on the hold shelf for Synthetic Graduate until 2026-12-11 10:00."]
+ 
+	at com.team35.library.acceptance.CirculationAcceptanceIT.aReturnedCopyIsHeldForTheWaiterAndOnlyTheWaiterCanBorrowIt(CirculationAcceptanceIT.java:189)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   CirculationAcceptanceIT.aReturnedCopyIsHeldForTheWaiterAndOnlyTheWaiterCanBorrowIt:189 
+Expecting actual:
+  "Circulation desk
+Library Site
+Home
+Catalogue
+My loans
+Circulation desk
+at.librarian
+Log out
+Circulation desk
+Lend, return and withdraw copies, clear fines and keep an eye on the hold shelf.
+Hold shelf
+Active loans
+Lend a copy
+Copy barcode
+Member username
+Preview
+Clear a fine
+Member username
+Show unpaid fines
+Record a return
+Returned Synthetic Software Engineering (AT-0001).
+Place the copy on the hold shelf for Synthetic Graduate until 2026-12-11.
+Copy barcode
+Record return
+Withdraw a copy
+Copy barcode
+Reason Choose a reason
+Withdraw
+© 2026 · Library Automation Project"
+to contain:
+  ["Returned Synthetic Software Engineering (AT-0001).",
+    "Place the copy on the hold shelf for Synthetic Graduate until 2026-12-11 10:00."]
+but could not find:
+  ["Place the copy on the hold shelf for Synthetic Graduate until 2026-12-11 10:00."]
+ 
+[ERROR]   DeskPageIT.aReturnWithAnEligibleWaiterTellsTheLibrarianToUseTheHoldShelf:231 Response content
+Expected: (a string containing "Returned Synthetic Desk Title (BC-3913)." and a string containing "Place the copy on the hold shelf for Waiting Member until 2026-12-10 10:30." and not a string containing "Fine:")
+     but: a string containing "Place the copy on the hold shelf for Waiting Member until 2026-12-10 10:30." was "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Circulation desk</title>
+    
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+    
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#library"></use></svg> Library Site</a>
+    
+        <nav class="topnav" aria-label="Main">
+            <a href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#home"></use></svg> Home</a>
+            <a href="/catalogue"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Catalogue</a>
+            <a href="/my/loans"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg> My loans</a>
+            <a class="desk-link" href="/librarian/desk"
+               aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#clipboard"></use></svg> Circulation desk</a>
+        </nav>
+        <div class="account">
+            <span class="account-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#user"></use></svg> <span>lib.desk</span></span>
+            <form action="/logout" method="post"><input type="hidden" name="_csrf" value="Gm4unzeMswSaQk6KOtTK266MOn_VrgB4Alr0-5cr-gFqUpgILA0fq1O1hmK3dHazDfn-up69Fx22mDVVNGPDna8ezzhTNPxr"/>
+                <button type="submit" class="button button-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#log-out"></use></svg> Log out</button>
+            </form>
+        </div>
+    
+</header>
+<main class="container">
+<div class="page-head">
+    <span class="head-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#clipboard"></use></svg></span>
+    <div class="head-text">
+        <h1>Circulation desk</h1>
+        <p class="lead">Lend, return and withdraw copies, clear fines and keep an eye on the hold shelf.</p>
+    </div>
+    <div class="head-actions">
+        <a class="button button-success" href="/librarian/hold-shelf"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#inbox"></use></svg> Hold shelf</a>
+        <a class="button button-light" href="/librarian/loans"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#list"></use></svg> Active loans</a>
+    </div>
+</div>
+
+<div class="desk-grid">
+<div>
+<section class="card" aria-labelledby="lend-heading">
+    <h2 id="lend-heading" class="card-head primary"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#box"></use></svg> Lend a copy</h2>
+    <div class="card-body">
+
+    
+
+    
+
+    
+
+    <form action="/librarian/desk/lend/preview" method="post"><input type="hidden" name="_csrf" value="Gm4unzeMswSaQk6KOtTK266MOn_VrgB4Alr0-5cr-gFqUpgILA0fq1O1hmK3dHazDfn-up69Fx22mDVVNGPDna8ezzhTNPxr"/>
+        <div class="field">
+            <label for="lend-barcode">Copy barcode</label>
+            <input id="lend-barcode" name="barcode" required value="">
+        </div>
+        <div class="field">
+            <label for="lend-username">Member username</label>
+            <input id="lend-username" name="username" required value="">
+        </div>
+        <button type="submit" class="button-success button-block">Preview</button>
+    </form>
+    </div>
+</section>
+
+<section class="card" aria-labelledby="fines-heading">
+    <h2 id="fines-heading" class="card-head success"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#receipt"></use></svg> Clear a fine</h2>
+    <div class="card-body">
+
+    
+    
+
+    
+
+    
+
+    <form action="/librarian/desk/fines" method="post"><input type="hidden" name="_csrf" value="Gm4unzeMswSaQk6KOtTK266MOn_VrgB4Alr0-5cr-gFqUpgILA0fq1O1hmK3dHazDfn-up69Fx22mDVVNGPDna8ezzhTNPxr"/>
+        <div class="field">
+            <label for="fines-username">Member username</label>
+            <input id="fines-username" name="username" required value="">
+        </div>
+        <button type="submit" class="button-success button-block">Show unpaid fines</button>
+    </form>
+    </div>
+</section>
+</div>
+
+<div>
+<section class="card" aria-labelledby="return-heading">
+    <h2 id="return-heading" class="card-head dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#return"></use></svg> Record a return</h2>
+    <div class="card-body">
+
+    
+
+    <div role="status" class="alert alert-success">
+        <div>
+            <p>Returned Synthetic Desk Title (BC-3913).</p>
+            
+            <p>Place the copy on the hold shelf for Waiting Member until 2026-12-10.</p>
+            
+        </div>
+    </div>
+
+    <form action="/librarian/desk/return" method="post"><input type="hidden" name="_csrf" value="Gm4unzeMswSaQk6KOtTK266MOn_VrgB4Alr0-5cr-gFqUpgILA0fq1O1hmK3dHazDfn-up69Fx22mDVVNGPDna8ezzhTNPxr"/>
+        <div class="field">
+            <label for="return-barcode">Copy barcode</label>
+            <input id="return-barcode" name="barcode" required value="" autofocus="autofocus">
+        </div>
+        <button type="submit" class="button-block">Record return</button>
+    </form>
+    </div>
+</section>
+
+<section class="card" aria-labelledby="withdraw-heading">
+    <h2 id="withdraw-heading" class="card-head danger"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#archive"></use></svg> Withdraw a copy</h2>
+    <div class="card-body">
+
+    
+
+    
+
+    <form action="/librarian/desk/withdraw" method="post"><input type="hidden" name="_csrf" value="Gm4unzeMswSaQk6KOtTK266MOn_VrgB4Alr0-5cr-gFqUpgILA0fq1O1hmK3dHazDfn-up69Fx22mDVVNGPDna8ezzhTNPxr"/>
+        <div class="field">
+            <label for="withdraw-barcode">Copy barcode</label>
+            <input id="withdraw-barcode" name="barcode" required value="">
+        </div>
+        <div class="field">
+            <label for="withdraw-reason">Reason</label>
+            <select id="withdraw-reason" name="reason" required>
+                <option value="">Choose a reason</option>
+                <option value="LOST">Lost</option>
+                <option value="DAMAGED">Damaged</option>
+                <option value="OUTDATED">Outdated</option>
+                <option value="OTHER">Other</option>
+            </select>
+        </div>
+        <button type="submit" class="button-outline-danger button-block"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#archive"></use></svg> Withdraw</button>
+    </form>
+    </div>
+</section>
+</div>
+</div>
+</main>
+<footer class="site-footer">
+    <p>&copy; 2026 &middot; Library Automation Project</p>
+</footer>
+<script>
+    // After a refusal the barcode stays in the focused field; select it so the next scan replaces it.
+    const focused = document.querySelector('input[autofocus]');
+    if (focused) { focused.focus(); focused.select(); }
+</script>
+</body>
+</html>
+"
+[ERROR]   ReservationCancelPageIT.theMembersReceiptLeadsBackToMyLoans:131 Response content
+Expected: a string containing "class=\"button button-light\" href=\"/my/loans\""
+     but: was "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cancel a reservation</title>
+    
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+    
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#library"></use></svg> Library Site</a>
+    
+        <nav class="topnav" aria-label="Main">
+            <a href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#home"></use></svg> Home</a>
+            <a href="/catalogue"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Catalogue</a>
+            <a href="/my/loans"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg> My loans</a>
+            
+        </nav>
+        <div class="account">
+            <span class="account-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#user"></use></svg> <span>page.owner</span></span>
+            <form action="/logout" method="post"><input type="hidden" name="_csrf" value="TAB2WMvqDKyKS9qJTikyHRVMu9yIV60lta1hx1KL79dsCwqQfWIQOancbZ2nLuy5dwQGLyV9luXtYJ8I0JkDoTC-jeZeb2ik"/>
+                <button type="submit" class="button button-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#log-out"></use></svg> Log out</button>
+            </form>
+        </div>
+    
+</header>
+<main class="container">
+<div class="narrow">
+    <div class="page-head member">
+        <span class="tile"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#bookmark"></use></svg></span>
+        <div class="head-text">
+            <h1>Cancel a reservation</h1>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            
+
+            <div role="status" class="alert alert-success">
+                <div>
+                    <p>Your reservation of Synthetic Reserved Title is cancelled.</p>
+                    
+                </div>
+            </div>
+
+            <a class="button button-light" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#arrow-left"></use></svg> Back</a>
+        </div>
+    </div>
+</div>
+</main>
+<footer class="site-footer">
+    <p>&copy; 2026 &middot; Library Automation Project</p>
+</footer>
+</body>
+</html>
+"
+[ERROR]   ReservationCancelPageIT.whenTheCopyGoesToTheNextWaiterTheLibrarianIsToldToKeepItOnTheHoldShelf:179 Response content
+Expected: a string containing "Keep copy BC-3623 on the hold shelf for Page Owner until 2026-12-11 10:00."
+     but: was "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cancel a reservation</title>
+    
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+    
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#library"></use></svg> Library Site</a>
+    
+        <nav class="topnav" aria-label="Main">
+            <a href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#home"></use></svg> Home</a>
+            <a href="/catalogue"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Catalogue</a>
+            <a href="/my/loans"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg> My loans</a>
+            <a class="desk-link" href="/librarian/desk"
+               aria-current="page"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#clipboard"></use></svg> Circulation desk</a>
+        </nav>
+        <div class="account">
+            <span class="account-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#user"></use></svg> <span>page.librarian</span></span>
+            <form action="/logout" method="post"><input type="hidden" name="_csrf" value="tRbzmomrOyx4jOzRr1xqVxh0KbINvbVhPLuSARgllsF3225cgXPBquiTXxtV79u3nHFebnxHBNA624FMWYzxOH1Eo_IT6lpt"/>
+                <button type="submit" class="button button-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#log-out"></use></svg> Log out</button>
+            </form>
+        </div>
+    
+</header>
+<main class="container">
+<div class="narrow">
+    <div class="page-head member">
+        <span class="tile"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#bookmark"></use></svg></span>
+        <div class="head-text">
+            <h1>Cancel a reservation</h1>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            
+
+            <div role="status" class="alert alert-success">
+                <div>
+                    <p>Cancelled the reservation of Synthetic Reserved Title for Page Other.</p>
+                    <p>Keep copy BC-3623 on the hold shelf for Page Owner until 2026-12-11.</p>
+                </div>
+            </div>
+
+            <a class="button button-light" href="/librarian/hold-shelf"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#arrow-left"></use></svg> Back</a>
+        </div>
+    </div>
+</div>
+</main>
+<footer class="site-footer">
+    <p>&copy; 2026 &middot; Library Automation Project</p>
+</footer>
+</body>
+</html>
+"
+[ERROR]   TitlePageIT.aCopyPastItsDueDayIsLabelledOverdue:154 
+Expecting actual:
+  "<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Synthetic Title Page Late</title>
+    
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/css/site.css">
+    
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#library"></use></svg> Library Site</a>
+    
+        <nav class="topnav" aria-label="Main">
+            <a href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#home"></use></svg> Home</a>
+            <a href="/catalogue"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#search"></use></svg> Catalogue</a>
+            <a href="/my/loans"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg> My loans</a>
+            
+        </nav>
+        <div class="account">
+            <span class="account-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#user"></use></svg> <span>tp.member</span></span>
+            <form action="/logout" method="post"><input type="hidden" name="_csrf" value="6JPep93o5xi6ce20bcpMS13sw5as28fI35jMqZrOVcZJXgZ7i6Dsk7va1yCXQNiEW-d4KT7d7q-e4qHl6qmoy6v-bPZ7aDFD"/>
+                <button type="submit" class="button button-dark"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#log-out"></use></svg> Log out</button>
+            </form>
+        </div>
+    
+</header>
+<main class="container">
+    <a class="back-link" href="/catalogue"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#arrow-left"></use></svg> Back to the catalogue</a>
+
+    
+    
+
+    <section class="card title-card" aria-labelledby="title-heading">
+        <div class="title-cover" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#book"></use></svg></div>
+        <div class="title-body">
+            <h1 id="title-heading">Synthetic Title Page Late</h1>
+            <p class="title-author">by <strong>Di Writer</strong></p>
+            <dl class="title-facts">
+                <div>
+                    <dt>ISBN</dt>
+                    <dd class="mono">9780000007906</dd>
+                </div>
+                <div>
+                    <dt>Copies</dt>
+                    <dd>2</dd>
+                </div>
+                <div>
+                    <dt>Status</dt>
+                    <dd><span class="label state-none">0 of 2 available</span></dd>
+                </div>
+                <div>
+                    <dt>Next due</dt>
+                    <dd>2026-12-04</dd>
+                </div>
+            </dl>
+            
+                <p>No copy is on the shelf right now. Reserve it and the next free copy will be set aside for you.</p>
+                <form action="/catalogue/reserve" method="post"><input type="hidden" name="_csrf" value="6JPep93o5xi6ce20bcpMS13sw5as28fI35jMqZrOVcZJXgZ7i6Dsk7va1yCXQNiEW-d4KT7d7q-e4qHl6qmoy6v-bPZ7aDFD"/>
+                    <input type="hidden" name="isbn" value="9780000007906">
+                    <input type="hidden" name="from" value="title">
+                    <button type="submit">Reserve</button>
+                </form>
+            
+            
+        </div>
+    </section>
+
+    <div class="card">
+        <h2 class="card-head"><svg class="icon" aria-hidden="true" focusable="false"><use href="/img/icons.svg#list"></use></svg> Copies</h2>
+        <div class="table-wrap">
+            <table>
+                <caption>Each copy of this title in the library. A copy on loan shows the day it is due back.</caption>
+                <thead>
+                <tr>
+                    <th scope="col">Barcode</th>
+                    <th scope="col">State</th>
+                    <th scope="col">Due back</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td class="mono">TP-0051</td>
+                    <td><span class="label state-loaned">On loan</span></td>
+                    <td>2026-12-04</td>
+                </tr>
+                <tr>
+                    <td class="mono">TP-0052</td>
+                    <td><span class="label state-loaned">On loan</span></td>
+                    <td>2026-12-10</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+<footer class="site-footer">
+    <p>&copy; 2026 &middot; Library Automation Project</p>
+</footer>
+</body>
+</html>
+"
+to contain:
+  ["TP-0051",
+    "<span class="label state-overdue">Overdue</span>",
+    "2026-12-04",
+    "TP-0052",
+    "<span class="label state-loaned">On loan</span>",
+    "2026-12-10"]
+but could not find:
+  ["<span class="label state-overdue">Overdue</span>"]
+ 
+[INFO] 
+[ERROR] Tests run: 30, Failures: 5, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jacoco:0.8.12:merge (merge) @ library-site ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- failsafe:3.2.5:verify (default) @ library-site ---
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  9.126 s
+[INFO] Finished at: 2026-12-11T19:04:57+03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-failsafe-plugin:3.2.5:verify (default) on project library-site: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /Users/yagizgokay/Desktop/Emir Furkan SWE Library Project/library-site-team35/target/failsafe-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
