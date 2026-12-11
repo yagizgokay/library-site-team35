@@ -142,6 +142,20 @@ class TitlePageIT {
                 .doesNotContain("Next due", ">Reserve<");
     }
 
+    /** LIB-59 acceptance review (CR-05): a copy past its due day is labelled Overdue, as on My loans (SR-04). */
+    @Test
+    void aCopyPastItsDueDayIsLabelledOverdue() throws Exception {
+        Item item = items.save(new Item("9780000007906", "Synthetic Title Page Late", "Di Writer"));
+        lend(item, "TP-0051", borrower, LocalDate.of(2026, 11, 20));   // due 2026-12-04, six days ago
+        lend(item, "TP-0052", borrower, LocalDate.of(2026, 11, 26));   // due 2026-12-10, today: not overdue yet
+
+        String page = page("9780000007906");
+
+        assertThat(page).contains("TP-0051", "<span class=\"label state-overdue\">Overdue</span>", "2026-12-04",
+                "TP-0052", "<span class=\"label state-loaned\">On loan</span>", "2026-12-10");
+        assertThat(page).as("still no member is named (SR-13)").doesNotContain("Title Page Borrower");
+    }
+
     @Test
     void withNoCopyOnTheShelfThePageShowsTheNextDueDateAndAReserveButton() throws Exception {
         Item item = items.save(new Item("9780000007902", "Synthetic Title Page Out", "Bo Author"));

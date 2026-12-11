@@ -187,7 +187,7 @@ class CirculationAcceptanceIT {
         // Then the librarian is told to put the copy on the hold shelf for the graduate for 3 days
         assertThat(returned.asNormalizedText())
                 .contains("Returned Synthetic Software Engineering (AT-0001).",
-                        "Place the copy on the hold shelf for Synthetic Graduate until 2026-12-11.")
+                        "Place the copy on the hold shelf for Synthetic Graduate until 2026-12-11 10:00.")
                 .doesNotContain("Put the copy back on the open shelf.");
         assertThat(stateOf("AT-0001")).isEqualTo(CopyState.RESERVED);
 
