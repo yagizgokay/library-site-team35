@@ -6,7 +6,7 @@ Measurement of the non-functional requirements NFR-01 to NFR-06 ([SRS section 7]
 |---|---|---|---|
 | NFR-01 desk confirmation | p95 ≤ 2 s | p95 0.74 s and 0.83 s (two paced runs), 9 ms (stress run) | **Met** in all three runs |
 | NFR-02 catalogue search | p95 ≤ 3 s | p95 of all searches 2.60 s and 1.84 s (paced), 1.35 s (stress); searches that match every title: p95 3.66 s and 2.55 s (paced) | **Met** for the search mix below; **not met** in one of two paced runs for searches that match all 5,000 titles |
-| NFR-03 learning time | ≤ 30 min | not measured | Needs participants: [test plan](LIB-50/nfr-03-usability-test-plan.md) |
+| NFR-03 learning time | ≤ 30 min | not measured | **Not measured**: left as a limitation by team decision (2026-12-11, below); [test plan](LIB-50/nfr-03-usability-test-plan.md) ready |
 | NFR-04 steps and keyboard | ≤ 3 steps, Tab and Enter | 3 steps for a loan; lend, return and withdraw reachable with Tab and Enter; a withdraw reason chosen by typing its first letter (recheck below) | **Met**; the arrow keys in the reason list were not confirmed |
 | NFR-05 no horizontal scrolling | none at 1366×768 | none on 21 pages and states | **Met** for the pages and states checked |
 | NFR-06 availability | ≥ 99.5 % in desk hours | 211 of 211 checks UP (100 %) on Fri 2026-12-11, 08:30–12:00 (run below) | **Met** for this sample; a 3.5-hour run of the test environment, not a full desk day |
@@ -127,6 +127,7 @@ For each page or state the document width (`scrollWidth`) was compared with the 
 
 - **NFR-03** needs people who have not used the system; the team members built it and cannot take part. The plan, tasks and record sheet are in [LIB-50/nfr-03-usability-test-plan.md](LIB-50/nfr-03-usability-test-plan.md). The number of participants is still open.
 - **Card dry run (2026-12-11):** after LIB-80 (#84), all five cards were tried by a team member as librarian1 on a fresh test environment (`main` at `bf50af4`, with [nfr-03-task-data.sql](LIB-50/nfr-03-task-data.sql)); T1–T5 completed, T3 with the new Cancel button on the hold shelf. This checks the cards and the data, not the learning time.
+- **Decision (2026-12-11):** the usability test is not run within the project. NFR-03 stays not measured and is reported as a limitation in the final report (LIB-54, section 6). The test plan, task data and cards stay ready for a later run. Proposed by İbrahim Yağız Gökay in LIB-50; the approval of the pull request that records it stands for the other members' agreement.
 
 ## NFR-06: availability run (2026-12-11)
 
