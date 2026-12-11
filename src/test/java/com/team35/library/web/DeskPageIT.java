@@ -230,7 +230,7 @@ class DeskPageIT {
         followRedirect(returned)
                 .andExpect(content().string(allOf(
                         containsString("Returned Synthetic Desk Title (BC-3913)."),
-                        containsString("Place the copy on the hold shelf for Waiting Member until 2026-12-10."),
+                        containsString("Place the copy on the hold shelf for Waiting Member until 2026-12-10 10:30."),
                         not(containsString("Fine:")))));
     }
 

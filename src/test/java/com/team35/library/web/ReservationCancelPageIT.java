@@ -120,6 +120,17 @@ class ReservationCancelPageIT {
         assertThat(statusOf(mine)).isEqualTo(ReservationStatus.CANCELLED);
     }
 
+    /** LIB-59 acceptance review: a member cancels from My loans (LIB-72), so the receipt leads back there. */
+    @Test
+    void theMembersReceiptLeadsBackToMyLoans() throws Exception {
+        Reservation mine = waiting(owner);
+
+        mvc.perform(post("/my/reservations/{id}/cancel", mine.getId()).with(csrf()))
+                .andExpect(status().isOk())
+                // The top bar always links to My loans, so check the receipt's own Back button.
+                .andExpect(content().string(containsString("class=\"button button-light\" href=\"/my/loans\"")));
+    }
+
     @Test
     void aMemberCannotCancelAnotherMembersReservationAndNothingChanges() throws Exception {
         Reservation theirs = ready("BC-3621", other);
@@ -166,7 +177,7 @@ class ReservationCancelPageIT {
         mvc.perform(post("/librarian/reservations/{id}/cancel", theirs.getId()).with(csrf()))
                 .andExpect(status().isOk())
                 .andExpect(content().string(
-                        containsString("Keep copy BC-3623 on the hold shelf for Page Owner until 2026-12-11.")));
+                        containsString("Keep copy BC-3623 on the hold shelf for Page Owner until 2026-12-11 10:00.")));
     }
 
     @Test
