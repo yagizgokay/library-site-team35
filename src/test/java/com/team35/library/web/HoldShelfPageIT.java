@@ -1,7 +1,9 @@
 package com.team35.library.web;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.team35.library.domain.Copy;
@@ -101,12 +103,12 @@ class HoldShelfPageIT {
         return reservations.save(new Reservation(item, member, NOW.minus(Duration.ofHours(hoursAgo))));
     }
 
-    private void ready(Item item, String barcode, Member member, int hoursAgo, Instant holdUntil) {
+    private Reservation ready(Item item, String barcode, Member member, int hoursAgo, Instant holdUntil) {
         Reservation reservation = waiting(item, member, hoursAgo);
         Copy copy = copies.save(new Copy(item, barcode));
         reservation.setAside(copy, holdUntil);
         copies.save(copy);
-        reservations.save(reservation);
+        return reservations.save(reservation);
     }
 
     private String holdShelf() throws Exception {
@@ -156,5 +158,49 @@ class HoldShelfPageIT {
                 .andReturn().getResponse().getContentAsString();
 
         assertThat(desk).contains("href=\"/librarian/hold-shelf\"");
+    }
+
+    // LIB-80: the hold shelf links to the librarian cancel action (LIB-36), so a reservation can be cancelled without
+    // knowing its internal number (NFR-03 task T3).
+    @Test
+    void eachCopyOnTheHoldShelfHasACancelButtonNamingTheTitleAndMember() throws Exception {
+        Reservation hold = ready(title("9780000004121", "Synthetic Shelf Cancel"), "HS-0021", ada, 10,
+                NOW.plus(Duration.ofHours(30)));
+
+        String page = holdShelf();
+
+        assertThat(page).contains(
+                "action=\"/librarian/reservations/" + hold.getId() + "/cancel\" method=\"post\"",
+                "name=\"_csrf\"",
+                "aria-label=\"Cancel reservation of Synthetic Shelf Cancel for Shelf Ada\"");
+    }
+
+    @Test
+    void cancellingFromTheHoldShelfShowsWhereTheCopyGoesAndLinksBackToTheHoldShelf() throws Exception {
+        Reservation hold = ready(title("9780000004122", "Synthetic Shelf Back"), "HS-0022", ada, 10,
+                NOW.plus(Duration.ofHours(30)));
+
+        String receipt = mvc.perform(post("/librarian/reservations/" + hold.getId() + "/cancel").with(csrf()))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+
+        assertThat(receipt).contains(
+                "Cancelled the reservation of Synthetic Shelf Back for Shelf Ada.",
+                "Put copy HS-0022 back on the open shelf.",
+                "href=\"/librarian/hold-shelf\"");
+        assertThat(holdShelf()).doesNotContain("HS-0022");
+    }
+
+    @Test
+    @WithMockUser(username = "shelf.bora", roles = "MEMBER")
+    void aMemberCannotUseTheLibrarianCancel() throws Exception {
+        Reservation hold = ready(title("9780000004123", "Synthetic Shelf Guarded"), "HS-0023", ada, 10,
+                NOW.plus(Duration.ofHours(30)));
+
+        mvc.perform(post("/librarian/reservations/" + hold.getId() + "/cancel").with(csrf()))
+                .andExpect(status().isForbidden());
+
+        assertThat(reservations.findById(hold.getId()).orElseThrow().getStatus())
+                .isEqualTo(com.team35.library.domain.ReservationStatus.READY);
     }
 }

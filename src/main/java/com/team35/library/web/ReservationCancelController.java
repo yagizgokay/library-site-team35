@@ -41,7 +41,8 @@ public class ReservationCancelController {
 
     @PostMapping("/librarian/reservations/{id}/cancel")
     public String cancelAny(@PathVariable Long id, Model model, HttpServletResponse response) {
-        model.addAttribute("back", "/librarian/desk");
+        // LIB-80: librarians cancel from the hold shelf, so the receipt leads back there.
+        model.addAttribute("back", "/librarian/hold-shelf");
         try {
             CancelledReservation cancelled = reservations.cancelAny(id);
             model.addAttribute("done",

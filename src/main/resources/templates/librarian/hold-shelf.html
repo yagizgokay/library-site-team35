@@ -32,6 +32,7 @@
                     <th scope="col">Title</th>
                     <th scope="col">Member</th>
                     <th scope="col">Pick up by</th>
+                    <th scope="col">Action</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -40,6 +41,12 @@
                     <td class="title" th:text="${hold.title()}">Title</td>
                     <td th:text="|${hold.memberName()} (${hold.username()})|">Full name (username)</td>
                     <td th:text="${#temporals.format(hold.holdUntil(), 'yyyy-MM-dd HH:mm')}">2026-12-13 10:00</td>
+                    <td>
+                        <form th:action="@{/librarian/reservations/{id}/cancel(id=${hold.reservationId()})}" method="post">
+                            <button type="submit"
+                                    th:attr="aria-label='Cancel reservation of ' + ${hold.title()} + ' for ' + ${hold.memberName()}">Cancel</button>
+                        </form>
+                    </td>
                 </tr>
                 </tbody>
             </table>
