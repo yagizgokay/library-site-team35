@@ -31,6 +31,18 @@ Each task is given on a printed card, one at a time, in this order. The cards na
 
 The observer picks the exact barcodes and usernames from the seed data before the first session and writes them here, so that every participant gets the same cards.
 
+### Card data
+
+Load [nfr-03-task-data.sql](nfr-03-task-data.sql) on a fresh test database before each participant (the command is at the top of the file). It leaves the seed data as it is and adds the loan of T2, the ready reservation of T3 and the unpaid fine of T5.
+
+| # | Card text with the data |
+|---|---|
+| T1 | "Lend copy SEED-0002 to member graduate1." |
+| T2 | "Copy SEED-0005 has been brought back. Record the return." |
+| T3 | "Member academic2 no longer wants the copy kept for them on the hold shelf. Cancel the reservation." (copy SEED-0007) |
+| T4 | "Copy SEED-0009 is damaged. Take it out of circulation." |
+| T5 | "Member staff1 has paid their fine. Clear it." (25.00 TL for SEED-0010) |
+
 ## Procedure
 
 1. The observer reads the same short introduction to every participant: "You are a new desk assistant at the library. Please do the tasks on these cards using the system on the screen. Think aloud if you like. We are testing the system, not you."
