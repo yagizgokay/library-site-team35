@@ -156,13 +156,19 @@ public class LoanService {
     }
 
     /**
-     * Checks the lending rules in the order the desk reports them (S1-Q29) and returns the member's READY hold on this
-     * copy, if any. Throws the refusal; changes nothing. Shared by {@link #lend} and {@link #preview}.
+     * Checks the lending rules and returns the member's READY hold on this copy, if any. The messages come from S1-Q29;
+     * the copy checks come before the member checks as a team assumption (LIB-67). Throws the refusal; changes nothing.
+     * Shared by {@link #lend} and {@link #preview}.
      */
     private Optional<Reservation> checkCanLend(Copy copy, Member member, Instant now) {
         if (copy.getState() == CopyState.LOANED) {
             throw new CopyNotAvailableException(CopyState.LOANED,
                     "This copy is on loan, due back on " + dueDateOfCurrentLoan(copy) + ".");
+        }
+        // LIB-67: OQ-09 is still open; this wording is the team's working assumption (2026-12-11).
+        if (copy.getState() == CopyState.WITHDRAWN) {
+            throw new CopyNotAvailableException(CopyState.WITHDRAWN,
+                    "This copy has been withdrawn from circulation and cannot be lent.");
         }
         Optional<Reservation> hold = Optional.empty();
         if (copy.getState() == CopyState.RESERVED) {
@@ -189,10 +195,8 @@ public class LoanService {
             throw new MemberNotEligibleException(
                     member.getUsername() + " already has " + active + " items on loan (limit " + limit + ").");
         }
-        // The same checks Copy.lendTo makes (BR-01, BR-06), so the preview can report them too.
-        if (hold.isEmpty() && copy.getState() != CopyState.AVAILABLE) {
-            throw new CopyNotAvailableException(copy.getBarcode(), copy.getState());
-        }
+        // Every copy state other than AVAILABLE is refused above (LOANED, WITHDRAWN, RESERVED for someone else).
+        // The member check Copy.lendTo makes (BR-06), so the preview can report it too.
         if (!member.isActive()) {
             throw new MemberNotEligibleException(member.getUsername(), "the account is inactive");
         }
