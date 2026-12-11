@@ -13,8 +13,8 @@ import com.team35.library.domain.Loan;
 import com.team35.library.domain.LoanPeriodPolicy;
 import com.team35.library.domain.LoanStatus;
 import com.team35.library.domain.Member;
-import com.team35.library.domain.MemberNotEligibleException;
 import com.team35.library.domain.MemberCategory;
+import com.team35.library.domain.MemberNotEligibleException;
 import com.team35.library.domain.Role;
 import com.team35.library.repo.CopyRepository;
 import com.team35.library.repo.ItemRepository;
@@ -24,9 +24,12 @@ import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneId;
+import java.util.Locale;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.TestConfiguration;
@@ -232,6 +235,58 @@ class LoanServiceIT {
         assertThat(loans.count()).isEqualTo(3);
         assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
                 .isEqualTo(CopyState.AVAILABLE);
+    }
+
+    /** Gives the member this many ACTIVE loans on new copies, lent now and not yet due. */
+    private void giveActiveLoans(Member member, int count) {
+        Item item = items.findAll().get(0);
+        for (int i = 1; i <= count; i++) {
+            Copy other = copies.save(new Copy(item, "BC-" + member.getUsername() + "-" + i));
+            loans.save(other.lendTo(member, NOW, policy));
+            copies.save(other);
+        }
+    }
+
+    /** LIB-48 (CR-06, BR-02): each category may borrow up to its own limit; one below is allowed. */
+    @ParameterizedTest(name = "{0}: {1} active loans is below the limit {2}")
+    @CsvSource({"UNDERGRADUATE, 2, 3", "GRADUATE, 3, 4", "ACADEMIC, 4, 5", "ADMINISTRATIVE, 2, 3"})
+    void aMemberOneBelowTheLimitOfTheirCategoryCanBorrow(MemberCategory category, int active, int limit) {
+        Member member = members.save(new Member("lim." + category.name().toLowerCase(Locale.ROOT), "Limit Member", category,
+                Role.MEMBER));
+        giveActiveLoans(member, active);
+
+        assertThatCode(() -> service.lend("BC-0001", member.getUsername())).doesNotThrowAnyException();
+        assertThat(loans.countByMemberAndStatus(member, LoanStatus.ACTIVE)).isEqualTo(limit);
+    }
+
+    /** LIB-48 (CR-06, BR-02): a member at the limit of their category is refused and nothing changes. */
+    @ParameterizedTest(name = "{0}: refused at {1}")
+    @CsvSource({"UNDERGRADUATE, 3", "GRADUATE, 4", "ACADEMIC, 5", "ADMINISTRATIVE, 3"})
+    void aMemberAtTheLimitOfTheirCategoryIsRefused(MemberCategory category, int limit) {
+        Member member = members.save(new Member("lim." + category.name().toLowerCase(Locale.ROOT), "Limit Member", category,
+                Role.MEMBER));
+        giveActiveLoans(member, limit);
+
+        assertThatThrownBy(() -> service.lend("BC-0001", member.getUsername()))
+                .isInstanceOf(MemberNotEligibleException.class)
+                .hasMessage(member.getUsername() + " already has " + limit + " items on loan (limit " + limit + ").");
+        assertThat(loans.countByMemberAndStatus(member, LoanStatus.ACTIVE)).isEqualTo(limit);
+        assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState()).isEqualTo(CopyState.AVAILABLE);
+    }
+
+    /**
+     * LIB-48: a member who holds more loans than their limit (for example after a limit is lowered) keeps them all
+     * and is refused a new one. Passes before the change too; kept as a guard for the acceptance criterion.
+     */
+    @Test
+    void aMemberAboveTheirLimitKeepsTheirLoansAndIsRefusedANewOne() {
+        Member member = members.findByUsername("ug.student1").orElseThrow();
+        giveActiveLoans(member, 4);
+
+        assertThatThrownBy(() -> service.lend("BC-0001", "ug.student1"))
+                .isInstanceOf(MemberNotEligibleException.class)
+                .hasMessage("ug.student1 already has 4 items on loan (limit 3).");
+        assertThat(loans.countByMemberAndStatus(member, LoanStatus.ACTIVE)).isEqualTo(4);
     }
 
     @Test
