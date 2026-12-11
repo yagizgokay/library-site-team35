@@ -33,7 +33,7 @@ public class HoldShelfService {
     }
 
     private HoldShelfEntry toEntry(Reservation hold) {
-        return new HoldShelfEntry(hold.getCopy().getBarcode(), hold.getItem().getTitle(),
+        return new HoldShelfEntry(hold.getId(), hold.getCopy().getBarcode(), hold.getItem().getTitle(),
                 hold.getMember().getFullName(), hold.getMember().getUsername(),
                 LocalDateTime.ofInstant(hold.getHoldUntil(), clock.getZone()));
     }
