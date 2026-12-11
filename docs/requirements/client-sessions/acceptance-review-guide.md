@@ -46,7 +46,7 @@ The client does each step; the facilitator only helps when the client is stuck. 
 | A-03 | LIB-27, LIB-70, LIB-77 | Open the Catalogue, then search "Database" | All six titles listed with available out of total copies; the search keeps only Synthetic Database Systems. (Paging starts above 20 titles; the seed has 6, so Previous/Next do not appear) | | |
 | A-04 | LIB-79 | Open Synthetic Discrete Mathematics | Its copy SEED-0011 is shown as on loan with the day it is due back; no member is named | | |
 | A-05 | LIB-35, LIB-71, LIB-72 | Sign in as `graduate1`, reserve Synthetic Discrete Mathematics, open My loans | "You are number 1 in the queue for Synthetic Discrete Mathematics."; the Reservations section lists it as waiting with the place in the queue | | |
-| A-06 | LIB-35, LIB-36, LIB-76 | Sign in as `academic1`, reserve Synthetic Discrete Mathematics (number 2), then cancel it in the Reservations section of My loans. Then try to reserve Synthetic Software Engineering | Cancel removes the reservation and `graduate1` stays number 1. Software Engineering is refused: "A copy of this title is on the shelf; borrow it at the desk." | | |
+| A-06 | LIB-35, LIB-36, LIB-76 | Sign in as `academic1`, reserve Synthetic Discrete Mathematics (number 2), then cancel it in the Reservations section of My loans. Then look at Synthetic Software Engineering in the catalogue and on its title page | Cancel removes the reservation and `graduate1` stays number 1. Software Engineering offers no Reserve button, because a copy is on the shelf (SR-10) | | |
 
 ### Librarian (sign in as `librarian1`)
 
