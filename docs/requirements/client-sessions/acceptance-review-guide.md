@@ -33,6 +33,45 @@ This guide is prepared **before** the session. The record of what actually happe
 | 5 | Known limitations and deferred items | 3 |
 | 6 | Usability feedback, defects and the acceptance decision | 5 |
 
+## How to present the session
+
+Added after the acceptance review of 2026-12-11, for later runs of this check and for the demonstration (final report, section 10); that review was run without it ([record](acceptance-review-2026-12-11.md)). It says how the facilitator runs each part. It is a plan, not a record: what was actually said goes into the session record.
+
+### Room and screens
+
+- One screen shows the release candidate at http://localhost:8080/login. The client uses the mouse and keyboard.
+- A second browser tab shows the last green CI run of the release candidate, for part 4.
+- The note-taker has this checklist open and writes the Result and the client's own words for each step.
+- To change accounts, use Log out at the top right of the page and sign in again. Give the client the usernames from the checklist. The note-taker types the password, so it is never shown on screen or written in the record.
+
+### Rules for the facilitator
+
+- Read the Step aloud, not the Expected column. The client should find the result, not be told it.
+- Do not help unless the client asks or has been stuck for about a minute. Then give the smallest hint, and the note-taker writes down that a hint was needed.
+- Do not defend or explain a result. If the client is unhappy, ask what they expected and record it.
+- Do not fix anything during the session and do not promise a fix. Defects are handled after the session (part 6).
+- If a step fails, mark it Not accepted and record what happened. Steps that depend on it are marked Not checked with the reason, for example "A-10 failed, so the copy never reached the hold shelf".
+- Keep to the times in the session plan. If a part runs over, skip the client comments column for the remaining steps of that part, not the steps.
+
+### What to say in each part
+
+1. **Opening (3 min).** Say which commit the release candidate is. Say that the client checks each implemented story by using the site, that a few things are shown through tests because they cannot be done by hand, and that the session ends with the acceptance decision. Name the items in part 5 in one sentence each so the client knows what is not in the release.
+2. **Member tasks (8 min).** Start with A-01 as `student1`. Before each step, say in one sentence what the member wants to do, for example "You want to see which books you have and when they are due."
+3. **Librarian tasks (17 min).** Sign in as `librarian1`. Say that the desk shows a preview before anything is saved, so a refusal (A-07, A-08, A-13) means nothing has changed. Do the steps strictly in order: each one prepares the next.
+4. **Automated tests (4 min).** Open the CI run and show that Build & Test passed on the release candidate commit. For each group in A-18, say in one sentence what it proves and why it cannot be shown by hand. Ask the client whether the test evidence is enough to accept these items.
+5. **Known limitations (3 min).** Read each row of the limitations table with its effect for the library. Ask: "Is any of these a reason not to accept the release?"
+6. **Feedback and decision (5 min).** Ask three questions, in this order:
+   - "Where did you hesitate or find the site unclear?"
+   - "Is anything missing that the library needs from this release?"
+   - "What is your decision: accepted, accepted with the listed items deferred, or not accepted? If not accepted, what must change?"
+
+   The note-taker writes the decision in the client's own words. Read it back to the client before closing.
+
+### After the session
+
+- Make the session record from [TEMPLATE.md](TEMPLATE.md) on the same day, with the filled checklist.
+- Steps marked Not accepted go into the defect log and Jira, as in part 6.
+
 ## Acceptance checklist
 
 The client does each step; the facilitator only helps when the client is stuck. Result: **Accepted**, **Not accepted** (record the defect) or **Not checked** (say why).
