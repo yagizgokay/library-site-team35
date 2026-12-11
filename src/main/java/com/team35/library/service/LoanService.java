@@ -164,6 +164,11 @@ public class LoanService {
             throw new CopyNotAvailableException(CopyState.LOANED,
                     "This copy is on loan, due back on " + dueDateOfCurrentLoan(copy) + ".");
         }
+        // LIB-67: OQ-09 is still open; this wording is the team's working assumption (2026-12-11).
+        if (copy.getState() == CopyState.WITHDRAWN) {
+            throw new CopyNotAvailableException(CopyState.WITHDRAWN,
+                    "This copy has been withdrawn from circulation and cannot be lent.");
+        }
         Optional<Reservation> hold = Optional.empty();
         if (copy.getState() == CopyState.RESERVED) {
             hold = holds.findByCopyAndStatus(copy, ReservationStatus.READY)
