@@ -22,6 +22,7 @@ import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.ZoneId;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -172,11 +173,11 @@ class DeskOperationsIT {
 
         ReturnReceipt receipt = loanService.recordReturn("BC-3905");
 
-        // Held for three days from Monday 2026-12-07 10:30, so until Thursday 2026-12-10 (BR-14).
+        // Held for three days from Monday 2026-12-07 10:30, so until Thursday 2026-12-10 10:30 (BR-14, SR-08).
         assertThat(receipt)
                 .usingRecursiveComparison()
                 .withComparatorForType(BigDecimal::compareTo, BigDecimal.class)
                 .isEqualTo(new ReturnReceipt("Synthetic Desk Title", "BC-3905", BigDecimal.ZERO,
-                        "Waiting Member", LocalDate.of(2026, 12, 10)));
+                        "Waiting Member", LocalDateTime.of(2026, 12, 10, 10, 30)));
     }
 }

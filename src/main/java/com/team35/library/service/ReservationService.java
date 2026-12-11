@@ -24,7 +24,8 @@ import jakarta.persistence.LockModeType;
 import jakarta.persistence.PersistenceContext;
 import java.time.Clock;
 import java.time.Instant;
-import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.EnumSet;
 import java.util.Set;
 import org.springframework.stereotype.Service;
@@ -226,7 +227,8 @@ public class ReservationService {
         allocate(released);
         return reservations.findByCopyAndStatus(released, ReservationStatus.READY)
                 .map(next -> new CancelledReservation(title, memberName, released.getBarcode(),
-                        next.getMember().getFullName(), LocalDate.ofInstant(next.getHoldUntil(), clock.getZone())))
+                        next.getMember().getFullName(),
+                        LocalDateTime.ofInstant(next.getHoldUntil(), clock.getZone()).truncatedTo(ChronoUnit.MINUTES)))
                 .orElse(new CancelledReservation(title, memberName, released.getBarcode(), null, null));
     }
 

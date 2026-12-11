@@ -29,6 +29,8 @@ import java.math.RoundingMode;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.Optional;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -152,7 +154,9 @@ public class LoanService {
         Optional<Reservation> hold = holds.findByCopyAndStatus(copy, ReservationStatus.READY);
         return new ReturnReceipt(copy.getItem().getTitle(), copy.getBarcode(), fine,
                 hold.map(ready -> ready.getMember().getFullName()).orElse(null),
-                hold.map(ready -> LocalDate.ofInstant(ready.getHoldUntil(), clock.getZone())).orElse(null));
+                // LIB-59: the hold ends at a time (SR-08), so the receipt gives the hour too.
+                hold.map(ready -> LocalDateTime.ofInstant(ready.getHoldUntil(), clock.getZone())
+                        .truncatedTo(ChronoUnit.MINUTES)).orElse(null));
     }
 
     /**
