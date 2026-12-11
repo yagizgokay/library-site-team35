@@ -194,10 +194,8 @@ public class LoanService {
             throw new MemberNotEligibleException(
                     member.getUsername() + " already has " + active + " items on loan (limit " + limit + ").");
         }
-        // The same checks Copy.lendTo makes (BR-01, BR-06), so the preview can report them too.
-        if (hold.isEmpty() && copy.getState() != CopyState.AVAILABLE) {
-            throw new CopyNotAvailableException(copy.getBarcode(), copy.getState());
-        }
+        // Every copy state other than AVAILABLE is refused above (LOANED, WITHDRAWN, RESERVED for someone else).
+        // The member check Copy.lendTo makes (BR-06), so the preview can report it too.
         if (!member.isActive()) {
             throw new MemberNotEligibleException(member.getUsername(), "the account is inactive");
         }
