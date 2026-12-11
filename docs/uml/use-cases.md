@@ -1,6 +1,6 @@
 # Use case diagram
 
-Actors and use cases of the Library Site (UR-01–UR-09). Every user signs in first (SR-14); only librarians act at the desk (UR-08). Members see only their own data (UR-08, BR-19).
+Actors and use cases of the Library Site (UR-01–UR-11). Every user signs in first (SR-14); only librarians act at the desk (UR-08). Members see only their own data (UR-08, BR-19).
 
 ```mermaid
 flowchart LR
@@ -13,15 +13,17 @@ flowchart LR
         signIn(["UC-00 Sign in<br/>SR-14"])
         search(["UC-01 Search the catalogue<br/>UR-03, SR-12"])
         reserve(["UC-02 Reserve a title<br/>UR-04, BR-12, BR-13"])
-        cancel(["UC-03 Cancel a reservation<br/>UR-04, BR-16 — planned LIB-36"])
-        myLibrary(["UC-04 See own loans, reservations<br/>and fine balance<br/>UR-05, UR-07 — planned LIB-32, LIB-62"])
+        cancel(["UC-03 Cancel a reservation<br/>UR-04, BR-16"])
+        myLibrary(["UC-04 See own loans, reservations<br/>and fine balance<br/>UR-05, UR-07"])
         lend(["UC-05 Lend a copy<br/>UR-01, FS-01, BR-01–BR-06"])
         giveBack(["UC-06 Record a return<br/>UR-02, FS-02, BR-08"])
         fine(["UC-07 Calculate a fine<br/>UR-07, BR-11"])
         allocate(["UC-08 Pass the copy to the next<br/>eligible reservation<br/>BR-09, BR-10, DT-01"])
-        clearFine(["UC-09 Clear a fine<br/>UR-07 — planned LIB-63"])
-        withdraw(["UC-10 Withdraw a copy<br/>UR-06, BR-17, BR-18 — planned LIB-40"])
-        expire(["UC-11 Expire an uncollected hold<br/>BR-15 — planned LIB-37"])
+        clearFine(["UC-09 Clear a fine<br/>UR-07"])
+        withdraw(["UC-10 Withdraw a copy<br/>UR-06, BR-17, BR-18"])
+        expire(["UC-11 Expire an uncollected hold<br/>BR-15"])
+        activeLoans(["UC-12 See all active loans,<br/>overdue first<br/>UR-10, SR-19"])
+        titlePage(["UC-13 Open a title and<br/>see its copies<br/>UR-11, SR-20"])
     end
 
     member --- signIn
@@ -29,6 +31,7 @@ flowchart LR
     member --- reserve
     member --- cancel
     member --- myLibrary
+    member --- titlePage
 
     librarian --- signIn
     librarian --- lend
@@ -37,6 +40,7 @@ flowchart LR
     librarian --- myLibrary
     librarian --- clearFine
     librarian --- withdraw
+    librarian --- activeLoans
 
     clock --- expire
 
@@ -44,6 +48,7 @@ flowchart LR
     giveBack -.->|«include»| allocate
     expire -.->|«include»| allocate
     cancel -.->|«include» if READY| allocate
+    reserve -.->|«extend» from the title page| titlePage
 ```
 
 Notes

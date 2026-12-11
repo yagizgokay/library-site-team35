@@ -1,6 +1,6 @@
 # UML models
 
-Models of the Library Site (LIB-23), checked against SRS v0.5.3 and the code on `main` after LIB-31 (PR #29). Each element names the requirement it comes from (UR, SR, BR, FS, SC, DT in the [SRS](../requirements/srs.md)).
+Models of the Library Site (LIB-23), checked against SRS v0.5.3 and the code on `main` after LIB-31 (PR #29), and again against SRS v0.5.35 and `main` on 2026-12-12 (LIB-54). Each element names the requirement it comes from (UR, SR, BR, FS, SC, DT in the [SRS](../requirements/srs.md)).
 
 | Model | File | Main sources |
 |---|---|---|
@@ -13,5 +13,5 @@ Models of the Library Site (LIB-23), checked against SRS v0.5.3 and the code on 
 ## Notation
 - Sources are [Mermaid](https://mermaid.js.org/) blocks, which GitHub renders in place; edit the text, not a picture.
 - Mermaid has no use case diagram type. The use case diagram is drawn as a flowchart: actors are marked «actor», use cases are rounded boxes, the system boundary is the box around them, and dotted arrows are «include».
-- Elements that the SRS requires but the code does not have yet are marked **planned** with their work item (for example withdrawal, LIB-40). Everything not marked planned exists in the code as domain classes and services. Lending and returns have a web page, the circulation desk (`/librarian/desk`, LIB-39); reservations have no web page yet.
+- Elements that the SRS requires but the code does not have yet are marked **planned** with their work item. On 2026-12-12 none is left: every element exists in the code and has a web page.
 - When a rule or class changes, update the model in the same pull request.
