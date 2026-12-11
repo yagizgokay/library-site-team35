@@ -4,8 +4,8 @@ Final assessment revision: release tag `v?.?.?`, commit `<sha>`.
 
 | Evidence | Location |
 |---|---|
-| Repository | <GitHub URL> |
-| Kanban board | <Jira URL> (space LIB) |
+| Repository | https://github.com/yagizgokay/library-site-team35 |
+| Kanban board | https://cengyagiz.atlassian.net (space LIB) |
 | Workflow, WIP limits, DoD | docs/kanban/ |
 | Flow metrics, bottlenecks, improvements | docs/kanban/flow-metrics.md, process-improvements.md |
 | Improvement meetings | docs/retrospectives/ |
@@ -24,3 +24,4 @@ Final assessment revision: release tag `v?.?.?`, commit `<sha>`.
 | Reviews | Pull requests, docs/reviews/ |
 | Defect learning | docs/defect-log.md |
 | AI usage | docs/ai-usage.md |
+| Final report | docs/reports/final-report.md (LIB-54) |
