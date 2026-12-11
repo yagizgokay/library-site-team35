@@ -147,6 +147,45 @@ class LoanServiceIT {
                 .isEqualTo(CopyState.WITHDRAWN);
     }
 
+    // LIB-67, OQ-09 working assumption (team decision 2026-12-11): a plain message instead of the state's enum name.
+    @Test
+    void lendingAWithdrawnCopyIsRefusedWithAPlainMessage() {
+        jdbc.update("UPDATE copies SET state = 'WITHDRAWN' WHERE barcode = 'BC-0001'");
+
+        assertThatThrownBy(() -> service.lend("BC-0001", "ug.student1"))
+                .isInstanceOf(CopyNotAvailableException.class)
+                .hasMessage("This copy has been withdrawn from circulation and cannot be lent.");
+
+        assertThat(loans.count()).isZero();
+    }
+
+    // LIB-67: the withdrawn check comes with the other copy checks, before the member checks (S1-Q29).
+    @Test
+    void aWithdrawnCopyIsReportedBeforeTheMembersOverdueLoan() {
+        Copy older = copies.save(new Copy(items.findAll().get(0), "BC-0002"));
+        Member member = members.findByUsername("ug.student1").orElseThrow();
+        loans.save(older.lendTo(member, NOW.minus(Duration.ofDays(20)), policy));
+        copies.save(older);
+        jdbc.update("UPDATE copies SET state = 'WITHDRAWN' WHERE barcode = 'BC-0001'");
+
+        assertThatThrownBy(() -> service.lend("BC-0001", "ug.student1"))
+                .isInstanceOf(CopyNotAvailableException.class)
+                .hasMessage("This copy has been withdrawn from circulation and cannot be lent.");
+
+        assertThat(loans.count()).isEqualTo(1);
+        assertThat(copies.findWithItemByBarcode("BC-0001").orElseThrow().getState())
+                .isEqualTo(CopyState.WITHDRAWN);
+    }
+
+    // LIB-67: the preview (FS-01 step 2) reports the same refusal before the loan is confirmed.
+    @Test
+    void thePreviewOfAWithdrawnCopyShowsThePlainRefusal() {
+        jdbc.update("UPDATE copies SET state = 'WITHDRAWN' WHERE barcode = 'BC-0001'");
+
+        assertThat(service.preview("BC-0001", "ug.student1").refusal())
+                .isEqualTo("This copy has been withdrawn from circulation and cannot be lent.");
+    }
+
     @Test
     void memberWhoseLoanIsDueTodayIsNotYetOverdue() {
         // Lent 14 days ago at 08:30 in Istanbul, so due today; the clock reads 10:30 on the due day.
