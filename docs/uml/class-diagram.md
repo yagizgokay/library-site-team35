@@ -118,7 +118,7 @@ classDiagram
     Member ..> Role
 
     note for Copy "BR-01: only an AVAILABLE copy is lent.\nAt most one ACTIVE loan per copy (UR-09, SR-15, ADR-001)."
-    note for Member "BR-02: at most 3 ACTIVE loans (BorrowingLimitPolicy).\nBR-06: an inactive member cannot borrow or reserve.\nBR-13: at most 5 WAITING or READY reservations."
+    note for Member "BR-02: at most 3 / 4 / 5 / 3 ACTIVE loans by category (BorrowingLimitPolicy).\nBR-06: an inactive member cannot borrow or reserve.\nBR-13: at most 5 WAITING or READY reservations."
     note for Reservation "A READY, FULFILLED or EXPIRED reservation holds its copy and holdUntil;\na WAITING one holds none (V6, V8 checks). BR-09, BR-14, BR-15."
     note for Fine "One fine per loan (V7 unique loan_id), amount above 0. BR-11, SR-18.\nOnly a LIBRARIAN clears an UNPAID fine, once (LIB-63, UR-08);\na CLEARED fine has clearedAt and its librarian (V11 check)."
 ```
@@ -135,7 +135,9 @@ classDiagram
         <<interface>>
         limitFor(member) int
     }
-    class SameLimitForEveryMember
+    class LimitByCategory {
+        limits : Map~MemberCategory, Integer~
+    }
     class HoldWindowPolicy {
         holdUntil(setAsideAt) Instant
     }
@@ -149,11 +151,11 @@ classDiagram
         from : LocalDate
         to : LocalDate
     }
-    BorrowingLimitPolicy <|.. SameLimitForEveryMember
+    BorrowingLimitPolicy <|.. LimitByCategory
     HoldWindowPolicy "1" o-- "0..*" ExamPeriod
 
     note for LoanPeriodPolicy "BR-03 14 or 30 days; BR-04 closed days move the due date.\nDue at 23:59:59 Europe/Istanbul (OQ-07)."
-    note for SameLimitForEveryMember "BR-02: 3 for every category until LIB-48 (OQ-02)."
+    note for LimitByCategory "BR-02 after CR-06: UNDERGRADUATE 3, GRADUATE 4,\nACADEMIC 5, ADMINISTRATIVE 3 (OQ-02 ratified)."
     note for HoldWindowPolicy "BR-14: 72 h, 48 h in an exam period (OQ-06)."
     note for UnpaidFineBlockPolicy "BR-05: unpaid fines above the threshold block (0 TL, OQ-05)."
     note for FinePolicy "BR-11: (days late − grace) × rate, capped.\nLate days in calendar days (OQ-10, Q9 working assumption)."
