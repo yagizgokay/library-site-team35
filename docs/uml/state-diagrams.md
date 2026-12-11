@@ -14,9 +14,9 @@ stateDiagram-v2
     RESERVED --> LOANED : holder collects<br/>Reservation.collect — BR-01, DT-01
     RESERVED --> RESERVED : hold expires [next eligible waiter]<br/>Reservation.expire, then setAside — BR-15, BR-14
     RESERVED --> AVAILABLE : hold expires [no eligible waiter]<br/>Reservation.expire — BR-15
-    RESERVED --> RESERVED : hold cancelled [next eligible waiter]<br/>BR-16 — planned LIB-36
-    RESERVED --> AVAILABLE : hold cancelled [no eligible waiter]<br/>BR-16 — planned LIB-36
-    AVAILABLE --> WITHDRAWN : withdraw with a reason<br/>BR-17 — planned LIB-40
+    RESERVED --> RESERVED : hold cancelled [next eligible waiter]<br/>Reservation.cancel, then setAside — BR-16
+    RESERVED --> AVAILABLE : hold cancelled [no eligible waiter]<br/>Reservation.cancel — BR-16
+    AVAILABLE --> WITHDRAWN : withdraw with a reason<br/>Copy.withdraw — BR-17
 
     WITHDRAWN --> [*]
 ```
@@ -30,7 +30,7 @@ Notes
 - WITHDRAWN is final: no rule brings a withdrawn copy back.
 - Tests: `CopyTest`, `CopyLendingTest`, `CopyReturnTest`, `ReservationHoldTest`, `ReturnAllocationIT`, `HoldExpiryIT`.
 
-## Reservation (`ReservationStatus`, optional in LIB-23)
+## Reservation (`ReservationStatus`)
 
 ```mermaid
 stateDiagram-v2
@@ -40,14 +40,15 @@ stateDiagram-v2
     READY --> FULFILLED : holder borrows the held copy<br/>Reservation.collect — DT-01
     FULFILLED --> [*]
 
-    WAITING --> [*] : cancelled by member or librarian<br/>BR-16 — planned LIB-36
+    WAITING --> CANCELLED : cancelled by member or librarian<br/>Reservation.cancel — BR-16
     READY --> EXPIRED : hold deadline passed, not collected<br/>Reservation.expire (scheduled check) — BR-15
     EXPIRED --> [*]
-    READY --> [*] : cancelled — BR-16, planned LIB-36
-    WAITING --> [*] : last copy of the title withdrawn ("title withdrawn")<br/>BR-18 — planned LIB-40
+    READY --> CANCELLED : cancelled, copy released<br/>Reservation.cancel — BR-16
+    WAITING --> CANCELLED : last copy of the title withdrawn ("title withdrawn")<br/>Reservation.cancelBecauseTitleWithdrawn — BR-18
+    CANCELLED --> [*]
 ```
 
 Notes
-- An expired reservation is kept as EXPIRED with its copy and deadline, and has left the queue; the member must reserve again (BR-15, LIB-37). Expiry runs as a scheduled check, so a hold can outlive its deadline by at most one interval (SR-09). Whether a cancelled reservation is deleted or kept as CANCELLED is a design decision for LIB-36.
+- An expired reservation is kept as EXPIRED with its copy and deadline, and has left the queue; the member must reserve again (BR-15, LIB-37). Expiry runs as a scheduled check, so a hold can outlive its deadline by at most one interval (SR-09). A cancelled reservation is kept as CANCELLED and has left the queue (LIB-36); a READY one releases its copy as on expiry.
 - A READY hold is still valid exactly at its deadline (BR-14).
 - Tests: `ReservationServiceIT`, `ReservationHoldTest`, `HoldWindowPolicyTest`, `ReturnAllocationIT`, `HoldExpiryIT`, `HoldExpiryJobIT`.
