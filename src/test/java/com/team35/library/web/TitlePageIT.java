@@ -108,6 +108,13 @@ class TitlePageIT {
         copies.save(copy);
     }
 
+    /** The table row of the page that holds this barcode. */
+    private static String rowOf(String page, String barcode) {
+        int at = page.indexOf(barcode);
+        assertThat(at).as("row of " + barcode).isNotNegative();
+        return page.substring(page.lastIndexOf("<tr", at), page.indexOf("</tr>", at));
+    }
+
     private String page(String isbn) throws Exception {
         return mvc.perform(get("/catalogue/" + isbn))
                 .andExpect(status().isOk())
@@ -151,8 +158,11 @@ class TitlePageIT {
 
         String page = page("9780000007906");
 
-        assertThat(page).contains("TP-0051", "<span class=\"label state-overdue\">Overdue</span>", "2026-12-04",
-                "TP-0052", "<span class=\"label state-loaned\">On loan</span>", "2026-12-10");
+        // Each label is checked in its own copy's row, so swapped labels would fail.
+        assertThat(rowOf(page, "TP-0051")).contains("<span class=\"label state-overdue\">Overdue</span>", "2026-12-04")
+                .doesNotContain("On loan");
+        assertThat(rowOf(page, "TP-0052")).contains("<span class=\"label state-loaned\">On loan</span>", "2026-12-10")
+                .doesNotContain("Overdue");
         assertThat(page).as("still no member is named (SR-13)").doesNotContain("Title Page Borrower");
     }
 
